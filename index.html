@@ -1206,6 +1206,9 @@
     .gem-pip-row {
       gap: 2px !important;
       margin-top: 2px !important;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 100%;
     }
     .gem-pip-slot {
       width: 24px !important;
@@ -1359,7 +1362,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: max-content;
-      max-width: 92%;
+      max-width: 94%;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -1369,10 +1372,40 @@
       box-shadow: 0 0 0 2px #100d1c, 4px 4px 0 rgba(0, 0, 0, 0.65);
       color: #fffbeb;
       font-size: 11px;
-      line-height: 1.35;
+      line-height: 1.38;
       pointer-events: auto;
       z-index: 42;
+      white-space: normal;
+      text-align: left;
+    }
+    #tutorialMsg {
+      flex: 1;
+      word-break: keep-all;
+    }
+    .immune-badge-popup {
+      position: fixed;
+      z-index: 65;
+      pointer-events: none;
+      transform: translate(-50%, 0);
+      padding: 3px 8px;
+      background: #1e1633;
+      border: 2px solid #f43f5e;
+      color: #fecdd3;
+      font-size: 11px;
+      font-weight: 800;
       white-space: nowrap;
+      box-shadow: 0 2px 0 #0c0916;
+      animation: immunePopAnim 0.95s ease-out forwards;
+    }
+    @keyframes immunePopAnim {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.92); }
+      18% { opacity: 1; transform: translate(-50%, -4px) scale(1.03); }
+      72% { opacity: 1; transform: translate(-50%, -14px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -26px) scale(0.96); }
+    }
+    .adv-obj.ambush-dropping {
+      transition: top 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 28;
     }
     .tutorial-skip-btn {
       pointer-events: auto;
@@ -2294,10 +2327,10 @@
                   <stop offset="45%" stop-color="#fef9c3"/>
                   <stop offset="100%" stop-color="#facc15"/>
                 </linearGradient>
-                <linearGradient id="finGold" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#fffbeb"/>
-                  <stop offset="40%" stop-color="#fde047"/>
-                  <stop offset="100%" stop-color="#d97706"/>
+                <linearGradient id="finGold" x1="0" y1="0.5" x2="1" y2="0.5">
+                  <stop offset="0%" stop-color="#d97706"/>
+                  <stop offset="55%" stop-color="#fde047"/>
+                  <stop offset="100%" stop-color="#ffffff"/>
                 </linearGradient>
               </defs>
 
@@ -2335,19 +2368,19 @@
                 <polygon points="37.6,60.5 39.9,64 37.6,67.5 35.3,64"/>
               </g>
 
-              <!-- 3 Sleek Forward-Swept Outer Shark-Fin Directional Arrows (120° Apart, Flipped for CCW) -->
+              <!-- 3 Sleek Curved Arcane Directional Arrows (120° Apart, Pointing Strictly CW; Mirrored for CCW) -->
               <g id="magicCircleDirFins">
-                <g transform="translate(100,100) rotate(-18)">
-                  <path d="M -33.5,-83.0 A 89.5,89.5 0 0,1 9.3,-89.0 Q 15.5,-94.5 29.0,-89.4 Q 21.0,-106.5 11.0,-105.5 Q -6.5,-101.5 -33.5,-83.0 Z" fill="url(#finGold)" stroke="#1c1026" stroke-width="2.1" stroke-linejoin="round"/>
-                  <path d="M -10.0,-95.5 Q 1.0,-101.5 10.5,-102.6 Q 17.5,-101.5 22.8,-93.5" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="0.90"/>
+                <g transform="translate(100,100) rotate(-10)">
+                  <path d="M -35.8,-88.5 Q -14.2,-100.0 10.2,-96.8 L 6.4,-104.0 Q 20.5,-97.5 32.7,-89.7 Q 19.5,-91.6 8.6,-89.8 L 9.8,-93.2 Q -13.2,-96.0 -35.8,-88.5 Z" fill="url(#finGold)" stroke="#1a1026" stroke-width="1.7" stroke-linejoin="round"/>
+                  <path d="M -24.0,-92.5 Q -6.0,-96.8 24.5,-91.5" stroke="#fffef5" stroke-width="1.15" stroke-linecap="round" fill="none" opacity="0.88"/>
                 </g>
-                <g transform="translate(100,100) rotate(102)">
-                  <path d="M -33.5,-83.0 A 89.5,89.5 0 0,1 9.3,-89.0 Q 15.5,-94.5 29.0,-89.4 Q 21.0,-106.5 11.0,-105.5 Q -6.5,-101.5 -33.5,-83.0 Z" fill="url(#finGold)" stroke="#1c1026" stroke-width="2.1" stroke-linejoin="round"/>
-                  <path d="M -10.0,-95.5 Q 1.0,-101.5 10.5,-102.6 Q 17.5,-101.5 22.8,-93.5" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="0.90"/>
+                <g transform="translate(100,100) rotate(110)">
+                  <path d="M -35.8,-88.5 Q -14.2,-100.0 10.2,-96.8 L 6.4,-104.0 Q 20.5,-97.5 32.7,-89.7 Q 19.5,-91.6 8.6,-89.8 L 9.8,-93.2 Q -13.2,-96.0 -35.8,-88.5 Z" fill="url(#finGold)" stroke="#1a1026" stroke-width="1.7" stroke-linejoin="round"/>
+                  <path d="M -24.0,-92.5 Q -6.0,-96.8 24.5,-91.5" stroke="#fffef5" stroke-width="1.15" stroke-linecap="round" fill="none" opacity="0.88"/>
                 </g>
-                <g transform="translate(100,100) rotate(222)">
-                  <path d="M -33.5,-83.0 A 89.5,89.5 0 0,1 9.3,-89.0 Q 15.5,-94.5 29.0,-89.4 Q 21.0,-106.5 11.0,-105.5 Q -6.5,-101.5 -33.5,-83.0 Z" fill="url(#finGold)" stroke="#1c1026" stroke-width="2.1" stroke-linejoin="round"/>
-                  <path d="M -10.0,-95.5 Q 1.0,-101.5 10.5,-102.6 Q 17.5,-101.5 22.8,-93.5" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="0.90"/>
+                <g transform="translate(100,100) rotate(230)">
+                  <path d="M -35.8,-88.5 Q -14.2,-100.0 10.2,-96.8 L 6.4,-104.0 Q 20.5,-97.5 32.7,-89.7 Q 19.5,-91.6 8.6,-89.8 L 9.8,-93.2 Q -13.2,-96.0 -35.8,-88.5 Z" fill="url(#finGold)" stroke="#1a1026" stroke-width="1.7" stroke-linejoin="round"/>
+                  <path d="M -24.0,-92.5 Q -6.0,-96.8 24.5,-91.5" stroke="#fffef5" stroke-width="1.15" stroke-linecap="round" fill="none" opacity="0.88"/>
                 </g>
               </g>
             </svg>
@@ -2467,6 +2500,13 @@
           <span class="adv-firefly" data-adv-map="forest" style="left:440px;top:490px;animation-delay:1.8s;"></span>
 
           <!-- ===== [숲 맵] 남쪽 구역: 마나숲 야영지 ===== -->
+          <div class="adv-obj hidden" id="advAmbushObj" data-adv-map="forest" data-adv-obj="ambush" style="left:392px;top:1455px;">
+            <span class="adv-obj-marker battle" id="advMarkerAmbush"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="0" y="0" width="4" height="2" fill="#181020"/><rect x="12" y="0" width="4" height="2" fill="#181020"/><rect x="0" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="2" width="2" height="2" fill="#e2e8f0"/><rect x="4" y="2" width="2" height="2" fill="#181020"/><rect x="10" y="2" width="2" height="2" fill="#181020"/><rect x="12" y="2" width="2" height="2" fill="#e2e8f0"/><rect x="14" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="4" width="2" height="2" fill="#e2e8f0"/><rect x="6" y="4" width="4" height="2" fill="#181020"/><rect x="10" y="4" width="2" height="2" fill="#e2e8f0"/><rect x="12" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="6" width="2" height="2" fill="#181020"/><rect x="6" y="6" width="4" height="2" fill="#e2e8f0"/><rect x="10" y="6" width="2" height="2" fill="#181020"/><rect x="2" y="8" width="2" height="2" fill="#181020"/><rect x="4" y="8" width="2" height="2" fill="#facc15"/><rect x="6" y="8" width="4" height="2" fill="#181020"/><rect x="10" y="8" width="2" height="2" fill="#facc15"/><rect x="12" y="8" width="2" height="2" fill="#181020"/><rect x="0" y="10" width="2" height="2" fill="#181020"/><rect x="2" y="10" width="2" height="2" fill="#facc15"/><rect x="4" y="10" width="2" height="2" fill="#181020"/><rect x="10" y="10" width="2" height="2" fill="#181020"/><rect x="12" y="10" width="2" height="2" fill="#facc15"/><rect x="14" y="10" width="2" height="2" fill="#181020"/><rect x="0" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="12" width="2" height="2" fill="#92400e"/><rect x="4" y="12" width="2" height="2" fill="#181020"/><rect x="10" y="12" width="2" height="2" fill="#181020"/><rect x="12" y="12" width="2" height="2" fill="#92400e"/><rect x="14" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="14" width="2" height="2" fill="#181020"/><rect x="12" y="14" width="2" height="2" fill="#181020"/></svg></span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 32" width="40" height="32" shape-rendering="crispEdges"><rect x="12" y="0" width="16" height="2" fill="#1c0912"/><rect x="8" y="2" width="4" height="2" fill="#1c0912"/><rect x="12" y="2" width="16" height="2" fill="#e11d48"/><rect x="28" y="2" width="4" height="2" fill="#1c0912"/><rect x="6" y="4" width="2" height="2" fill="#1c0912"/><rect x="8" y="4" width="4" height="2" fill="#e11d48"/><rect x="12" y="4" width="12" height="2" fill="#fda4af"/><rect x="24" y="4" width="8" height="2" fill="#e11d48"/><rect x="32" y="4" width="2" height="2" fill="#1c0912"/><rect x="4" y="6" width="2" height="2" fill="#1c0912"/><rect x="6" y="6" width="4" height="2" fill="#e11d48"/><rect x="10" y="6" width="4" height="2" fill="#fda4af"/><rect x="14" y="6" width="20" height="2" fill="#e11d48"/><rect x="34" y="6" width="2" height="2" fill="#1c0912"/><rect x="4" y="8" width="2" height="2" fill="#1c0912"/><rect x="6" y="8" width="28" height="2" fill="#e11d48"/><rect x="34" y="8" width="2" height="2" fill="#1c0912"/><rect x="2" y="10" width="2" height="2" fill="#1c0912"/><rect x="4" y="10" width="6" height="2" fill="#e11d48"/><rect x="10" y="10" width="2" height="2" fill="#1c0912"/><rect x="12" y="10" width="4" height="2" fill="#0f172a"/><rect x="16" y="10" width="2" height="2" fill="#1c0912"/><rect x="18" y="10" width="8" height="2" fill="#e11d48"/><rect x="26" y="10" width="2" height="2" fill="#1c0912"/><rect x="28" y="10" width="4" height="2" fill="#0f172a"/><rect x="32" y="10" width="2" height="2" fill="#1c0912"/><rect x="34" y="10" width="2" height="2" fill="#e11d48"/><rect x="36" y="10" width="2" height="2" fill="#1c0912"/><rect x="2" y="12" width="2" height="2" fill="#1c0912"/><rect x="4" y="12" width="6" height="2" fill="#e11d48"/><rect x="10" y="12" width="2" height="2" fill="#1c0912"/><rect x="12" y="12" width="2" height="2" fill="#ffffff"/><rect x="14" y="12" width="2" height="2" fill="#0f172a"/><rect x="16" y="12" width="8" height="2" fill="#1c0912"/><rect x="24" y="12" width="2" height="2" fill="#e11d48"/><rect x="26" y="12" width="2" height="2" fill="#1c0912"/><rect x="28" y="12" width="2" height="2" fill="#ffffff"/><rect x="30" y="12" width="2" height="2" fill="#0f172a"/><rect x="32" y="12" width="2" height="2" fill="#1c0912"/><rect x="34" y="12" width="2" height="2" fill="#e11d48"/><rect x="36" y="12" width="2" height="2" fill="#1c0912"/><rect x="2" y="14" width="2" height="2" fill="#1c0912"/><rect x="4" y="14" width="8" height="2" fill="#e11d48"/><rect x="12" y="14" width="4" height="2" fill="#1c0912"/><rect x="16" y="14" width="12" height="2" fill="#e11d48"/><rect x="28" y="14" width="2" height="2" fill="#1c0912"/><rect x="30" y="14" width="4" height="2" fill="#e11d48"/><rect x="34" y="14" width="2" height="2" fill="#1c0912"/><rect x="2" y="16" width="2" height="2" fill="#1c0912"/><rect x="4" y="16" width="12" height="2" fill="#e11d48"/><rect x="16" y="16" width="8" height="2" fill="#1c0912"/><rect x="24" y="16" width="12" height="2" fill="#e11d48"/><rect x="36" y="16" width="2" height="2" fill="#1c0912"/><rect x="2" y="18" width="2" height="2" fill="#1c0912"/><rect x="4" y="18" width="32" height="2" fill="#e11d48"/><rect x="36" y="18" width="2" height="2" fill="#1c0912"/><rect x="2" y="20" width="2" height="2" fill="#1c0912"/><rect x="4" y="20" width="4" height="2" fill="#e11d48"/><rect x="8" y="20" width="4" height="2" fill="#9f1239"/><rect x="12" y="20" width="16" height="2" fill="#e11d48"/><rect x="28" y="20" width="4" height="2" fill="#9f1239"/><rect x="32" y="20" width="4" height="2" fill="#e11d48"/><rect x="36" y="20" width="2" height="2" fill="#1c0912"/><rect x="4" y="22" width="2" height="2" fill="#1c0912"/><rect x="6" y="22" width="4" height="2" fill="#e11d48"/><rect x="10" y="22" width="20" height="2" fill="#9f1239"/><rect x="30" y="22" width="4" height="2" fill="#e11d48"/><rect x="34" y="22" width="2" height="2" fill="#1c0912"/><rect x="4" y="24" width="4" height="2" fill="#1c0912"/><rect x="8" y="24" width="4" height="2" fill="#e11d48"/><rect x="12" y="24" width="16" height="2" fill="#9f1239"/><rect x="28" y="24" width="4" height="2" fill="#e11d48"/><rect x="32" y="24" width="4" height="2" fill="#1c0912"/><rect x="8" y="26" width="24" height="2" fill="#1c0912"/></svg>
+            <div class="adv-obj-shadow"></div>
+            <span class="adv-obj-label">야영지 습격 마물</span>
+          </div>
+
           <div class="adv-obj" data-adv-map="forest" data-adv-obj="patrol" style="left:320px;top:1035px;">
             <span class="adv-obj-marker battle" id="advMarkerPatrol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="0" y="0" width="4" height="2" fill="#181020"/><rect x="12" y="0" width="4" height="2" fill="#181020"/><rect x="0" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="2" width="2" height="2" fill="#e2e8f0"/><rect x="4" y="2" width="2" height="2" fill="#181020"/><rect x="10" y="2" width="2" height="2" fill="#181020"/><rect x="12" y="2" width="2" height="2" fill="#e2e8f0"/><rect x="14" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="4" width="2" height="2" fill="#e2e8f0"/><rect x="6" y="4" width="4" height="2" fill="#181020"/><rect x="10" y="4" width="2" height="2" fill="#e2e8f0"/><rect x="12" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="6" width="2" height="2" fill="#181020"/><rect x="6" y="6" width="4" height="2" fill="#e2e8f0"/><rect x="10" y="6" width="2" height="2" fill="#181020"/><rect x="2" y="8" width="2" height="2" fill="#181020"/><rect x="4" y="8" width="2" height="2" fill="#facc15"/><rect x="6" y="8" width="4" height="2" fill="#181020"/><rect x="10" y="8" width="2" height="2" fill="#facc15"/><rect x="12" y="8" width="2" height="2" fill="#181020"/><rect x="0" y="10" width="2" height="2" fill="#181020"/><rect x="2" y="10" width="2" height="2" fill="#facc15"/><rect x="4" y="10" width="2" height="2" fill="#181020"/><rect x="10" y="10" width="2" height="2" fill="#181020"/><rect x="12" y="10" width="2" height="2" fill="#facc15"/><rect x="14" y="10" width="2" height="2" fill="#181020"/><rect x="0" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="12" width="2" height="2" fill="#92400e"/><rect x="4" y="12" width="2" height="2" fill="#181020"/><rect x="10" y="12" width="2" height="2" fill="#181020"/><rect x="12" y="12" width="2" height="2" fill="#92400e"/><rect x="14" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="14" width="2" height="2" fill="#181020"/><rect x="12" y="14" width="2" height="2" fill="#181020"/></svg></span>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 32" width="40" height="32" shape-rendering="crispEdges"><rect x="12" y="0" width="16" height="2" fill="#1c0912"/><rect x="8" y="2" width="4" height="2" fill="#1c0912"/><rect x="12" y="2" width="16" height="2" fill="#e11d48"/><rect x="28" y="2" width="4" height="2" fill="#1c0912"/><rect x="6" y="4" width="2" height="2" fill="#1c0912"/><rect x="8" y="4" width="4" height="2" fill="#e11d48"/><rect x="12" y="4" width="12" height="2" fill="#fda4af"/><rect x="24" y="4" width="8" height="2" fill="#e11d48"/><rect x="32" y="4" width="2" height="2" fill="#1c0912"/><rect x="4" y="6" width="2" height="2" fill="#1c0912"/><rect x="6" y="6" width="4" height="2" fill="#e11d48"/><rect x="10" y="6" width="4" height="2" fill="#fda4af"/><rect x="14" y="6" width="20" height="2" fill="#e11d48"/><rect x="34" y="6" width="2" height="2" fill="#1c0912"/><rect x="4" y="8" width="2" height="2" fill="#1c0912"/><rect x="6" y="8" width="28" height="2" fill="#e11d48"/><rect x="34" y="8" width="2" height="2" fill="#1c0912"/><rect x="2" y="10" width="2" height="2" fill="#1c0912"/><rect x="4" y="10" width="6" height="2" fill="#e11d48"/><rect x="10" y="10" width="2" height="2" fill="#1c0912"/><rect x="12" y="10" width="4" height="2" fill="#0f172a"/><rect x="16" y="10" width="2" height="2" fill="#1c0912"/><rect x="18" y="10" width="8" height="2" fill="#e11d48"/><rect x="26" y="10" width="2" height="2" fill="#1c0912"/><rect x="28" y="10" width="4" height="2" fill="#0f172a"/><rect x="32" y="10" width="2" height="2" fill="#1c0912"/><rect x="34" y="10" width="2" height="2" fill="#e11d48"/><rect x="36" y="10" width="2" height="2" fill="#1c0912"/><rect x="2" y="12" width="2" height="2" fill="#1c0912"/><rect x="4" y="12" width="6" height="2" fill="#e11d48"/><rect x="10" y="12" width="2" height="2" fill="#1c0912"/><rect x="12" y="12" width="2" height="2" fill="#ffffff"/><rect x="14" y="12" width="2" height="2" fill="#0f172a"/><rect x="16" y="12" width="8" height="2" fill="#1c0912"/><rect x="24" y="12" width="2" height="2" fill="#e11d48"/><rect x="26" y="12" width="2" height="2" fill="#1c0912"/><rect x="28" y="12" width="2" height="2" fill="#ffffff"/><rect x="30" y="12" width="2" height="2" fill="#0f172a"/><rect x="32" y="12" width="2" height="2" fill="#1c0912"/><rect x="34" y="12" width="2" height="2" fill="#e11d48"/><rect x="36" y="12" width="2" height="2" fill="#1c0912"/><rect x="2" y="14" width="2" height="2" fill="#1c0912"/><rect x="4" y="14" width="8" height="2" fill="#e11d48"/><rect x="12" y="14" width="4" height="2" fill="#1c0912"/><rect x="16" y="14" width="12" height="2" fill="#e11d48"/><rect x="28" y="14" width="2" height="2" fill="#1c0912"/><rect x="30" y="14" width="4" height="2" fill="#e11d48"/><rect x="34" y="14" width="2" height="2" fill="#1c0912"/><rect x="2" y="16" width="2" height="2" fill="#1c0912"/><rect x="4" y="16" width="12" height="2" fill="#e11d48"/><rect x="16" y="16" width="8" height="2" fill="#1c0912"/><rect x="24" y="16" width="12" height="2" fill="#e11d48"/><rect x="36" y="16" width="2" height="2" fill="#1c0912"/><rect x="2" y="18" width="2" height="2" fill="#1c0912"/><rect x="4" y="18" width="32" height="2" fill="#e11d48"/><rect x="36" y="18" width="2" height="2" fill="#1c0912"/><rect x="2" y="20" width="2" height="2" fill="#1c0912"/><rect x="4" y="20" width="4" height="2" fill="#e11d48"/><rect x="8" y="20" width="4" height="2" fill="#9f1239"/><rect x="12" y="20" width="16" height="2" fill="#e11d48"/><rect x="28" y="20" width="4" height="2" fill="#9f1239"/><rect x="32" y="20" width="4" height="2" fill="#e11d48"/><rect x="36" y="20" width="2" height="2" fill="#1c0912"/><rect x="4" y="22" width="2" height="2" fill="#1c0912"/><rect x="6" y="22" width="4" height="2" fill="#e11d48"/><rect x="10" y="22" width="20" height="2" fill="#9f1239"/><rect x="30" y="22" width="4" height="2" fill="#e11d48"/><rect x="34" y="22" width="2" height="2" fill="#1c0912"/><rect x="4" y="24" width="4" height="2" fill="#1c0912"/><rect x="8" y="24" width="4" height="2" fill="#e11d48"/><rect x="12" y="24" width="16" height="2" fill="#9f1239"/><rect x="28" y="24" width="4" height="2" fill="#e11d48"/><rect x="32" y="24" width="4" height="2" fill="#1c0912"/><rect x="8" y="26" width="24" height="2" fill="#1c0912"/></svg>
@@ -3018,11 +3058,45 @@
     let BGM_ON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges" class="w-6 h-6"><rect x="6" y="2" width="16" height="2" fill="#181020"/><rect x="6" y="4" width="2" height="12" fill="#181020"/><rect x="8" y="4" width="12" height="2" fill="#fef08a"/><rect x="20" y="4" width="2" height="12" fill="#181020"/><rect x="8" y="6" width="12" height="2" fill="#facc15"/><rect x="8" y="8" width="2" height="6" fill="#facc15"/><rect x="10" y="8" width="8" height="2" fill="#181020"/><rect x="18" y="8" width="2" height="6" fill="#facc15"/><rect x="10" y="10" width="2" height="8" fill="#181020"/><rect x="16" y="10" width="2" height="4" fill="#181020"/><rect x="4" y="14" width="4" height="2" fill="#181020"/><rect x="8" y="14" width="2" height="2" fill="#facc15"/><rect x="14" y="14" width="4" height="2" fill="#181020"/><rect x="18" y="14" width="2" height="2" fill="#facc15"/><rect x="2" y="16" width="2" height="4" fill="#181020"/><rect x="4" y="16" width="6" height="2" fill="#fef08a"/><rect x="12" y="16" width="2" height="4" fill="#181020"/><rect x="14" y="16" width="6" height="2" fill="#fef08a"/><rect x="20" y="16" width="2" height="4" fill="#181020"/><rect x="4" y="18" width="6" height="2" fill="#eab308"/><rect x="14" y="18" width="6" height="2" fill="#eab308"/><rect x="4" y="20" width="6" height="2" fill="#181020"/><rect x="14" y="20" width="6" height="2" fill="#181020"/></svg>`;
     let BGM_OFF_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges" class="w-6 h-6"><rect x="6" y="2" width="16" height="2" fill="#181020"/><rect x="6" y="4" width="2" height="12" fill="#181020"/><rect x="8" y="4" width="12" height="2" fill="#94a3b8"/><rect x="20" y="4" width="2" height="12" fill="#181020"/><rect x="8" y="6" width="12" height="2" fill="#64748b"/><rect x="8" y="8" width="2" height="6" fill="#64748b"/><rect x="10" y="8" width="8" height="2" fill="#181020"/><rect x="18" y="8" width="2" height="6" fill="#64748b"/><rect x="10" y="10" width="2" height="8" fill="#181020"/><rect x="16" y="10" width="2" height="4" fill="#181020"/><rect x="4" y="14" width="4" height="2" fill="#181020"/><rect x="8" y="14" width="2" height="2" fill="#64748b"/><rect x="14" y="14" width="4" height="2" fill="#181020"/><rect x="18" y="14" width="2" height="2" fill="#64748b"/><rect x="2" y="16" width="2" height="4" fill="#181020"/><rect x="4" y="16" width="6" height="2" fill="#94a3b8"/><rect x="12" y="16" width="2" height="4" fill="#181020"/><rect x="14" y="16" width="6" height="2" fill="#94a3b8"/><rect x="20" y="16" width="2" height="4" fill="#181020"/><rect x="4" y="18" width="6" height="2" fill="#475569"/><rect x="14" y="18" width="6" height="2" fill="#475569"/><rect x="4" y="20" width="6" height="2" fill="#181020"/><rect x="14" y="20" width="6" height="2" fill="#181020"/><rect x="18" y="0" width="4" height="2" fill="#181020"/><rect x="16" y="2" width="2" height="2" fill="#181020"/><rect x="18" y="2" width="2" height="2" fill="#f43f5e"/><rect x="20" y="2" width="2" height="2" fill="#181020"/><rect x="14" y="4" width="2" height="2" fill="#181020"/><rect x="16" y="4" width="2" height="2" fill="#f43f5e"/><rect x="18" y="4" width="2" height="2" fill="#181020"/><rect x="12" y="6" width="2" height="2" fill="#181020"/><rect x="14" y="6" width="2" height="2" fill="#f43f5e"/><rect x="16" y="6" width="2" height="2" fill="#181020"/><rect x="10" y="8" width="2" height="2" fill="#181020"/><rect x="12" y="8" width="2" height="2" fill="#f43f5e"/><rect x="14" y="8" width="2" height="2" fill="#181020"/><rect x="8" y="10" width="2" height="2" fill="#181020"/><rect x="10" y="10" width="2" height="2" fill="#f43f5e"/><rect x="12" y="10" width="2" height="2" fill="#181020"/><rect x="6" y="12" width="2" height="2" fill="#181020"/><rect x="8" y="12" width="2" height="2" fill="#f43f5e"/><rect x="10" y="12" width="2" height="2" fill="#181020"/><rect x="4" y="14" width="2" height="2" fill="#181020"/><rect x="6" y="14" width="2" height="2" fill="#f43f5e"/><rect x="8" y="14" width="2" height="2" fill="#181020"/><rect x="2" y="16" width="2" height="2" fill="#181020"/><rect x="4" y="16" width="2" height="2" fill="#f43f5e"/><rect x="6" y="16" width="2" height="2" fill="#181020"/><rect x="0" y="18" width="2" height="2" fill="#181020"/><rect x="2" y="18" width="2" height="2" fill="#f43f5e"/><rect x="4" y="18" width="2" height="2" fill="#181020"/><rect x="2" y="20" width="2" height="2" fill="#181020"/></svg>`;
 
+    let ZOMBIE_BOSS_SVG = pxGridToSvg([
+          '.........OOOO..........',
+          '........OVBBNO.........',
+          '.......OVVBBBNO..OO....',
+          '......OVVBBBBBNONNO....',
+          '.....OVVBBLLBBBNNO.....',
+          '....OYYYYYYYYYYYYO.....',
+          '...OOVVBBBBBBBBBBNOO...',
+          '..OOOTHTTTHTTTHTTHOO...',
+          '.....OHMMMMMMMMMMHO....',
+          '.....OMSSMMSSMMSSMO....',
+          '....OMMLOMSSMLOMSSMO...',
+          '....OMSUUMSSSUUMSSMO...',
+          '....OMSSSSMSSSSGSDMO...',
+          '.....OSSSSKKKSSGGO.....',
+          '......OOMSMKMSGGO......',
+          '.....OORRIYLYIRROO.....',
+          '...OORRRIIIYIIIRRRCO...',
+          '..OORRRIIIIIIIIIRRCCO..',
+          '.OMMOORIIIIIIIIIRROOMO.',
+          '.OMSO.OIIIIIIIIIO.OSMO.',
+          '..OO..OIIICIIICIO..OO..',
+          '......OIICCIIICCO......',
+          '......OICCIICCCIO......',
+          '......OOCCOOOCCOO......',
+          '......OHHHO.OHHHO......',
+          '......OPPPO.OPPPO......',
+          '.......OOO...OOO.......'
+        ], { A: '#eab308', B: '#6d28d9', C: '#312e81', D: '#059669', G: '#34d399', H: '#1e293b', I: '#4338ca', K: '#450a0a', L: '#fef08a', M: '#d1fae5', N: '#4c1d95', O: '#0f172a', P: '#475569', R: '#6366f1', S: '#86efac', T: '#334155', U: '#6b21a8', V: '#8b5cf6', W: '#f1f5f9', Y: '#facc15' }, { dot: 2, cls: 'w-[74px] h-[86px] object-contain', explicitWH: true });
+
     function getStageConfig(stageNum) {
       const table = [
-        { activeSlots: 2, totalEnemies: 3, rule: 'moves', moves: 14, timeSec: 0, basePips: 3, pool: 'neutral', subtitle: '무속성 슬라임 3마리' },
+        { activeSlots: 2, totalEnemies: 2, rule: 'moves', moves: 12, timeSec: 0, basePips: 3, pool: 'neutral', gridSize: 6, subtitle: '야영지 습격 마물 2마리' },
+        { activeSlots: 2, totalEnemies: 4, rule: 'moves', moves: 16, timeSec: 0, basePips: 3, pool: 'neutral', gridSize: 6, subtitle: '북쪽 길목 마물 4마리' },
+        { activeSlots: 1, totalEnemies: 1, rule: 'moves', moves: 18, timeSec: 0, basePips: 10, pool: 'zombie_boss', gridSize: 7, subtitle: '★ 보스전 · 폭주한 좀비 마법사' },
+        { activeSlots: 2, totalEnemies: 2, rule: 'moves', moves: 16, timeSec: 0, basePips: 3, pool: 'tutorial_elemental', fixedKinds: ['thorn', 'cinder'], gridSize: 7, subtitle: '속성 마물 2마리 (불·물 약점)' },
         { activeSlots: 3, totalEnemies: 4, rule: 'moves', moves: 18, timeSec: 0, basePips: 3, pool: 'mixed', subtitle: '무속성 + 속성 몬스터 혼합' },
         { activeSlots: 3, totalEnemies: 4, rule: 'time', moves: 0, timeSec: 60, basePips: 3, pool: 'mixed', subtitle: '⏱ 60초 타임어택 · 혼합 웨이브' },
+        { activeSlots: 3, totalEnemies: 5, rule: 'moves', moves: 22, timeSec: 0, basePips: 3, pool: 'elemental', subtitle: '속성 잠금 몬스터 5마리' },
         {
           activeSlots: 1, totalEnemies: 1, rule: 'moves', moves: 20, timeSec: 0, basePips: 3, pool: 'boss',
           subtitle: '★ 보스전 · 1P 화염 → 2P 빙결',
@@ -3030,9 +3104,7 @@
             { label: '1P 화염', weakness: 'ruby', pips: 3 },
             { label: '2P 빙결', weakness: 'sapphire', pips: 3 }
           ]
-        },
-        { activeSlots: 3, totalEnemies: 5, rule: 'moves', moves: 22, timeSec: 0, basePips: 3, pool: 'elemental', subtitle: '속성 잠금 몬스터 5마리' },
-        { activeSlots: 3, totalEnemies: 5, rule: 'time', moves: 0, timeSec: 65, basePips: 3, pool: 'elemental', subtitle: '⏱ 65초 타임어택 · 속성 웨이브' }
+        }
       ];
       if (stageNum <= table.length) {
         return { stage: stageNum, ...table[stageNum - 1] };
@@ -5975,6 +6047,43 @@
       };
     }
 
+    function createZombieBossMonster(slotIdx, totalPips = 10) {
+      const pips = roundHalf(totalPips);
+      return {
+        uid: monsterUidCounter++,
+        slot: slotIdx,
+        name: '폭주한 좀비 마법사',
+        weakness: 'neutral',
+        pips,
+        maxPips: pips,
+        svg: ZOMBIE_BOSS_SVG,
+        isBoss: true,
+        phases: null,
+        phaseIdx: 0,
+        hitFlag: false,
+        phaseShiftFlag: false
+      };
+    }
+
+    function createFixedElementalMonster(slotIdx, kind, basePips = 3) {
+      const arch = MONSTER_ARCHETYPES.find(a => a.kind === kind) || MONSTER_ARCHETYPES[0];
+      const pips = roundHalf(basePips);
+      return {
+        uid: monsterUidCounter++,
+        slot: slotIdx,
+        name: arch.name,
+        weakness: arch.weakness,
+        pips,
+        maxPips: pips,
+        svg: arch.svg,
+        isBoss: false,
+        phases: null,
+        phaseIdx: 0,
+        hitFlag: false,
+        phaseShiftFlag: false
+      };
+    }
+
     function createBossMonster(slotIdx, phases) {
       const first = phases[0];
       return {
@@ -6027,7 +6136,8 @@
       twistAnimLock = false;
       pendingRescan = false;
       state.stage = Math.max(1, stageNum);
-      const targetGrid = state.stage <= 2 ? 6 : 7;
+      const cfg = getStageConfig(state.stage);
+      const targetGrid = cfg.gridSize || (state.stage <= 2 ? 6 : 7);
       if (GRID_SIZE !== targetGrid) setGridSize(targetGrid);
       saveProgress();
       if (resetScore) state.score = 0;
@@ -6040,7 +6150,6 @@
       state.pivotR = Math.floor(PIVOT_MAX / 2);
       state.pivotC = Math.floor(PIVOT_MAX / 2);
 
-      const cfg = getStageConfig(state.stage);
       state.stageRule = cfg.rule;
       state.movesLeft = cfg.moves;
       state.maxMoves = cfg.moves;
@@ -6050,7 +6159,15 @@
       state.spawnCounter = 0;
       state.monsters = [];
 
-      if (cfg.pool === 'boss' && cfg.bossPhases) {
+      if (cfg.pool === 'zombie_boss') {
+        state.monsters.push(createZombieBossMonster(0, cfg.basePips));
+        state.reserveEnemies = 0;
+      } else if (cfg.pool === 'tutorial_elemental' && cfg.fixedKinds) {
+        cfg.fixedKinds.forEach((kind, idx) => {
+          state.monsters.push(createFixedElementalMonster(idx, kind, cfg.basePips));
+        });
+        state.reserveEnemies = 0;
+      } else if (cfg.pool === 'boss' && cfg.bossPhases) {
         state.monsters.push(createBossMonster(0, cfg.bossPhases));
         state.reserveEnemies = 0;
       } else {
@@ -6067,7 +6184,20 @@
         }
         state.reserveEnemies = Math.max(0, cfg.totalEnemies - initialCount);
       }
-      state.board = generateInitialBoard();
+
+      const script = TUTORIAL_SCRIPTS[state.stage];
+      if (script && !tutorialDoneByStage[state.stage]) {
+        state.board = buildFixedBoardFromRows(script.rows);
+        activeRefillQueues = cloneRefillQueues(script.refills);
+        state.rotateCW = true;
+        if (script.steps && script.steps.length > 0) {
+          state.pivotR = script.steps[0].pr;
+          state.pivotC = script.steps[0].pc;
+        }
+      } else {
+        activeRefillQueues = null;
+        state.board = generateInitialBoard();
+      }
 
       rebuildBoardActors(true);
       renderAll();
@@ -6810,7 +6940,10 @@
                 sfxGemCrystalShatter(state.currentCombo);
                 sfxElementGemPop(color, state.currentCombo);
                 const didHit = hitWeakMonstersTargeted(attrOrigins[color], pipDmg, color, tier, false);
-                if (!didHit) state.score += cnt * 35;
+                if (!didHit) {
+                  state.score += cnt * 35;
+                  spawnWeaknessBlockedPopup();
+                }
               }
 
               renderMonsters();
@@ -6915,6 +7048,7 @@
             const didHit = hitWeakMonstersTargeted(origin, pipDmg, g.color, tier, false);
             if (!didHit) {
               state.score += g.cells.length * 30;
+              spawnWeaknessBlockedPopup();
             }
           }
 
@@ -7069,7 +7203,10 @@
         // Fill empty cells at top of column
         let spawnOffset = 1;
         for (let r = writeR; r >= 0; r--) {
-          const cell = makeGemCell(randomGemKey(), false);
+          const nextGemKey = (activeRefillQueues && activeRefillQueues[c] && activeRefillQueues[c].length > 0)
+            ? activeRefillQueues[c].shift()
+            : randomGemKey();
+          const cell = makeGemCell(nextGemKey, false);
           state.board[r][c] = cell;
           newlyCreated.push({ cell, targetR: r, targetC: c, startR: -spawnOffset });
           spawnOffset += 1;
@@ -7844,12 +7981,14 @@
     }, { dot: 2, cls: 'w-[80%] h-[80%]', explicitWH: true });
 
     const STAGE_MONSTER_NAMES = [
+      '야영지 습격 마물',
       '피에 이끌린 마물',
-      '깊은 숲 마물',
+      '폭주한 좀비 마법사',
+      '마을 입구 속성 마물',
       '안개 숲 정령 무리',
-      '심연의 왕관 슬라임',
+      '폭풍의 마력 정령',
       '속성 수호 마물',
-      '폭풍의 마력 정령'
+      '심연의 원소 군주'
     ];
 
     function getStageMonsterName(stageNum) {
@@ -8098,7 +8237,11 @@
         bodyHtml: `<p>${reasonText}</p>`,
         primaryText: '스테이지 다시 도전',
         secondaryText: (state.stageRule === 'moves' && state.undoStack.length > 0) ? '직전 수로 되돌리기' : null,
-        onPrimary: () => { closeModal(); initPuzzleStage(state.stage, false); },
+        onPrimary: () => {
+          closeModal();
+          if (TUTORIAL_SCRIPTS[state.stage]) tutorialDoneByStage[state.stage] = false;
+          initPuzzleStage(state.stage, false);
+        },
         onSecondary: () => { closeModal(); if (state.undoStack.length > 0) handleUndo(); }
       });
     }
@@ -8139,6 +8282,9 @@
         showCloseX: true,
         onPrimary: () => {
           closeModal();
+          if (TUTORIAL_SCRIPTS[state.stage] && !advState.clearedStages[state.stage]) {
+            tutorialDoneByStage[state.stage] = false;
+          }
           setBgmDucking(false);
           switchToAdventureScreen();
         },
@@ -8183,16 +8329,91 @@
     }
 
     // =========================================================================
-    // 11. SMART 2x2 AUTO-HINT & 15-SECOND INTERACTIVE SPOTLIGHT TUTORIAL
+    // 11. SMART 2x2 AUTO-HINT & FIXED-BOARD INTERACTIVE TUTORIAL (STAGES 1~4)
     // =========================================================================
+    const TUT_CHAR_TO_GEM = { R: 'ruby', S: 'sapphire', E: 'emerald', T: 'topaz' };
+    const TUTORIAL_SCRIPTS = {
+      1: {
+        rows: ['ESTRES', 'TRSTRT', 'RRESET', 'TERTRE', 'ESTESS', 'RTETSR'],
+        refills: { 0: 'TER', 1: 'ERT', 2: 'STE', 3: 'RSE', 4: 'TRE', 5: 'ETR' },
+        steps: [
+          { pr: 2, pc: 2, cw: true, msg: '빛나는 4개의 보석 중앙을 눌러 시계 방향으로 돌려보세요!' },
+          { pr: 3, pc: 2, cw: true, msg: '원소 보석 3개가 모이면 1의 피해를 줘요! 한 번 더 돌려보세요.' }
+        ]
+      },
+      2: {
+        rows: ['ETSTET', 'TRRETS', 'ERSERR', 'TSRSST', 'ERTEST', 'REESER'],
+        refills: { 0: 'TETETR', 1: 'ESRTET', 2: 'ERTRETSE', 3: 'TERSTESR', 4: 'RTERSERT', 5: 'TRESETSR' },
+        steps: [
+          { pr: 2, pc: 2, cw: true, msg: '같은 보석을 2×2 네모로 맞추면 강화 보석이 생겨요!' },
+          { pr: 2, pc: 2, cw: true, msg: '강화 보석(×2)을 포함해 맞추면 더 큰 피해를 줘요!' },
+          { pr: 3, pc: 1, cw: true, msg: '보석을 L자로 맞추면 3×3 폭발 플라스크가 생겨요!' },
+          { pr: 3, pc: 2, cw: true, msg: '플라스크를 마법진에 넣고 돌리면 주변 3×3이 폭발해요!' }
+        ]
+      },
+      3: {
+        rows: ['TERSTES', 'ESETSRT', 'SSRRERE', 'ETERSET', 'TSRTETS', 'ETSRSTE', 'SRTETSR'],
+        refills: { 0: 'TETETR', 1: 'TRSETR', 2: 'TSERTE', 3: 'ERSTESRTET', 4: 'STETSR', 5: 'TRESET', 6: 'ESTRST' },
+        steps: [
+          { pr: 2, pc: 3, cw: true, msg: '같은 보석 4개를 한 줄로 맞추면 마법봉이 생겨요!' },
+          { pr: 2, pc: 2, cw: true, msg: '마법봉이 위·아래로 움직이게 돌리면 세로 한 줄을 공격해요!' },
+          { pr: 2, pc: 0, cw: true, msg: '이번엔 가로 발동! 4매치로 마법봉을 하나 더 만들어 보세요!' },
+          { pr: 4, pc: 1, cw: true, msg: '마법봉이 좌·우로 움직이게 돌리면 가로 한 줄을 공격해요!' }
+        ]
+      },
+      4: {
+        rows: ['ETSRTES', 'TRESTET', 'RRESRTE', 'ETRTESS', 'TSTETSR', 'ESRTSTE', 'RTESERT'],
+        refills: { 0: 'STET', 1: 'ETSR', 2: 'TRES', 3: 'STER', 4: 'ETSR', 5: 'TRES', 6: 'SERT' },
+        steps: [
+          { pr: 2, pc: 2, cw: true, msg: '속성 몬스터는 약점 보석으로만 피해를 입어요! 불 보석을 맞춰보세요.' },
+          { pr: 3, pc: 3, cw: true, msg: '잘했어요! 이번엔 물 보석을 맞춰 오른쪽 몬스터를 공격해 보세요.' }
+        ]
+      }
+    };
+
+    function buildFixedBoardFromRows(rows) {
+      return rows.map(rowStr =>
+        Array.from(rowStr).map(ch => makeGemCell(TUT_CHAR_TO_GEM[ch] || 'ruby', false))
+      );
+    }
+
+    function cloneRefillQueues(refills) {
+      const out = {};
+      if (!refills) return out;
+      Object.keys(refills).forEach(colKey => {
+        out[Number(colKey)] = Array.from(refills[colKey]).map(ch => TUT_CHAR_TO_GEM[ch] || 'ruby');
+      });
+      return out;
+    }
+
     let autoHintTimer = null;
-    let tutorialDone = false;
-    let tutorialStep = -1; // -1: inactive, 0: step 1, 1: step 2
-    let tutorialTarget = null; // { pr, pc, isSpecial }
+    const tutorialDoneByStage = {};
+    let tutorialStage = 0;
+    let tutorialStep = -1; // -1: inactive, 0+: active step index
+    let tutorialTarget = null; // { pr, pc, clockwise }
     let tutorialAnimating = false;
+    let activeRefillQueues = null;
+    let lastWeaknessPopupTs = 0;
+
+    function spawnWeaknessBlockedPopup() {
+      if (state.mode !== 'puzzle') return;
+      const now = performance.now();
+      if (now - lastWeaknessPopupTs < 700) return;
+      const hasElementalAlive = state.monsters.some(m => m && m.pips > 0 && m.weakness !== 'neutral');
+      if (!hasElementalAlive) return;
+      lastWeaknessPopupTs = now;
+      const arena = getArenaRect();
+      const pop = document.createElement('div');
+      pop.className = 'immune-badge-popup';
+      pop.style.left = `${Math.round(arena.left + arena.width / 2)}px`;
+      pop.style.top = `${Math.round(arena.top + Math.max(8, arena.height * 0.28))}px`;
+      pop.textContent = '약점 속성만 피해!';
+      document.body.appendChild(pop);
+      setTimeout(() => pop.remove(), 960);
+    }
 
     function isTutorialActive() {
-      return tutorialStep >= 0 && !tutorialDone && state.mode === 'puzzle' && state.stage === 1;
+      return tutorialStep >= 0 && !tutorialDoneByStage[state.stage] && state.mode === 'puzzle' && tutorialStage === state.stage;
     }
 
     function clearAutoHint() {
@@ -8296,10 +8517,12 @@
     }
 
     function endTutorial(markDone = true) {
-      if (markDone) tutorialDone = true;
+      if (markDone && tutorialStage) tutorialDoneByStage[tutorialStage] = true;
+      tutorialStage = 0;
       tutorialStep = -1;
       tutorialTarget = null;
       tutorialAnimating = false;
+      activeRefillQueues = null;
       hideTutorialOverlayOnly();
       scheduleAutoHint(4500);
     }
@@ -8319,11 +8542,11 @@
 
       // Place callout cleanly above or below the 2x2 cutout so it never covers the 4 gems
       if (pr >= Math.floor(GRID_SIZE / 2)) {
-        callout.style.top = `${Math.max(4, pr * pct - 14)}%`;
-        callout.style.bottom = 'auto';
+        callout.style.top = 'auto';
+        callout.style.bottom = `${(GRID_SIZE - pr) * pct + 3}%`;
       } else {
-        callout.style.top = `${Math.min(84, (pr + 2) * pct + 3)}%`;
         callout.style.bottom = 'auto';
+        callout.style.top = `${(pr + 2) * pct + 3}%`;
       }
       msg.textContent = msgText;
       sp.classList.remove('hidden');
@@ -8334,30 +8557,33 @@
       renderMagicCircleDial();
     }
 
+    function showTutorialStep(stepIdx) {
+      const script = TUTORIAL_SCRIPTS[state.stage];
+      if (!script || !script.steps || !script.steps[stepIdx]) {
+        endTutorial(true);
+        return;
+      }
+      const step = script.steps[stepIdx];
+      state.rotateCW = step.cw !== false;
+      tutorialStep = stepIdx;
+      tutorialTarget = { pr: step.pr, pc: step.pc, clockwise: step.cw !== false };
+      tutorialAnimating = false;
+      positionTutorialSpotlight(step.pr, step.pc, step.msg);
+    }
+
     function maybeStartTutorialForStage1() {
       clearAutoHint();
-      if (tutorialDone || state.mode !== 'puzzle' || state.stage !== 1) {
+      const script = TUTORIAL_SCRIPTS[state.stage];
+      if (!script || tutorialDoneByStage[state.stage] || state.mode !== 'puzzle') {
         hideTutorialOverlayOnly();
         scheduleAutoHint(4500);
         return;
       }
       state.rotateCW = true;
-      let target = findBestHintPivot(true);
-      // Safety fallback: guarantee an immediate CW 3-match at (2,2) if random board had none
-      if (!target) {
-        const g = 'ruby';
-        const alt = 'sapphire';
-        state.board[2][0] = makeGemCell(g);
-        state.board[2][1] = makeGemCell(g);
-        state.board[2][2] = makeGemCell(alt);
-        state.board[3][2] = makeGemCell(g);
-        rebuildBoardActors(true);
-        target = { pr: 2, pc: 2, clockwise: true, isSpecial: false };
-      }
+      tutorialStage = state.stage;
       tutorialStep = 0;
-      tutorialTarget = target;
       tutorialAnimating = false;
-      positionTutorialSpotlight(target.pr, target.pc, '빛나는 4개의 보석 중앙을 눌러보세요.');
+      showTutorialStep(0);
     }
 
     function advanceTutorialAfterTurn() {
@@ -8370,18 +8596,9 @@
         endTutorial(true);
         return;
       }
-      if (tutorialStep === 0) {
-        const nextTarget = findBestHintPivot(state.rotateCW);
-        if (!nextTarget) {
-          endTutorial(true);
-          return;
-        }
-        tutorialStep = 1;
-        tutorialTarget = nextTarget;
-        const msg = nextTarget.isSpecial
-          ? '② 한 번 더! 여기를 돌리면 특수 아이템 생성!'
-          : '② 좋아요! 한 번 더 돌려 연쇄 공격!';
-        positionTutorialSpotlight(nextTarget.pr, nextTarget.pc, msg);
+      const script = TUTORIAL_SCRIPTS[state.stage];
+      if (script && tutorialStep + 1 < script.steps.length) {
+        showTutorialStep(tutorialStep + 1);
       } else {
         endTutorial(true);
       }
@@ -8428,6 +8645,7 @@
       const hitLayer = document.getElementById('boardHitLayer');
 
       hitLayer.addEventListener('pointermove', (e) => {
+        if (isTutorialActive()) return;
         const { pr, pc } = getNearestPivotFromPointer(e.clientX, e.clientY);
         if (pr !== state.pivotR || pc !== state.pivotC) {
           state.pivotR = pr;
@@ -8480,6 +8698,7 @@
 
       hitLayer.addEventListener('contextmenu', (e) => {
         e.preventDefault();
+        if (isTutorialActive()) return;
         ensureAudio();
         const { pr, pc } = getNearestPivotFromPointer(e.clientX, e.clientY);
         executeTwistAtPivot(pr, pc, !state.rotateCW);
@@ -8655,7 +8874,10 @@
 
       document.getElementById('btnRestartStage').addEventListener('click', () => {
         ensureAudio();
-        if (!cascadeRunning) initPuzzleStage(state.stage, false);
+        if (!cascadeRunning) {
+          if (TUTORIAL_SCRIPTS[state.stage]) tutorialDoneByStage[state.stage] = false;
+          initPuzzleStage(state.stage, false);
+        }
       });
 
       document.getElementById('btnNextStage').addEventListener('click', () => {
@@ -9056,6 +9278,7 @@
 
     const ADV_OBJ_POS = {
       // Forest objects
+      ambush:             { map: 'forest',  x: 392, y: 1455 },
       patrol:             { map: 'forest',  x: 320, y: 1095 },
       tent:               { map: 'forest',  x: 215, y: 1345 },
       wizard:             { map: 'forest',  x: 405, y: 1375 },
@@ -9118,11 +9341,46 @@
     }
 
     function isNorthRoadOpen() {
-      return !!advState.clearedStages[1];
+      return !!advState.clearedStages[2];
     }
 
     function isDeepForestOpen() {
-      return !!advState.clearedStages[2] || !!advState.wizardJoined;
+      return !!advState.clearedStages[4];
+    }
+
+    function triggerPouchAmbushSequence() {
+      const ambushEl = document.getElementById('advAmbushObj');
+      const landX = Math.round(advState.catX);
+      const landY = Math.round(Math.max(1220, advState.catY - 66));
+      ADV_OBJ_POS.ambush = { map: 'forest', x: landX, y: landY };
+      advState.isTransitioning = true;
+      advState.walking = false;
+      advState.pendingObj = null;
+
+      if (ambushEl) {
+        ambushEl.classList.remove('ambush-dropping', 'hidden');
+        ambushEl.style.left = `${landX}px`;
+        ambushEl.style.top = `${Math.round(advState.camY - 60)}px`;
+        void ambushEl.offsetHeight;
+        ambushEl.classList.add('ambush-dropping');
+        ambushEl.style.top = `${landY}px`;
+      }
+
+      setTimeout(() => {
+        if (ambushEl) ambushEl.classList.remove('ambush-dropping');
+        sfxMonsterDefeated(false);
+        showCatEmote('sword');
+        advState.isTransitioning = false;
+        openAdvDialogue([
+          {
+            speaker: '마법사냥이',
+            mood: 'shock',
+            text: '으악! 주머니의 마력 냄새를 맡고 위에서 마물이 내려왔어! 지금 바로 마법으로 물리치자!'
+          }
+        ], () => {
+          switchToBattleFromAdventure(1, 'story', '야영지 습격 마물');
+        }, { hideSkip: true, hideProgress: true });
+      }, 640);
     }
 
     function showZoneToast(text) {
@@ -9282,12 +9540,14 @@
       if (!pos || pos.map !== advState.currentMap) return null;
       const labelMap = {
         claim_pouch: '! 마법사의 주머니',
+        clear_stage_1: '야영지 습격 마물',
         check_wizard: '! 쓰러진 반려인간',
-        clear_stage_1: '피에 이끌린 마물',
+        clear_stage_2: '피에 이끌린 마물',
         inspect_footprints: '! 수상한 발자국',
         inspect_staff: '! 부러진 지팡이',
         zombie_scroll: '! 야영 텐트 (소생)',
-        talk_zombie_wizard: '! 반려인간과 대화',
+        clear_stage_3: '폭주한 좀비 마법사',
+        clear_stage_4: '마을 입구 속성 마물',
         go_to_village: '▲ 초승달 마을로',
       };
       return {
@@ -9325,7 +9585,9 @@
       if (wasHidden) bubble.classList.remove('hidden');
       if (key !== lastOffscreenBubbleKey || wasHidden) {
         lastOffscreenBubbleKey = key;
-        txtEl.innerHTML = target.obj === 'patrol' ? (ADV_PIXEL_ICONS.sword + ' ' + target.label) : target.label;
+        txtEl.innerHTML = (target.obj === 'ambush' || target.obj === 'patrol' || target.obj === 'trail_patrol')
+          ? (ADV_PIXEL_ICONS.sword + ' ' + target.label)
+          : target.label;
         bubble.dataset.targetObj = target.obj;
         cachedBubbleW = bubble.offsetWidth || 112;
         cachedBubbleH = bubble.offsetHeight || 26;
@@ -9364,7 +9626,10 @@
     }
 
     function getAdventureTasks() {
-      const cleared1 = isNorthRoadOpen();
+      const cleared1 = !!advState.clearedStages[1];
+      const cleared2 = isNorthRoadOpen();
+      const cleared3 = !!advState.clearedStages[3] || !!advState.wizardJoined;
+      const cleared4 = isDeepForestOpen();
       return [
         {
           id: 'claim_pouch',
@@ -9376,23 +9641,37 @@
           lockedReason: null,
         },
         {
+          id: 'clear_stage_1',
+          title: '야영지를 습격한 마물 물리치기',
+          desc: '주머니 마법으로 첫 전투 승리 + 별 1개!',
+          obj: 'ambush',
+          cost: 0,
+          isBattleTask: true,
+          battleStage: 1,
+          battleTitle: '야영지 습격 마물',
+          done: cleared1,
+          lockedReason: advState.hasPouch ? null : '먼저 주머니 챙기기',
+        },
+        {
           id: 'check_wizard',
           title: '쓰러진 반려인간 상태 확인하기',
           desc: '혹시 늦잠 자는 건 아닌지 앞발로 툭툭 쳐보자',
           obj: 'wizard',
           cost: 0,
           done: advState.inspectedWizard,
-          lockedReason: null,
+          lockedReason: cleared1 ? null : '첫 습격 격퇴 필요',
         },
         {
-          id: 'clear_stage_1',
+          id: 'clear_stage_2',
           title: '피에 이끌린 마물 물리치고 북쪽 길 열기',
-          desc: '전투 1단계 클리어 시 마물이 사라지고 북쪽 숲길 개방 + 별 1개!',
+          desc: '강화보석과 플라스크로 길목을 열고 별 1개 획득!',
           obj: 'patrol',
           cost: 0,
           isBattleTask: true,
-          done: cleared1,
-          lockedReason: advState.hasPouch ? null : '먼저 주머니 챙기기',
+          battleStage: 2,
+          battleTitle: '피에 이끌린 마물',
+          done: cleared2,
+          lockedReason: cleared1 ? null : '첫 습격 격퇴 필요',
         },
         {
           id: 'inspect_footprints',
@@ -9401,7 +9680,7 @@
           obj: 'footprints',
           cost: 0,
           done: advState.inspectedFootprints,
-          lockedReason: cleared1 ? null : '북쪽 길 개방 필요',
+          lockedReason: cleared2 ? null : '북쪽 길 개방 필요',
         },
         {
           id: 'inspect_staff',
@@ -9410,7 +9689,7 @@
           obj: 'broken_staff',
           cost: 1,
           done: advState.inspectedStaff,
-          lockedReason: cleared1 ? null : '북쪽 길 개방 필요',
+          lockedReason: cleared2 ? null : '북쪽 길 개방 필요',
         },
         {
           id: 'zombie_scroll',
@@ -9422,13 +9701,28 @@
           lockedReason: advState.inspectedStaff ? null : '지팡이 감식 필요',
         },
         {
-          id: 'talk_zombie_wizard',
-          title: '[야영지] 되살아난 반려인간과 대화하기',
-          desc: '좀비로 깨어난 반려인간에게 간밤의 진상을 캐묻자',
+          id: 'clear_stage_3',
+          title: '[야영지] 폭주한 좀비 반려인간 진정시키기',
+          desc: '마법봉 가로·세로 공격으로 정신을 차리게 하자!',
           obj: 'wizard',
           cost: 0,
-          done: advState.wizardJoined,
+          isBattleTask: true,
+          battleStage: 3,
+          battleTitle: '폭주한 좀비 마법사',
+          done: cleared3,
           lockedReason: advState.wizardResurrected ? null : '소생 스크롤 필요',
+        },
+        {
+          id: 'clear_stage_4',
+          title: '[마을 입구] 속성 마물 물리치기',
+          desc: '약점 원소 보석으로 마을 입구 길목을 열자!',
+          obj: 'trail_patrol',
+          cost: 0,
+          isBattleTask: true,
+          battleStage: 4,
+          battleTitle: '마을 입구 속성 마물',
+          done: cleared4,
+          lockedReason: advState.wizardJoined ? null : '반려인간 동행 필요',
         },
         {
           id: 'go_to_village',
@@ -9437,7 +9731,7 @@
           obj: 'village_gate',
           cost: 0,
           done: advState.visitedVillage,
-          lockedReason: advState.wizardJoined ? null : '반려인간과 대화 필요',
+          lockedReason: cleared4 ? null : '마을 입구 개방 필요',
         }
       ];
     }
@@ -9579,7 +9873,29 @@
       if (advState.walking || Object.keys(advState.keysDown).length > 0) {
         ensureAdvLoopRunning();
       }
-      if (advState.currentMap === 'forest' && isNorthRoadOpen() && !advState._notifiedRoadOpen) {
+      if (advState.currentMap === 'forest' && advState.clearedStages[3] && !advState.wizardJoined) {
+        showCatEmote('dots');
+        openAdvDialogue([
+          { speaker: '좀비 반려인간', mood: 'zombie', text: '으으... 머리가 띵하네... 방금 마법봉을 맞고 정신이 번쩍 들었어!' },
+          { speaker: '마법사냥이', mood: 'smug', text: '후후, 내 앞발 마법이 특효약이지? 자, 이제 간밤에 무슨 일이 있었는지 말해봐.' },
+          { speaker: '좀비 반려인간', mood: 'zombie', text: '"황혼의 까마귀 결사단" 놈들이 봉인 열쇠 조각을 노리고 습격했어. 몸이 아직 좀비라 먼저 북쪽 끝 [초승달 마을]로 가자!' },
+          { speaker: '마법사냥이', mood: 'smug', text: '좋아! 내 뒤를 졸졸 따라와, 좀비 집사! 마을 입구까지 함께 걸어가자.' }
+        ], () => {
+          advState.wizardJoined = true;
+          advState.followerX = 445;
+          advState.followerY = 1350;
+          sfxPhaseShift();
+          showZoneToast('좀비 반려인간이 동행합니다!');
+          renderAdventureUI();
+          updateAdvCamera();
+        });
+      } else if (advState.currentMap === 'forest' && isDeepForestOpen() && !advState._notifiedVillageOpen) {
+        advState._notifiedVillageOpen = true;
+        showCatEmote('bulb');
+        openAdvDialogue([
+          { speaker: '마법사냥이', mood: 'smug', text: '속성 마물들도 거뜬하네! 이제 바로 앞 [초승달 마을]로 들어가자!' }
+        ]);
+      } else if (advState.currentMap === 'forest' && isNorthRoadOpen() && !advState._notifiedRoadOpen) {
         advState._notifiedRoadOpen = true;
         showCatEmote('bulb');
         openAdvDialogue([
@@ -9599,12 +9915,30 @@
           openAdvDialogue([
             { speaker: '마법사냥이', mood: 'smug', text: '이 보라색 주머니... 늘 반려인간이 소중하게 만지작거리던 마력 주머니잖아.' },
             { speaker: '마법사냥이', mood: 'normal', text: '안에 보석들이 가득 들어 있네. 2×2로 돌려서 맞추는 건 어쩐지 앞발로 톡톡 굴리기 딱 좋은 구조야.' },
-            { speaker: '마법사냥이', mood: 'smug', text: '모자까지 얹어 쓰니 제법 그럴싸한데? 자, 이제 위쪽 길목을 막고 있는 마물들부터 혼내주러 갈까!' }
+            { speaker: '마법사냥이', mood: 'smug', text: '모자까지 얹어 쓰니 제법 그럴싸한데? ...어, 잠깐! 위에서 무슨 소리가—?!' }
           ], () => {
             advState.hasPouch = true;
             sfxPhaseShift();
             renderAdventureUI();
+            triggerPouchAmbushSequence();
           });
+        }
+        return;
+      }
+
+      if (objKey === 'ambush') {
+        if (!advState.clearedStages[1]) {
+          showCatEmote('sword');
+          openAdvDialogue([
+            {
+              speaker: '마법사냥이',
+              mood: 'angry',
+              text: '야영지 한복판에 떨어진 마물 녀석! 지금 바로 마법으로 물리치자!',
+              choices: [
+                { label: '야영지 습격 마물 처치하기', primary: true, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(1, 'story', '야영지 습격 마물'); } }
+              ]
+            }
+          ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
         }
         return;
       }
@@ -9626,52 +9960,26 @@
             { speaker: '마법사냥이', mood: 'normal', text: '여전히 저세상 가 계시네. 북쪽 숲길 흔적까지 조사하고 나면 텐트에서 소생 스크롤이라도 찾아봐야겠어.' }
           ]);
         } else if (!advState.wizardJoined) {
-          showCatEmote('dots');
+          showCatEmote('sword');
           openAdvDialogue([
-            { speaker: '좀비 반려인간', mood: 'zombie', text: '으어어... 내 고양이... 아침 참치... 따줘야 하는데... 어라? 내 피부가 왜 민트색이고 어깨가 뻣뻣하지?' },
-            { speaker: '마법사냥이', mood: 'smug', text: '네 텐트 구석에 있던 유통기한 하루 지난 반값 소생 스크롤 썼어. 죽은 채로 누워 있으면 내 밥은 누가 차려줘?' },
-            { speaker: '좀비 반려인간', mood: 'zombie', text: '아... 고맙다, 역시 우리 고양이밖에 없네... 잠깐, 어젯밤 기억이 돌아왔어! "황혼의 까마귀 결사단" 놈들이 내가 숨겨둔 봉인 열쇠 조각을 노리고 습격했어.' },
-            { speaker: '마법사냥이', mood: 'angry', text: '역시 그 검은 깃털이랑 부러진 지팡이가 그 녀석들 거였군! 당장 쫓아가서 앞발 마법으로 혼내주자!' },
-            { speaker: '좀비 반려인간', mood: 'zombie', text: '으으, 지금 내 몸은 반쯤 좀비라 마력도 불안정하고 결사단 정보도 부족해. 먼저 북쪽 숲길 끝의 [초승달 마을]로 가자! 상점이랑 길드에서 정비부터 해야 해.' },
+            { speaker: '좀비 반려인간', mood: 'zombie', text: '으어어어... 마력... 내 주머니... 물어뜯어 버리겠다...!!' },
+            { speaker: '마법사냥이', mood: 'shock', text: '으악?! 유통기한 지난 스크롤 부작용인가 봐! 완전히 폭주해서 달려들잖아!' },
             {
               speaker: '마법사냥이',
-              mood: 'smug',
-              text: '좋아! 내 뒤를 졸졸 따라와, 좀비 집사! 북쪽 숲길 끝 [초승달 마을]로 출발하자!',
+              mood: 'angry',
+              text: '어쩔 수 없지! 정신이 번쩍 들게 내 앞발 마법으로 한 대 혼내줘야겠어!',
               choices: [
                 {
-                  label: '같이 걸어서 북쪽 초승달 마을로 가기',
+                  label: '폭주한 좀비 마법사 진정시키기',
+                  primary: true,
                   onPick: () => {
-                    advState.wizardJoined = true;
-                    advState.followerX = 445;
-                    advState.followerY = 1350;
-                    sfxPhaseShift();
                     closeAdvDialogue(false);
-                    showZoneToast('좀비 반려인간이 동행합니다!');
-                    renderAdventureUI();
-                    updateAdvCamera();
-                  }
-                },
-                {
-                  label: '바로 초승달 마을로 이동하기 (빠른 이동)',
-                  onPick: () => {
-                    advState.wizardJoined = true;
-                    closeAdvDialogue(false);
-                    transitionToMap('village', 320, 815, () => triggerVillageArrivalIfNeeded());
+                    switchToBattleFromAdventure(3, 'story', '폭주한 좀비 마법사');
                   }
                 }
               ]
             }
-          ], () => {
-            if (!advState.wizardJoined) {
-              advState.wizardJoined = true;
-              advState.followerX = 445;
-              advState.followerY = 1350;
-              sfxPhaseShift();
-              showZoneToast('좀비 반려인간이 동행합니다!');
-              renderAdventureUI();
-              updateAdvCamera();
-            }
-          });
+          ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
         }
         return;
       }
@@ -9767,7 +10075,7 @@
       if (objKey === 'village_hunting') {
         showCatEmote('sword');
         const huntLv = advState.huntingLevel || 1;
-        const nextSt = Math.max(1, state.stage || 1);
+        const nextSt = Math.max(5, state.stage || 5);
         openAdvDialogue([
           {
             speaker: '마법사냥이',
@@ -9844,6 +10152,11 @@
           openAdvDialogue([
             { speaker: '마법사냥이', mood: 'angry', text: '북쪽 길목에 마물들이 버티고 있어! 먼저 야영지에 떨어진 [마법사의 주머니]부터 챙기고 덤비자!' }
           ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
+        } else if (!advState.clearedStages[1]) {
+          showCatEmote('sword');
+          openAdvDialogue([
+            { speaker: '마법사냥이', mood: 'angry', text: '먼저 야영지에 내려온 마물부터 물리치자!' }
+          ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
         } else {
           showCatEmote('sword');
           openAdvDialogue([
@@ -9852,7 +10165,7 @@
               mood: 'smug',
               text: '피 냄새 맡고 기어나온 마물 녀석들! 지금 물리치고 북쪽 숲길을 뚫어버릴까?',
               choices: [
-                { label: '피에 이끌린 마물 처치하기', primary: true, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(1, 'story', '피에 이끌린 마물'); } }
+                { label: '피에 이끌린 마물 처치하기', primary: true, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(2, 'story', '피에 이끌린 마물'); } }
               ]
             }
           ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
@@ -9912,17 +10225,22 @@
 
       if (objKey === 'trail_patrol') {
         showCatEmote('sword');
-        const nextSt = Math.max(2, state.stage || 2);
-        openAdvDialogue([
-          {
-            speaker: '마법사냥이',
-            mood: 'smug',
-            text: '더 깊은 숲으로 가는 길목에도 마물들이 깔려 있네! 물리치고 길을 뚫어볼까?',
-            choices: [
-              { label: '깊은 숲 마물 처치하기', primary: true, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(nextSt, 'story', '깊은 숲 마물'); } }
-            ]
-          }
-        ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
+        if (!advState.wizardJoined) {
+          openAdvDialogue([
+            { speaker: '마법사냥이', mood: 'angry', text: '저 앞을 이상한 기운의 마물들이 막고 있어! 먼저 반려인간을 되살리고 정신부터 차리게 하자!' }
+          ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
+        } else {
+          openAdvDialogue([
+            {
+              speaker: '마법사냥이',
+              mood: 'smug',
+              text: '마을 입구 앞을 이상한 빛을 두른 마물들이 막고 있어! 어쩐지 아까 마물들이랑 기운이 다른데?',
+              choices: [
+                { label: '마을 입구 속성 마물 처치하기', primary: true, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(4, 'story', '마을 입구 속성 마물'); } }
+              ]
+            }
+          ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
+        }
       }
     }
 
@@ -10111,6 +10429,15 @@
       if (advState.currentMap === 'forest') {
         const pouchEl = document.querySelector('[data-adv-obj="pouch"]');
         if (pouchEl) pouchEl.classList.toggle('hidden', advState.hasPouch);
+        const ambushEl = document.getElementById('advAmbushObj');
+        if (ambushEl) {
+          const showAmbush = advState.hasPouch && !advState.clearedStages[1];
+          ambushEl.classList.toggle('hidden', !showAmbush);
+          if (showAmbush && ADV_OBJ_POS.ambush && !ambushEl.classList.contains('ambush-dropping')) {
+            ambushEl.style.left = `${ADV_OBJ_POS.ambush.x}px`;
+            ambushEl.style.top = `${ADV_OBJ_POS.ambush.y}px`;
+          }
+        }
         const patrolEl = document.querySelector('[data-adv-obj="patrol"]');
         if (patrolEl) patrolEl.classList.toggle('hidden', roadOpen);
         const trailPatrolEl = document.querySelector('[data-adv-obj="trail_patrol"]');
@@ -10118,7 +10445,7 @@
         const wizardEl = document.querySelector('[data-adv-obj="wizard"]');
         if (wizardEl) wizardEl.classList.toggle('hidden', advState.wizardJoined);
         const gateEl = document.querySelector('[data-adv-obj="village_gate"]');
-        if (gateEl) gateEl.classList.toggle('hidden', !advState.wizardJoined);
+        if (gateEl) gateEl.classList.toggle('hidden', !deepOpen);
       }
 
       // 동행 팔로워 표시 (숲/마을 공통)
@@ -10236,7 +10563,7 @@
             btn.addEventListener('click', () => {
               document.getElementById('advNotebookModal').classList.add('hidden');
               if (t.isBattleTask) {
-                switchToBattleFromAdventure(1, 'story', '피에 이끌린 마물');
+                switchToBattleFromAdventure(t.battleStage || 1, 'story', t.battleTitle || t.title);
               } else if (advState.stars < t.cost) {
                 openAdvDialogue([{ speaker: '마법사냥이', mood: 'normal', text: `별이 ${t.cost}개 필요해! 전투로 마물을 물리치고 별을 모아오자.` }]);
               } else {
@@ -10427,6 +10754,7 @@
         ensureAudio();
         advState.stars += 1;
         advState.clearedStages[1] = true;
+        advState.clearedStages[2] = true;
         sfxPhaseShift();
         renderAdventureUI();
       });
@@ -10438,6 +10766,10 @@
         advState.hasPouch = true;
         advState.inspectedWizard = true;
         advState.clearedStages[1] = true;
+        advState.clearedStages[2] = true;
+        advState.clearedStages[3] = true;
+        advState.clearedStages[4] = true;
+        state.stage = Math.max(5, state.stage || 5);
         advState.inspectedFootprints = true;
         advState.inspectedStaff = true;
         advState.wizardResurrected = true;
@@ -10665,6 +10997,10 @@
         shadowY: 4,
         shadowColor: 'rgba(12,16,28,0.58)',
         stripDropShadowClass: true
+      });
+      ZOMBIE_BOSS_SVG = rasterizeStaticPixelSvgString(ZOMBIE_BOSS_SVG, {
+        shadowY: 4,
+        shadowColor: 'rgba(12,16,28,0.58)'
       });
 
       SPEAKER_ON_SVG = rasterizeStaticPixelSvgString(SPEAKER_ON_SVG);
