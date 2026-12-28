@@ -3272,6 +3272,14 @@
       "notebook.need_star_msg": { speaker: "마법사냥이", mood: "normal" }
     };
 
+    const DEFAULT_GAME_TEXT = Object.assign({}, GAME_TEXT);
+    const DEFAULT_GAME_TEXT_META = {};
+    Object.keys(GAME_TEXT_META).forEach((k) => {
+      DEFAULT_GAME_TEXT_META[k] = Object.assign({}, GAME_TEXT_META[k]);
+    });
+    let sheetSyncSucceeded = false;
+    let sheetRows = []; // ordered array of { key, speaker, mood, ko, note, idx }
+
     function escapeHtml(str) {
       return String(str == null ? '' : str)
         .replace(/&/g, '&amp;')
@@ -3281,14 +3289,19 @@
         .replace(/'/g, '&#39;');
     }
 
-    function t(key, vars = null) {
-      let s = Object.prototype.hasOwnProperty.call(GAME_TEXT, key) ? GAME_TEXT[key] : key;
+    function formatTextVars(str, vars = null) {
+      let s = String(str == null ? '' : str);
       if (vars) {
         Object.keys(vars).forEach((k) => {
           s = s.split('{' + k + '}').join(String(vars[k]));
         });
       }
       return s;
+    }
+
+    function t(key, vars = null) {
+      const s = Object.prototype.hasOwnProperty.call(GAME_TEXT, key) ? GAME_TEXT[key] : key;
+      return formatTextVars(s, vars);
     }
 
     function dLine(key, fallbackSpeaker = '', fallbackMood = 'normal', vars = null, extra = null) {
@@ -3298,6 +3311,65 @@
       const obj = { speaker, mood, text: t(key, vars) };
       if (extra) Object.assign(obj, extra);
       return obj;
+    }
+
+    function matchSeqKey(k, prefix) {
+      if (k === prefix) return 0;
+      if (k.startsWith(prefix + '.')) {
+        const rest = k.slice(prefix.length + 1);
+        if (/^\d+(?:\.\d+)?$/.test(rest)) return parseFloat(rest);
+      }
+      return null;
+    }
+
+    function dSeq(prefix, opts = {}) {
+      const {
+        fallbackSpeaker = '',
+        fallbackMood = 'normal',
+        vars = null,
+        lastLineExtra = null,
+        keepFallbackIfEmpty = false
+      } = opts;
+      const lines = [];
+      if (sheetSyncSucceeded) {
+        const matched = [];
+        for (const r of sheetRows) {
+          const num = matchSeqKey(r.key, prefix);
+          if (num === null) continue;
+          if (!r.ko || r.ko.trim() === '') continue;
+          matched.push({ num, idx: r.idx, r });
+        }
+        matched.sort((a, b) => (a.num - b.num) || (a.idx - b.idx));
+        for (const item of matched) {
+          const r = item.r;
+          const meta = GAME_TEXT_META[r.key] || {};
+          const speaker = (r.speaker && r.speaker !== '-')
+            ? r.speaker
+            : ((meta.speaker && meta.speaker !== '-') ? meta.speaker : (fallbackSpeaker || t('speaker.cat')));
+          const mood = (r.mood && r.mood !== '-')
+            ? r.mood
+            : ((meta.mood && meta.mood !== '-') ? meta.mood : (fallbackMood || 'normal'));
+          lines.push({ speaker, mood, text: formatTextVars(r.ko, vars) });
+        }
+      } else {
+        const matched = [];
+        for (const k of Object.keys(DEFAULT_GAME_TEXT)) {
+          const num = matchSeqKey(k, prefix);
+          if (num === null) continue;
+          matched.push({ num, k });
+        }
+        matched.sort((a, b) => a.num - b.num);
+        for (const item of matched) {
+          lines.push(dLine(item.k, fallbackSpeaker, fallbackMood, vars));
+        }
+      }
+      if (lines.length === 0 && keepFallbackIfEmpty) {
+        lines.push({ speaker: fallbackSpeaker || t('speaker.cat'), mood: fallbackMood || 'normal', text: '' });
+      }
+      if (lines.length > 0 && lastLineExtra) {
+        Object.assign(lines[lines.length - 1], lastLineExtra);
+      }
+      return lines;
     }
 
     function parseGvizResponse(rawText) {
@@ -3315,7 +3387,8 @@
         const speaker = (c[3] && c[3].v != null) ? String(c[3].v).trim() : '';
         const mood = (c[4] && c[4].v != null) ? String(c[4].v).trim() : '';
         const ko = (c[5] && c[5].v != null) ? String(c[5].v) : '';
-        parsed.push({ key, speaker, mood, ko });
+        const note = (c[6] && c[6].v != null) ? String(c[6].v).trim() : '';
+        parsed.push({ key, speaker, mood, ko, note });
       }
       return parsed;
     }
@@ -3370,19 +3443,31 @@
       });
       syncStaticTextTables();
 
-      // If prologue overlay is currently visible, update text without retriggering CG image fade
+      // If prologue overlay is currently visible, update text & progress without re-fading unchanged CG
       const proOverlay = document.getElementById('advPrologueOverlay');
       if (proOverlay && !proOverlay.classList.contains('hidden') && typeof getPrologueScenes === 'function') {
         const scenes = getPrologueScenes();
-        const scene = scenes[advState.prologueIdx];
-        if (scene) {
-          const sName = document.getElementById('prologueSpeakerName');
-          if (sName) sName.textContent = scene.speaker || t('speaker.cat');
-          const dText = document.getElementById('prologueDialogueText');
-          if (dText) dText.textContent = scene.text;
-          const pBox = document.getElementById('prologuePortraitBox');
-          if (pBox && typeof ADV_SPRITES !== 'undefined') {
-            pBox.innerHTML = ADV_SPRITES.portraits[scene.mood || 'normal'] || ADV_SPRITES.portraits.normal;
+        if (scenes.length === 0) {
+          if (typeof finishPrologueCutscene === 'function') finishPrologueCutscene();
+        } else {
+          if (advState.prologueIdx >= scenes.length) advState.prologueIdx = scenes.length - 1;
+          const scene = scenes[advState.prologueIdx];
+          if (scene) {
+            const img = document.getElementById('prologueCgImg');
+            if (img && img.dataset.currentCg !== scene.image) {
+              img.dataset.currentCg = scene.image;
+              img.src = scene.image;
+            }
+            const sName = document.getElementById('prologueSpeakerName');
+            if (sName) sName.textContent = scene.speaker || t('speaker.cat');
+            const dText = document.getElementById('prologueDialogueText');
+            if (dText) dText.textContent = scene.text;
+            const prog = document.getElementById('prologueProgress');
+            if (prog) prog.textContent = `${advState.prologueIdx + 1} / ${scenes.length}`;
+            const pBox = document.getElementById('prologuePortraitBox');
+            if (pBox && typeof ADV_SPRITES !== 'undefined') {
+              pBox.innerHTML = ADV_SPRITES.portraits[scene.mood || 'normal'] || ADV_SPRITES.portraits.normal;
+            }
           }
         }
       }
@@ -3424,18 +3509,40 @@
             clearTimeout(timer);
           }
         }));
+        const allRows = [];
+        let rowIdx = 0;
         for (const rows of results) {
           for (const r of rows) {
-            if (!Object.prototype.hasOwnProperty.call(GAME_TEXT, r.key)) continue;
-            if (r.ko !== '') GAME_TEXT[r.key] = r.ko;
-            if (Object.prototype.hasOwnProperty.call(GAME_TEXT_META, r.key)) {
-              if (r.speaker && r.speaker !== '-') GAME_TEXT_META[r.key].speaker = r.speaker;
-              if (r.mood && r.mood !== '-') GAME_TEXT_META[r.key].mood = r.mood;
-            }
-            loadedCount += 1;
+            allRows.push(Object.assign({}, r, { idx: rowIdx++ }));
           }
         }
-        if (loadedCount > 0) {
+        if (allRows.length > 0) {
+          // Reset to immutable built-in defaults first so deleted/stale keys don't linger across refreshes
+          Object.keys(GAME_TEXT).forEach((k) => {
+            if (!Object.prototype.hasOwnProperty.call(DEFAULT_GAME_TEXT, k)) delete GAME_TEXT[k];
+          });
+          Object.assign(GAME_TEXT, DEFAULT_GAME_TEXT);
+          Object.keys(GAME_TEXT_META).forEach((k) => {
+            if (!Object.prototype.hasOwnProperty.call(DEFAULT_GAME_TEXT_META, k)) delete GAME_TEXT_META[k];
+          });
+          Object.keys(DEFAULT_GAME_TEXT_META).forEach((k) => {
+            GAME_TEXT_META[k] = Object.assign({}, DEFAULT_GAME_TEXT_META[k]);
+          });
+
+          sheetRows = allRows;
+          sheetSyncSucceeded = true;
+
+          for (const r of allRows) {
+            if (r.ko && r.ko.trim() !== '') {
+              GAME_TEXT[r.key] = r.ko;
+              if ((r.speaker && r.speaker !== '-') || (r.mood && r.mood !== '-')) {
+                if (!GAME_TEXT_META[r.key]) GAME_TEXT_META[r.key] = {};
+                if (r.speaker && r.speaker !== '-') GAME_TEXT_META[r.key].speaker = r.speaker;
+                if (r.mood && r.mood !== '-') GAME_TEXT_META[r.key].mood = r.mood;
+              }
+              loadedCount += 1;
+            }
+          }
           applyLiveGameTexts();
           if (showToast && typeof showZoneToast === 'function') {
             showZoneToast(t('toast.sheet_synced', { n: loadedCount }));
@@ -10689,18 +10796,54 @@
     };
 
     function getPrologueScenes() {
-      return [
-        Object.assign({ image: './assets/prologue-1.png' }, dLine('prologue.scene1', t('speaker.cat'), 'normal')),
-        Object.assign({ image: './assets/prologue-2.png' }, dLine('prologue.scene2', t('speaker.cat'), 'normal'))
-      ];
+      const re = /^prologue\.scene(\d+)(?:\.(\d+(?:\.\d+)?))?$/;
+      const scenes = [];
+      if (sheetSyncSucceeded) {
+        const matched = [];
+        for (const r of sheetRows) {
+          const m = re.exec(r.key);
+          if (!m) continue;
+          if (!r.ko || r.ko.trim() === '') continue;
+          const sceneNum = parseInt(m[1], 10);
+          const subNum = m[2] ? parseFloat(m[2]) : 0;
+          matched.push({ sceneNum, subNum, idx: r.idx, r });
+        }
+        matched.sort((a, b) => (a.sceneNum - b.sceneNum) || (a.subNum - b.subNum) || (a.idx - b.idx));
+        for (const item of matched) {
+          const r = item.r;
+          const meta = GAME_TEXT_META[r.key] || {};
+          const noteMatch = r.note ? /(assets\/[^\s,;'"]+\.(?:png|jpg|jpeg|webp))/i.exec(r.note) : null;
+          const image = noteMatch ? ('./' + noteMatch[1]) : ('./assets/prologue-' + item.sceneNum + '.png');
+          const speaker = (r.speaker && r.speaker !== '-')
+            ? r.speaker
+            : ((meta.speaker && meta.speaker !== '-') ? meta.speaker : t('speaker.cat'));
+          const mood = (r.mood && r.mood !== '-')
+            ? r.mood
+            : ((meta.mood && meta.mood !== '-') ? meta.mood : 'normal');
+          scenes.push({ image, speaker, mood, text: r.ko });
+        }
+      } else {
+        const matched = [];
+        for (const k of Object.keys(DEFAULT_GAME_TEXT)) {
+          const m = re.exec(k);
+          if (!m) continue;
+          const sceneNum = parseInt(m[1], 10);
+          const subNum = m[2] ? parseFloat(m[2]) : 0;
+          matched.push({ sceneNum, subNum, k });
+        }
+        matched.sort((a, b) => (a.sceneNum - b.sceneNum) || (a.subNum - b.subNum));
+        for (const item of matched) {
+          scenes.push(Object.assign(
+            { image: './assets/prologue-' + item.sceneNum + '.png' },
+            dLine(item.k, t('speaker.cat'), 'normal')
+          ));
+        }
+      }
+      return scenes;
     }
 
     function getCampsiteForcedLines() {
-      return [
-        dLine('campsite.forced.1', t('speaker.cat'), 'normal'),
-        dLine('campsite.forced.2', t('speaker.cat'), 'angry'),
-        dLine('campsite.forced.3', t('speaker.cat'), 'shock')
-      ];
+      return dSeq('campsite.forced', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' });
     }
 
     function renderPrologueScene() {
@@ -10708,7 +10851,8 @@
       const scene = scenes[advState.prologueIdx];
       if (!scene) return;
       const img = document.getElementById('prologueCgImg');
-      if (img) {
+      if (img && img.dataset.currentCg !== scene.image) {
+        img.dataset.currentCg = scene.image;
         img.src = scene.image;
         img.classList.remove('fade-in');
         void img.offsetWidth;
@@ -10727,8 +10871,14 @@
     function startPrologueCutscene() {
       const overlay = document.getElementById('advPrologueOverlay');
       if (!overlay) return;
+      if (getPrologueScenes().length === 0) {
+        startCampsiteForcedEvent();
+        return;
+      }
       advState.prologueIdx = 0;
       advState.isTransitioning = false;
+      const img = document.getElementById('prologueCgImg');
+      if (img) img.dataset.currentCg = '';
       overlay.classList.remove('hidden', 'closing');
       renderPrologueScene();
       renderAdventureUI();
@@ -10827,9 +10977,7 @@
         sfxMonsterDefeated(false);
         showCatEmote('sword');
         advState.isTransitioning = false;
-        openAdvDialogue([
-          dLine('pouch.ambush.drop', t('speaker.cat'), 'shock')
-        ], () => {
+        openAdvDialogue(dSeq('pouch.ambush.drop', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'shock' }), () => {
           switchToBattleFromAdventure(1, 'story', getStageMonsterName(1));
         }, { hideSkip: true, hideProgress: true });
       }, 640);
@@ -10895,12 +11043,7 @@
       advState.visitedVillage = true;
       renderAdventureUI();
       showCatEmote('bulb');
-      openAdvDialogue([
-        dLine('story.village_arrival.1', t('speaker.cat'), 'smug'),
-        dLine('story.village_arrival.2', t('speaker.zombie'), 'zombie'),
-        dLine('story.village_arrival.3', t('speaker.cat'), 'normal'),
-        dLine('story.village_arrival.4', t('speaker.cat'), 'smug')
-      ]);
+      openAdvDialogue(dSeq('story.village_arrival', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
     }
 
     // === Adventure DOM Cache & GPU Transform Helpers ===
@@ -11206,6 +11349,10 @@
     }
 
     function openAdvDialogue(lines, onDone = null, opts = null) {
+      if (!Array.isArray(lines) || lines.length === 0) {
+        if (typeof onDone === 'function') onDone();
+        return;
+      }
       advState.walking = false;
       advState.pendingObj = null;
       const actor = document.getElementById('advCatActor');
@@ -11329,12 +11476,7 @@
       }
       if (advState.currentMap === 'forest' && advState.clearedStages[3] && !advState.wizardJoined) {
         showCatEmote('dots');
-        openAdvDialogue([
-          dLine('story.zombie_join.1', t('speaker.zombie'), 'zombie'),
-          dLine('story.zombie_join.2', t('speaker.cat'), 'smug'),
-          dLine('story.zombie_join.3', t('speaker.zombie'), 'zombie'),
-          dLine('story.zombie_join.4', t('speaker.cat'), 'smug')
-        ], () => {
+        openAdvDialogue(dSeq('story.zombie_join', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }), () => {
           advState.wizardJoined = true;
           advState.followerX = 445;
           advState.followerY = 1350;
@@ -11346,16 +11488,11 @@
       } else if (advState.currentMap === 'forest' && isDeepForestOpen() && !advState._notifiedVillageOpen) {
         advState._notifiedVillageOpen = true;
         showCatEmote('bulb');
-        openAdvDialogue([
-          dLine('story.village_open.1', t('speaker.cat'), 'smug')
-        ]);
+        openAdvDialogue(dSeq('story.village_open', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
       } else if (advState.currentMap === 'forest' && isNorthRoadOpen() && !advState._notifiedRoadOpen) {
         advState._notifiedRoadOpen = true;
         showCatEmote('bulb');
-        openAdvDialogue([
-          dLine('story.road_open.1', t('speaker.cat'), 'smug'),
-          dLine('story.road_open.2', t('speaker.cat'), 'normal')
-        ]);
+        openAdvDialogue(dSeq('story.road_open', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
       }
     }
 
@@ -11367,12 +11504,7 @@
         if (!advState.hasPouch) {
           const openPouchDialogue = () => {
             showCatEmote('dots');
-            openAdvDialogue([
-              dLine('pouch.barrier.1', t('speaker.cat'), 'shock'),
-              dLine('pouch.barrier.2', t('speaker.cat'), 'shock'),
-              dLine('pouch.barrier.3', t('speaker.cat'), 'normal'),
-              dLine('pouch.barrier.4', t('speaker.cat'), 'smug')
-            ], () => {
+            openAdvDialogue(dSeq('pouch.barrier', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }), () => {
               advState.hasPouch = true;
               sfxPhaseShift();
               renderAdventureUI();
@@ -11413,9 +11545,16 @@
       if (objKey === 'ambush') {
         if (!advState.clearedStages[1]) {
           showCatEmote('sword');
-          openAdvDialogue([
-dLine('obj.ambush.1', t('speaker.cat'), 'angry', null, { choices: [ { label: t('obj.ambush.choice1'), primary: true, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(1, 'story', getStageMonsterName(1)); } } ] })
-          ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
+          openAdvDialogue(dSeq('obj.ambush', {
+            fallbackSpeaker: t('speaker.cat'),
+            fallbackMood: 'angry',
+            keepFallbackIfEmpty: true,
+            lastLineExtra: {
+              choices: [
+                { label: t('obj.ambush.choice1'), primary: true, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(1, 'story', getStageMonsterName(1)); } }
+              ]
+            }
+          }), null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
         }
         return;
       }
@@ -11424,24 +11563,22 @@ dLine('obj.ambush.1', t('speaker.cat'), 'angry', null, { choices: [ { label: t('
         if (!advState.inspectedWizard) {
           showCatEmote('dots');
           openAdvDialogue([
-            dLine('obj.wizard.inspect.1', t('speaker.cat'), 'shock'),
-            dLine('obj.wizard.inspect.2', t('speaker.cat'), 'angry'),
-            dLine(advState.hasPouch ? 'obj.wizard.inspect.3_has_pouch' : 'obj.wizard.inspect.3_no_pouch', t('speaker.cat'), 'normal')
+            ...dSeq('obj.wizard.inspect', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'shock' }),
+            ...dSeq(advState.hasPouch ? 'obj.wizard.inspect.3_has_pouch' : 'obj.wizard.inspect.3_no_pouch', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' })
           ], () => {
             advState.inspectedWizard = true;
             renderAdventureUI();
           });
         } else if (!advState.wizardResurrected) {
           showCatEmote('dots');
-          openAdvDialogue([
-            dLine('obj.wizard.still_down', t('speaker.cat'), 'normal')
-          ]);
+          openAdvDialogue(dSeq('obj.wizard.still_down', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }));
         } else if (!advState.wizardJoined) {
           showCatEmote('sword');
-          openAdvDialogue([
-            dLine('obj.wizard.zombie_boss.1', t('speaker.zombie'), 'zombie'),
-            dLine('obj.wizard.zombie_boss.2', t('speaker.cat'), 'shock'),
-            dLine('obj.wizard.zombie_boss.3', t('speaker.cat'), 'angry', null, {
+          openAdvDialogue(dSeq('obj.wizard.zombie_boss', {
+            fallbackSpeaker: t('speaker.cat'),
+            fallbackMood: 'angry',
+            keepFallbackIfEmpty: true,
+            lastLineExtra: {
               choices: [
                 {
                   label: t('obj.wizard.zombie_boss.choice1'),
@@ -11452,8 +11589,8 @@ dLine('obj.ambush.1', t('speaker.cat'), 'angry', null, { choices: [ { label: t('
                   }
                 }
               ]
-            })
-          ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
+            }
+          }), null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
         }
         return;
       }
@@ -11461,23 +11598,20 @@ dLine('obj.ambush.1', t('speaker.cat'), 'angry', null, { choices: [ { label: t('
       if (objKey === 'follower_wizard') {
         showCatEmote('dots');
         if (advState.currentMap === 'village') {
-          openAdvDialogue([
-            dLine('obj.follower.village.1', t('speaker.zombie'), 'zombie'),
-            dLine('obj.follower.village.2', t('speaker.cat'), 'smug')
-          ]);
+          openAdvDialogue(dSeq('obj.follower.village', { fallbackSpeaker: t('speaker.zombie'), fallbackMood: 'zombie' }));
         } else {
-          openAdvDialogue([
-            dLine('obj.follower.forest.1', t('speaker.zombie'), 'zombie'),
-            dLine('obj.follower.forest.2', t('speaker.cat'), 'normal')
-          ]);
+          openAdvDialogue(dSeq('obj.follower.forest', { fallbackSpeaker: t('speaker.zombie'), fallbackMood: 'zombie' }));
         }
         return;
       }
 
       if (objKey === 'village_gate') {
         showCatEmote('bulb');
-        openAdvDialogue([
-          dLine('obj.village_gate.ask', t('speaker.cat'), 'smug', null, {
+        openAdvDialogue(dSeq('obj.village_gate.ask', {
+          fallbackSpeaker: t('speaker.cat'),
+          fallbackMood: 'smug',
+          keepFallbackIfEmpty: true,
+          lastLineExtra: {
             choices: [
               {
                 label: t('obj.village_gate.choice_enter'),
@@ -11488,16 +11622,19 @@ dLine('obj.ambush.1', t('speaker.cat'), 'angry', null, { choices: [ { label: t('
               },
               { label: t('obj.village_gate.choice_stay'), onPick: () => { closeAdvDialogue(false); } }
             ]
-          })
-        ]);
+          }
+        }));
         return;
       }
 
       if (objKey === 'forest_return_gate') {
         showCatEmote('bulb');
         const stayMap = getCurrentMapLabel();
-        openAdvDialogue([
-          dLine('obj.forest_return.ask', t('speaker.cat'), 'normal', null, {
+        openAdvDialogue(dSeq('obj.forest_return.ask', {
+          fallbackSpeaker: t('speaker.cat'),
+          fallbackMood: 'normal',
+          keepFallbackIfEmpty: true,
+          lastLineExtra: {
             choices: [
               {
                 label: t('obj.forest_return.choice_forest'),
@@ -11508,36 +11645,27 @@ dLine('obj.ambush.1', t('speaker.cat'), 'angry', null, { choices: [ { label: t('
               },
               { label: t('obj.forest_return.choice_stay', { map: stayMap, ro: josaRo(stayMap) }), onPick: () => { closeAdvDialogue(false); } }
             ]
-          })
-        ]);
+          }
+        }));
         return;
       }
 
       // === 초승달 마을 더미 거점 인터랙션 ===
       if (objKey === 'village_shop') {
         showCatEmote('bulb');
-        openAdvDialogue([
-          dLine('obj.village_shop.1', t('speaker.cat'), 'smug'),
-          dLine('obj.village_shop.2', t('speaker.zombie'), 'zombie')
-        ]);
+        openAdvDialogue(dSeq('obj.village_shop', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
         return;
       }
 
       if (objKey === 'village_guild') {
         showCatEmote('bulb');
-        openAdvDialogue([
-          dLine('obj.village_guild.1', t('speaker.cat'), 'normal'),
-          dLine('obj.village_guild.2', t('speaker.zombie'), 'zombie')
-        ]);
+        openAdvDialogue(dSeq('obj.village_guild', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }));
         return;
       }
 
       if (objKey === 'village_board') {
         showCatEmote('bulb');
-        openAdvDialogue([
-          dLine('obj.village_board.1', t('speaker.cat'), 'normal'),
-          dLine('obj.village_board.2', t('speaker.cat'), 'smug')
-        ]);
+        openAdvDialogue(dSeq('obj.village_board', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }));
         return;
       }
 
@@ -11545,31 +11673,28 @@ dLine('obj.ambush.1', t('speaker.cat'), 'angry', null, { choices: [ { label: t('
         showCatEmote('sword');
         const huntLv = advState.huntingLevel || 1;
         const nextSt = Math.max(5, state.stage || 5);
-        openAdvDialogue([
-          dLine('obj.village_hunting.ask', t('speaker.cat'), 'smug', null, {
+        openAdvDialogue(dSeq('obj.village_hunting.ask', {
+          fallbackSpeaker: t('speaker.cat'),
+          fallbackMood: 'smug',
+          keepFallbackIfEmpty: true,
+          lastLineExtra: {
             choices: [
               { label: t('obj.village_hunting.choice_enter', { lv: huntLv }), primary: true, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(nextSt, 'hunting', getStageMonsterName(nextSt)); } }
             ]
-          })
-        ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
+          }
+        }), null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
         return;
       }
 
       if (objKey === 'campfire') {
         showCatEmote('bulb');
-        openAdvDialogue([
-          dLine('obj.campfire.1', t('speaker.cat'), 'normal'),
-          dLine('obj.campfire.2', t('speaker.cat'), 'angry')
-        ]);
+        openAdvDialogue(dSeq('obj.campfire', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }));
         return;
       }
 
       if (objKey === 'feather') {
         showCatEmote('bulb');
-        openAdvDialogue([
-          dLine('obj.feather.1', t('speaker.cat'), 'normal'),
-          dLine('obj.feather.2', t('speaker.cat'), 'shock')
-        ], () => {
+        openAdvDialogue(dSeq('obj.feather', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }), () => {
           advState.inspectedFeather = true;
           renderAdventureUI();
         });
@@ -11579,19 +11704,11 @@ dLine('obj.ambush.1', t('speaker.cat'), 'angry', null, { choices: [ { label: t('
       if (objKey === 'tent') {
         if (!advState.inspectedStaff) {
           showCatEmote('bulb');
-          openAdvDialogue([
-            dLine('obj.tent.before_staff', t('speaker.cat'), 'normal')
-          ]);
+          openAdvDialogue(dSeq('obj.tent.before_staff', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }));
         } else if (!advState.wizardResurrected) {
           if (advState.stars >= 1) {
             showCatEmote('bulb');
-            openAdvDialogue([
-              dLine('obj.tent.scroll.1', t('speaker.cat'), 'smug'),
-              dLine('obj.tent.scroll.2', t('speaker.cat'), 'shock'),
-              dLine('obj.tent.scroll.3', t('speaker.cat'), 'smug'),
-              dLine('obj.tent.scroll.4', t('speaker.zombie'), 'zombie'),
-              dLine('obj.tent.scroll.5', t('speaker.cat'), 'shock')
-            ], () => {
+            openAdvDialogue(dSeq('obj.tent.scroll', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }), () => {
               advState.stars -= 1;
               advState.wizardResurrected = true;
               sfxStageClear();
@@ -11599,15 +11716,11 @@ dLine('obj.ambush.1', t('speaker.cat'), 'angry', null, { choices: [ { label: t('
             });
           } else {
             showCatEmote('bulb');
-            openAdvDialogue([
-              dLine('obj.tent.need_star', t('speaker.cat'), 'smug')
-            ]);
+            openAdvDialogue(dSeq('obj.tent.need_star', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
           }
         } else {
           showCatEmote('bulb');
-          openAdvDialogue([
-            dLine('obj.tent.used', t('speaker.cat'), 'normal')
-          ]);
+          openAdvDialogue(dSeq('obj.tent.used', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }));
         }
         return;
       }
@@ -11615,33 +11728,29 @@ dLine('obj.ambush.1', t('speaker.cat'), 'angry', null, { choices: [ { label: t('
       if (objKey === 'patrol') {
         if (!advState.hasPouch) {
           showCatEmote('sword');
-          openAdvDialogue([
-            dLine('obj.patrol.no_pouch', t('speaker.cat'), 'angry')
-          ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
+          openAdvDialogue(dSeq('obj.patrol.no_pouch', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'angry' }), null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
         } else if (!advState.clearedStages[1]) {
           showCatEmote('sword');
-          openAdvDialogue([
-            dLine('obj.patrol.need_s1', t('speaker.cat'), 'angry')
-          ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
+          openAdvDialogue(dSeq('obj.patrol.need_s1', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'angry' }), null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
         } else {
           showCatEmote('sword');
-          openAdvDialogue([
-            dLine('obj.patrol.battle', t('speaker.cat'), 'smug', null, {
+          openAdvDialogue(dSeq('obj.patrol.battle', {
+            fallbackSpeaker: t('speaker.cat'),
+            fallbackMood: 'smug',
+            keepFallbackIfEmpty: true,
+            lastLineExtra: {
               choices: [
                 { label: t('obj.patrol.choice1'), primary: true, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(2, 'story', getStageMonsterName(2)); } }
               ]
-            })
-          ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
+            }
+          }), null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
         }
         return;
       }
 
       if (objKey === 'footprints') {
         showCatEmote('bulb');
-        openAdvDialogue([
-          dLine('obj.footprints.1', t('speaker.cat'), 'normal'),
-          dLine('obj.footprints.2', t('speaker.cat'), 'shock')
-        ], () => {
+        openAdvDialogue(dSeq('obj.footprints', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }), () => {
           advState.inspectedFootprints = true;
           renderAdventureUI();
         });
@@ -11652,11 +11761,7 @@ dLine('obj.ambush.1', t('speaker.cat'), 'angry', null, { choices: [ { label: t('
         if (!advState.inspectedStaff) {
           if (advState.stars >= 1) {
             showCatEmote('bulb');
-            openAdvDialogue([
-              dLine('obj.staff.inspect.1', t('speaker.cat'), 'shock'),
-              dLine('obj.staff.inspect.2', t('speaker.cat'), 'angry'),
-              dLine('obj.staff.inspect.3', t('speaker.cat'), 'smug')
-            ], () => {
+            openAdvDialogue(dSeq('obj.staff.inspect', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'shock' }), () => {
               advState.stars -= 1;
               advState.inspectedStaff = true;
               sfxPhaseShift();
@@ -11664,42 +11769,36 @@ dLine('obj.ambush.1', t('speaker.cat'), 'angry', null, { choices: [ { label: t('
             });
           } else {
             showCatEmote('bulb');
-            openAdvDialogue([
-              dLine('obj.staff.need_star', t('speaker.cat'), 'normal')
-            ]);
+            openAdvDialogue(dSeq('obj.staff.need_star', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }));
           }
         } else {
           showCatEmote('bulb');
-          openAdvDialogue([
-            dLine('obj.staff.done', t('speaker.cat'), 'normal')
-          ]);
+          openAdvDialogue(dSeq('obj.staff.done', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }));
         }
         return;
       }
 
       if (objKey === 'signpost') {
         showCatEmote('bulb');
-        openAdvDialogue([
-          dLine('obj.signpost.1', t('speaker.cat'), 'normal'),
-          dLine('obj.signpost.2', t('speaker.cat'), 'shock')
-        ]);
+        openAdvDialogue(dSeq('obj.signpost', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }));
         return;
       }
 
       if (objKey === 'trail_patrol') {
         showCatEmote('sword');
         if (!advState.wizardJoined) {
-          openAdvDialogue([
-            dLine('obj.trail_patrol.need_wizard', t('speaker.cat'), 'angry')
-          ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
+          openAdvDialogue(dSeq('obj.trail_patrol.need_wizard', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'angry' }), null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
         } else {
-          openAdvDialogue([
-            dLine('obj.trail_patrol.battle', t('speaker.cat'), 'smug', null, {
+          openAdvDialogue(dSeq('obj.trail_patrol.battle', {
+            fallbackSpeaker: t('speaker.cat'),
+            fallbackMood: 'smug',
+            keepFallbackIfEmpty: true,
+            lastLineExtra: {
               choices: [
                 { label: t('obj.trail_patrol.choice1'), primary: true, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(4, 'story', getStageMonsterName(4)); } }
               ]
-            })
-          ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
+            }
+          }), null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
         }
       }
     }
@@ -12029,7 +12128,7 @@ dLine('obj.ambush.1', t('speaker.cat'), 'angry', null, { choices: [ { label: t('
               if (task.isBattleTask) {
                 switchToBattleFromAdventure(task.battleStage || 1, 'story', task.battleTitle || task.title);
               } else if (advState.stars < task.cost) {
-                openAdvDialogue([dLine('notebook.need_star_msg', t('speaker.cat'), 'normal', { cost: task.cost })]);
+                openAdvDialogue(dSeq('notebook.need_star_msg', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal', vars: { cost: task.cost } }));
               } else {
                 const pos = ADV_OBJ_POS[task.obj] || { map: 'forest', x: 320, y: 1450 };
                 if (pos.map !== advState.currentMap) {
