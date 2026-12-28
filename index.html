@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css" />
   <style>
     :root {
       --bg-abyss: #07060a;
@@ -49,7 +50,7 @@
     }
 
     .font-rpg {
-      font-family: 'DNFBitBitv2', 'NeoDunggeunmo', 'DungGeunMo', monospace !important;
+      font-family: 'NeoDunggeunmo', 'DungGeunMo', monospace !important;
       font-weight: 400 !important;
       letter-spacing: 0.02em !important;
     }
@@ -660,7 +661,7 @@
       top: 0;
       pointer-events: none;
       z-index: 950;
-      font-family: 'DNFBitBitv2', 'NeoDunggeunmo', monospace !important;
+      font-family: 'NeoDunggeunmo', 'DungGeunMo', monospace !important;
       font-weight: 400;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.9);
       white-space: nowrap;
@@ -826,13 +827,6 @@
       font-display: swap;
     }
     @font-face {
-      font-family: 'DNFBitBitv2';
-      src: url('https://cdn.df.nexon.com/img/common/font/DNFBitBitv2.otf') format('opentype');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
       font-family: 'DungGeunMo';
       src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff') format('woff');
       font-weight: normal;
@@ -854,8 +848,12 @@
     .font-black, .font-extrabold, .font-bold, .font-semibold, strong, b {
       font-weight: 400 !important;
     }
+    #advDialogueText, #tutorialMsg {
+      font-family: 'Galmuri11', 'NeoDunggeunmo', 'DungGeunMo', monospace !important;
+      font-weight: 400 !important;
+    }
     .font-rpg {
-      font-family: 'DNFBitBitv2', 'NeoDunggeunmo', 'DungGeunMo', monospace !important;
+      font-family: 'NeoDunggeunmo', 'DungGeunMo', monospace !important;
       font-weight: 400 !important;
       letter-spacing: 0.02em !important;
     }
@@ -1295,7 +1293,7 @@
       top: 5px;
       right: 2px;
       z-index: 6;
-      font-family: 'Press Start 2P', 'DNFBitBitv2', 'NeoDunggeunmo', monospace !important;
+      font-family: 'Press Start 2P', 'NeoDunggeunmo', monospace !important;
       font-size: 10px;
       line-height: 1;
       font-weight: 400;
@@ -1557,7 +1555,7 @@
       border: 2px solid #d9b86c;
       box-shadow: 0 0 0 2px #100c1c, inset 0 0 0 2px #362d57, 0 8px 20px rgba(5, 4, 14, 0.75);
       color: #fef08a;
-      font-family: 'DNFBitBitv2', 'NeoDunggeunmo', monospace !important;
+      font-family: 'NeoDunggeunmo', 'DungGeunMo', monospace !important;
       font-size: 12px;
       font-weight: 400 !important;
       opacity: 0;
@@ -2134,7 +2132,7 @@
       text-align: center;
     }
     .battle-start-title {
-      font-family: 'DNFBitBitv2', 'NeoDunggeunmo', monospace !important;
+      font-family: 'NeoDunggeunmo', 'DungGeunMo', monospace !important;
       font-size: 24px;
       font-weight: 400 !important;
       color: #fff8d6;
