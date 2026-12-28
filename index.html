@@ -7783,9 +7783,10 @@
     }
 
     function getMonsterCoords(slotIdx) {
-      const el = document.querySelector(`[data-monster-slot="${slotIdx}"]`);
-      if (!el) return { x: window.innerWidth / 2, y: 145 };
-      const rect = el.getBoundingClientRect();
+      const slotEl = document.querySelector(`[data-monster-slot="${slotIdx}"]`);
+      if (!slotEl) return { x: window.innerWidth / 2, y: 145 };
+      const bodyEl = slotEl.querySelector('.monster-body-anchor') || slotEl;
+      const rect = bodyEl.getBoundingClientRect();
       return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
     }
 
@@ -9245,7 +9246,9 @@
           : `monster-plate flex-1 max-w-[126px] px-1.5 py-1 flex flex-col justify-center items-center`;
 
         card.innerHTML = `
-          <div class="${animCls} my-0.5 flex items-center justify-center">${m.svg}</div>
+          <div class="monster-body-anchor my-0.5 flex items-center justify-center">
+            <div class="${animCls} flex items-center justify-center">${m.svg}</div>
+          </div>
           ${buildPipIconsHtml(m)}
         `;
         m.hitFlag = false;
