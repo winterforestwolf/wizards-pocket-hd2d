@@ -603,12 +603,12 @@
       transform-origin: center center;
       will-change: transform, opacity;
       animation:
-        magicCircleIdleSpin 20s linear infinite,
+        magicCircleIdleSpin 16s linear infinite,
         magicCircleGlowPulse 2.6s ease-in-out infinite;
     }
     .magic-circle-svg.idle-ccw {
       animation:
-        magicCircleIdleSpinCCW 20s linear infinite,
+        magicCircleIdleSpinCCW 16s linear infinite,
         magicCircleGlowPulse 2.6s ease-in-out infinite;
     }
 
@@ -2327,10 +2327,9 @@
                   <stop offset="45%" stop-color="#fef9c3"/>
                   <stop offset="100%" stop-color="#facc15"/>
                 </linearGradient>
-                <linearGradient id="finGold" x1="0" y1="0.5" x2="1" y2="0.5">
-                  <stop offset="0%" stop-color="#d97706"/>
-                  <stop offset="55%" stop-color="#fde047"/>
-                  <stop offset="100%" stop-color="#ffffff"/>
+                <linearGradient id="catMagicFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.10"/>
                 </linearGradient>
               </defs>
 
@@ -2368,20 +2367,26 @@
                 <polygon points="37.6,60.5 39.9,64 37.6,67.5 35.3,64"/>
               </g>
 
-              <!-- 3 Sleek Curved Arcane Directional Arrows (120° Apart, Pointing Strictly CW; Mirrored for CCW) -->
-              <g id="magicCircleDirFins">
-                <g transform="translate(100,100) rotate(-10)">
-                  <path d="M -35.8,-88.5 Q -14.2,-100.0 10.2,-96.8 L 6.4,-104.0 Q 20.5,-97.5 32.7,-89.7 Q 19.5,-91.6 8.6,-89.8 L 9.8,-93.2 Q -13.2,-96.0 -35.8,-88.5 Z" fill="url(#finGold)" stroke="#1a1026" stroke-width="1.7" stroke-linejoin="round"/>
-                  <path d="M -24.0,-92.5 Q -6.0,-96.8 24.5,-91.5" stroke="#fffef5" stroke-width="1.15" stroke-linecap="round" fill="none" opacity="0.88"/>
+              <!-- Translucent Cat Ears (Top) & Curled Cat Tail (Bottom) Motif -->
+              <g id="magicCircleCatMotif" opacity="0.82">
+                <!-- Soft Outer Glow Halos -->
+                <g fill="none" stroke="#f59e0b" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.18">
+                  <path d="M 61.4,20.9 Q 45.5,14.5 36.5,14.8 Q 32.0,15.2 32.0,20.0 Q 32.0,31.0 33.6,42.3"/>
+                  <path d="M 138.6,20.9 Q 154.5,14.5 163.5,14.8 Q 168.0,15.2 168.0,20.0 Q 168.0,31.0 166.4,42.3"/>
+                  <path d="M 169.3,154.2 C 167.0,179.0 144.0,204.5 112.0,205.5 C 85.0,206.3 66.0,196.5 52.5,187.0 C 44.0,181.0 43.0,172.5 50.5,170.5 C 57.5,168.8 63.5,176.5 73.0,183.0 C 86.0,192.0 100.0,195.8 113.5,195.2 C 138.0,194.2 156.0,179.5 158.9,165.4"/>
                 </g>
-                <g transform="translate(100,100) rotate(110)">
-                  <path d="M -35.8,-88.5 Q -14.2,-100.0 10.2,-96.8 L 6.4,-104.0 Q 20.5,-97.5 32.7,-89.7 Q 19.5,-91.6 8.6,-89.8 L 9.8,-93.2 Q -13.2,-96.0 -35.8,-88.5 Z" fill="url(#finGold)" stroke="#1a1026" stroke-width="1.7" stroke-linejoin="round"/>
-                  <path d="M -24.0,-92.5 Q -6.0,-96.8 24.5,-91.5" stroke="#fffef5" stroke-width="1.15" stroke-linecap="round" fill="none" opacity="0.88"/>
-                </g>
-                <g transform="translate(100,100) rotate(230)">
-                  <path d="M -35.8,-88.5 Q -14.2,-100.0 10.2,-96.8 L 6.4,-104.0 Q 20.5,-97.5 32.7,-89.7 Q 19.5,-91.6 8.6,-89.8 L 9.8,-93.2 Q -13.2,-96.0 -35.8,-88.5 Z" fill="url(#finGold)" stroke="#1a1026" stroke-width="1.7" stroke-linejoin="round"/>
-                  <path d="M -24.0,-92.5 Q -6.0,-96.8 24.5,-91.5" stroke="#fffef5" stroke-width="1.15" stroke-linecap="round" fill="none" opacity="0.88"/>
-                </g>
+
+                <!-- Left Cat Ear -->
+                <path d="M 61.4,20.9 Q 45.5,14.5 36.5,14.8 Q 32.0,15.2 32.0,20.0 Q 32.0,31.0 33.6,42.3 A 88,88 0 0,1 61.4,20.9 Z" fill="url(#catMagicFill)" stroke="url(#runeGold)" stroke-width="2.0" stroke-linejoin="round"/>
+                <path d="M 54.5,24.2 Q 43.5,20.2 37.8,21.2 Q 36.6,27.5 38.4,36.2" fill="none" stroke="#fef9c3" stroke-width="1.15" stroke-linecap="round" opacity="0.60"/>
+
+                <!-- Right Cat Ear -->
+                <path d="M 138.6,20.9 Q 154.5,14.5 163.5,14.8 Q 168.0,15.2 168.0,20.0 Q 168.0,31.0 166.4,42.3 A 88,88 0 0,0 138.6,20.9 Z" fill="url(#catMagicFill)" stroke="url(#runeGold)" stroke-width="2.0" stroke-linejoin="round"/>
+                <path d="M 145.5,24.2 Q 156.5,20.2 162.2,21.2 Q 163.4,27.5 161.6,36.2" fill="none" stroke="#fef9c3" stroke-width="1.15" stroke-linecap="round" opacity="0.60"/>
+
+                <!-- Curled Cat Tail (Bottom: Lower-Right -> Sweeping Under -> Rounded Tip Lower-Left) -->
+                <path d="M 169.3,154.2 C 167.0,179.0 144.0,204.5 112.0,205.5 C 85.0,206.3 66.0,196.5 52.5,187.0 C 44.0,181.0 43.0,172.5 50.5,170.5 C 57.5,168.8 63.5,176.5 73.0,183.0 C 86.0,192.0 100.0,195.8 113.5,195.2 C 138.0,194.2 156.0,179.5 158.9,165.4 Z" fill="url(#catMagicFill)" stroke="url(#runeGold)" stroke-width="2.0" stroke-linejoin="round"/>
+                <path d="M 162.5,162.5 C 154.0,184.5 134.0,199.5 112.5,200.5 C 88.0,201.5 68.5,191.0 52.0,178.0" fill="none" stroke="#fffef5" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
               </g>
             </svg>
           </div>
@@ -3463,6 +3468,8 @@
       const shell = document.getElementById('gameShell');
       if (shell) shell.classList.remove('battle-intro-active');
       if (advState.activeScreen === 'battle' && !state.stageEnded) {
+        state.rotateCW = true;
+        resetMagicCircleUpright();
         setBgmTrack('battle');
         maybeStartTutorialForStage1();
       }
@@ -6199,6 +6206,8 @@
         state.board = generateInitialBoard();
       }
 
+      state.rotateCW = true;
+      resetMagicCircleUpright();
       rebuildBoardActors(true);
       renderAll();
       if (deferTutorial) {
@@ -6234,6 +6243,8 @@
       ];
 
       state.board = generateInitialBoard();
+      state.rotateCW = true;
+      resetMagicCircleUpright();
       rebuildBoardActors(true);
       renderAll();
     }
@@ -7615,6 +7626,25 @@
       prevDialGemActors = nextActors;
     }
 
+    function resetMagicCircleUpright() {
+      dialTwistAngle = 0;
+      const rotor = document.getElementById('magicCircleRotor');
+      if (rotor) {
+        rotor.classList.remove('dial-twisting');
+        rotor.style.transition = 'none';
+        rotor.style.transform = 'rotate(0deg)';
+        void rotor.offsetWidth;
+        rotor.style.transition = '';
+      }
+      const dialSvg = document.getElementById('magicCircleSvg');
+      if (dialSvg) {
+        dialSvg.classList.remove('idle-ccw');
+        dialSvg.style.animation = 'none';
+        void dialSvg.offsetWidth;
+        dialSvg.style.animation = '';
+      }
+    }
+
     function renderMagicCircleDial() {
       const dial = document.getElementById('magicCircleDial');
       const isPaintMode = state.mode === 'test' && state.testTool === 'paint';
@@ -7632,9 +7662,9 @@
       if (dialSvg) {
         dialSvg.classList.toggle('idle-ccw', !state.rotateCW);
       }
-      const finsEl = document.getElementById('magicCircleDirFins');
-      if (finsEl) {
-        finsEl.setAttribute('transform', state.rotateCW ? '' : 'translate(200, 0) scale(-1, 1)');
+      const catMotifEl = document.getElementById('magicCircleCatMotif');
+      if (catMotifEl) {
+        catMotifEl.setAttribute('transform', state.rotateCW ? '' : 'translate(200, 0) scale(-1, 1)');
       }
 
       document.getElementById('dirIconText').textContent = state.rotateCW ? '↻' : '↺';
