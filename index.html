@@ -437,13 +437,13 @@
       align-items: center;
       justify-content: center;
       will-change: transform;
-      transition: transform 0.19s cubic-bezier(0.25, 0.9, 0.35, 1.05);
+      transition: transform 0.16s cubic-bezier(0.2, 0.85, 0.3, 1);
     }
     .gem-actor.no-trans {
       transition: none !important;
     }
     .gem-actor.gem-falling {
-      transition: transform 0.32s cubic-bezier(0.22, 1.1, 0.42, 1);
+      transition: transform 0.25s cubic-bezier(0.22, 0.88, 0.36, 1);
     }
     .gem-inner {
       transition: transform 0.18s ease, opacity 0.18s ease;
@@ -993,12 +993,36 @@
          0px  2px 0 #1c1008 !important;
     }
     .settings-dropdown-panel {
-      background: #1c1730 !important;
-      border: 2px solid #d9b86c !important;
-      box-shadow: 0 0 0 2px #100c1c, inset 0 0 0 2px #362d57, 0 10px 24px rgba(5, 4, 14, 0.78) !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      width: auto !important;
+      padding: 6px 0 0 0 !important;
+      align-items: flex-end;
+      gap: 8px;
     }
-    .settings-dropdown-panel .rpg-metal-btn {
-      border-color: #55487d !important;
+    .settings-icon-btn {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .settings-icon-btn:active {
+      transform: translateY(2px);
+    }
+    .settings-icon-btn img,
+    .settings-icon-btn svg {
+      width: 24px;
+      height: 24px;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 2px 0 rgba(10, 8, 22, 0.9));
     }
     #battleItemBar {
       background: #363052 !important;
@@ -1134,8 +1158,9 @@
     .phase-chain-x-svg {
       width: 100%;
       height: 100%;
-      overflow: visible;
-      filter: drop-shadow(0 2px 1px rgba(4, 7, 16, 0.85));
+      object-fit: contain;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 2px 0 rgba(4, 7, 16, 0.85));
     }
     @keyframes chainShatterAnim {
       0%   { transform: scale(1); opacity: 1; }
@@ -1700,30 +1725,37 @@
       0%, 100% { transform: translate(0, 0); opacity: 0.25; }
       50% { transform: translate(8px, -12px); opacity: 0.95; }
     }
-    /* 맵 좌측 상단 사건 수첩 아이콘 오버레이 버튼 */
+    /* 맵 좌측 상단 사건 수첩 아이콘 오버레이 버튼 (배경/테두리 없음) */
     #btnAdvNotebook {
       position: absolute;
       top: 10px;
       left: 10px;
       z-index: 24;
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 0;
-      background: linear-gradient(180deg, #352d57 0%, #241e3d 100%) !important;
-      border: 2px solid #d9b86c !important;
-      box-shadow: 0 0 0 2px #100c1c, inset 0 2px 0 rgba(255, 255, 255, 0.12), 0 4px 0 rgba(8, 6, 18, 0.68) !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      cursor: pointer;
+      transition: transform 0.12s ease;
     }
-    #btnAdvNotebook .adv-px-icon {
-      width: 16px;
-      height: 16px;
+    #btnAdvNotebook:active {
+      transform: translateY(2px);
+    }
+    #btnAdvNotebook .adv-notebook-icon {
+      width: 28px;
+      height: 28px;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 2px 0 rgba(10, 8, 22, 0.85));
     }
     #advNotebookBadge {
       position: absolute;
-      top: -5px;
-      right: -5px;
+      top: 0px;
+      right: 0px;
       min-width: 16px;
       height: 16px;
       padding: 0 3px;
@@ -1732,7 +1764,8 @@
       justify-content: center;
       background: #ef4444;
       color: #ffffff;
-      border: 2px solid #140a24;
+      border: 2px solid #181020;
+      box-shadow: 0 2px 0 rgba(10, 8, 22, 0.7);
       font-size: 9px;
       font-weight: 700;
       line-height: 1;
@@ -2008,25 +2041,21 @@
           <button id="btnSettings" type="button" class="w-8 h-8 rpg-metal-btn flex items-center justify-center" aria-label="설정 메뉴" title="설정">
             <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="w-4 h-4" style="image-rendering:pixelated;"><rect x="4" y="0" width="2" height="2" fill="#fef08a"/><rect x="10" y="0" width="2" height="2" fill="#fef08a"/><rect x="2" y="2" width="12" height="2" fill="#fef08a"/><rect x="0" y="4" width="6" height="2" fill="#fef08a"/><rect x="10" y="4" width="6" height="2" fill="#fef08a"/><rect x="2" y="6" width="4" height="2" fill="#fef08a"/><rect x="10" y="6" width="4" height="2" fill="#fef08a"/><rect x="2" y="8" width="4" height="2" fill="#fef08a"/><rect x="10" y="8" width="4" height="2" fill="#fef08a"/><rect x="0" y="10" width="6" height="2" fill="#fef08a"/><rect x="10" y="10" width="6" height="2" fill="#fef08a"/><rect x="2" y="12" width="12" height="2" fill="#fef08a"/><rect x="4" y="14" width="2" height="2" fill="#fef08a"/><rect x="10" y="14" width="2" height="2" fill="#fef08a"/></svg>
           </button>
-          <!-- 설정 드롭다운 메뉴 -->
-          <div id="settingsDropdown" class="hidden absolute right-0 top-10 w-48 z-50 p-1.5 flex flex-col gap-1.5 settings-dropdown-panel">
-            <button id="btnRules" type="button" class="w-full px-2.5 py-2 rpg-metal-btn text-[11px] font-bold flex items-center justify-between">
-              <span>도움말</span>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="w-4 h-4"><rect x="4" y="2" width="8" height="2" fill="#fde047"/><rect x="2" y="4" width="2" height="2" fill="#fde047"/><rect x="10" y="4" width="2" height="2" fill="#fde047"/><rect x="8" y="6" width="4" height="2" fill="#fde047"/><rect x="6" y="8" width="4" height="2" fill="#fde047"/><rect x="6" y="12" width="2" height="2" fill="#fde047"/></svg>
+          <!-- 설정 드롭다운 메뉴 (아이콘 전용 / 개발자 전환 버튼만 유지) -->
+          <div id="settingsDropdown" class="hidden absolute right-0 top-10 z-50 flex flex-col settings-dropdown-panel">
+            <button id="btnRules" type="button" class="settings-icon-btn" aria-label="도움말" title="도움말">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges" class="w-6 h-6"><rect x="6" y="2" width="12" height="2" fill="#181020"/><rect x="4" y="4" width="2" height="4" fill="#181020"/><rect x="6" y="4" width="12" height="2" fill="#fef08a"/><rect x="18" y="4" width="2" height="6" fill="#181020"/><rect x="6" y="6" width="4" height="2" fill="#fde047"/><rect x="10" y="6" width="4" height="2" fill="#181020"/><rect x="14" y="6" width="4" height="4" fill="#fde047"/><rect x="4" y="8" width="6" height="2" fill="#181020"/><rect x="10" y="10" width="8" height="2" fill="#181020"/><rect x="10" y="10" width="4" height="2" fill="#fde047"/><rect x="8" y="12" width="2" height="4" fill="#181020"/><rect x="10" y="12" width="4" height="2" fill="#fde047"/><rect x="14" y="12" width="2" height="4" fill="#181020"/><rect x="10" y="14" width="4" height="2" fill="#eab308"/><rect x="8" y="16" width="8" height="2" fill="#181020"/><rect x="8" y="18" width="2" height="4" fill="#181020"/><rect x="10" y="18" width="4" height="2" fill="#fef08a"/><rect x="14" y="18" width="2" height="4" fill="#181020"/><rect x="10" y="20" width="4" height="2" fill="#181020"/></svg>
             </button>
-            <button id="btnBgm" type="button" class="w-full px-2.5 py-2 rpg-metal-btn text-[11px] font-bold flex items-center justify-between">
-              <span class="flex items-center gap-1.5"><span id="bgmIcon" class="w-4 h-4 flex items-center justify-center"></span>BGM</span>
-              <span id="bgmStatusBadge" class="text-[10px] font-extrabold text-[#fde047]">ON</span>
+            <button id="btnBgm" type="button" class="settings-icon-btn" aria-label="BGM 켜기/끄기" title="BGM">
+              <span id="bgmIcon" class="w-6 h-6 flex items-center justify-center"></span>
             </button>
-            <button id="btnSound" type="button" class="w-full px-2.5 py-2 rpg-metal-btn text-[11px] font-bold flex items-center justify-between">
-              <span class="flex items-center gap-1.5"><span id="soundIcon" class="w-4 h-4 flex items-center justify-center"></span>효과음</span>
-              <span id="soundStatusBadge" class="text-[10px] font-extrabold text-[#fde047]">ON</span>
+            <button id="btnSound" type="button" class="settings-icon-btn" aria-label="효과음 켜기/끄기" title="효과음">
+              <span id="soundIcon" class="w-6 h-6 flex items-center justify-center"></span>
             </button>
-            <button id="btnBackToAdventure" type="button" class="w-full px-2.5 py-2 rpg-metal-btn text-[11px] font-extrabold flex items-center justify-between text-[#fef08a]">
-              <span>모험 야영지로</span>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="w-4 h-4"><rect x="6" y="0" width="4" height="2" fill="#140c1c"/><rect x="4" y="2" width="2" height="2" fill="#140c1c"/><rect x="6" y="2" width="4" height="2" fill="#3b82f6"/><rect x="10" y="2" width="2" height="2" fill="#140c1c"/><rect x="2" y="4" width="2" height="2" fill="#140c1c"/><rect x="4" y="4" width="4" height="2" fill="#3b82f6"/><rect x="8" y="4" width="2" height="2" fill="#1d4ed8"/><rect x="10" y="4" width="2" height="2" fill="#3b82f6"/><rect x="12" y="4" width="2" height="2" fill="#140c1c"/><rect x="2" y="6" width="2" height="2" fill="#140c1c"/><rect x="4" y="6" width="2" height="2" fill="#3b82f6"/><rect x="6" y="6" width="2" height="2" fill="#facc15"/><rect x="8" y="6" width="4" height="2" fill="#3b82f6"/><rect x="12" y="6" width="2" height="2" fill="#140c1c"/><rect x="0" y="8" width="2" height="2" fill="#140c1c"/><rect x="2" y="8" width="4" height="2" fill="#3b82f6"/><rect x="6" y="8" width="4" height="2" fill="#140c1c"/><rect x="10" y="8" width="4" height="2" fill="#3b82f6"/><rect x="14" y="8" width="2" height="2" fill="#140c1c"/><rect x="0" y="10" width="2" height="2" fill="#140c1c"/><rect x="2" y="10" width="4" height="2" fill="#3b82f6"/><rect x="6" y="10" width="2" height="2" fill="#140c1c"/><rect x="8" y="10" width="2" height="2" fill="#0f172a"/><rect x="10" y="10" width="4" height="2" fill="#3b82f6"/><rect x="14" y="10" width="2" height="2" fill="#140c1c"/><rect x="0" y="12" width="2" height="2" fill="#140c1c"/><rect x="2" y="12" width="4" height="2" fill="#3b82f6"/><rect x="6" y="12" width="2" height="2" fill="#140c1c"/><rect x="8" y="12" width="2" height="2" fill="#0f172a"/><rect x="10" y="12" width="4" height="2" fill="#3b82f6"/><rect x="14" y="12" width="2" height="2" fill="#140c1c"/><rect x="0" y="14" width="16" height="2" fill="#140c1c"/></svg>
+            <button id="btnExitBattle" type="button" class="settings-icon-btn" aria-label="전투 나가기" title="나가기">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges" class="w-6 h-6"><rect x="2" y="2" width="12" height="2" fill="#181020"/><rect x="2" y="4" width="2" height="16" fill="#181020"/><rect x="4" y="4" width="8" height="2" fill="#ef4444"/><rect x="12" y="4" width="2" height="4" fill="#181020"/><rect x="4" y="6" width="2" height="12" fill="#ef4444"/><rect x="6" y="6" width="6" height="2" fill="#450a0a"/><rect x="6" y="8" width="4" height="8" fill="#450a0a"/><rect x="16" y="6" width="2" height="2" fill="#181020"/><rect x="18" y="8" width="2" height="2" fill="#181020"/><rect x="16" y="8" width="2" height="2" fill="#fb7185"/><rect x="10" y="10" width="10" height="4" fill="#f43f5e"/><rect x="20" y="10" width="2" height="4" fill="#181020"/><rect x="18" y="10" width="2" height="2" fill="#fda4af"/><rect x="10" y="8" width="6" height="2" fill="#181020"/><rect x="10" y="14" width="6" height="2" fill="#181020"/><rect x="16" y="14" width="2" height="2" fill="#ef4444"/><rect x="18" y="14" width="2" height="2" fill="#181020"/><rect x="16" y="16" width="2" height="2" fill="#181020"/><rect x="6" y="16" width="6" height="2" fill="#450a0a"/><rect x="12" y="16" width="2" height="4" fill="#181020"/><rect x="4" y="18" width="8" height="2" fill="#dc2626"/><rect x="2" y="20" width="12" height="2" fill="#181020"/></svg>
             </button>
-            <button id="btnModeSwitch" type="button" class="w-full px-2.5 py-2 rpg-gold-btn text-[11px] font-extrabold flex items-center justify-between">
+            <button id="btnModeSwitch" type="button" class="mt-1 px-2.5 py-2 rpg-gold-btn text-[11px] font-bold flex items-center gap-2 whitespace-nowrap">
               <span id="modeSwitchLabel">테스트 화면 전환</span>
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="w-4 h-4"><rect x="10" y="2" width="2" height="2" fill="#fffbeb"/><rect x="2" y="4" width="12" height="2" fill="#fffbeb"/><rect x="10" y="6" width="2" height="2" fill="#fffbeb"/><rect x="4" y="8" width="2" height="2" fill="#fffbeb"/><rect x="2" y="10" width="12" height="2" fill="#fffbeb"/><rect x="4" y="12" width="2" height="2" fill="#fffbeb"/></svg>
             </button>
@@ -2209,28 +2238,24 @@
           <button id="btnAdvSettings" type="button" class="w-8 h-8 rpg-metal-btn flex items-center justify-center" aria-label="모험 설정">
             <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="w-4 h-4" style="image-rendering:pixelated;"><rect x="4" y="0" width="2" height="2" fill="#fef08a"/><rect x="10" y="0" width="2" height="2" fill="#fef08a"/><rect x="2" y="2" width="12" height="2" fill="#fef08a"/><rect x="0" y="4" width="6" height="2" fill="#fef08a"/><rect x="10" y="4" width="6" height="2" fill="#fef08a"/><rect x="2" y="6" width="4" height="2" fill="#fef08a"/><rect x="10" y="6" width="4" height="2" fill="#fef08a"/><rect x="2" y="8" width="4" height="2" fill="#fef08a"/><rect x="10" y="8" width="4" height="2" fill="#fef08a"/><rect x="0" y="10" width="6" height="2" fill="#fef08a"/><rect x="10" y="10" width="6" height="2" fill="#fef08a"/><rect x="2" y="12" width="12" height="2" fill="#fef08a"/><rect x="4" y="14" width="2" height="2" fill="#fef08a"/><rect x="10" y="14" width="2" height="2" fill="#fef08a"/></svg>
           </button>
-          <div id="advSettingsDropdown" class="settings-dropdown-panel hidden absolute right-0 top-9 w-48 p-2 flex flex-col gap-1.5 z-50">
-            <button id="btnAdvReplayPrologue" type="button" class="w-full px-2.5 py-2 rpg-metal-btn text-[11px] font-bold flex items-center justify-between">
-              <span>프롤로그 다시보기</span>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="w-4 h-4"><rect x="4" y="2" width="2" height="12" fill="#fef08a"/><rect x="6" y="4" width="4" height="8" fill="#fef08a"/><rect x="10" y="6" width="2" height="4" fill="#fde047"/></svg>
+          <div id="advSettingsDropdown" class="settings-dropdown-panel hidden absolute right-0 top-9 flex flex-col z-50">
+            <button id="btnAdvReplayPrologue" type="button" class="settings-icon-btn" aria-label="프롤로그 다시보기" title="프롤로그 다시보기">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges" class="w-6 h-6"><rect x="4" y="2" width="4" height="2" fill="#181020"/><rect x="4" y="4" width="2" height="16" fill="#181020"/><rect x="6" y="4" width="2" height="16" fill="#fef08a"/><rect x="8" y="4" width="2" height="2" fill="#181020"/><rect x="8" y="6" width="4" height="12" fill="#fde047"/><rect x="10" y="6" width="4" height="2" fill="#181020"/><rect x="12" y="8" width="4" height="8" fill="#fde047"/><rect x="14" y="8" width="4" height="2" fill="#181020"/><rect x="16" y="10" width="2" height="4" fill="#eab308"/><rect x="18" y="10" width="2" height="4" fill="#181020"/><rect x="14" y="14" width="4" height="2" fill="#181020"/><rect x="10" y="16" width="4" height="2" fill="#181020"/><rect x="8" y="18" width="2" height="2" fill="#181020"/><rect x="4" y="20" width="4" height="2" fill="#181020"/></svg>
             </button>
-            <button id="btnAdvBgm" type="button" class="w-full px-2.5 py-2 rpg-metal-btn text-[11px] font-bold flex items-center justify-between">
-              <span class="flex items-center gap-1.5"><span id="advBgmIcon" class="w-4 h-4 flex items-center justify-center"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="w-4 h-4" style="image-rendering:pixelated;"><rect x="4" y="0" width="12" height="2" fill="#fef08a"/><rect x="4" y="2" width="12" height="2" fill="#fef08a"/><rect x="4" y="4" width="2" height="2" fill="#fef08a"/><rect x="14" y="4" width="2" height="2" fill="#fef08a"/><rect x="4" y="6" width="2" height="2" fill="#fef08a"/><rect x="14" y="6" width="2" height="2" fill="#fef08a"/><rect x="4" y="8" width="2" height="2" fill="#fef08a"/><rect x="12" y="8" width="4" height="2" fill="#fef08a"/><rect x="2" y="10" width="4" height="2" fill="#fef08a"/><rect x="10" y="10" width="6" height="2" fill="#fef08a"/><rect x="0" y="12" width="6" height="2" fill="#fef08a"/><rect x="10" y="12" width="6" height="2" fill="#fef08a"/><rect x="2" y="14" width="4" height="2" fill="#fef08a"/><rect x="12" y="14" width="2" height="2" fill="#fef08a"/></svg></span>BGM</span>
-              <span id="advBgmBadge" class="text-[10px] font-extrabold text-[#fde047]">ON</span>
+            <button id="btnAdvBgm" type="button" class="settings-icon-btn" aria-label="BGM 켜기/끄기" title="BGM">
+              <span id="advBgmIcon" class="w-6 h-6 flex items-center justify-center"></span>
             </button>
-            <button id="btnAdvSound" type="button" class="w-full px-2.5 py-2 rpg-metal-btn text-[11px] font-bold flex items-center justify-between">
-              <span class="flex items-center gap-1.5"><span id="advSoundIcon" class="w-4 h-4 flex items-center justify-center"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="w-4 h-4" style="image-rendering:pixelated;"><rect x="6" y="0" width="4" height="2" fill="#fef08a"/><rect x="12" y="0" width="2" height="2" fill="#ffffff"/><rect x="4" y="2" width="6" height="2" fill="#fef08a"/><rect x="14" y="2" width="2" height="2" fill="#ffffff"/><rect x="0" y="4" width="10" height="2" fill="#fef08a"/><rect x="12" y="4" width="4" height="2" fill="#ffffff"/><rect x="0" y="6" width="10" height="2" fill="#fef08a"/><rect x="12" y="6" width="4" height="2" fill="#ffffff"/><rect x="0" y="8" width="10" height="2" fill="#fef08a"/><rect x="12" y="8" width="4" height="2" fill="#ffffff"/><rect x="0" y="10" width="10" height="2" fill="#fef08a"/><rect x="12" y="10" width="4" height="2" fill="#ffffff"/><rect x="4" y="12" width="6" height="2" fill="#fef08a"/><rect x="14" y="12" width="2" height="2" fill="#ffffff"/><rect x="6" y="14" width="4" height="2" fill="#fef08a"/><rect x="12" y="14" width="2" height="2" fill="#ffffff"/></svg></span>효과음</span>
-              <span id="advSoundBadge" class="text-[10px] font-extrabold text-[#fde047]">ON</span>
+            <button id="btnAdvSound" type="button" class="settings-icon-btn" aria-label="효과음 켜기/끄기" title="효과음">
+              <span id="advSoundIcon" class="w-6 h-6 flex items-center justify-center"></span>
             </button>
-            <button id="btnAdvToBattle" type="button" class="w-full px-2.5 py-2 rpg-gold-btn text-[11px] font-extrabold flex items-center justify-between">
-              <span>전투 화면으로</span>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="w-4 h-4"><rect x="0" y="0" width="4" height="2" fill="#181020"/><rect x="12" y="0" width="4" height="2" fill="#181020"/><rect x="0" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="2" width="2" height="2" fill="#e2e8f0"/><rect x="4" y="2" width="2" height="2" fill="#181020"/><rect x="10" y="2" width="2" height="2" fill="#181020"/><rect x="12" y="2" width="2" height="2" fill="#e2e8f0"/><rect x="14" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="4" width="2" height="2" fill="#e2e8f0"/><rect x="6" y="4" width="4" height="2" fill="#181020"/><rect x="10" y="4" width="2" height="2" fill="#e2e8f0"/><rect x="12" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="6" width="2" height="2" fill="#181020"/><rect x="6" y="6" width="4" height="2" fill="#e2e8f0"/><rect x="10" y="6" width="2" height="2" fill="#181020"/><rect x="2" y="8" width="2" height="2" fill="#181020"/><rect x="4" y="8" width="2" height="2" fill="#facc15"/><rect x="6" y="8" width="4" height="2" fill="#181020"/><rect x="10" y="8" width="2" height="2" fill="#facc15"/><rect x="12" y="8" width="2" height="2" fill="#181020"/><rect x="0" y="10" width="2" height="2" fill="#181020"/><rect x="2" y="10" width="2" height="2" fill="#facc15"/><rect x="4" y="10" width="2" height="2" fill="#181020"/><rect x="10" y="10" width="2" height="2" fill="#181020"/><rect x="12" y="10" width="2" height="2" fill="#facc15"/><rect x="14" y="10" width="2" height="2" fill="#181020"/><rect x="0" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="12" width="2" height="2" fill="#92400e"/><rect x="4" y="12" width="2" height="2" fill="#181020"/><rect x="10" y="12" width="2" height="2" fill="#181020"/><rect x="12" y="12" width="2" height="2" fill="#92400e"/><rect x="14" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="14" width="2" height="2" fill="#181020"/><rect x="12" y="14" width="2" height="2" fill="#181020"/></svg>
+            <button id="btnAdvToBattle" type="button" class="settings-icon-btn" aria-label="전투 화면으로" title="전투 화면으로">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges" class="w-6 h-6"><rect x="2" y="2" width="4" height="2" fill="#181020"/><rect x="18" y="2" width="4" height="2" fill="#181020"/><rect x="2" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="4" width="2" height="2" fill="#f8fafc"/><rect x="6" y="4" width="2" height="2" fill="#181020"/><rect x="16" y="4" width="2" height="2" fill="#181020"/><rect x="18" y="4" width="2" height="2" fill="#f8fafc"/><rect x="20" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="6" width="2" height="2" fill="#181020"/><rect x="6" y="6" width="2" height="2" fill="#f8fafc"/><rect x="8" y="6" width="2" height="2" fill="#181020"/><rect x="14" y="6" width="2" height="2" fill="#181020"/><rect x="16" y="6" width="2" height="2" fill="#f8fafc"/><rect x="18" y="6" width="2" height="2" fill="#181020"/><rect x="6" y="8" width="2" height="2" fill="#181020"/><rect x="8" y="8" width="2" height="2" fill="#e2e8f0"/><rect x="10" y="8" width="4" height="2" fill="#181020"/><rect x="14" y="8" width="2" height="2" fill="#e2e8f0"/><rect x="16" y="8" width="2" height="2" fill="#181020"/><rect x="8" y="10" width="2" height="2" fill="#181020"/><rect x="10" y="10" width="4" height="2" fill="#f8fafc"/><rect x="14" y="10" width="2" height="2" fill="#181020"/><rect x="4" y="12" width="4" height="2" fill="#181020"/><rect x="8" y="12" width="2" height="2" fill="#facc15"/><rect x="10" y="12" width="4" height="2" fill="#181020"/><rect x="14" y="12" width="2" height="2" fill="#facc15"/><rect x="16" y="12" width="4" height="2" fill="#181020"/><rect x="2" y="14" width="2" height="2" fill="#181020"/><rect x="4" y="14" width="4" height="2" fill="#facc15"/><rect x="8" y="14" width="2" height="2" fill="#181020"/><rect x="14" y="14" width="2" height="2" fill="#181020"/><rect x="16" y="14" width="4" height="2" fill="#facc15"/><rect x="20" y="14" width="2" height="2" fill="#181020"/><rect x="2" y="16" width="2" height="2" fill="#181020"/><rect x="4" y="16" width="2" height="2" fill="#92400e"/><rect x="6" y="16" width="2" height="2" fill="#181020"/><rect x="16" y="16" width="2" height="2" fill="#181020"/><rect x="18" y="16" width="2" height="2" fill="#92400e"/><rect x="20" y="16" width="2" height="2" fill="#181020"/><rect x="2" y="18" width="2" height="2" fill="#181020"/><rect x="4" y="18" width="2" height="2" fill="#facc15"/><rect x="6" y="18" width="2" height="2" fill="#181020"/><rect x="16" y="18" width="2" height="2" fill="#181020"/><rect x="18" y="18" width="2" height="2" fill="#facc15"/><rect x="20" y="18" width="2" height="2" fill="#181020"/><rect x="2" y="20" width="4" height="2" fill="#181020"/><rect x="18" y="20" width="4" height="2" fill="#181020"/></svg>
             </button>
-            <button id="btnAdvAddTestStar" type="button" class="w-full px-2.5 py-1.5 rpg-metal-btn text-[10px] font-bold flex items-center justify-between text-[#bae6fd]">
+            <button id="btnAdvAddTestStar" type="button" class="mt-1 px-2.5 py-1.5 rpg-metal-btn text-[10px] font-bold flex items-center justify-between gap-2 text-[#bae6fd] whitespace-nowrap">
               <span>스토리 테스트 (+발자국1)</span>
               <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges" class="adv-paw-svg"><rect x="6" y="0" width="4" height="2" fill="#231426"/><rect x="14" y="0" width="4" height="2" fill="#231426"/><rect x="4" y="2" width="2" height="2" fill="#231426"/><rect x="6" y="2" width="4" height="2" fill="#fda4af"/><rect x="10" y="2" width="4" height="2" fill="#231426"/><rect x="14" y="2" width="4" height="2" fill="#fda4af"/><rect x="18" y="2" width="2" height="2" fill="#231426"/><rect x="2" y="4" width="4" height="2" fill="#231426"/><rect x="6" y="4" width="4" height="2" fill="#fda4af"/><rect x="10" y="4" width="4" height="2" fill="#231426"/><rect x="14" y="4" width="4" height="2" fill="#fda4af"/><rect x="18" y="4" width="4" height="2" fill="#231426"/><rect x="0" y="6" width="2" height="2" fill="#231426"/><rect x="2" y="6" width="4" height="2" fill="#fda4af"/><rect x="6" y="6" width="2" height="2" fill="#231426"/><rect x="16" y="6" width="2" height="2" fill="#231426"/><rect x="18" y="6" width="4" height="2" fill="#fda4af"/><rect x="22" y="6" width="2" height="2" fill="#231426"/><rect x="0" y="8" width="2" height="2" fill="#231426"/><rect x="2" y="8" width="4" height="2" fill="#fda4af"/><rect x="6" y="8" width="2" height="2" fill="#231426"/><rect x="10" y="8" width="4" height="2" fill="#231426"/><rect x="16" y="8" width="2" height="2" fill="#231426"/><rect x="18" y="8" width="4" height="2" fill="#fda4af"/><rect x="22" y="8" width="2" height="2" fill="#231426"/><rect x="2" y="10" width="4" height="2" fill="#231426"/><rect x="8" y="10" width="2" height="2" fill="#231426"/><rect x="10" y="10" width="4" height="2" fill="#fda4af"/><rect x="14" y="10" width="2" height="2" fill="#231426"/><rect x="18" y="10" width="4" height="2" fill="#231426"/><rect x="6" y="12" width="2" height="2" fill="#231426"/><rect x="8" y="12" width="2" height="2" fill="#fda4af"/><rect x="10" y="12" width="2" height="2" fill="#fff1f2"/><rect x="12" y="12" width="4" height="2" fill="#fda4af"/><rect x="16" y="12" width="2" height="2" fill="#231426"/><rect x="4" y="14" width="2" height="2" fill="#231426"/><rect x="6" y="14" width="4" height="2" fill="#fda4af"/><rect x="10" y="14" width="4" height="2" fill="#fb7185"/><rect x="14" y="14" width="4" height="2" fill="#fda4af"/><rect x="18" y="14" width="2" height="2" fill="#231426"/><rect x="4" y="16" width="2" height="2" fill="#231426"/><rect x="6" y="16" width="4" height="2" fill="#fda4af"/><rect x="10" y="16" width="4" height="2" fill="#fb7185"/><rect x="14" y="16" width="4" height="2" fill="#fda4af"/><rect x="18" y="16" width="2" height="2" fill="#231426"/><rect x="6" y="18" width="4" height="2" fill="#231426"/><rect x="10" y="18" width="4" height="2" fill="#fda4af"/><rect x="14" y="18" width="4" height="2" fill="#231426"/><rect x="8" y="20" width="8" height="2" fill="#231426"/></svg></span>
             </button>
-            <button id="btnAdvJumpVillage" type="button" class="w-full px-2.5 py-1.5 rpg-metal-btn text-[10px] font-bold flex items-center justify-between text-[#86efac]">
+            <button id="btnAdvJumpVillage" type="button" class="px-2.5 py-1.5 rpg-metal-btn text-[10px] font-bold flex items-center justify-between gap-2 text-[#86efac] whitespace-nowrap">
               <span>테스트: 마을 바로가기</span>
               <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="6" y="0" width="4" height="2" fill="#140c1c"/><rect x="4" y="2" width="2" height="2" fill="#140c1c"/><rect x="6" y="2" width="4" height="2" fill="#6366f1"/><rect x="10" y="2" width="2" height="2" fill="#140c1c"/><rect x="2" y="4" width="2" height="2" fill="#140c1c"/><rect x="4" y="4" width="8" height="2" fill="#6366f1"/><rect x="12" y="4" width="2" height="2" fill="#140c1c"/><rect x="0" y="6" width="2" height="2" fill="#140c1c"/><rect x="2" y="6" width="12" height="2" fill="#6366f1"/><rect x="14" y="6" width="2" height="2" fill="#140c1c"/><rect x="2" y="8" width="2" height="2" fill="#140c1c"/><rect x="4" y="8" width="8" height="2" fill="#fef3c7"/><rect x="12" y="8" width="2" height="2" fill="#140c1c"/><rect x="2" y="10" width="2" height="2" fill="#140c1c"/><rect x="4" y="10" width="2" height="2" fill="#fef3c7"/><rect x="6" y="10" width="4" height="2" fill="#fde047"/><rect x="10" y="10" width="2" height="2" fill="#fef3c7"/><rect x="12" y="10" width="2" height="2" fill="#140c1c"/><rect x="2" y="12" width="2" height="2" fill="#140c1c"/><rect x="4" y="12" width="2" height="2" fill="#fef3c7"/><rect x="6" y="12" width="4" height="2" fill="#78350f"/><rect x="10" y="12" width="2" height="2" fill="#fef3c7"/><rect x="12" y="12" width="2" height="2" fill="#140c1c"/><rect x="2" y="14" width="12" height="2" fill="#140c1c"/></svg></span>
             </button>
@@ -2241,8 +2266,8 @@
       <!-- 카메라 중앙 추적 스크롤 오버월드 뷰포트 -->
       <div id="advMapStage">
         <div id="advMapTransition"></div>
-        <button id="btnAdvNotebook" type="button" class="rpg-metal-btn" aria-label="사건 수첩" title="사건 수첩">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="2" y="0" width="12" height="2" fill="#24140a"/><rect x="0" y="2" width="2" height="2" fill="#24140a"/><rect x="2" y="2" width="12" height="2" fill="#b45309"/><rect x="14" y="2" width="2" height="2" fill="#24140a"/><rect x="0" y="4" width="2" height="2" fill="#24140a"/><rect x="2" y="4" width="2" height="2" fill="#b45309"/><rect x="4" y="4" width="4" height="2" fill="#fef3c7"/><rect x="8" y="4" width="2" height="2" fill="#b45309"/><rect x="10" y="4" width="4" height="2" fill="#fef3c7"/><rect x="14" y="4" width="2" height="2" fill="#24140a"/><rect x="0" y="6" width="2" height="2" fill="#24140a"/><rect x="2" y="6" width="2" height="2" fill="#b45309"/><rect x="4" y="6" width="2" height="2" fill="#fef3c7"/><rect x="6" y="6" width="2" height="2" fill="#ef4444"/><rect x="8" y="6" width="2" height="2" fill="#b45309"/><rect x="10" y="6" width="4" height="2" fill="#fef3c7"/><rect x="14" y="6" width="2" height="2" fill="#24140a"/><rect x="0" y="8" width="2" height="2" fill="#24140a"/><rect x="2" y="8" width="12" height="2" fill="#b45309"/><rect x="14" y="8" width="2" height="2" fill="#24140a"/><rect x="0" y="10" width="2" height="2" fill="#24140a"/><rect x="2" y="10" width="2" height="2" fill="#b45309"/><rect x="4" y="10" width="4" height="2" fill="#fef3c7"/><rect x="8" y="10" width="2" height="2" fill="#b45309"/><rect x="10" y="10" width="4" height="2" fill="#fef3c7"/><rect x="14" y="10" width="2" height="2" fill="#24140a"/><rect x="0" y="12" width="2" height="2" fill="#24140a"/><rect x="2" y="12" width="12" height="2" fill="#b45309"/><rect x="14" y="12" width="2" height="2" fill="#24140a"/><rect x="2" y="14" width="12" height="2" fill="#24140a"/></svg>
+        <button id="btnAdvNotebook" type="button" aria-label="사건 수첩" title="사건 수첩">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="28" height="28" shape-rendering="crispEdges" class="adv-notebook-icon"><rect x="4" y="0" width="20" height="2" fill="#181020"/><rect x="2" y="2" width="2" height="2" fill="#181020"/><rect x="4" y="2" width="4" height="2" fill="#78350f"/><rect x="8" y="2" width="16" height="2" fill="#b45309"/><rect x="24" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="4" width="4" height="2" fill="#78350f"/><rect x="8" y="4" width="4" height="2" fill="#d97706"/><rect x="12" y="4" width="4" height="2" fill="#ef4444"/><rect x="16" y="4" width="8" height="2" fill="#d97706"/><rect x="24" y="4" width="2" height="2" fill="#181020"/><rect x="2" y="6" width="2" height="2" fill="#181020"/><rect x="4" y="6" width="4" height="2" fill="#78350f"/><rect x="8" y="6" width="4" height="2" fill="#b45309"/><rect x="12" y="6" width="4" height="2" fill="#fef08a"/><rect x="16" y="6" width="8" height="2" fill="#b45309"/><rect x="24" y="6" width="2" height="2" fill="#181020"/><rect x="2" y="8" width="2" height="2" fill="#181020"/><rect x="4" y="8" width="4" height="2" fill="#78350f"/><rect x="8" y="8" width="2" height="2" fill="#b45309"/><rect x="10" y="8" width="8" height="2" fill="#facc15"/><rect x="18" y="8" width="6" height="2" fill="#b45309"/><rect x="24" y="8" width="2" height="2" fill="#181020"/><rect x="2" y="10" width="2" height="2" fill="#181020"/><rect x="4" y="10" width="4" height="2" fill="#78350f"/><rect x="8" y="10" width="4" height="2" fill="#b45309"/><rect x="12" y="10" width="4" height="2" fill="#ef4444"/><rect x="16" y="10" width="8" height="2" fill="#b45309"/><rect x="24" y="10" width="2" height="2" fill="#181020"/><rect x="2" y="12" width="2" height="2" fill="#181020"/><rect x="4" y="12" width="4" height="2" fill="#78350f"/><rect x="8" y="12" width="16" height="2" fill="#92400e"/><rect x="24" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="14" width="2" height="2" fill="#181020"/><rect x="4" y="14" width="4" height="2" fill="#78350f"/><rect x="8" y="14" width="4" height="2" fill="#b45309"/><rect x="12" y="14" width="4" height="2" fill="#fde047"/><rect x="16" y="14" width="8" height="2" fill="#b45309"/><rect x="24" y="14" width="2" height="2" fill="#181020"/><rect x="2" y="16" width="2" height="2" fill="#181020"/><rect x="4" y="16" width="4" height="2" fill="#78350f"/><rect x="8" y="16" width="16" height="2" fill="#92400e"/><rect x="24" y="16" width="2" height="2" fill="#181020"/><rect x="2" y="18" width="2" height="2" fill="#181020"/><rect x="4" y="18" width="20" height="2" fill="#78350f"/><rect x="24" y="18" width="2" height="2" fill="#181020"/><rect x="2" y="20" width="24" height="2" fill="#181020"/><rect x="2" y="22" width="2" height="2" fill="#181020"/><rect x="4" y="22" width="12" height="2" fill="#fef3c7"/><rect x="16" y="22" width="4" height="2" fill="#ef4444"/><rect x="20" y="22" width="4" height="2" fill="#e2d6b5"/><rect x="24" y="22" width="2" height="2" fill="#181020"/><rect x="4" y="24" width="12" height="2" fill="#181020"/><rect x="16" y="24" width="4" height="2" fill="#ef4444"/><rect x="20" y="24" width="4" height="2" fill="#181020"/><rect x="16" y="26" width="4" height="2" fill="#181020"/></svg>
           <span id="advNotebookBadge">2</span>
         </button>
         <div id="advZoneToast">마나숲 야영지</div>
@@ -2383,16 +2408,19 @@
 
       <!-- RPG 대화 & 프롤로그 창 -->
       <div id="advDialogueOverlay" class="hidden">
-        <div class="flex justify-end mb-1.5">
+        <div id="advSkipWrap" class="flex justify-end mb-1.5">
           <button id="btnAdvSkipDialogue" type="button" class="px-2.5 py-1.5 rpg-metal-btn text-[10.5px] font-bold inline-flex items-center gap-1.5"><span>건너뛰기</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="w-3.5 h-3.5"><rect x="2" y="2" width="2" height="12" fill="#fde047"/><rect x="4" y="4" width="2" height="8" fill="#fde047"/><rect x="6" y="6" width="2" height="4" fill="#fde047"/><rect x="8" y="2" width="2" height="12" fill="#fef08a"/><rect x="10" y="4" width="2" height="8" fill="#fef08a"/><rect x="12" y="6" width="2" height="4" fill="#fef08a"/></svg></button>
         </div>
         <div id="advDialogueBox" class="adv-dialogue-box">
           <div class="flex items-start gap-3">
             <div id="advPortraitBox" class="adv-portrait-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" shape-rendering="crispEdges"><rect x="6" y="0" width="6" height="3" fill="#3b2218"/><rect x="36" y="0" width="6" height="3" fill="#3b2218"/><rect x="3" y="3" width="3" height="3" fill="#3b2218"/><rect x="6" y="3" width="3" height="3" fill="#fb923c"/><rect x="9" y="3" width="3" height="3" fill="#ea580c"/><rect x="12" y="3" width="3" height="3" fill="#3b2218"/><rect x="33" y="3" width="3" height="3" fill="#3b2218"/><rect x="36" y="3" width="3" height="3" fill="#ea580c"/><rect x="39" y="3" width="3" height="3" fill="#fb923c"/><rect x="42" y="3" width="3" height="3" fill="#3b2218"/><rect x="3" y="6" width="3" height="3" fill="#3b2218"/><rect x="6" y="6" width="3" height="3" fill="#fb923c"/><rect x="9" y="6" width="3" height="3" fill="#fda4af"/><rect x="12" y="6" width="6" height="3" fill="#3b2218"/><rect x="18" y="6" width="12" height="3" fill="#c2410c"/><rect x="30" y="6" width="6" height="3" fill="#3b2218"/><rect x="36" y="6" width="3" height="3" fill="#fda4af"/><rect x="39" y="6" width="3" height="3" fill="#fb923c"/><rect x="42" y="6" width="3" height="3" fill="#3b2218"/><rect x="3" y="9" width="3" height="3" fill="#3b2218"/><rect x="6" y="9" width="3" height="3" fill="#fb923c"/><rect x="9" y="9" width="3" height="3" fill="#ea580c"/><rect x="12" y="9" width="3" height="3" fill="#c2410c"/><rect x="15" y="9" width="6" height="3" fill="#ea580c"/><rect x="21" y="9" width="3" height="3" fill="#c2410c"/><rect x="24" y="9" width="6" height="3" fill="#ea580c"/><rect x="30" y="9" width="3" height="3" fill="#c2410c"/><rect x="33" y="9" width="3" height="3" fill="#ea580c"/><rect x="36" y="9" width="6" height="3" fill="#fb923c"/><rect x="42" y="9" width="3" height="3" fill="#3b2218"/><rect x="0" y="12" width="3" height="3" fill="#3b2218"/><rect x="3" y="12" width="42" height="3" fill="#fb923c"/><rect x="45" y="12" width="3" height="3" fill="#3b2218"/><rect x="0" y="15" width="3" height="3" fill="#3b2218"/><rect x="3" y="15" width="6" height="3" fill="#fb923c"/><rect x="9" y="15" width="27" height="3" fill="#fed7aa"/><rect x="36" y="15" width="9" height="3" fill="#fb923c"/><rect x="45" y="15" width="3" height="3" fill="#3b2218"/><rect x="0" y="18" width="3" height="3" fill="#3b2218"/><rect x="3" y="18" width="3" height="3" fill="#fb923c"/><rect x="6" y="18" width="6" height="3" fill="#fed7aa"/><rect x="12" y="18" width="3" height="3" fill="#ffffff"/><rect x="15" y="18" width="3" height="3" fill="#1e1b4b"/><rect x="18" y="18" width="12" height="3" fill="#fed7aa"/><rect x="30" y="18" width="3" height="3" fill="#ffffff"/><rect x="33" y="18" width="3" height="3" fill="#1e1b4b"/><rect x="36" y="18" width="6" height="3" fill="#fed7aa"/><rect x="42" y="18" width="3" height="3" fill="#fb923c"/><rect x="45" y="18" width="3" height="3" fill="#3b2218"/><rect x="0" y="21" width="3" height="3" fill="#3b2218"/><rect x="3" y="21" width="3" height="3" fill="#fb923c"/><rect x="6" y="21" width="6" height="3" fill="#fed7aa"/><rect x="12" y="21" width="6" height="3" fill="#1e1b4b"/><rect x="18" y="21" width="12" height="3" fill="#fed7aa"/><rect x="30" y="21" width="6" height="3" fill="#1e1b4b"/><rect x="36" y="21" width="6" height="3" fill="#fed7aa"/><rect x="42" y="21" width="3" height="3" fill="#fb923c"/><rect x="45" y="21" width="3" height="3" fill="#3b2218"/><rect x="0" y="24" width="3" height="3" fill="#3b2218"/><rect x="3" y="24" width="3" height="3" fill="#fb923c"/><rect x="6" y="24" width="3" height="3" fill="#fed7aa"/><rect x="9" y="24" width="3" height="3" fill="#fb7185"/><rect x="12" y="24" width="9" height="3" fill="#fff7ed"/><rect x="21" y="24" width="6" height="3" fill="#fda4af"/><rect x="27" y="24" width="9" height="3" fill="#fff7ed"/><rect x="36" y="24" width="3" height="3" fill="#fb7185"/><rect x="39" y="24" width="3" height="3" fill="#fed7aa"/><rect x="42" y="24" width="3" height="3" fill="#fb923c"/><rect x="45" y="24" width="3" height="3" fill="#3b2218"/><rect x="3" y="27" width="3" height="3" fill="#3b2218"/><rect x="6" y="27" width="6" height="3" fill="#fed7aa"/><rect x="12" y="27" width="9" height="3" fill="#fff7ed"/><rect x="21" y="27" width="3" height="3" fill="#3b2218"/><rect x="24" y="27" width="12" height="3" fill="#fff7ed"/><rect x="36" y="27" width="6" height="3" fill="#fed7aa"/><rect x="42" y="27" width="3" height="3" fill="#3b2218"/><rect x="3" y="30" width="3" height="3" fill="#3b2218"/><rect x="6" y="30" width="9" height="3" fill="#fed7aa"/><rect x="15" y="30" width="18" height="3" fill="#fff7ed"/><rect x="33" y="30" width="9" height="3" fill="#fed7aa"/><rect x="42" y="30" width="3" height="3" fill="#3b2218"/><rect x="6" y="33" width="9" height="3" fill="#3b2218"/><rect x="15" y="33" width="18" height="3" fill="#fff7ed"/><rect x="33" y="33" width="9" height="3" fill="#3b2218"/><rect x="9" y="36" width="3" height="3" fill="#3b2218"/><rect x="12" y="36" width="6" height="3" fill="#fb923c"/><rect x="18" y="36" width="12" height="3" fill="#fff7ed"/><rect x="30" y="36" width="6" height="3" fill="#fb923c"/><rect x="36" y="36" width="3" height="3" fill="#3b2218"/><rect x="6" y="39" width="3" height="3" fill="#3b2218"/><rect x="9" y="39" width="9" height="3" fill="#fb923c"/><rect x="18" y="39" width="12" height="3" fill="#fff7ed"/><rect x="30" y="39" width="9" height="3" fill="#fb923c"/><rect x="39" y="39" width="3" height="3" fill="#3b2218"/><rect x="6" y="42" width="36" height="3" fill="#3b2218"/></svg></div>
             <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center justify-between gap-2 mb-1">
                 <span id="advSpeakerName" class="text-[11px] font-black text-[#fde047]">마법사냥이</span>
                 <span id="advDialogueProgress" class="text-[10px] text-[#94a3b8]">1 / 6</span>
+                <button id="btnAdvCloseDialogue" type="button" class="hidden w-7 h-7 rpg-metal-btn flex items-center justify-center shrink-0" aria-label="대화 닫기" title="닫기">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="w-4 h-4"><rect x="2" y="0" width="2" height="2" fill="#181020"/><rect x="12" y="0" width="2" height="2" fill="#181020"/><rect x="0" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="2" width="2" height="2" fill="#fef08a"/><rect x="4" y="2" width="2" height="2" fill="#181020"/><rect x="10" y="2" width="2" height="2" fill="#181020"/><rect x="12" y="2" width="2" height="2" fill="#fef08a"/><rect x="14" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="4" width="2" height="2" fill="#fef08a"/><rect x="6" y="4" width="4" height="2" fill="#181020"/><rect x="10" y="4" width="2" height="2" fill="#fef08a"/><rect x="12" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="6" width="2" height="2" fill="#181020"/><rect x="6" y="6" width="4" height="2" fill="#fef08a"/><rect x="10" y="6" width="2" height="2" fill="#181020"/><rect x="4" y="8" width="2" height="2" fill="#181020"/><rect x="6" y="8" width="4" height="2" fill="#fde047"/><rect x="10" y="8" width="2" height="2" fill="#181020"/><rect x="2" y="10" width="2" height="2" fill="#181020"/><rect x="4" y="10" width="2" height="2" fill="#fde047"/><rect x="6" y="10" width="4" height="2" fill="#181020"/><rect x="10" y="10" width="2" height="2" fill="#fde047"/><rect x="12" y="10" width="2" height="2" fill="#181020"/><rect x="0" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="12" width="2" height="2" fill="#fde047"/><rect x="4" y="12" width="2" height="2" fill="#181020"/><rect x="10" y="12" width="2" height="2" fill="#181020"/><rect x="12" y="12" width="2" height="2" fill="#fde047"/><rect x="14" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="14" width="2" height="2" fill="#181020"/><rect x="12" y="14" width="2" height="2" fill="#181020"/></svg>
+                </button>
               </div>
               <p id="advDialogueText" class="text-[12.5px] leading-[1.6] text-[#f5f3ff] min-h-[48px]"></p>
             </div>
@@ -2421,7 +2449,10 @@
 
     <!-- Ornate RPG Dialog Modal -->
     <div id="overlayModal" class="hidden absolute inset-0 z-50 bg-[#090612]/80 flex items-center justify-center p-4">
-      <div class="w-full max-w-[344px] rpg-modal-card p-5 text-center flex flex-col gap-3.5">
+      <div id="modalCard" class="w-full max-w-[344px] rpg-modal-card relative p-5 text-center flex flex-col gap-3.5">
+        <button id="btnModalCloseX" type="button" class="hidden absolute top-3 right-3 w-8 h-8 rpg-metal-btn flex items-center justify-center" aria-label="닫기" title="닫기">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="w-4 h-4"><rect x="2" y="0" width="2" height="2" fill="#181020"/><rect x="12" y="0" width="2" height="2" fill="#181020"/><rect x="0" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="2" width="2" height="2" fill="#fef08a"/><rect x="4" y="2" width="2" height="2" fill="#181020"/><rect x="10" y="2" width="2" height="2" fill="#181020"/><rect x="12" y="2" width="2" height="2" fill="#fef08a"/><rect x="14" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="4" width="2" height="2" fill="#fef08a"/><rect x="6" y="4" width="4" height="2" fill="#181020"/><rect x="10" y="4" width="2" height="2" fill="#fef08a"/><rect x="12" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="6" width="2" height="2" fill="#181020"/><rect x="6" y="6" width="4" height="2" fill="#fef08a"/><rect x="10" y="6" width="2" height="2" fill="#181020"/><rect x="4" y="8" width="2" height="2" fill="#181020"/><rect x="6" y="8" width="4" height="2" fill="#fde047"/><rect x="10" y="8" width="2" height="2" fill="#181020"/><rect x="2" y="10" width="2" height="2" fill="#181020"/><rect x="4" y="10" width="2" height="2" fill="#fde047"/><rect x="6" y="10" width="4" height="2" fill="#181020"/><rect x="10" y="10" width="2" height="2" fill="#fde047"/><rect x="12" y="10" width="2" height="2" fill="#181020"/><rect x="0" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="12" width="2" height="2" fill="#fde047"/><rect x="4" y="12" width="2" height="2" fill="#181020"/><rect x="10" y="12" width="2" height="2" fill="#181020"/><rect x="12" y="12" width="2" height="2" fill="#fde047"/><rect x="14" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="14" width="2" height="2" fill="#181020"/><rect x="12" y="14" width="2" height="2" fill="#181020"/></svg>
+        </button>
         <div id="modalBadge" class="w-12 h-12 mx-auto rpg-socket-box flex items-center justify-center text-[#f0d59c]"></div>
         <h2 id="modalTitle" class="font-rpg text-lg font-extrabold text-[#f0d59c] tracking-wide">VICTORY</h2>
         <div id="modalBody" class="text-xs text-[#d6c3a3] leading-relaxed space-y-2"></div>
@@ -2626,10 +2657,10 @@
       }
     ];
 
-    const SPEAKER_ON_SVG = `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="w-4 h-4" style="image-rendering:pixelated;"><rect x="6" y="0" width="4" height="2" fill="#fef08a"/><rect x="12" y="0" width="2" height="2" fill="#ffffff"/><rect x="4" y="2" width="6" height="2" fill="#fef08a"/><rect x="14" y="2" width="2" height="2" fill="#ffffff"/><rect x="0" y="4" width="10" height="2" fill="#fef08a"/><rect x="12" y="4" width="4" height="2" fill="#ffffff"/><rect x="0" y="6" width="10" height="2" fill="#fef08a"/><rect x="12" y="6" width="4" height="2" fill="#ffffff"/><rect x="0" y="8" width="10" height="2" fill="#fef08a"/><rect x="12" y="8" width="4" height="2" fill="#ffffff"/><rect x="0" y="10" width="10" height="2" fill="#fef08a"/><rect x="12" y="10" width="4" height="2" fill="#ffffff"/><rect x="4" y="12" width="6" height="2" fill="#fef08a"/><rect x="14" y="12" width="2" height="2" fill="#ffffff"/><rect x="6" y="14" width="4" height="2" fill="#fef08a"/><rect x="12" y="14" width="2" height="2" fill="#ffffff"/></svg>`;
-    const SPEAKER_OFF_SVG = `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="w-4 h-4" style="image-rendering:pixelated;"><rect x="6" y="0" width="4" height="2" fill="#94a3b8"/><rect x="4" y="2" width="6" height="2" fill="#94a3b8"/><rect x="0" y="4" width="10" height="2" fill="#94a3b8"/><rect x="12" y="4" width="4" height="2" fill="#fb7185"/><rect x="0" y="6" width="10" height="2" fill="#94a3b8"/><rect x="12" y="6" width="2" height="2" fill="#fb7185"/><rect x="0" y="8" width="10" height="2" fill="#94a3b8"/><rect x="12" y="8" width="4" height="2" fill="#fb7185"/><rect x="0" y="10" width="10" height="2" fill="#94a3b8"/><rect x="4" y="12" width="6" height="2" fill="#94a3b8"/><rect x="6" y="14" width="4" height="2" fill="#94a3b8"/></svg>`;
-    const BGM_ON_SVG = `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="w-4 h-4" style="image-rendering:pixelated;"><rect x="4" y="0" width="12" height="2" fill="#fef08a"/><rect x="4" y="2" width="12" height="2" fill="#fef08a"/><rect x="4" y="4" width="2" height="2" fill="#fef08a"/><rect x="14" y="4" width="2" height="2" fill="#fef08a"/><rect x="4" y="6" width="2" height="2" fill="#fef08a"/><rect x="14" y="6" width="2" height="2" fill="#fef08a"/><rect x="4" y="8" width="2" height="2" fill="#fef08a"/><rect x="12" y="8" width="4" height="2" fill="#fef08a"/><rect x="2" y="10" width="4" height="2" fill="#fef08a"/><rect x="10" y="10" width="6" height="2" fill="#fef08a"/><rect x="0" y="12" width="6" height="2" fill="#fef08a"/><rect x="10" y="12" width="6" height="2" fill="#fef08a"/><rect x="2" y="14" width="4" height="2" fill="#fef08a"/><rect x="12" y="14" width="2" height="2" fill="#fef08a"/></svg>`;
-    const BGM_OFF_SVG = `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="w-4 h-4" style="image-rendering:pixelated;"><rect x="0" y="0" width="2" height="2" fill="#fb7185"/><rect x="4" y="0" width="12" height="2" fill="#94a3b8"/><rect x="2" y="2" width="2" height="2" fill="#fb7185"/><rect x="4" y="2" width="2" height="2" fill="#94a3b8"/><rect x="14" y="2" width="2" height="2" fill="#94a3b8"/><rect x="4" y="4" width="2" height="2" fill="#fb7185"/><rect x="14" y="4" width="2" height="2" fill="#94a3b8"/><rect x="4" y="6" width="2" height="2" fill="#94a3b8"/><rect x="6" y="6" width="2" height="2" fill="#fb7185"/><rect x="14" y="6" width="2" height="2" fill="#94a3b8"/><rect x="4" y="8" width="2" height="2" fill="#94a3b8"/><rect x="8" y="8" width="2" height="2" fill="#fb7185"/><rect x="12" y="8" width="4" height="2" fill="#94a3b8"/><rect x="2" y="10" width="4" height="2" fill="#94a3b8"/><rect x="10" y="10" width="2" height="2" fill="#fb7185"/><rect x="12" y="10" width="4" height="2" fill="#94a3b8"/><rect x="0" y="12" width="6" height="2" fill="#94a3b8"/><rect x="10" y="12" width="2" height="2" fill="#94a3b8"/><rect x="12" y="12" width="2" height="2" fill="#fb7185"/><rect x="2" y="14" width="4" height="2" fill="#94a3b8"/><rect x="14" y="14" width="2" height="2" fill="#fb7185"/></svg>`;
+    let SPEAKER_ON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges" class="w-6 h-6"><rect x="10" y="2" width="4" height="2" fill="#181020"/><rect x="8" y="4" width="2" height="2" fill="#181020"/><rect x="10" y="4" width="2" height="2" fill="#fef08a"/><rect x="12" y="4" width="2" height="16" fill="#181020"/><rect x="6" y="6" width="2" height="2" fill="#181020"/><rect x="8" y="6" width="4" height="2" fill="#fef08a"/><rect x="16" y="6" width="2" height="2" fill="#181020"/><rect x="18" y="6" width="2" height="12" fill="#bae6fd"/><rect x="2" y="8" width="4" height="2" fill="#181020"/><rect x="6" y="8" width="6" height="2" fill="#fef08a"/><rect x="14" y="8" width="2" height="2" fill="#181020"/><rect x="16" y="8" width="2" height="8" fill="#ffffff"/><rect x="20" y="8" width="2" height="8" fill="#181020"/><rect x="2" y="10" width="2" height="4" fill="#181020"/><rect x="4" y="10" width="8" height="4" fill="#facc15"/><rect x="2" y="14" width="4" height="2" fill="#181020"/><rect x="6" y="14" width="6" height="2" fill="#eab308"/><rect x="14" y="14" width="2" height="2" fill="#181020"/><rect x="6" y="16" width="2" height="2" fill="#181020"/><rect x="8" y="16" width="4" height="2" fill="#eab308"/><rect x="16" y="16" width="2" height="2" fill="#181020"/><rect x="8" y="18" width="2" height="2" fill="#181020"/><rect x="10" y="18" width="2" height="2" fill="#b45309"/><rect x="10" y="20" width="4" height="2" fill="#181020"/></svg>`;
+    let SPEAKER_OFF_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges" class="w-6 h-6"><rect x="10" y="2" width="4" height="2" fill="#181020"/><rect x="8" y="4" width="2" height="2" fill="#181020"/><rect x="10" y="4" width="2" height="2" fill="#94a3b8"/><rect x="12" y="4" width="2" height="16" fill="#181020"/><rect x="6" y="6" width="2" height="2" fill="#181020"/><rect x="8" y="6" width="4" height="2" fill="#94a3b8"/><rect x="2" y="8" width="4" height="2" fill="#181020"/><rect x="6" y="8" width="6" height="2" fill="#94a3b8"/><rect x="2" y="10" width="2" height="4" fill="#181020"/><rect x="4" y="10" width="8" height="4" fill="#64748b"/><rect x="2" y="14" width="4" height="2" fill="#181020"/><rect x="6" y="14" width="6" height="2" fill="#64748b"/><rect x="6" y="16" width="2" height="2" fill="#181020"/><rect x="8" y="16" width="4" height="2" fill="#64748b"/><rect x="8" y="18" width="2" height="2" fill="#181020"/><rect x="10" y="18" width="2" height="2" fill="#475569"/><rect x="10" y="20" width="4" height="2" fill="#181020"/><rect x="18" y="0" width="4" height="2" fill="#181020"/><rect x="16" y="2" width="2" height="2" fill="#181020"/><rect x="18" y="2" width="2" height="2" fill="#f43f5e"/><rect x="20" y="2" width="2" height="2" fill="#181020"/><rect x="14" y="4" width="2" height="2" fill="#181020"/><rect x="16" y="4" width="2" height="2" fill="#f43f5e"/><rect x="18" y="4" width="2" height="2" fill="#181020"/><rect x="12" y="6" width="2" height="2" fill="#181020"/><rect x="14" y="6" width="2" height="2" fill="#f43f5e"/><rect x="16" y="6" width="2" height="2" fill="#181020"/><rect x="10" y="8" width="2" height="2" fill="#181020"/><rect x="12" y="8" width="2" height="2" fill="#f43f5e"/><rect x="14" y="8" width="2" height="2" fill="#181020"/><rect x="8" y="10" width="2" height="2" fill="#181020"/><rect x="10" y="10" width="2" height="2" fill="#f43f5e"/><rect x="12" y="10" width="2" height="2" fill="#181020"/><rect x="6" y="12" width="2" height="2" fill="#181020"/><rect x="8" y="12" width="2" height="2" fill="#f43f5e"/><rect x="10" y="12" width="2" height="2" fill="#181020"/><rect x="4" y="14" width="2" height="2" fill="#181020"/><rect x="6" y="14" width="2" height="2" fill="#f43f5e"/><rect x="8" y="14" width="2" height="2" fill="#181020"/><rect x="2" y="16" width="2" height="2" fill="#181020"/><rect x="4" y="16" width="2" height="2" fill="#f43f5e"/><rect x="6" y="16" width="2" height="2" fill="#181020"/><rect x="0" y="18" width="2" height="2" fill="#181020"/><rect x="2" y="18" width="2" height="2" fill="#f43f5e"/><rect x="4" y="18" width="2" height="2" fill="#181020"/><rect x="2" y="20" width="2" height="2" fill="#181020"/></svg>`;
+    let BGM_ON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges" class="w-6 h-6"><rect x="6" y="2" width="16" height="2" fill="#181020"/><rect x="6" y="4" width="2" height="12" fill="#181020"/><rect x="8" y="4" width="12" height="2" fill="#fef08a"/><rect x="20" y="4" width="2" height="12" fill="#181020"/><rect x="8" y="6" width="12" height="2" fill="#facc15"/><rect x="8" y="8" width="2" height="6" fill="#facc15"/><rect x="10" y="8" width="8" height="2" fill="#181020"/><rect x="18" y="8" width="2" height="6" fill="#facc15"/><rect x="10" y="10" width="2" height="8" fill="#181020"/><rect x="16" y="10" width="2" height="4" fill="#181020"/><rect x="4" y="14" width="4" height="2" fill="#181020"/><rect x="8" y="14" width="2" height="2" fill="#facc15"/><rect x="14" y="14" width="4" height="2" fill="#181020"/><rect x="18" y="14" width="2" height="2" fill="#facc15"/><rect x="2" y="16" width="2" height="4" fill="#181020"/><rect x="4" y="16" width="6" height="2" fill="#fef08a"/><rect x="12" y="16" width="2" height="4" fill="#181020"/><rect x="14" y="16" width="6" height="2" fill="#fef08a"/><rect x="20" y="16" width="2" height="4" fill="#181020"/><rect x="4" y="18" width="6" height="2" fill="#eab308"/><rect x="14" y="18" width="6" height="2" fill="#eab308"/><rect x="4" y="20" width="6" height="2" fill="#181020"/><rect x="14" y="20" width="6" height="2" fill="#181020"/></svg>`;
+    let BGM_OFF_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges" class="w-6 h-6"><rect x="6" y="2" width="16" height="2" fill="#181020"/><rect x="6" y="4" width="2" height="12" fill="#181020"/><rect x="8" y="4" width="12" height="2" fill="#94a3b8"/><rect x="20" y="4" width="2" height="12" fill="#181020"/><rect x="8" y="6" width="12" height="2" fill="#64748b"/><rect x="8" y="8" width="2" height="6" fill="#64748b"/><rect x="10" y="8" width="8" height="2" fill="#181020"/><rect x="18" y="8" width="2" height="6" fill="#64748b"/><rect x="10" y="10" width="2" height="8" fill="#181020"/><rect x="16" y="10" width="2" height="4" fill="#181020"/><rect x="4" y="14" width="4" height="2" fill="#181020"/><rect x="8" y="14" width="2" height="2" fill="#64748b"/><rect x="14" y="14" width="4" height="2" fill="#181020"/><rect x="18" y="14" width="2" height="2" fill="#64748b"/><rect x="2" y="16" width="2" height="4" fill="#181020"/><rect x="4" y="16" width="6" height="2" fill="#94a3b8"/><rect x="12" y="16" width="2" height="4" fill="#181020"/><rect x="14" y="16" width="6" height="2" fill="#94a3b8"/><rect x="20" y="16" width="2" height="4" fill="#181020"/><rect x="4" y="18" width="6" height="2" fill="#475569"/><rect x="14" y="18" width="6" height="2" fill="#475569"/><rect x="4" y="20" width="6" height="2" fill="#181020"/><rect x="14" y="20" width="6" height="2" fill="#181020"/><rect x="18" y="0" width="4" height="2" fill="#181020"/><rect x="16" y="2" width="2" height="2" fill="#181020"/><rect x="18" y="2" width="2" height="2" fill="#f43f5e"/><rect x="20" y="2" width="2" height="2" fill="#181020"/><rect x="14" y="4" width="2" height="2" fill="#181020"/><rect x="16" y="4" width="2" height="2" fill="#f43f5e"/><rect x="18" y="4" width="2" height="2" fill="#181020"/><rect x="12" y="6" width="2" height="2" fill="#181020"/><rect x="14" y="6" width="2" height="2" fill="#f43f5e"/><rect x="16" y="6" width="2" height="2" fill="#181020"/><rect x="10" y="8" width="2" height="2" fill="#181020"/><rect x="12" y="8" width="2" height="2" fill="#f43f5e"/><rect x="14" y="8" width="2" height="2" fill="#181020"/><rect x="8" y="10" width="2" height="2" fill="#181020"/><rect x="10" y="10" width="2" height="2" fill="#f43f5e"/><rect x="12" y="10" width="2" height="2" fill="#181020"/><rect x="6" y="12" width="2" height="2" fill="#181020"/><rect x="8" y="12" width="2" height="2" fill="#f43f5e"/><rect x="10" y="12" width="2" height="2" fill="#181020"/><rect x="4" y="14" width="2" height="2" fill="#181020"/><rect x="6" y="14" width="2" height="2" fill="#f43f5e"/><rect x="8" y="14" width="2" height="2" fill="#181020"/><rect x="2" y="16" width="2" height="2" fill="#181020"/><rect x="4" y="16" width="2" height="2" fill="#f43f5e"/><rect x="6" y="16" width="2" height="2" fill="#181020"/><rect x="0" y="18" width="2" height="2" fill="#181020"/><rect x="2" y="18" width="2" height="2" fill="#f43f5e"/><rect x="4" y="18" width="2" height="2" fill="#181020"/><rect x="2" y="20" width="2" height="2" fill="#181020"/></svg>`;
 
     function getStageConfig(stageNum) {
       const table = [
@@ -3866,6 +3897,25 @@
       fxCanvas.width = window.innerWidth * dpr;
       fxCanvas.height = window.innerHeight * dpr;
       fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (typeof refreshBoardMetrics === 'function') {
+        refreshBoardMetrics();
+        if (typeof advState !== 'undefined' && advState.activeScreen === 'battle' && typeof gemActorsByUid !== 'undefined' && gemActorsByUid.size > 0) {
+          const layer = document.getElementById('gemsLayer');
+          for (let r = 0; r < GRID_SIZE; r++) {
+            for (let c = 0; c < GRID_SIZE; c++) {
+              const cell = state.board[r] && state.board[r][c];
+              if (!cell) continue;
+              const actor = gemActorsByUid.get(cell.uid);
+              if (!actor) continue;
+              actor.classList.add('no-trans');
+              setGemActorPos(actor, c, r, false);
+            }
+          }
+          if (layer) void layer.offsetWidth;
+          for (const actor of gemActorsByUid.values()) actor.classList.remove('no-trans');
+          renderMagicCircleDial();
+        }
+      }
     }
 
     function startFxIfIdle() {
@@ -5144,6 +5194,7 @@
       state.pivotR = Math.min(state.pivotR, PIVOT_MAX);
       state.pivotC = Math.min(state.pivotC, PIVOT_MAX);
       buildStaticBoardGrid();
+      refreshBoardMetrics();
     }
 
     function loadSavedProgress() {
@@ -5798,14 +5849,18 @@
             if (!oa.actor) continue;
             const curC = centerC + oa.dx * cs - oa.dy * sn;
             const curR = centerR + oa.dx * sn + oa.dy * cs;
-            setGemActorPos(oa.actor, curC, curR);
+            setGemActorPos(oa.actor, curC, curR, true);
           }
           if (rawT < 1) {
             requestAnimationFrame(stepOrbit);
           } else {
             for (const oa of orbitActors) {
               if (!oa.actor) continue;
-              setGemActorPos(oa.actor, oa.newC, oa.newR);
+              setGemActorPos(oa.actor, oa.newC, oa.newR, false);
+            }
+            if (layer) void layer.offsetWidth;
+            for (const oa of orbitActors) {
+              if (!oa.actor) continue;
               oa.actor.classList.remove('no-trans');
             }
             resolve();
@@ -6311,7 +6366,7 @@
             actor = createGemActorEl(cell);
             actor.classList.add('no-trans');
             const startRow = spawnedInfo ? spawnedInfo.startR : r;
-            setGemActorPos(actor, c, startRow);
+            setGemActorPos(actor, c, startRow, false);
             if (cell.newlySpawned && (SPECIAL_KEYS.includes(cell.gem) || cell.enhanced)) {
               actor.classList.add('gem-omni-born');
               const sc = getCellScreenCoords(r, c);
@@ -6444,8 +6499,34 @@
     let prevDialPivotKey = null;
     let prevDialGemActors = [];
 
-    function setGemActorPos(actor, col, row) {
-      actor.style.transform = `translate3d(${col * 100}%, ${row * 100}%, 0)`;
+    let boardLayerW = 0;
+    let boardLayerH = 0;
+    function refreshBoardMetrics() {
+      const layer = document.getElementById('gemsLayer');
+      if (layer && layer.clientWidth > 0 && layer.clientHeight > 0) {
+        boardLayerW = layer.clientWidth;
+        boardLayerH = layer.clientHeight;
+      }
+    }
+
+    function setGemActorPos(actor, col, row, isAnimating = false) {
+      if (boardLayerW <= 0 || boardLayerH <= 0) refreshBoardMetrics();
+      if (boardLayerW > 0 && boardLayerH > 0) {
+        const rawX = (col * boardLayerW) / GRID_SIZE;
+        const rawY = (row * boardLayerH) / GRID_SIZE;
+        const tx = isAnimating ? rawX.toFixed(2) : String(Math.round(rawX));
+        const ty = isAnimating ? rawY.toFixed(2) : String(Math.round(rawY));
+        actor.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+      } else {
+        actor.style.transform = `translate3d(${col * 100}%, ${row * 100}%, 0)`;
+      }
+      if (!isAnimating) {
+        actor._gridC = col;
+        actor._gridR = row;
+      } else {
+        actor._gridC = null;
+        actor._gridR = null;
+      }
     }
 
     function buildStaticBoardGrid() {
@@ -6516,6 +6597,7 @@
     }
 
     function rebuildBoardActors(instant = true) {
+      refreshBoardMetrics();
       const layer = document.getElementById('gemsLayer');
       layer.innerHTML = '';
       gemActorsByUid.clear();
@@ -6526,7 +6608,7 @@
           if (!cell) continue;
           const actor = createGemActorEl(cell);
           if (instant) actor.classList.add('no-trans');
-          setGemActorPos(actor, c, r);
+          setGemActorPos(actor, c, r, false);
           layer.appendChild(actor);
         }
       }
@@ -6538,16 +6620,19 @@
     }
 
     function syncGemActorPositions(isFalling = false) {
+      if (boardLayerW <= 0 || boardLayerH <= 0) refreshBoardMetrics();
       for (let r = 0; r < GRID_SIZE; r++) {
         for (let c = 0; c < GRID_SIZE; c++) {
           const cell = state.board[r][c];
           if (!cell) continue;
           const actor = gemActorsByUid.get(cell.uid);
           if (!actor) continue;
+          const alreadySettled = !actor.classList.contains('no-trans') && actor._gridC === c && actor._gridR === r;
+          if (alreadySettled) continue;
           actor.classList.remove('no-trans');
           if (isFalling) actor.classList.add('gem-falling');
           else actor.classList.remove('gem-falling');
-          setGemActorPos(actor, c, r);
+          setGemActorPos(actor, c, r, false);
         }
       }
       updateDialCellHighlights();
@@ -6621,7 +6706,14 @@
       const dial = document.getElementById('magicCircleDial');
       const isPaintMode = state.mode === 'test' && state.testTool === 'paint';
       dial.style.opacity = isPaintMode ? '0.18' : (canRotatePivot(state.pivotR, state.pivotC) ? '1' : '0.38');
-      dial.style.transform = `translate3d(${state.pivotC * 50}%, ${state.pivotR * 50}%, 0)`;
+      if (boardLayerW <= 0 || boardLayerH <= 0) refreshBoardMetrics();
+      if (boardLayerW > 0 && boardLayerH > 0) {
+        const dx = Math.round((state.pivotC * boardLayerW) / GRID_SIZE);
+        const dy = Math.round((state.pivotR * boardLayerH) / GRID_SIZE);
+        dial.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+      } else {
+        dial.style.transform = `translate3d(${state.pivotC * 50}%, ${state.pivotR * 50}%, 0)`;
+      }
 
       const dialSvg = document.getElementById('magicCircleSvg');
       if (dialSvg) {
@@ -6643,29 +6735,93 @@
     function getPipIconSvg(key) {
       return PIP_ICON_MAP[key] || PIP_ICON_MAP.neutral;
     }
+    const phaseChainCache = new Map();
     function buildPhaseChainXSvg(totalSlots) {
       const slots = Math.max(1, totalSlots || 1);
-      const W = slots * 24 + (slots - 1) * 2 + 6;
-      const H = 26;
-      const drawStrand = (x1, y1, x2, y2) => {
-        const dx = x2 - x1, dy = y2 - y1;
-        const dist = Math.hypot(dx, dy);
-        const ang = Math.atan2(dy, dx) * 180 / Math.PI;
-        const count = Math.max(4, Math.round(dist / 7.5));
-        let s = '';
-        for (let i = 0; i <= count; i++) {
-          if (i % 2 !== 0) continue;
-          const t = i / count, cx = x1 + dx * t, cy = y1 + dy * t;
-          s += `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(${ang.toFixed(1)})">`+ `<rect x="-4.2" y="-2.1" width="8.4" height="4.2" rx="2.0" fill="none" stroke="#090d16" stroke-width="2.3"/>`+ `<rect x="-4.2" y="-2.1" width="8.4" height="4.2" rx="2.0" fill="none" stroke="#94a3b8" stroke-width="1.2"/>`+ `<path d="M -2.8 -2.1 L 2.8 -2.1" stroke="#f8fafc" stroke-width="0.75" stroke-linecap="round"/>`+ `</g>`;
-        }
-        for (let i = 0; i <= count; i++) {
-          if (i % 2 === 0) continue;
-          const t = i / count, cx = x1 + dx * t, cy = y1 + dy * t;
-          s += `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(${ang.toFixed(1)})">`+ `<rect x="-4.4" y="-1.4" width="8.8" height="2.8" rx="1.3" fill="#090d16"/>`+ `<rect x="-3.6" y="-0.8" width="7.2" height="1.6" rx="0.8" fill="#cbd5e1"/>`+ `<line x1="-2.8" y1="-0.35" x2="2.8" y2="-0.35" stroke="#ffffff" stroke-width="0.65" stroke-linecap="round"/>`+ `</g>`;
-        }
-        return s;
+      if (phaseChainCache.has(slots)) return phaseChainCache.get(slots);
+      const W = slots * 24 + (slots - 1) * 2 + 8;
+      const H = 28;
+      const maxX = W / 2 - 1;
+      const maxY = H / 2 - 1;
+      let rects = '';
+      const addDot = (gx, gy, fill) => {
+        if (gx < 0 || gy < 0 || gx > maxX || gy > maxY) return;
+        rects += `<rect x="${gx * 2}" y="${gy * 2}" width="2" height="2" fill="${fill}"/>`;
       };
-      return `<svg class="phase-chain-x-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${drawStrand(2, 2, W - 2, H - 2)}${drawStrand(2, H - 2, W - 2, 2)}</svg>`;
+      const buildStrand = (x1d, y1d, x2d, y2d) => {
+        const steps = Math.max(Math.abs(x2d - x1d), Math.abs(y2d - y1d));
+        const pts = [];
+        for (let i = 0; i <= steps; i++) {
+          const gx = Math.round(x1d + ((x2d - x1d) * i) / steps);
+          const gy = Math.max(1, Math.min(maxY - 2, Math.round(y1d + ((y2d - y1d) * i) / steps)));
+          pts.push([gx, gy]);
+        }
+        // 외곽선 패스
+        for (const [gx, gy] of pts) {
+          addDot(gx, gy - 1, '#090d16');
+          addDot(gx, gy + 2, '#090d16');
+        }
+        addDot(pts[0][0] - 1, pts[0][1], '#090d16');
+        addDot(pts[0][0] - 1, pts[0][1] + 1, '#090d16');
+        const last = pts[pts.length - 1];
+        addDot(last[0] + 1, last[1], '#090d16');
+        addDot(last[0] + 1, last[1] + 1, '#090d16');
+        // 강철 사슬 고리 교차 도트 패스
+        for (let i = 0; i < pts.length; i++) {
+          const [gx, gy] = pts[i];
+          const mod = i % 3;
+          if (mod === 0) {
+            addDot(gx, gy, '#f8fafc');
+            addDot(gx, gy + 1, '#64748b');
+          } else if (mod === 1) {
+            addDot(gx, gy, '#94a3b8');
+            addDot(gx, gy + 1, '#090d16');
+          } else {
+            addDot(gx, gy, '#cbd5e1');
+            addDot(gx, gy + 1, '#94a3b8');
+          }
+        }
+      };
+      buildStrand(1, 1, maxX - 1, maxY - 2);
+      buildStrand(1, maxY - 2, maxX - 1, 1);
+
+      // 중앙 16x18 (8x9 도트, 1도트=2px) 황금 자물쇠
+      const lx = Math.floor((W - 16) / 4) * 2;
+      const ly = Math.floor((H - 18) / 4) * 2;
+      const lockRows = [
+        '..OOOO..',
+        '.OW..SO.',
+        '.OS..AO.',
+        'OOOOOOOO',
+        'OYGGGGGO',
+        'OGGKKGDO',
+        'OGGKKGDO',
+        'ODGGGGDO',
+        'OOOOOOOO'
+      ];
+      const pal = {
+        O: '#140c1c',
+        W: '#ffffff',
+        S: '#cbd5e1',
+        A: '#94a3b8',
+        Y: '#fef9c3',
+        G: '#facc15',
+        D: '#b45309',
+        K: '#140c1c'
+      };
+      for (let r = 0; r < lockRows.length; r++) {
+        const row = lockRows[r];
+        for (let c = 0; c < row.length; c++) {
+          const ch = row[c];
+          if (ch !== '.') {
+            rects += `<rect x="${lx + c * 2}" y="${ly + r * 2}" width="2" height="2" fill="${pal[ch]}"/>`;
+          }
+        }
+      }
+      const url = rasterizeRectsToDataUrl(rects, W, H, 0, null);
+      const html = `<img src="${url}" class="phase-chain-x-svg" width="${W}" height="${H}" style="image-rendering:pixelated;pointer-events:none;user-select:none;" alt="" draggable="false"/>`;
+      phaseChainCache.set(slots, html);
+      return html;
     }
 
     function renderPipSlice(pipSvg, currentRem, totalSlots, locked = false) {
@@ -6936,12 +7092,22 @@
     const overlayModal = document.getElementById('overlayModal');
     let modalPrimaryAction = null;
     let modalSecondaryAction = null;
+    let modalCloseAction = null;
 
     let BADGE_VICTORY_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="w-7 h-7"><rect x="6" y="0" width="4" height="2" fill="#181020"/><rect x="6" y="2" width="4" height="2" fill="#fef08a"/><rect x="0" y="4" width="16" height="2" fill="#181020"/><rect x="2" y="6" width="12" height="2" fill="#facc15"/><rect x="4" y="6" width="4" height="2" fill="#fef08a"/><rect x="4" y="8" width="8" height="2" fill="#facc15"/><rect x="2" y="10" width="4" height="2" fill="#eab308"/><rect x="10" y="10" width="4" height="2" fill="#eab308"/><rect x="2" y="12" width="2" height="2" fill="#181020"/><rect x="12" y="12" width="2" height="2" fill="#181020"/></svg>`;
     let BADGE_DEFEAT_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="w-7 h-7"><rect x="2" y="0" width="12" height="2" fill="#181020"/><rect x="0" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="2" width="12" height="2" fill="#fda4af"/><rect x="14" y="2" width="2" height="2" fill="#181020"/><rect x="0" y="4" width="2" height="2" fill="#181020"/><rect x="2" y="4" width="12" height="2" fill="#f43f5e"/><rect x="14" y="4" width="2" height="2" fill="#181020"/><rect x="0" y="6" width="2" height="2" fill="#181020"/><rect x="2" y="6" width="12" height="2" fill="#f43f5e"/><rect x="14" y="6" width="2" height="2" fill="#181020"/><rect x="2" y="8" width="2" height="2" fill="#181020"/><rect x="4" y="8" width="8" height="2" fill="#be123c"/><rect x="12" y="8" width="2" height="2" fill="#181020"/><rect x="4" y="10" width="2" height="2" fill="#181020"/><rect x="6" y="10" width="4" height="2" fill="#be123c"/><rect x="10" y="10" width="2" height="2" fill="#181020"/><rect x="6" y="12" width="4" height="2" fill="#181020"/></svg>`;
     let BADGE_GUIDE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="w-7 h-7"><rect x="2" y="0" width="12" height="2" fill="#24140a"/><rect x="0" y="2" width="2" height="2" fill="#24140a"/><rect x="2" y="2" width="12" height="2" fill="#b45309"/><rect x="14" y="2" width="2" height="2" fill="#24140a"/><rect x="0" y="4" width="2" height="2" fill="#24140a"/><rect x="2" y="4" width="2" height="2" fill="#b45309"/><rect x="4" y="4" width="4" height="2" fill="#fef3c7"/><rect x="8" y="4" width="2" height="2" fill="#b45309"/><rect x="10" y="4" width="4" height="2" fill="#fef3c7"/><rect x="14" y="4" width="2" height="2" fill="#24140a"/><rect x="0" y="6" width="2" height="2" fill="#24140a"/><rect x="2" y="6" width="2" height="2" fill="#b45309"/><rect x="4" y="6" width="2" height="2" fill="#fef3c7"/><rect x="6" y="6" width="2" height="2" fill="#ef4444"/><rect x="8" y="6" width="2" height="2" fill="#b45309"/><rect x="10" y="6" width="4" height="2" fill="#fef3c7"/><rect x="14" y="6" width="2" height="2" fill="#24140a"/><rect x="0" y="8" width="2" height="2" fill="#24140a"/><rect x="2" y="8" width="12" height="2" fill="#b45309"/><rect x="14" y="8" width="2" height="2" fill="#24140a"/><rect x="0" y="10" width="2" height="2" fill="#24140a"/><rect x="2" y="10" width="2" height="2" fill="#b45309"/><rect x="4" y="10" width="4" height="2" fill="#fef3c7"/><rect x="8" y="10" width="2" height="2" fill="#b45309"/><rect x="10" y="10" width="4" height="2" fill="#fef3c7"/><rect x="14" y="10" width="2" height="2" fill="#24140a"/><rect x="0" y="12" width="2" height="2" fill="#24140a"/><rect x="2" y="12" width="12" height="2" fill="#b45309"/><rect x="14" y="12" width="2" height="2" fill="#24140a"/><rect x="2" y="14" width="12" height="2" fill="#24140a"/></svg>`;
 
-    function showModal({ badgeHtml, title, bodyHtml, primaryText, secondaryText, onPrimary, onSecondary }) {
+    function showModal({ badgeHtml, title, bodyHtml, primaryText, secondaryText, showCloseX = false, onPrimary, onSecondary, onClose }) {
+      const cardEl = document.getElementById('modalCard');
+      const closeXBtn = document.getElementById('btnModalCloseX');
+      if (closeXBtn) closeXBtn.classList.toggle('hidden', !showCloseX);
+      if (cardEl) {
+        cardEl.classList.toggle('pt-10', !!showCloseX);
+        cardEl.classList.toggle('pt-5', !showCloseX);
+      }
+      modalCloseAction = onClose || closeModal;
+
       const badgeEl = document.getElementById('modalBadge');
       if (badgeEl) {
         if (badgeHtml) {
@@ -6953,7 +7119,11 @@
         }
       }
       document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalBody').innerHTML = bodyHtml;
+      const bodyEl = document.getElementById('modalBody');
+      if (bodyEl) {
+        bodyEl.innerHTML = bodyHtml || '';
+        bodyEl.classList.toggle('hidden', !bodyHtml);
+      }
 
       const btnP = document.getElementById('btnModalPrimary');
       const btnS = document.getElementById('btnModalSecondary');
@@ -7036,6 +7206,32 @@
         primaryText: '닫기',
         secondaryText: null,
         onPrimary: () => closeModal()
+      });
+    }
+
+    function josaRo(word) {
+      if (!word) return '로';
+      const code = word.charCodeAt(word.length - 1) - 0xAC00;
+      if (code < 0 || code > 11171) return '로';
+      const jong = code % 28;
+      return (jong === 0 || jong === 8) ? '로' : '으로';
+    }
+
+    function openExitBattleConfirmModal() {
+      const mapName = getCurrentMapLabel();
+      showModal({
+        badgeHtml: '',
+        title: `${mapName}${josaRo(mapName)} 돌아갈까요?`,
+        bodyHtml: '',
+        primaryText: '돌아가기',
+        secondaryText: null,
+        showCloseX: true,
+        onPrimary: () => {
+          closeModal();
+          setBgmDucking(false);
+          switchToAdventureScreen();
+        },
+        onClose: () => closeModal()
       });
     }
 
@@ -7378,6 +7574,15 @@
       document.getElementById('btnModalSecondary').addEventListener('click', () => {
         if (modalSecondaryAction) modalSecondaryAction();
       });
+      const btnModalCloseX = document.getElementById('btnModalCloseX');
+      if (btnModalCloseX) {
+        btnModalCloseX.addEventListener('click', () => {
+          ensureAudio();
+          sfxGlassPick();
+          if (modalCloseAction) modalCloseAction();
+          else closeModal();
+        });
+      }
 
       document.getElementById('btnRules').addEventListener('click', () => { closeSettingsDropdown(); openRulesModal(); });
 
@@ -8025,7 +8230,7 @@
       return (d && !d.classList.contains('hidden')) || (n && !n.classList.contains('hidden'));
     }
 
-    function openAdvDialogue(lines, onDone = null) {
+    function openAdvDialogue(lines, onDone = null, opts = null) {
       advState.walking = false;
       advState.pendingObj = null;
       const actor = document.getElementById('advCatActor');
@@ -8036,6 +8241,7 @@
       advState.dialogueQueue = lines;
       advState.dialogueIdx = 0;
       advState.onDialogueDone = onDone;
+      advState.dialogueOpts = opts || {};
       const overlay = document.getElementById('advDialogueOverlay');
       if (overlay) overlay.classList.remove('hidden');
       renderAdvDialogueStep();
@@ -8047,16 +8253,24 @@
         closeAdvDialogue(true);
         return;
       }
+      const opts = advState.dialogueOpts || {};
       const pBox = document.getElementById('advPortraitBox');
       const sName = document.getElementById('advSpeakerName');
       const dProg = document.getElementById('advDialogueProgress');
+      const skipWrap = document.getElementById('advSkipWrap');
+      const closeBtn = document.getElementById('btnAdvCloseDialogue');
       const dText = document.getElementById('advDialogueText');
       const cRow = document.getElementById('advChoiceRow');
       const tapHint = document.getElementById('advTapNextHint');
 
       if (pBox) pBox.innerHTML = ADV_SPRITES.portraits[line.mood || 'normal'] || ADV_SPRITES.portraits.normal;
       if (sName) sName.textContent = line.speaker || '마법사냥이';
-      if (dProg) dProg.textContent = `${advState.dialogueIdx + 1} / ${advState.dialogueQueue.length}`;
+      if (skipWrap) skipWrap.classList.toggle('hidden', !!opts.hideSkip);
+      if (dProg) {
+        dProg.classList.toggle('hidden', !!opts.hideProgress);
+        dProg.textContent = `${advState.dialogueIdx + 1} / ${advState.dialogueQueue.length}`;
+      }
+      if (closeBtn) closeBtn.classList.toggle('hidden', !opts.showCloseBtn);
       if (dText) dText.textContent = line.text;
 
       if (line.choices && line.choices.length > 0 && cRow) {
@@ -8066,8 +8280,13 @@
         line.choices.forEach((ch) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'adv-choice-btn';
-          btn.textContent = '▸ ' + ch.label;
+          if (ch.primary) {
+            btn.className = 'w-full py-2.5 px-3 rpg-gold-btn text-[12px] font-bold text-center';
+            btn.textContent = ch.label;
+          } else {
+            btn.className = 'adv-choice-btn';
+            btn.textContent = '▸ ' + ch.label;
+          }
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
             ensureAudio();
@@ -8095,6 +8314,7 @@
       const cb = advState.onDialogueDone;
       advState.onDialogueDone = null;
       advState.dialogueQueue = [];
+      advState.dialogueOpts = null;
       if (runCallback && typeof cb === 'function') cb();
       renderAdventureUI();
     }
@@ -8109,6 +8329,7 @@
       const advView = document.getElementById('adventureView');
       if (advView) advView.classList.add('hidden');
       state.mode = 'puzzle';
+      refreshBoardMetrics();
       startBattleWithIntro(targetStage);
     }
 
@@ -8320,11 +8541,10 @@
             mood: 'smug',
             text: '북쪽 아치 계단 너머로 마물 기운이 가득해! 사냥터로 들어가 볼까?',
             choices: [
-              { label: `Lv. ${huntLv} 사냥터로`, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(nextSt, 'hunting', getStageMonsterName(nextSt)); } },
-              { label: `${getCurrentMapLabel()}로 돌아가기`, onPick: () => { closeAdvDialogue(false); } }
+              { label: `Lv. ${huntLv} 사냥터 입장하기`, primary: true, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(nextSt, 'hunting', getStageMonsterName(nextSt)); } }
             ]
           }
-        ]);
+        ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
         return;
       }
 
@@ -8390,7 +8610,7 @@
           showCatEmote('sword');
           openAdvDialogue([
             { speaker: '마법사냥이', mood: 'angry', text: '북쪽 길목에 마물들이 버티고 있어! 먼저 야영지에 떨어진 [마법사의 주머니]부터 챙기고 덤비자!' }
-          ]);
+          ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
         } else {
           showCatEmote('sword');
           openAdvDialogue([
@@ -8399,11 +8619,10 @@
               mood: 'smug',
               text: '피 냄새 맡고 기어나온 마물 녀석들! 지금 물리치고 북쪽 숲길을 뚫어버릴까?',
               choices: [
-                { label: '피에 이끌린 마물 처치하기', onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(1, 'story', '피에 이끌린 마물'); } },
-                { label: `${getCurrentMapLabel()}로 돌아가기`, onPick: () => { closeAdvDialogue(false); } }
+                { label: '피에 이끌린 마물 처치하기', primary: true, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(1, 'story', '피에 이끌린 마물'); } }
               ]
             }
-          ]);
+          ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
         }
         return;
       }
@@ -8467,11 +8686,10 @@
             mood: 'smug',
             text: '더 깊은 숲으로 가는 길목에도 마물들이 깔려 있네! 물리치고 길을 뚫어볼까?',
             choices: [
-              { label: '깊은 숲 마물 처치하기', onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(nextSt, 'story', '깊은 숲 마물'); } },
-              { label: `${getCurrentMapLabel()}로 돌아가기`, onPick: () => { closeAdvDialogue(false); } }
+              { label: '깊은 숲 마물 처치하기', primary: true, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(nextSt, 'story', '깊은 숲 마물'); } }
             ]
           }
-        ]);
+        ], null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
       }
     }
 
@@ -8892,6 +9110,16 @@
         });
       }
 
+      const closeDialogueBtn = document.getElementById('btnAdvCloseDialogue');
+      if (closeDialogueBtn) {
+        closeDialogueBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          ensureAudio();
+          sfxGlassPick();
+          closeAdvDialogue(false);
+        });
+      }
+
       const nbBtn = document.getElementById('btnAdvNotebook');
       if (nbBtn) nbBtn.addEventListener('click', () => {
         ensureAudio();
@@ -9187,6 +9415,10 @@
         stripDropShadowClass: true
       });
 
+      SPEAKER_ON_SVG = rasterizeStaticPixelSvgString(SPEAKER_ON_SVG);
+      SPEAKER_OFF_SVG = rasterizeStaticPixelSvgString(SPEAKER_OFF_SVG);
+      BGM_ON_SVG = rasterizeStaticPixelSvgString(BGM_ON_SVG);
+      BGM_OFF_SVG = rasterizeStaticPixelSvgString(BGM_OFF_SVG);
       BADGE_VICTORY_SVG = rasterizeStaticPixelSvgString(BADGE_VICTORY_SVG);
       BADGE_DEFEAT_SVG = rasterizeStaticPixelSvgString(BADGE_DEFEAT_SVG);
       BADGE_GUIDE_SVG = rasterizeStaticPixelSvgString(BADGE_GUIDE_SVG);
@@ -9203,11 +9435,11 @@
       buildStaticBoardGrid();
       loadSavedProgress();
       bindControls();
-      const backAdvBtn = document.getElementById('btnBackToAdventure');
-      if (backAdvBtn) {
-        backAdvBtn.addEventListener('click', () => {
+      const exitBattleBtn = document.getElementById('btnExitBattle');
+      if (exitBattleBtn) {
+        exitBattleBtn.addEventListener('click', () => {
           closeSettingsDropdown();
-          switchToAdventureScreen();
+          openExitBattleConfirmModal();
         });
       }
       initPuzzleStage(state.stage, true);
