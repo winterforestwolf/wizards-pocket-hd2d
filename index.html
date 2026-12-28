@@ -16,7 +16,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css" />
   <style>
     :root {
       --bg-abyss: #07060a;
@@ -40,7 +39,7 @@
       margin: 0;
       padding: 0;
       min-height: 100vh;
-      font-family: 'Galmuri11', 'DungGeunMo', monospace;
+      font-family: 'NeoDunggeunmo', 'DungGeunMo', monospace;
       background:
         radial-gradient(ellipse at 50% 12%, rgba(168, 126, 62, 0.14) 0%, transparent 56%),
         radial-gradient(ellipse at 50% 100%, rgba(92, 40, 118, 0.12) 0%, transparent 60%),
@@ -50,7 +49,9 @@
     }
 
     .font-rpg {
-      font-family: 'Galmuri11', 'DungGeunMo', monospace;
+      font-family: 'DNFBitBitv2', 'NeoDunggeunmo', 'DungGeunMo', monospace !important;
+      font-weight: 400 !important;
+      letter-spacing: 0.02em !important;
     }
 
     /* BG3 / WoW Ornate Bronze-Beveled RPG Window */
@@ -659,7 +660,7 @@
       top: 0;
       pointer-events: none;
       z-index: 950;
-      font-family: 'Galmuri11', 'DungGeunMo', monospace;
+      font-family: 'DNFBitBitv2', 'NeoDunggeunmo', monospace !important;
       font-weight: 900;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.9);
       white-space: nowrap;
@@ -817,27 +818,44 @@
     }
 
     @font-face {
+      font-family: 'NeoDunggeunmo';
+      src: url('https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@latest/neodgm/neodgm.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@latest/neodgm/neodgm.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'DNFBitBitv2';
+      src: url('https://cdn.df.nexon.com/img/common/font/DNFBitBitv2.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
       font-family: 'DungGeunMo';
       src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff') format('woff');
       font-weight: normal;
       font-style: normal;
+      font-display: swap;
     }
     * {
       -webkit-font-smoothing: none !important;
       -moz-osx-font-smoothing: grayscale !important;
     }
     body, button, input, select, span, div, h1, h2, h3, p {
-      font-family: 'Galmuri11', 'DungGeunMo', 'Press Start 2P', monospace !important;
+      font-family: 'NeoDunggeunmo', 'DungGeunMo', 'Press Start 2P', monospace !important;
       font-synthesis: none;
       word-break: keep-all;
       overflow-wrap: break-word;
     }
     .font-black, .font-extrabold, .font-bold {
-      font-weight: 700 !important;
+      font-weight: 400 !important;
     }
     .font-rpg {
-      font-family: 'Galmuri11', 'DungGeunMo', 'Press Start 2P', monospace !important;
-      letter-spacing: -0.01em !important;
+      font-family: 'DNFBitBitv2', 'NeoDunggeunmo', 'DungGeunMo', monospace !important;
+      font-weight: 400 !important;
+      letter-spacing: 0.02em !important;
     }
     /* === 통일된 1도트=2px HD-2D 하이브리드 풀 도트 UI + 부드러운 광원 마법진 === */
     body {
@@ -1275,7 +1293,7 @@
       top: 5px;
       right: 2px;
       z-index: 6;
-      font-family: 'Press Start 2P', 'Galmuri11', monospace !important;
+      font-family: 'Press Start 2P', 'DNFBitBitv2', 'NeoDunggeunmo', monospace !important;
       font-size: 10px;
       line-height: 1;
       font-weight: 900;
@@ -1479,7 +1497,7 @@
       color: #fef08a;
       font-size: 12px;
       font-weight: 700;
-      font-family: 'Galmuri11', 'DungGeunMo', monospace;
+      font-family: 'NeoDunggeunmo', 'DungGeunMo', monospace;
       font-variant-numeric: tabular-nums;
     }
     /* 뷰포트 (카메라 창) */
@@ -1537,9 +1555,9 @@
       border: 2px solid #d9b86c;
       box-shadow: 0 0 0 2px #100c1c, inset 0 0 0 2px #362d57, 0 8px 20px rgba(5, 4, 14, 0.75);
       color: #fef08a;
-      font-family: 'Galmuri11', 'DungGeunMo', sans-serif;
+      font-family: 'DNFBitBitv2', 'NeoDunggeunmo', monospace !important;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 400 !important;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
@@ -2114,9 +2132,9 @@
       text-align: center;
     }
     .battle-start-title {
-      font-family: 'Galmuri11', 'DungGeunMo', sans-serif;
+      font-family: 'DNFBitBitv2', 'NeoDunggeunmo', monospace !important;
       font-size: 24px;
-      font-weight: 700;
+      font-weight: 400 !important;
       color: #fff8d6;
       letter-spacing: 0.08em;
       line-height: 1.2;
@@ -2145,7 +2163,7 @@
       box-shadow:
         inset 0 1px 0 rgba(255, 251, 235, 0.16),
         0 3px 0 rgba(8, 5, 18, 0.72);
-      font-family: 'Galmuri11', sans-serif;
+      font-family: 'NeoDunggeunmo', 'DungGeunMo', monospace;
       font-size: 16px;
       font-weight: 700;
       color: #ffffff;
@@ -2162,7 +2180,7 @@
       flex-shrink: 0;
     }
     .battle-start-hint {
-      font-family: 'Galmuri11', sans-serif;
+      font-family: 'NeoDunggeunmo', 'DungGeunMo', monospace;
       font-size: 10.5px;
       color: rgba(232, 222, 248, 0.72);
       letter-spacing: 0.04em;
