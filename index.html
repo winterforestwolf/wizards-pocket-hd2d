@@ -661,7 +661,7 @@
       pointer-events: none;
       z-index: 950;
       font-family: 'DNFBitBitv2', 'NeoDunggeunmo', monospace !important;
-      font-weight: 900;
+      font-weight: 400;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.9);
       white-space: nowrap;
       will-change: transform, opacity;
@@ -763,7 +763,7 @@
       animation: orbAuraGlowPulse 2.4s ease-in-out infinite;
     }
     .pip-loss-minus {
-      font-weight: 900;
+      font-weight: 400;
       font-size: 14px;
       line-height: 1;
       color: #fffbeb;
@@ -843,13 +843,15 @@
       -webkit-font-smoothing: none !important;
       -moz-osx-font-smoothing: grayscale !important;
     }
-    body, button, input, select, span, div, h1, h2, h3, p {
+    body, button, input, select, span, div, h1, h2, h3, p, strong, b {
       font-family: 'NeoDunggeunmo', 'DungGeunMo', 'Press Start 2P', monospace !important;
-      font-synthesis: none;
+      font-weight: 400 !important;
+      font-synthesis: none !important;
+      font-synthesis-weight: none !important;
       word-break: keep-all;
       overflow-wrap: break-word;
     }
-    .font-black, .font-extrabold, .font-bold {
+    .font-black, .font-extrabold, .font-bold, .font-semibold, strong, b {
       font-weight: 400 !important;
     }
     .font-rpg {
@@ -1209,7 +1211,7 @@
     }
     .pip-loss-minus {
       font-size: 18px !important;
-      font-weight: 900 !important;
+      font-weight: 400 !important;
       color: #fef08a !important;
       text-shadow: 2px 2px 0 #3b0814 !important;
     }
@@ -1296,7 +1298,7 @@
       font-family: 'Press Start 2P', 'DNFBitBitv2', 'NeoDunggeunmo', monospace !important;
       font-size: 10px;
       line-height: 1;
-      font-weight: 900;
+      font-weight: 400;
       color: #fef08a;
       background: transparent !important;
       border: none !important;
@@ -1415,7 +1417,7 @@
       border: 2px solid #f43f5e;
       color: #fecdd3;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 400;
       white-space: nowrap;
       box-shadow: 0 2px 0 #0c0916;
       animation: immunePopAnim 0.95s ease-out forwards;
@@ -1496,7 +1498,7 @@
       box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.45), 0 2px 0 rgba(8, 6, 18, 0.5);
       color: #fef08a;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 400;
       font-family: 'NeoDunggeunmo', 'DungGeunMo', monospace;
       font-variant-numeric: tabular-nums;
     }
@@ -1581,7 +1583,7 @@
       box-shadow: 0 0 0 2px #100c1c, inset 0 0 0 2px #362d57, 0 6px 16px rgba(5, 4, 14, 0.78);
       color: #fef08a;
       font-size: 10.5px;
-      font-weight: 700;
+      font-weight: 400;
       white-space: nowrap;
       cursor: pointer;
       will-change: transform;
@@ -1635,7 +1637,7 @@
       border: 2px solid #fde047;
       color: #fef08a;
       font-size: 10px;
-      font-weight: 900;
+      font-weight: 400;
       white-space: nowrap;
       pointer-events: none;
       animation: advMarkerBob 1.2s ease-in-out infinite;
@@ -1678,7 +1680,7 @@
       gap: 4px;
       padding: 2px 6px;
       font-size: 10px;
-      font-weight: 900;
+      font-weight: 400;
       color: #140a24;
       background: #fef08a;
       border: 2px solid #140a24;
@@ -1714,7 +1716,7 @@
       border: 1px solid rgba(217, 184, 108, 0.35);
       color: #fff8e1;
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 400;
       line-height: 1.25;
       white-space: nowrap;
       pointer-events: none;
@@ -1728,7 +1730,7 @@
       gap: 4px;
       padding: 2px 7px;
       font-size: 10px;
-      font-weight: 900;
+      font-weight: 400;
       color: #140a24;
       background: #fef08a;
       border: 2px solid #140a24;
@@ -1914,7 +1916,7 @@
       border: 2px solid #181020;
       box-shadow: 0 2px 0 rgba(10, 8, 22, 0.7);
       font-size: 9px;
-      font-weight: 700;
+      font-weight: 400;
       line-height: 1;
     }
     /* RPG 대화창 오버레이 */
@@ -1949,7 +1951,7 @@
       border-left: 4px solid #f0c965;
       color: #fff8dc;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 400;
       line-height: 1.4;
       text-align: left;
       box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08), 0 2px 0 rgba(8, 6, 18, 0.65);
@@ -2036,7 +2038,7 @@
     }
     .adv-task-title {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 400;
       line-height: 1.4;
       color: #fffbeb;
     }
@@ -2057,7 +2059,7 @@
       min-height: 30px;
       padding: 5px 10px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 400;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -2084,7 +2086,7 @@
       border: 1px solid #3a3258;
       color: #918ab0;
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 400;
       white-space: nowrap;
     }
     .rpg-modal-card {
@@ -2165,7 +2167,7 @@
         0 3px 0 rgba(8, 5, 18, 0.72);
       font-family: 'NeoDunggeunmo', 'DungGeunMo', monospace;
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 400;
       color: #ffffff;
       text-shadow: 0 2px 0 #100c1e;
       white-space: nowrap;
