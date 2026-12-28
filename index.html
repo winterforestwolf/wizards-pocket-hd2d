@@ -12,6 +12,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
+  <link rel="preload" as="image" href="./assets/prologue-1.png" />
+  <link rel="preload" as="image" href="./assets/prologue-2.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -841,7 +843,7 @@
     .font-black, .font-extrabold, .font-bold, .font-semibold, strong, b {
       font-weight: 400 !important;
     }
-    #advDialogueText, #tutorialMsg {
+    #advDialogueText, #tutorialMsg, #prologueDialogueText {
       font-family: 'Galmuri11', 'NeoDunggeunmo', monospace !important;
       font-weight: 400 !important;
     }
@@ -1934,6 +1936,111 @@
       gap: 8px;
       cursor: pointer;
     }
+    /* 프롤로그 도트 CG 컷씬 오버레이 */
+    #advPrologueOverlay {
+      position: absolute;
+      inset: 0;
+      z-index: 46;
+      background: radial-gradient(circle at 50% 34%, #1d1636 0%, #0d0a1a 74%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 12px 18px 12px;
+      gap: 12px;
+      cursor: pointer;
+      opacity: 1;
+      transition: opacity 0.36s ease;
+    }
+    #advPrologueOverlay.hidden {
+      display: none !important;
+    }
+    #advPrologueOverlay.closing {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .prologue-cg-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+    .prologue-cg-frame {
+      width: 100%;
+      max-width: 384px;
+      aspect-ratio: 4 / 3;
+      background: #0a0814;
+      border: 2px solid #d9b86c;
+      box-shadow: 0 0 0 2px #100c1c, inset 0 0 0 2px #362d57, 0 14px 34px rgba(4, 3, 14, 0.92);
+      overflow: hidden;
+      position: relative;
+    }
+    .prologue-cg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      image-rendering: pixelated;
+      pointer-events: none;
+    }
+    @keyframes prologueCgReveal {
+      from { opacity: 0; transform: scale(1.02); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .prologue-cg-img.fade-in {
+      animation: prologueCgReveal 0.38s ease-out;
+    }
+    /* 마법사의 주머니 결계(변주/복선 연출) */
+    .adv-pouch-wrap {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+    .adv-pouch-barrier {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 48px;
+      height: 48px;
+      transform: translate(-50%, -52%);
+      pointer-events: none;
+      z-index: 3;
+      animation: pouchBarrierPulse 2.1s ease-in-out infinite;
+      filter: drop-shadow(0 0 6px rgba(103, 232, 249, 0.72));
+    }
+    .adv-pouch-barrier.hidden {
+      display: none !important;
+    }
+    .adv-pouch-barrier.breaking {
+      animation: pouchBarrierBreak 0.62s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+    }
+    @keyframes pouchBarrierPulse {
+      0%, 100% { transform: translate(-50%, -52%) scale(0.98); opacity: 0.84; }
+      50% { transform: translate(-50%, -52%) scale(1.04); opacity: 1; }
+    }
+    @keyframes pouchBarrierBreak {
+      0% { transform: translate(-50%, -52%) scale(1); opacity: 1; filter: brightness(1); }
+      28% { transform: translate(-50%, -52%) scale(1.2); opacity: 1; filter: brightness(2.5) drop-shadow(0 0 14px #e0f2fe); }
+      100% { transform: translate(-50%, -52%) scale(1.58); opacity: 0; filter: brightness(2.8); }
+    }
+    .adv-barrier-shard {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 4px;
+      height: 4px;
+      pointer-events: none;
+      z-index: 5;
+      animation: pouchBarrierShard 0.58s ease-out forwards;
+    }
+    @keyframes pouchBarrierShard {
+      0% { transform: translate(-50%, -50%) translate(0, 0) scale(1.2); opacity: 1; }
+      100% { transform: translate(-50%, -50%) translate(var(--sx), var(--sy)) scale(0.3); opacity: 0; }
+    }
     .adv-choice-btn {
       width: 100%;
       padding: 9px 11px;
@@ -2211,6 +2318,10 @@
       }
       #gameShell {
         padding-bottom: env(safe-area-inset-bottom);
+      }
+      #advPrologueOverlay {
+        padding-top: calc(14px + env(safe-area-inset-top));
+        padding-bottom: calc(18px + env(safe-area-inset-bottom));
       }
     }
 
@@ -2553,7 +2664,12 @@
 
           <div class="adv-obj" data-adv-map="forest" data-adv-obj="pouch" style="left:430px;top:1510px;">
             <span class="adv-obj-marker" id="advMarkerPouch">!</span>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges"><rect x="10" y="0" width="12" height="2" fill="#140c1c"/><rect x="8" y="2" width="2" height="2" fill="#140c1c"/><rect x="10" y="2" width="12" height="2" fill="#8b5cf6"/><rect x="22" y="2" width="2" height="2" fill="#140c1c"/><rect x="10" y="4" width="2" height="2" fill="#140c1c"/><rect x="12" y="4" width="8" height="2" fill="#eab308"/><rect x="20" y="4" width="4" height="2" fill="#140c1c"/><rect x="8" y="6" width="2" height="2" fill="#140c1c"/><rect x="10" y="6" width="14" height="2" fill="#8b5cf6"/><rect x="24" y="6" width="2" height="2" fill="#140c1c"/><rect x="6" y="8" width="2" height="2" fill="#140c1c"/><rect x="8" y="8" width="6" height="2" fill="#8b5cf6"/><rect x="14" y="8" width="2" height="2" fill="#eab308"/><rect x="16" y="8" width="2" height="2" fill="#fef08a"/><rect x="18" y="8" width="2" height="2" fill="#eab308"/><rect x="20" y="8" width="6" height="2" fill="#8b5cf6"/><rect x="26" y="8" width="2" height="2" fill="#140c1c"/><rect x="4" y="10" width="2" height="2" fill="#140c1c"/><rect x="6" y="10" width="6" height="2" fill="#8b5cf6"/><rect x="12" y="10" width="2" height="2" fill="#eab308"/><rect x="14" y="10" width="6" height="2" fill="#fef08a"/><rect x="20" y="10" width="2" height="2" fill="#eab308"/><rect x="22" y="10" width="6" height="2" fill="#8b5cf6"/><rect x="28" y="10" width="2" height="2" fill="#140c1c"/><rect x="4" y="12" width="2" height="2" fill="#140c1c"/><rect x="6" y="12" width="8" height="2" fill="#8b5cf6"/><rect x="14" y="12" width="2" height="2" fill="#eab308"/><rect x="16" y="12" width="2" height="2" fill="#fef08a"/><rect x="18" y="12" width="2" height="2" fill="#eab308"/><rect x="20" y="12" width="8" height="2" fill="#8b5cf6"/><rect x="28" y="12" width="2" height="2" fill="#140c1c"/><rect x="4" y="14" width="2" height="2" fill="#140c1c"/><rect x="6" y="14" width="22" height="2" fill="#8b5cf6"/><rect x="28" y="14" width="2" height="2" fill="#140c1c"/><rect x="6" y="16" width="2" height="2" fill="#140c1c"/><rect x="8" y="16" width="4" height="2" fill="#8b5cf6"/><rect x="12" y="16" width="4" height="2" fill="#5b21b6"/><rect x="16" y="16" width="4" height="2" fill="#8b5cf6"/><rect x="20" y="16" width="4" height="2" fill="#5b21b6"/><rect x="24" y="16" width="2" height="2" fill="#8b5cf6"/><rect x="26" y="16" width="2" height="2" fill="#140c1c"/><rect x="8" y="18" width="18" height="2" fill="#140c1c"/><rect x="4" y="20" width="4" height="2" fill="#140c1c"/><rect x="8" y="20" width="18" height="2" fill="#92400e"/><rect x="26" y="20" width="4" height="2" fill="#140c1c"/><rect x="2" y="22" width="2" height="2" fill="#140c1c"/><rect x="4" y="22" width="4" height="2" fill="#92400e"/><rect x="8" y="22" width="4" height="2" fill="#78350f"/><rect x="12" y="22" width="10" height="2" fill="#92400e"/><rect x="22" y="22" width="4" height="2" fill="#78350f"/><rect x="26" y="22" width="4" height="2" fill="#92400e"/><rect x="30" y="22" width="2" height="2" fill="#140c1c"/><rect x="2" y="24" width="2" height="2" fill="#140c1c"/><rect x="4" y="24" width="4" height="2" fill="#92400e"/><rect x="8" y="24" width="4" height="2" fill="#78350f"/><rect x="12" y="24" width="10" height="2" fill="#92400e"/><rect x="22" y="24" width="4" height="2" fill="#78350f"/><rect x="26" y="24" width="4" height="2" fill="#92400e"/><rect x="30" y="24" width="2" height="2" fill="#140c1c"/><rect x="2" y="26" width="2" height="2" fill="#140c1c"/><rect x="4" y="26" width="4" height="2" fill="#92400e"/><rect x="8" y="26" width="18" height="2" fill="#78350f"/><rect x="26" y="26" width="4" height="2" fill="#92400e"/><rect x="30" y="26" width="2" height="2" fill="#140c1c"/><rect x="4" y="28" width="26" height="2" fill="#140c1c"/></svg>
+            <div class="adv-pouch-wrap">
+              <div id="advPouchBarrier" class="adv-pouch-barrier" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" shape-rendering="crispEdges"><rect x="16" y="2" width="16" height="2" fill="#67e8f9"/><rect x="12" y="4" width="4" height="2" fill="#67e8f9"/><rect x="16" y="4" width="6" height="2" fill="#a5f3fc"/><rect x="22" y="4" width="4" height="2" fill="#c084fc" opacity="0.72"/><rect x="26" y="4" width="6" height="2" fill="#a5f3fc"/><rect x="32" y="4" width="4" height="2" fill="#67e8f9"/><rect x="6" y="6" width="2" height="2" fill="#fef08a" opacity="0.95"/><rect x="8" y="6" width="4" height="2" fill="#67e8f9"/><rect x="12" y="6" width="4" height="2" fill="#a5f3fc"/><rect x="16" y="6" width="16" height="2" fill="#38bdf8" opacity="0.18"/><rect x="32" y="6" width="4" height="2" fill="#a5f3fc"/><rect x="36" y="6" width="4" height="2" fill="#67e8f9"/><rect x="40" y="6" width="2" height="2" fill="#fef08a" opacity="0.95"/><rect x="6" y="8" width="4" height="2" fill="#67e8f9"/><rect x="10" y="8" width="2" height="2" fill="#a5f3fc"/><rect x="12" y="8" width="4" height="2" fill="#ffffff" opacity="0.88"/><rect x="16" y="8" width="20" height="2" fill="#38bdf8" opacity="0.18"/><rect x="36" y="8" width="2" height="2" fill="#a5f3fc"/><rect x="38" y="8" width="4" height="2" fill="#67e8f9"/><rect x="6" y="10" width="2" height="2" fill="#67e8f9"/><rect x="8" y="10" width="2" height="2" fill="#a5f3fc"/><rect x="10" y="10" width="2" height="2" fill="#ffffff" opacity="0.88"/><rect x="12" y="10" width="26" height="2" fill="#38bdf8" opacity="0.18"/><rect x="38" y="10" width="2" height="2" fill="#a5f3fc"/><rect x="40" y="10" width="2" height="2" fill="#67e8f9"/><rect x="4" y="12" width="2" height="2" fill="#67e8f9"/><rect x="6" y="12" width="2" height="2" fill="#a5f3fc"/><rect x="8" y="12" width="2" height="2" fill="#ffffff" opacity="0.88"/><rect x="10" y="12" width="30" height="2" fill="#38bdf8" opacity="0.18"/><rect x="40" y="12" width="2" height="2" fill="#a5f3fc"/><rect x="42" y="12" width="2" height="2" fill="#67e8f9"/><rect x="4" y="14" width="2" height="2" fill="#67e8f9"/><rect x="6" y="14" width="2" height="2" fill="#a5f3fc"/><rect x="8" y="14" width="2" height="2" fill="#ffffff" opacity="0.88"/><rect x="10" y="14" width="4" height="2" fill="#38bdf8" opacity="0.18"/><rect x="14" y="14" width="2" height="2" fill="#c084fc" opacity="0.72"/><rect x="16" y="14" width="16" height="2" fill="#38bdf8" opacity="0.18"/><rect x="32" y="14" width="2" height="2" fill="#c084fc" opacity="0.72"/><rect x="34" y="14" width="6" height="2" fill="#38bdf8" opacity="0.18"/><rect x="40" y="14" width="2" height="2" fill="#a5f3fc"/><rect x="42" y="14" width="2" height="2" fill="#67e8f9"/><rect x="2" y="16" width="2" height="2" fill="#67e8f9"/><rect x="4" y="16" width="2" height="2" fill="#a5f3fc"/><rect x="6" y="16" width="36" height="2" fill="#38bdf8" opacity="0.18"/><rect x="42" y="16" width="2" height="2" fill="#a5f3fc"/><rect x="44" y="16" width="2" height="2" fill="#67e8f9"/><rect x="2" y="18" width="2" height="2" fill="#67e8f9"/><rect x="4" y="18" width="2" height="2" fill="#a5f3fc"/><rect x="6" y="18" width="36" height="2" fill="#38bdf8" opacity="0.18"/><rect x="42" y="18" width="2" height="2" fill="#a5f3fc"/><rect x="44" y="18" width="2" height="2" fill="#67e8f9"/><rect x="2" y="20" width="2" height="2" fill="#67e8f9"/><rect x="4" y="20" width="2" height="2" fill="#a5f3fc"/><rect x="6" y="20" width="36" height="2" fill="#38bdf8" opacity="0.18"/><rect x="42" y="20" width="2" height="2" fill="#a5f3fc"/><rect x="44" y="20" width="2" height="2" fill="#67e8f9"/><rect x="2" y="22" width="2" height="2" fill="#67e8f9"/><rect x="4" y="22" width="2" height="2" fill="#c084fc" opacity="0.72"/><rect x="6" y="22" width="36" height="2" fill="#38bdf8" opacity="0.18"/><rect x="42" y="22" width="2" height="2" fill="#c084fc" opacity="0.72"/><rect x="44" y="22" width="2" height="2" fill="#67e8f9"/><rect x="2" y="24" width="2" height="2" fill="#67e8f9"/><rect x="4" y="24" width="2" height="2" fill="#c084fc" opacity="0.72"/><rect x="6" y="24" width="36" height="2" fill="#38bdf8" opacity="0.18"/><rect x="42" y="24" width="2" height="2" fill="#c084fc" opacity="0.72"/><rect x="44" y="24" width="2" height="2" fill="#67e8f9"/><rect x="2" y="26" width="2" height="2" fill="#67e8f9"/><rect x="4" y="26" width="2" height="2" fill="#a5f3fc"/><rect x="6" y="26" width="36" height="2" fill="#38bdf8" opacity="0.18"/><rect x="42" y="26" width="2" height="2" fill="#a5f3fc"/><rect x="44" y="26" width="2" height="2" fill="#67e8f9"/><rect x="2" y="28" width="2" height="2" fill="#67e8f9"/><rect x="4" y="28" width="2" height="2" fill="#a5f3fc"/><rect x="6" y="28" width="36" height="2" fill="#38bdf8" opacity="0.18"/><rect x="42" y="28" width="2" height="2" fill="#a5f3fc"/><rect x="44" y="28" width="2" height="2" fill="#67e8f9"/><rect x="2" y="30" width="2" height="2" fill="#67e8f9"/><rect x="4" y="30" width="2" height="2" fill="#a5f3fc"/><rect x="6" y="30" width="36" height="2" fill="#38bdf8" opacity="0.18"/><rect x="42" y="30" width="2" height="2" fill="#a5f3fc"/><rect x="44" y="30" width="2" height="2" fill="#67e8f9"/><rect x="4" y="32" width="2" height="2" fill="#67e8f9"/><rect x="6" y="32" width="2" height="2" fill="#a5f3fc"/><rect x="8" y="32" width="6" height="2" fill="#38bdf8" opacity="0.18"/><rect x="14" y="32" width="2" height="2" fill="#c084fc" opacity="0.72"/><rect x="16" y="32" width="16" height="2" fill="#38bdf8" opacity="0.18"/><rect x="32" y="32" width="2" height="2" fill="#c084fc" opacity="0.72"/><rect x="34" y="32" width="6" height="2" fill="#38bdf8" opacity="0.18"/><rect x="40" y="32" width="2" height="2" fill="#a5f3fc"/><rect x="42" y="32" width="2" height="2" fill="#67e8f9"/><rect x="4" y="34" width="2" height="2" fill="#67e8f9"/><rect x="6" y="34" width="2" height="2" fill="#a5f3fc"/><rect x="8" y="34" width="32" height="2" fill="#38bdf8" opacity="0.18"/><rect x="40" y="34" width="2" height="2" fill="#a5f3fc"/><rect x="42" y="34" width="2" height="2" fill="#67e8f9"/><rect x="6" y="36" width="2" height="2" fill="#67e8f9"/><rect x="8" y="36" width="2" height="2" fill="#a5f3fc"/><rect x="10" y="36" width="28" height="2" fill="#38bdf8" opacity="0.18"/><rect x="38" y="36" width="2" height="2" fill="#a5f3fc"/><rect x="40" y="36" width="2" height="2" fill="#67e8f9"/><rect x="6" y="38" width="4" height="2" fill="#67e8f9"/><rect x="10" y="38" width="2" height="2" fill="#a5f3fc"/><rect x="12" y="38" width="24" height="2" fill="#38bdf8" opacity="0.18"/><rect x="36" y="38" width="2" height="2" fill="#a5f3fc"/><rect x="38" y="38" width="4" height="2" fill="#67e8f9"/><rect x="6" y="40" width="2" height="2" fill="#fef08a" opacity="0.95"/><rect x="8" y="40" width="4" height="2" fill="#67e8f9"/><rect x="12" y="40" width="4" height="2" fill="#a5f3fc"/><rect x="16" y="40" width="16" height="2" fill="#38bdf8" opacity="0.18"/><rect x="32" y="40" width="4" height="2" fill="#a5f3fc"/><rect x="36" y="40" width="4" height="2" fill="#67e8f9"/><rect x="40" y="40" width="2" height="2" fill="#fef08a" opacity="0.95"/><rect x="12" y="42" width="4" height="2" fill="#67e8f9"/><rect x="16" y="42" width="6" height="2" fill="#a5f3fc"/><rect x="22" y="42" width="4" height="2" fill="#c084fc" opacity="0.72"/><rect x="26" y="42" width="6" height="2" fill="#a5f3fc"/><rect x="32" y="42" width="4" height="2" fill="#67e8f9"/><rect x="16" y="44" width="16" height="2" fill="#67e8f9"/></svg>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges"><rect x="10" y="0" width="12" height="2" fill="#140c1c"/><rect x="8" y="2" width="2" height="2" fill="#140c1c"/><rect x="10" y="2" width="12" height="2" fill="#8b5cf6"/><rect x="22" y="2" width="2" height="2" fill="#140c1c"/><rect x="10" y="4" width="2" height="2" fill="#140c1c"/><rect x="12" y="4" width="8" height="2" fill="#eab308"/><rect x="20" y="4" width="4" height="2" fill="#140c1c"/><rect x="8" y="6" width="2" height="2" fill="#140c1c"/><rect x="10" y="6" width="14" height="2" fill="#8b5cf6"/><rect x="24" y="6" width="2" height="2" fill="#140c1c"/><rect x="6" y="8" width="2" height="2" fill="#140c1c"/><rect x="8" y="8" width="6" height="2" fill="#8b5cf6"/><rect x="14" y="8" width="2" height="2" fill="#eab308"/><rect x="16" y="8" width="2" height="2" fill="#fef08a"/><rect x="18" y="8" width="2" height="2" fill="#eab308"/><rect x="20" y="8" width="6" height="2" fill="#8b5cf6"/><rect x="26" y="8" width="2" height="2" fill="#140c1c"/><rect x="4" y="10" width="2" height="2" fill="#140c1c"/><rect x="6" y="10" width="6" height="2" fill="#8b5cf6"/><rect x="12" y="10" width="2" height="2" fill="#eab308"/><rect x="14" y="10" width="6" height="2" fill="#fef08a"/><rect x="20" y="10" width="2" height="2" fill="#eab308"/><rect x="22" y="10" width="6" height="2" fill="#8b5cf6"/><rect x="28" y="10" width="2" height="2" fill="#140c1c"/><rect x="4" y="12" width="2" height="2" fill="#140c1c"/><rect x="6" y="12" width="8" height="2" fill="#8b5cf6"/><rect x="14" y="12" width="2" height="2" fill="#eab308"/><rect x="16" y="12" width="2" height="2" fill="#fef08a"/><rect x="18" y="12" width="2" height="2" fill="#eab308"/><rect x="20" y="12" width="8" height="2" fill="#8b5cf6"/><rect x="28" y="12" width="2" height="2" fill="#140c1c"/><rect x="4" y="14" width="2" height="2" fill="#140c1c"/><rect x="6" y="14" width="22" height="2" fill="#8b5cf6"/><rect x="28" y="14" width="2" height="2" fill="#140c1c"/><rect x="6" y="16" width="2" height="2" fill="#140c1c"/><rect x="8" y="16" width="4" height="2" fill="#8b5cf6"/><rect x="12" y="16" width="4" height="2" fill="#5b21b6"/><rect x="16" y="16" width="4" height="2" fill="#8b5cf6"/><rect x="20" y="16" width="4" height="2" fill="#5b21b6"/><rect x="24" y="16" width="2" height="2" fill="#8b5cf6"/><rect x="26" y="16" width="2" height="2" fill="#140c1c"/><rect x="8" y="18" width="18" height="2" fill="#140c1c"/><rect x="4" y="20" width="4" height="2" fill="#140c1c"/><rect x="8" y="20" width="18" height="2" fill="#92400e"/><rect x="26" y="20" width="4" height="2" fill="#140c1c"/><rect x="2" y="22" width="2" height="2" fill="#140c1c"/><rect x="4" y="22" width="4" height="2" fill="#92400e"/><rect x="8" y="22" width="4" height="2" fill="#78350f"/><rect x="12" y="22" width="10" height="2" fill="#92400e"/><rect x="22" y="22" width="4" height="2" fill="#78350f"/><rect x="26" y="22" width="4" height="2" fill="#92400e"/><rect x="30" y="22" width="2" height="2" fill="#140c1c"/><rect x="2" y="24" width="2" height="2" fill="#140c1c"/><rect x="4" y="24" width="4" height="2" fill="#92400e"/><rect x="8" y="24" width="4" height="2" fill="#78350f"/><rect x="12" y="24" width="10" height="2" fill="#92400e"/><rect x="22" y="24" width="4" height="2" fill="#78350f"/><rect x="26" y="24" width="4" height="2" fill="#92400e"/><rect x="30" y="24" width="2" height="2" fill="#140c1c"/><rect x="2" y="26" width="2" height="2" fill="#140c1c"/><rect x="4" y="26" width="4" height="2" fill="#92400e"/><rect x="8" y="26" width="18" height="2" fill="#78350f"/><rect x="26" y="26" width="4" height="2" fill="#92400e"/><rect x="30" y="26" width="2" height="2" fill="#140c1c"/><rect x="4" y="28" width="26" height="2" fill="#140c1c"/></svg>
+            </div>
             <div class="adv-obj-shadow"></div>
             <span class="adv-obj-label">마법사의 주머니</span>
           </div>
@@ -2686,6 +2802,37 @@
             </button>
           </div>
           <div id="advTaskList" class="p-3 flex flex-col gap-2.5 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- 프롤로그 도트 CG 컷씬 오버레이 -->
+      <div id="advPrologueOverlay" class="hidden">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-1 bg-[#1c1730] border-2 border-[#483d6e] text-[10.5px] text-[#d9b86c] tracking-wider">PROLOGUE</span>
+          <button id="btnPrologueSkip" type="button" class="px-2.5 py-1.5 rpg-metal-btn text-[10.5px] inline-flex items-center gap-1.5">
+            <span>건너뛰기</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="w-3.5 h-3.5"><rect x="2" y="2" width="2" height="12" fill="#fde047"/><rect x="4" y="4" width="2" height="8" fill="#fde047"/><rect x="6" y="6" width="2" height="4" fill="#fde047"/><rect x="8" y="2" width="2" height="12" fill="#fef08a"/><rect x="10" y="4" width="2" height="8" fill="#fef08a"/><rect x="12" y="6" width="2" height="4" fill="#fef08a"/></svg>
+          </button>
+        </div>
+
+        <div class="prologue-cg-stage">
+          <div class="prologue-cg-frame">
+            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png" alt="프롤로그 장면" draggable="false" />
+          </div>
+        </div>
+
+        <div id="prologueDialogueBox" class="adv-dialogue-box">
+          <div class="flex items-start gap-3">
+            <div id="prologuePortraitBox" class="adv-portrait-frame"></div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span id="prologueSpeakerName" class="text-[11px] text-[#fde047]">마법사냥이</span>
+                <span id="prologueProgress" class="text-[10px] text-[#94a3b8]">1 / 2</span>
+              </div>
+              <p id="prologueDialogueText" class="text-[12.5px] leading-[1.65] text-[#f5f3ff] min-h-[54px]"></p>
+            </div>
+          </div>
+          <div class="text-right text-[10px] text-[#fde047] animate-pulse">▼ 터치하여 계속</div>
         </div>
       </div>
     </section>
@@ -9309,6 +9456,7 @@
       stars: 0,
       clearedStages: {},
       hasPouch: false,
+      pouchBarrierBroken: false,
       inspectedWizard: false,
       inspectedFeather: false,
       inspectedFootprints: false,
@@ -9317,13 +9465,14 @@
       wizardJoined: false,
       visitedVillage: false,
       prologueSeen: false,
+      prologueIdx: 0,
       isTransitioning: false,
-      catX: 320,
-      catY: 1555,
+      catX: 405,
+      catY: 1375,
       followerX: 360,
       followerY: 1555,
-      targetX: 320,
-      targetY: 1555,
+      targetX: 405,
+      targetY: 1375,
       camX: 102,
       camY: 1200,
       walking: false,
@@ -9357,38 +9506,121 @@
       forest_return_gate: { map: 'village', x: 320, y: 860 },
     };
 
-    const ADV_PROLOGUE_LINES = [
+    const ADV_PROLOGUE_SCENES = [
+      {
+        image: './assets/prologue-1.png',
+        speaker: '마법사냥이',
+        mood: 'normal',
+        text: '나는 마법사의 동료 고양이. 동료라고 하긴 하지만 마법사는 나 없이는 하룻밤도 잠 못 이루는 나약한 인간이다.'
+      },
+      {
+        image: './assets/prologue-2.png',
+        speaker: '마법사냥이',
+        mood: 'normal',
+        text: '우리는 세상을 탐험하면서 마법사의 힘이 필요한 사람들을 도우며 살아가고 있었다. 어제 밤까지도 말이다…'
+      }
+    ];
+
+    const ADV_CAMPSITE_FORCED_LINES = [
       {
         speaker: '마법사냥이',
         mood: 'normal',
-        text: '내 반려인간은 꽤나 이름 있는 고위 마법사라던데, 글쎄. 내 골골송 없이는 하룻밤도 못 자는 연약한 인간일 뿐이다.'
+        text: '이봐. 일어나. 언제까지 자고 있을거야.'
       },
       {
         speaker: '마법사냥이',
-        mood: 'normal',
-        text: '우리는 세상을 돌며 마법이 필요한 곳을 돕고 살았다. 어젯밤도 모닥불 옆에서 내 턱을 긁어주며 잠들었는데...'
+        mood: 'angry',
+        text: '고양이는 나인데 왜 네가 늦잠이야. 어서 일어나.'
       },
       {
         speaker: '마법사냥이',
         mood: 'shock',
-        text: '다음 날 아침 눈을 떠보니 내 반려인간이 싸늘하게 쓰러져 있었다. ...잠깐, 진짜 숨을 안 쉬잖아?!'
-      },
-      {
-        speaker: '마법사냥이',
-        mood: 'angry',
-        text: '감히 누가, 내 허락도 없이 내 반려인간을 습격한 거지?! 아직 아침 통조림도 안 따줬는데!!'
-      },
-      {
-        speaker: '마법사냥이',
-        mood: 'smug',
-        text: '그때 피 냄새를 맡고 마물들이 몰려들었다. 마법사냥이도 삼 년이면 주문을 읊는다던데... 저기 빛나는 마법사의 주머니만 있으면 나도 마법을 쓸 수 있어!'
-      },
-      {
-        speaker: '마법사냥이',
-        mood: 'angry',
-        text: '좋아. 주머니를 챙겨서 마물들을 물리치고, 북쪽 숲길 너머까지 내 반려인간이 죽은 이유를 기어코 캐내고 말겠어!'
+        text: '이상하다… 미동도 없네.'
       }
     ];
+
+    function renderPrologueScene() {
+      const scene = ADV_PROLOGUE_SCENES[advState.prologueIdx];
+      if (!scene) return;
+      const img = document.getElementById('prologueCgImg');
+      if (img) {
+        img.src = scene.image;
+        img.classList.remove('fade-in');
+        void img.offsetWidth;
+        img.classList.add('fade-in');
+      }
+      const pBox = document.getElementById('prologuePortraitBox');
+      if (pBox) pBox.innerHTML = ADV_SPRITES.portraits[scene.mood || 'normal'] || ADV_SPRITES.portraits.normal;
+      const sName = document.getElementById('prologueSpeakerName');
+      if (sName) sName.textContent = scene.speaker || '마법사냥이';
+      const prog = document.getElementById('prologueProgress');
+      if (prog) prog.textContent = `${advState.prologueIdx + 1} / ${ADV_PROLOGUE_SCENES.length}`;
+      const dText = document.getElementById('prologueDialogueText');
+      if (dText) dText.textContent = scene.text;
+    }
+
+    function startPrologueCutscene() {
+      const overlay = document.getElementById('advPrologueOverlay');
+      if (!overlay) return;
+      advState.prologueIdx = 0;
+      advState.isTransitioning = false;
+      overlay.classList.remove('hidden', 'closing');
+      renderPrologueScene();
+      renderAdventureUI();
+    }
+
+    function finishPrologueCutscene() {
+      const overlay = document.getElementById('advPrologueOverlay');
+      if (!overlay || overlay.classList.contains('closing') || overlay.classList.contains('hidden')) return;
+      overlay.classList.add('closing');
+      advState.catX = 405;
+      advState.catY = 1375;
+      advState.targetX = 405;
+      advState.targetY = 1375;
+      const actor = advDom.actor || document.getElementById('advCatActor');
+      if (actor) actor.classList.remove('facing-left', 'walking');
+      updateAdvCamera();
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('closing');
+        startCampsiteForcedEvent();
+      }, 360);
+    }
+
+    function startCampsiteForcedEvent() {
+      advState.catX = 405;
+      advState.catY = 1375;
+      advState.targetX = 405;
+      advState.targetY = 1375;
+      const actor = advDom.actor || document.getElementById('advCatActor');
+      if (actor) actor.classList.remove('facing-left', 'walking');
+      renderAdventureUI();
+      updateAdvCamera();
+      showCatEmote('dots');
+      openAdvDialogue(ADV_CAMPSITE_FORCED_LINES, () => {
+        showZoneToast('마나숲 야영지');
+        renderAdventureUI();
+        updateAdvCamera();
+      }, { hideSkip: true, hideProgress: true });
+    }
+
+    function spawnPouchBarrierShards() {
+      const wrap = document.querySelector('[data-adv-obj="pouch"] .adv-pouch-wrap');
+      if (!wrap) return;
+      const colors = ['#a5f3fc', '#67e8f9', '#c084fc', '#fef08a'];
+      const count = 8;
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + (i % 2 === 0 ? 0.12 : -0.12);
+        const dist = 24 + (i % 3) * 5;
+        const shard = document.createElement('span');
+        shard.className = 'adv-barrier-shard';
+        shard.style.background = colors[i % colors.length];
+        shard.style.setProperty('--sx', `${Math.round(Math.cos(ang) * dist)}px`);
+        shard.style.setProperty('--sy', `${Math.round(Math.sin(ang) * dist)}px`);
+        wrap.appendChild(shard);
+        setTimeout(() => shard.remove(), 600);
+      }
+    }
 
     function getAdvWorldH() {
       return advState.currentMap === 'village' ? ADV_VILLAGE_H : ADV_FOREST_H;
@@ -9692,8 +9924,8 @@
       return [
         {
           id: 'claim_pouch',
-          title: '빛나는 마법사의 주머니 챙기기',
-          desc: '야영지 그루터기 위의 주머니를 챙기자',
+          title: '결계가 쳐진 마법사의 주머니 조사하기',
+          desc: '야영지 그루터기 위의 주머니에 손을 대보자',
           obj: 'pouch',
           cost: 0,
           done: advState.hasPouch,
@@ -9714,7 +9946,7 @@
         {
           id: 'check_wizard',
           title: '쓰러진 반려인간 상태 확인하기',
-          desc: '혹시 늦잠 자는 건 아닌지 앞발로 툭툭 쳐보자',
+          desc: '망토에 묻은 수상한 흔적을 자세히 살펴보자',
           obj: 'wizard',
           cost: 0,
           done: advState.inspectedWizard,
@@ -9806,9 +10038,10 @@
     }
 
     function isAdvModalOpen() {
+      const p = document.getElementById('advPrologueOverlay');
       const d = document.getElementById('advDialogueOverlay');
       const n = document.getElementById('advNotebookModal');
-      return (d && !d.classList.contains('hidden')) || (n && !n.classList.contains('hidden'));
+      return (p && !p.classList.contains('hidden')) || (d && !d.classList.contains('hidden')) || (n && !n.classList.contains('hidden'));
     }
 
     function openAdvDialogue(lines, onDone = null, opts = null) {
@@ -9971,17 +10204,47 @@
 
       if (objKey === 'pouch') {
         if (!advState.hasPouch) {
-          showCatEmote('bulb');
-          openAdvDialogue([
-            { speaker: '마법사냥이', mood: 'smug', text: '이 보라색 주머니... 늘 반려인간이 소중하게 만지작거리던 마력 주머니잖아.' },
-            { speaker: '마법사냥이', mood: 'normal', text: '안에 보석들이 가득 들어 있네. 2×2로 돌려서 맞추는 건 어쩐지 앞발로 톡톡 굴리기 딱 좋은 구조야.' },
-            { speaker: '마법사냥이', mood: 'smug', text: '모자까지 얹어 쓰니 제법 그럴싸한데? ...어, 잠깐! 위에서 무슨 소리가—?!' }
-          ], () => {
-            advState.hasPouch = true;
+          const openPouchDialogue = () => {
+            showCatEmote('dots');
+            openAdvDialogue([
+              { speaker: '마법사냥이', mood: 'shock', text: '…어라? 방금까지 주머니에 마법사의 강력한 결계가 쳐져 있었는데…' },
+              { speaker: '마법사냥이', mood: 'shock', text: '내가 앞발을 대자마자 결계가 아무 저항도 없이 사라져 버렸어. 마법사 본인 말고는 절대 못 건드리는 결계였을 텐데, 대체 왜…?' },
+              { speaker: '마법사냥이', mood: 'normal', text: '…이상하지만 지금은 고민할 때가 아니야. 안에 든 보석들을 2×2로 돌리면 나도 마법을 쓸 수 있겠어.' },
+              { speaker: '마법사냥이', mood: 'smug', text: '일단 주머니를 챙겨서 주변부터 살피자. …어, 잠깐! 위에서 무슨 소리가—?!' }
+            ], () => {
+              advState.hasPouch = true;
+              sfxPhaseShift();
+              renderAdventureUI();
+              triggerPouchAmbushSequence();
+            });
+          };
+          if (!advState.pouchBarrierBroken) {
+            advState.isTransitioning = true;
+            advState.walking = false;
+            advState.pendingObj = null;
+            const actor = advDom.actor || document.getElementById('advCatActor');
+            if (actor) actor.classList.remove('walking');
+            const barrierEl = document.getElementById('advPouchBarrier');
+            if (barrierEl) {
+              barrierEl.classList.remove('hidden');
+              barrierEl.classList.add('breaking');
+            }
+            spawnPouchBarrierShards();
             sfxPhaseShift();
-            renderAdventureUI();
-            triggerPouchAmbushSequence();
-          });
+            sfxGemCrystalShatter(3);
+            showCatEmote('bulb');
+            setTimeout(() => {
+              advState.pouchBarrierBroken = true;
+              if (barrierEl) {
+                barrierEl.classList.remove('breaking');
+                barrierEl.classList.add('hidden');
+              }
+              advState.isTransitioning = false;
+              openPouchDialogue();
+            }, 640);
+          } else {
+            openPouchDialogue();
+          }
         }
         return;
       }
@@ -10007,9 +10270,9 @@
         if (!advState.inspectedWizard) {
           showCatEmote('dots');
           openAdvDialogue([
-            { speaker: '마법사냥이', mood: 'normal', text: '(앞발로 뺨을 톡톡) ...어이, 인간. 해 중천에 떴어. 밥 줄 시간 지났다고.' },
-            { speaker: '마법사냥이', mood: 'shock', text: '정말 미동도 없네. 게다가 망토 끝자락에 보라색 흑마법 그을음이 묻어 있어.' },
-            { speaker: '마법사냥이', mood: 'angry', text: '내 전담 캔따개를 이런 꼴로 만들다니... 북쪽 길의 마물들을 치우고 범인의 흔적을 쫓아야겠어!' }
+            { speaker: '마법사냥이', mood: 'shock', text: '(앞발로 망토를 들춰보니) …정말 미동도 없고, 망토 끝자락에 보라색 흑마법 그을음이 묻어 있어.' },
+            { speaker: '마법사냥이', mood: 'angry', text: '내 동료 마법사를 이런 꼴로 만들다니… 간밤에 습격한 범인을 기어코 찾아내고 말겠어!' },
+            { speaker: '마법사냥이', mood: 'normal', text: advState.hasPouch ? '북쪽 길의 마물들을 치우고 범인의 흔적을 쫓아야겠어!' : '일단 저기 마법사의 주머니부터 살펴보고 주변 마물들을 치우자!' }
           ], () => {
             advState.inspectedWizard = true;
             renderAdventureUI();
@@ -10489,6 +10752,10 @@
       if (advState.currentMap === 'forest') {
         const pouchEl = document.querySelector('[data-adv-obj="pouch"]');
         if (pouchEl) pouchEl.classList.toggle('hidden', advState.hasPouch);
+        const barrierEl = document.getElementById('advPouchBarrier');
+        if (barrierEl && !barrierEl.classList.contains('breaking')) {
+          barrierEl.classList.toggle('hidden', advState.pouchBarrierBroken || advState.hasPouch);
+        }
         const ambushEl = document.getElementById('advAmbushObj');
         if (ambushEl) {
           const showAmbush = advState.hasPouch && !advState.clearedStages[1];
@@ -10713,6 +10980,33 @@
         }
       });
 
+      const prologueOverlay = document.getElementById('advPrologueOverlay');
+      if (prologueOverlay) {
+        prologueOverlay.addEventListener('click', () => {
+          if (prologueOverlay.classList.contains('hidden') || prologueOverlay.classList.contains('closing')) return;
+          ensureAudio();
+          syncBgmState();
+          sfxGlassPick();
+          if (advState.prologueIdx + 1 < ADV_PROLOGUE_SCENES.length) {
+            advState.prologueIdx += 1;
+            renderPrologueScene();
+          } else {
+            finishPrologueCutscene();
+          }
+        });
+      }
+
+      const prologueSkipBtn = document.getElementById('btnPrologueSkip');
+      if (prologueSkipBtn) {
+        prologueSkipBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          ensureAudio();
+          syncBgmState();
+          sfxGlassPick();
+          finishPrologueCutscene();
+        });
+      }
+
       const dBox = document.getElementById('advDialogueBox');
       if (dBox) {
         dBox.addEventListener('click', () => {
@@ -10824,6 +11118,7 @@
         closeAdvSettingsDropdown();
         ensureAudio();
         advState.hasPouch = true;
+        advState.pouchBarrierBroken = true;
         advState.inspectedWizard = true;
         advState.clearedStages[1] = true;
         advState.clearedStages[2] = true;
@@ -10849,7 +11144,7 @@
 
       if (!advState.prologueSeen) {
         advState.prologueSeen = true;
-        openAdvDialogue(ADV_PROLOGUE_LINES);
+        startPrologueCutscene();
       }
     }
 
