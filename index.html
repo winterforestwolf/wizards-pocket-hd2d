@@ -5080,7 +5080,516 @@
     let fireworkBeams = [];
     let omniNovas = [];
     let homingArrows = [];
+    let pixelVfxAnims = [];
+    const PIXEL_VFX_SHEETS = {};
+    const PIXEL_VFX_GLOW = {
+      ruby: '#fb7185',
+      sapphire: '#60a5fa',
+      emerald: '#84cc16',
+      topaz: '#fde047',
+      bomb: '#c084fc',
+      omni: '#e879f9'
+    };
     let fxAnimId = null;
+
+    function makePxCanvas32() {
+      const cv = document.createElement('canvas');
+      cv.width = 32;
+      cv.height = 32;
+      const c = cv.getContext('2d');
+      c.imageSmoothingEnabled = false;
+      const px = (x, y, col) => {
+        const ix = x | 0, iy = y | 0;
+        if (ix < 0 || ix >= 32 || iy < 0 || iy >= 32) return;
+        c.fillStyle = col;
+        c.fillRect(ix, iy, 1, 1);
+      };
+      const pxRect = (x, y, w, h, col) => {
+        c.fillStyle = col;
+        c.fillRect(x | 0, y | 0, w | 0, h | 0);
+      };
+      const pxDisc = (cx, cy, r, col) => {
+        const rr = r * r;
+        const x0 = Math.max(0, Math.floor(cx - r));
+        const x1 = Math.min(31, Math.ceil(cx + r));
+        const y0 = Math.max(0, Math.floor(cy - r));
+        const y1 = Math.min(31, Math.ceil(cy + r));
+        c.fillStyle = col;
+        for (let y = y0; y <= y1; y++) {
+          for (let x = x0; x <= x1; x++) {
+            const dx = x - cx, dy = y - cy;
+            if (dx * dx + dy * dy <= rr) c.fillRect(x, y, 1, 1);
+          }
+        }
+      };
+      const pxRing = (cx, cy, rOut, rIn, col) => {
+        const ro2 = rOut * rOut;
+        const ri2 = rIn * rIn;
+        const x0 = Math.max(0, Math.floor(cx - rOut));
+        const x1 = Math.min(31, Math.ceil(cx + rOut));
+        const y0 = Math.max(0, Math.floor(cy - rOut));
+        const y1 = Math.min(31, Math.ceil(cy + rOut));
+        c.fillStyle = col;
+        for (let y = y0; y <= y1; y++) {
+          for (let x = x0; x <= x1; x++) {
+            const d2 = (x - cx) * (x - cx) + (y - cy) * (y - cy);
+            if (d2 <= ro2 && d2 >= ri2) c.fillRect(x, y, 1, 1);
+          }
+        }
+      };
+      const pxDiamond = (cx, cy, rx, ry, col) => {
+        const x0 = Math.max(0, Math.floor(cx - rx));
+        const x1 = Math.min(31, Math.ceil(cx + rx));
+        const y0 = Math.max(0, Math.floor(cy - ry));
+        const y1 = Math.min(31, Math.ceil(cy + ry));
+        c.fillStyle = col;
+        for (let y = y0; y <= y1; y++) {
+          for (let x = x0; x <= x1; x++) {
+            if (Math.abs(x - cx) / Math.max(0.5, rx) + Math.abs(y - cy) / Math.max(0.5, ry) <= 1.0) {
+              c.fillRect(x, y, 1, 1);
+            }
+          }
+        }
+      };
+      const pxLine = (x0, y0, x1, y1, col, thick = 1) => {
+        let ix0 = Math.round(x0), iy0 = Math.round(y0);
+        const ix1 = Math.round(x1), iy1 = Math.round(y1);
+        const dx = Math.abs(ix1 - ix0), dy = Math.abs(iy1 - iy0);
+        const sx = ix0 < ix1 ? 1 : -1;
+        const sy = iy0 < iy1 ? 1 : -1;
+        let err = dx - dy;
+        const half = Math.floor(thick / 2);
+        c.fillStyle = col;
+        while (true) {
+          c.fillRect(ix0 - half, iy0 - half, thick, thick);
+          if (ix0 === ix1 && iy0 === iy1) break;
+          const e2 = err * 2;
+          if (e2 > -dy) { err -= dy; ix0 += sx; }
+          if (e2 < dx) { err += dx; iy0 += sy; }
+        }
+      };
+      const pxArc = (cx, cy, r, a0, a1, col, thick = 1) => {
+        const steps = Math.max(12, Math.ceil(Math.abs(a1 - a0) * r * 2));
+        for (let i = 0; i <= steps; i++) {
+          const a = a0 + ((a1 - a0) * i) / steps;
+          pxRect(Math.round(cx + Math.cos(a) * r) - Math.floor(thick / 2), Math.round(cy + Math.sin(a) * r) - Math.floor(thick / 2), thick, thick, col);
+        }
+      };
+      return { cv, px, pxRect, pxDisc, pxRing, pxDiamond, pxLine, pxArc };
+    }
+
+    function prebakePixelVfxSheets() {
+      // 1) RUBY (화염 폭발 · Fire Burst, 6 frames)
+      PIXEL_VFX_SHEETS.ruby = (() => {
+        const frames = [];
+        // F0: Ignition spark cross
+        let f = makePxCanvas32();
+        f.pxDisc(16, 16, 4.2, '#f97316');
+        f.pxLine(16, 7, 16, 25, '#fde047', 1);
+        f.pxLine(7, 16, 25, 16, '#fde047', 1);
+        f.pxDiamond(16, 16, 3, 3, '#fffbeb');
+        frames.push(f.cv);
+
+        // F1: Expanding serrated fireball
+        f = makePxCanvas32();
+        f.pxDisc(16, 16, 9.2, '#be123c');
+        f.pxDisc(11, 13, 4, '#be123c'); f.pxDisc(21, 13, 4, '#be123c');
+        f.pxDisc(16, 9, 4.2, '#e11d48');
+        f.pxDisc(16, 16, 7.6, '#f97316');
+        f.pxDisc(16, 15, 5.2, '#fde047');
+        f.pxDisc(16, 16, 2.8, '#fffbeb');
+        frames.push(f.cv);
+
+        // F2: Peak roaring flame tongues + outer embers
+        f = makePxCanvas32();
+        const tongues = [[16, 3], [9, 6], [23, 6], [6, 13], [26, 13]];
+        tongues.forEach(([tx, ty]) => {
+          f.pxLine(16, 17, tx, ty, '#be123c', 5);
+          f.pxLine(16, 17, tx, ty + 2, '#f97316', 3);
+        });
+        f.pxDisc(16, 17, 10.5, '#be123c');
+        f.pxDisc(16, 17, 8.6, '#f97316');
+        f.pxDisc(16, 16, 6.0, '#fde047');
+        f.pxDisc(16, 17, 3.2, '#fffbeb');
+        [[4, 7], [27, 8], [3, 21], [28, 22], [11, 2], [21, 3]].forEach(([ex, ey]) => f.pxRect(ex, ey, 2, 2, '#fde047'));
+        frames.push(f.cv);
+
+        // F3: Hollowing flame ring + swirling wisps
+        f = makePxCanvas32();
+        f.pxRing(16, 16, 13.0, 8.0, '#be123c');
+        f.pxRing(16, 16, 11.4, 8.8, '#f97316');
+        f.pxArc(16, 16, 10, -2.5, -0.7, '#fde047', 2);
+        f.pxArc(16, 16, 10, 0.4, 2.2, '#fde047', 2);
+        f.pxRect(14, 3, 2, 3, '#f97316'); f.pxRect(25, 11, 3, 2, '#fde047');
+        f.pxRect(4, 15, 2, 3, '#f97316'); f.pxRect(18, 26, 2, 3, '#be123c');
+        [[6, 5], [25, 4], [27, 25], [5, 24]].forEach(([ex, ey]) => f.pxRect(ex, ey, 2, 2, '#fde047'));
+        frames.push(f.cv);
+
+        // F4: Breaking crescent embers
+        f = makePxCanvas32();
+        f.pxArc(16, 16, 12, -2.6, -1.5, '#f97316', 2);
+        f.pxArc(16, 16, 12.5, -0.4, 0.6, '#be123c', 2);
+        f.pxArc(16, 16, 12, 1.3, 2.3, '#f97316', 2);
+        [[8, 4], [23, 5], [28, 15], [3, 18], [13, 27], [21, 26]].forEach(([ex, ey], i) => {
+          f.pxRect(ex, ey, i % 2 === 0 ? 2 : 1, i % 2 === 0 ? 2 : 1, i % 3 === 0 ? '#fde047' : '#f97316');
+        });
+        frames.push(f.cv);
+
+        // F5: Dying ember pixels
+        f = makePxCanvas32();
+        [[10, 6], [22, 4], [27, 13], [4, 20], [16, 28], [24, 24]].forEach(([ex, ey], i) => {
+          f.px(ex, ey, i % 2 === 0 ? '#fde047' : '#fb7185');
+        });
+        frames.push(f.cv);
+        return frames;
+      })();
+
+      // 2) SAPPHIRE (빙결 파쇄 · Crystal Ice Shatter, 6 frames)
+      PIXEL_VFX_SHEETS.sapphire = (() => {
+        const frames = [];
+        // F0: Diamond flash
+        let f = makePxCanvas32();
+        f.pxDiamond(16, 16, 5, 5, '#38bdf8');
+        f.pxDiamond(16, 16, 3, 6, '#e0f2fe');
+        f.pxDiamond(16, 16, 6, 3, '#e0f2fe');
+        f.pxRect(15, 15, 2, 2, '#ffffff');
+        frames.push(f.cv);
+
+        // F1: 8-direction crystalline ice spikes
+        f = makePxCanvas32();
+        const dirs = [[0, -1], [1, 0], [0, 1], [-1, 0], [0.72, -0.72], [0.72, 0.72], [-0.72, 0.72], [-0.72, -0.72]];
+        dirs.forEach(([dx, dy], i) => {
+          const len = i < 4 ? 12 : 9;
+          f.pxLine(16, 16, 16 + dx * len, 16 + dy * len, '#1d4ed8', i < 4 ? 4 : 3);
+          f.pxLine(16, 16, 16 + dx * (len - 1), 16 + dy * (len - 1), '#38bdf8', 2);
+          f.pxLine(16, 16, 16 + dx * (len - 2), 16 + dy * (len - 2), '#f0f9ff', 1);
+        });
+        f.pxDiamond(16, 16, 5, 5, '#ffffff');
+        frames.push(f.cv);
+
+        // F2: Peak frost burst + hex frost ring
+        f = makePxCanvas32();
+        f.pxRing(16, 16, 11.8, 10.2, '#7dd3fc');
+        [[0, -14], [14, 0], [0, 14], [-14, 0]].forEach(([ox, oy]) => {
+          f.pxLine(16, 16, 16 + ox, 16 + oy, '#1d4ed8', 5);
+          f.pxLine(16, 16, 16 + ox * 0.92, 16 + oy * 0.92, '#38bdf8', 3);
+          f.pxLine(16, 16, 16 + ox * 0.85, 16 + oy * 0.85, '#ffffff', 1);
+        });
+        [[10, -10], [10, 10], [-10, 10], [-10, -10]].forEach(([ox, oy]) => {
+          f.pxLine(16, 16, 16 + ox, 16 + oy, '#38bdf8', 3);
+          f.pxLine(16, 16, 16 + ox * 0.9, 16 + oy * 0.9, '#e0f2fe', 1);
+        });
+        f.pxDiamond(16, 16, 6, 6, '#e0f2fe');
+        f.pxDiamond(16, 16, 3.5, 3.5, '#ffffff');
+        frames.push(f.cv);
+
+        // F3: Shattered angular shards flying out
+        f = makePxCanvas32();
+        f.pxRing(16, 16, 13.5, 12.2, '#38bdf8');
+        [[16, 4], [28, 16], [16, 28], [4, 16], [7, 7], [25, 7], [25, 25], [7, 25]].forEach(([sx, sy], i) => {
+          f.pxDiamond(sx, sy, i < 4 ? 3 : 2.2, i < 4 ? 3 : 2.2, '#1d4ed8');
+          f.pxDiamond(sx, sy, i < 4 ? 2 : 1.4, i < 4 ? 2 : 1.4, i % 2 === 0 ? '#e0f2fe' : '#7dd3fc');
+          f.px(sx, sy, '#ffffff');
+        });
+        frames.push(f.cv);
+
+        // F4: Scattering frost diamonds
+        f = makePxCanvas32();
+        [[15, 2], [29, 14], [17, 29], [3, 17], [6, 6], [26, 6], [26, 26], [6, 26]].forEach(([sx, sy], i) => {
+          f.pxDiamond(sx, sy, 1.8, 1.8, i % 2 === 0 ? '#bae6fd' : '#38bdf8');
+          f.px(sx, sy, '#ffffff');
+        });
+        frames.push(f.cv);
+
+        // F5: Frost dust glint
+        f = makePxCanvas32();
+        [[8, 5], [24, 7], [28, 20], [5, 22], [16, 3], [14, 28]].forEach(([sx, sy], i) => {
+          f.px(sx, sy, i % 2 === 0 ? '#ffffff' : '#7dd3fc');
+        });
+        frames.push(f.cv);
+        return frames;
+      })();
+
+      // 3) EMERALD (자연 칼날 · Razor Leaf Wind Slash, 6 frames)
+      PIXEL_VFX_SHEETS.emerald = (() => {
+        const frames = [];
+        // F0: Crescent spark
+        let f = makePxCanvas32();
+        f.pxArc(16, 16, 7, -1.9, 0.2, '#22c55e', 2);
+        f.pxArc(16, 16, 7, -1.7, 0.0, '#f7fee7', 1);
+        f.pxDiamond(18, 10, 2.5, 2.5, '#bef264');
+        frames.push(f.cv);
+
+        // F1: Diagonal wind blade arc
+        f = makePxCanvas32();
+        f.pxLine(5, 25, 27, 7, '#15803d', 5);
+        f.pxLine(6, 24, 26, 8, '#22c55e', 3);
+        f.pxLine(7, 23, 25, 9, '#bef264', 2);
+        f.pxLine(9, 21, 24, 10, '#f7fee7', 1);
+        f.pxArc(16, 16, 10, -2.5, -0.3, '#4ade80', 2);
+        frames.push(f.cv);
+
+        // F2: Peak X-cross gale slash + spinning pixel leaves
+        f = makePxCanvas32();
+        f.pxLine(4, 26, 28, 6, '#15803d', 4);
+        f.pxLine(5, 25, 27, 7, '#bef264', 2);
+        f.pxLine(7, 23, 25, 9, '#f7fee7', 1);
+        f.pxLine(5, 7, 27, 25, '#15803d', 4);
+        f.pxLine(6, 8, 26, 24, '#4ade80', 2);
+        f.pxLine(8, 10, 24, 22, '#f7fee7', 1);
+        const leaves = [[16, 3], [27, 13], [23, 27], [8, 27], [4, 14], [11, 5]];
+        leaves.forEach(([lx, ly]) => {
+          f.pxRect(lx - 1, ly - 1, 3, 2, '#16a34a');
+          f.pxRect(lx - 1, ly - 1, 2, 1, '#bef264');
+        });
+        f.pxDiamond(16, 16, 4, 4, '#ffffff');
+        frames.push(f.cv);
+
+        // F3: Expanding emerald swirl ring + fluttering leaves
+        f = makePxCanvas32();
+        f.pxArc(16, 16, 11.5, -2.8, -1.1, '#22c55e', 2);
+        f.pxArc(16, 16, 11.5, -0.8, 0.7, '#bef264', 2);
+        f.pxArc(16, 16, 11.5, 1.1, 2.7, '#4ade80', 2);
+        [[16, 2], [28, 10], [26, 24], [12, 29], [3, 19], [6, 7]].forEach(([lx, ly]) => {
+          f.pxRect(lx, ly, 2, 2, '#4ade80');
+          f.px(lx, ly, '#f7fee7');
+        });
+        frames.push(f.cv);
+
+        // F4: Thin gale remnant + drifting leaf specks
+        f = makePxCanvas32();
+        f.pxArc(16, 16, 13, -2.3, -1.3, '#84cc16', 1);
+        f.pxArc(16, 16, 13, 0.5, 1.5, '#4ade80', 1);
+        [[7, 4], [25, 6], [28, 22], [4, 24], [19, 28]].forEach(([lx, ly], i) => {
+          f.pxRect(lx, ly, 2, 1, i % 2 === 0 ? '#bef264' : '#22c55e');
+        });
+        frames.push(f.cv);
+
+        // F5: Last lime sparkles
+        f = makePxCanvas32();
+        [[10, 5], [26, 14], [18, 27], [4, 18], [22, 25]].forEach(([lx, ly], i) => {
+          f.px(lx, ly, i % 2 === 0 ? '#f7fee7' : '#a3e635');
+        });
+        frames.push(f.cv);
+        return frames;
+      })();
+
+      // 4) TOPAZ (번개 낙뢰 · High-Voltage Pixel Thunder, 6 frames)
+      PIXEL_VFX_SHEETS.topaz = (() => {
+        const frames = [];
+        // F0: Jagged bolt striking down
+        let f = makePxCanvas32();
+        const bolt0 = [[15, 0], [18, 7], [13, 13], [19, 19], [16, 26]];
+        for (let i = 0; i < bolt0.length - 1; i++) {
+          f.pxLine(bolt0[i][0], bolt0[i][1], bolt0[i + 1][0], bolt0[i + 1][1], '#f59e0b', 3);
+          f.pxLine(bolt0[i][0], bolt0[i][1], bolt0[i + 1][0], bolt0[i + 1][1], '#fde047', 2);
+          f.pxLine(bolt0[i][0], bolt0[i][1], bolt0[i + 1][0], bolt0[i + 1][1], '#ffffff', 1);
+        }
+        f.pxDiamond(16, 20, 4, 2, '#fef08a');
+        frames.push(f.cv);
+
+        // F1: Heavy pillar + horizontal shock arcs
+        f = makePxCanvas32();
+        const bolt1 = [[16, 0], [19, 6], [12, 12], [20, 18], [16, 27]];
+        for (let i = 0; i < bolt1.length - 1; i++) {
+          f.pxLine(bolt1[i][0], bolt1[i][1], bolt1[i + 1][0], bolt1[i + 1][1], '#b45309', 5);
+          f.pxLine(bolt1[i][0], bolt1[i][1], bolt1[i + 1][0], bolt1[i + 1][1], '#fde047', 3);
+          f.pxLine(bolt1[i][0], bolt1[i][1], bolt1[i + 1][0], bolt1[i + 1][1], '#ffffff', 1);
+        }
+        f.pxLine(16, 17, 6, 14, '#fde047', 2); f.pxLine(6, 14, 2, 18, '#ffffff', 1);
+        f.pxLine(16, 18, 25, 14, '#fde047', 2); f.pxLine(25, 14, 29, 19, '#ffffff', 1);
+        f.pxDisc(16, 18, 4.5, '#ffffff');
+        frames.push(f.cv);
+
+        // F2: Peak 6-way electric starburst
+        f = makePxCanvas32();
+        const rays = [
+          [[16, 16], [18, 8], [15, 2]],
+          [[16, 16], [23, 10], [29, 6]],
+          [[16, 16], [24, 19], [30, 23]],
+          [[16, 16], [14, 24], [17, 30]],
+          [[16, 16], [8, 21], [2, 24]],
+          [[16, 16], [9, 10], [3, 6]]
+        ];
+        rays.forEach((pts) => {
+          for (let i = 0; i < pts.length - 1; i++) {
+            f.pxLine(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], '#f59e0b', 3);
+            f.pxLine(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], '#fde047', 2);
+            f.pxLine(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], '#ffffff', 1);
+          }
+        });
+        f.pxDiamond(16, 16, 6, 6, '#fde047');
+        f.pxDiamond(16, 16, 3.5, 3.5, '#ffffff');
+        frames.push(f.cv);
+
+        // F3: Broken electric ring + Z-sparks
+        f = makePxCanvas32();
+        f.pxArc(16, 16, 11, -2.7, -1.6, '#fde047', 2);
+        f.pxArc(16, 16, 11, -0.7, 0.3, '#ffffff', 1);
+        f.pxArc(16, 16, 11, 0.9, 2.0, '#fde047', 2);
+        f.pxLine(5, 6, 8, 9, '#fde047', 1); f.pxLine(8, 9, 6, 11, '#ffffff', 1);
+        f.pxLine(23, 5, 26, 8, '#fde047', 1); f.pxLine(26, 8, 24, 11, '#ffffff', 1);
+        f.pxLine(22, 24, 26, 22, '#fde047', 1); f.pxLine(26, 22, 28, 26, '#ffffff', 1);
+        f.pxLine(5, 24, 8, 21, '#fde047', 1); f.pxLine(8, 21, 10, 26, '#ffffff', 1);
+        frames.push(f.cv);
+
+        // F4: Flickering golden after-arcs
+        f = makePxCanvas32();
+        [[6, 5], [25, 4], [28, 17], [3, 15], [10, 27], [22, 26]].forEach(([x, y], i) => {
+          f.pxRect(x, y, 2, 1, i % 2 === 0 ? '#fde047' : '#ffffff');
+          f.px(x + 1, y + 1, '#f59e0b');
+        });
+        frames.push(f.cv);
+
+        // F5: Static dots
+        f = makePxCanvas32();
+        [[9, 7], [23, 6], [27, 20], [5, 21], [15, 28]].forEach(([x, y], i) => {
+          f.px(x, y, i % 2 === 0 ? '#ffffff' : '#fde047');
+        });
+        frames.push(f.cv);
+        return frames;
+      })();
+
+      // 5) BOMB (비전 플라스크 · Arcane Alchemy Cloud Explosion, 6 frames)
+      PIXEL_VFX_SHEETS.bomb = (() => {
+        const frames = [];
+        // F0: Magenta-white core flash + gold glass cross
+        let f = makePxCanvas32();
+        f.pxDisc(16, 16, 5.2, '#a855f7');
+        f.pxLine(16, 5, 16, 27, '#fef08a', 1);
+        f.pxLine(5, 16, 27, 16, '#fef08a', 1);
+        f.pxDisc(16, 16, 3.0, '#ffffff');
+        frames.push(f.cv);
+
+        // F1: Multi-lobe arcane puff expansion
+        f = makePxCanvas32();
+        [[16, 16, 9], [11, 13, 5], [21, 13, 5], [12, 20, 4.5], [20, 20, 4.5]].forEach(([x, y, r]) => f.pxDisc(x, y, r, '#3b0764'));
+        [[16, 16, 7.6], [11, 13, 3.8], [21, 13, 3.8], [12, 20, 3.4], [20, 20, 3.4]].forEach(([x, y, r]) => f.pxDisc(x, y, r, '#7e22ce'));
+        f.pxDisc(16, 16, 5.8, '#c084fc');
+        f.pxDisc(16, 15, 3.6, '#f5d0fe');
+        f.pxDisc(16, 16, 2.0, '#ffffff');
+        [[5, 7], [26, 7], [5, 24], [26, 24]].forEach(([x, y]) => f.pxRect(x, y, 2, 2, '#fef08a'));
+        frames.push(f.cv);
+
+        // F2: Peak billowing alchemy blast + golden star cross
+        f = makePxCanvas32();
+        const puffs = [[16, 16, 11.2], [9, 11, 6.2], [23, 11, 6.2], [8, 21, 5.8], [24, 21, 5.8], [16, 6, 5.0]];
+        puffs.forEach(([x, y, r]) => f.pxDisc(x, y, r, '#3b0764'));
+        puffs.forEach(([x, y, r]) => f.pxDisc(x, y, Math.max(2, r - 1.5), '#7e22ce'));
+        [[16, 16, 7.8], [11, 12, 3.8], [21, 12, 3.8], [16, 8, 3.2]].forEach(([x, y, r]) => f.pxDisc(x, y, r, '#c084fc'));
+        f.pxDisc(16, 16, 4.8, '#f5d0fe');
+        f.pxLine(16, 1, 16, 30, '#fef08a', 1);
+        f.pxLine(1, 16, 30, 16, '#fef08a', 1);
+        f.pxDiamond(16, 16, 3.5, 3.5, '#ffffff');
+        frames.push(f.cv);
+
+        // F3: Expanding ring + parting arcane clouds
+        f = makePxCanvas32();
+        f.pxRing(16, 16, 13.5, 11.6, '#c084fc');
+        [[8, 9, 4.2], [24, 9, 4.2], [8, 23, 4.2], [24, 23, 4.2], [16, 5, 3.4], [16, 27, 3.4]].forEach(([x, y, r]) => {
+          f.pxDisc(x, y, r, '#581c87');
+          f.pxDisc(x, y - 0.5, r - 1.4, '#a855f7');
+        });
+        [[4, 15], [27, 15], [15, 2], [16, 29]].forEach(([x, y]) => f.pxRect(x, y, 2, 2, '#fef08a'));
+        frames.push(f.cv);
+
+        // F4: Fading violet smoke clumps + gold dust
+        f = makePxCanvas32();
+        [[7, 8, 3], [25, 8, 3], [7, 24, 3], [25, 24, 3]].forEach(([x, y, r]) => {
+          f.pxDisc(x, y, r, '#3b0764');
+          f.pxDisc(x, y, r - 1.2, '#7e22ce');
+        });
+        [[16, 3], [29, 16], [16, 29], [3, 16], [12, 6], [21, 26]].forEach(([x, y]) => f.px(x, y, '#fde047'));
+        frames.push(f.cv);
+
+        // F5: Residual arcane glints
+        f = makePxCanvas32();
+        [[6, 7], [26, 8], [26, 25], [6, 24], [16, 4], [16, 28]].forEach(([x, y], i) => {
+          f.px(x, y, i % 2 === 0 ? '#f5d0fe' : '#fde047');
+        });
+        frames.push(f.cv);
+        return frames;
+      })();
+
+      // 6) OMNI (현자의 수정구 / 처치 피니시 · Prismatic Starburst, 6 frames)
+      PIXEL_VFX_SHEETS.omni = (() => {
+        const frames = [];
+        const cols = ['#fb7185', '#38bdf8', '#4ade80', '#fde047'];
+        // F0: Platinum 4-point star
+        let f = makePxCanvas32();
+        f.pxDiamond(16, 16, 6, 2, '#fef08a');
+        f.pxDiamond(16, 16, 2, 6, '#fef08a');
+        f.pxDisc(16, 16, 2.2, '#ffffff');
+        frames.push(f.cv);
+
+        // F1: 8-point prismatic star + gold rune ring
+        f = makePxCanvas32();
+        f.pxRing(16, 16, 9.5, 8.2, '#facc15');
+        f.pxDiamond(16, 16, 10, 2.5, '#e879f9');
+        f.pxDiamond(16, 16, 2.5, 10, '#38bdf8');
+        f.pxDiamond(16, 16, 5.5, 5.5, '#fef08a');
+        f.pxDisc(16, 16, 2.8, '#ffffff');
+        frames.push(f.cv);
+
+        // F2: Peak cross starburst + 4-element diamond nodes
+        f = makePxCanvas32();
+        f.pxLine(16, 0, 16, 31, '#e879f9', 3); f.pxLine(16, 1, 16, 30, '#fef08a', 1);
+        f.pxLine(0, 16, 31, 16, '#38bdf8', 3); f.pxLine(1, 16, 30, 16, '#fef08a', 1);
+        f.pxLine(5, 5, 27, 27, '#4ade80', 2); f.pxLine(27, 5, 5, 27, '#fb7185', 2);
+        [[16, 4], [28, 16], [16, 28], [4, 16]].forEach(([x, y], i) => {
+          f.pxDiamond(x, y, 2.6, 2.6, cols[i]);
+          f.px(x, y, '#ffffff');
+        });
+        f.pxDiamond(16, 16, 6.5, 6.5, '#fef08a');
+        f.pxDiamond(16, 16, 4, 4, '#ffffff');
+        frames.push(f.cv);
+
+        // F3: Expanding gold-sky pixel ring + orbiting stars
+        f = makePxCanvas32();
+        f.pxRing(16, 16, 13.0, 11.2, '#fde047');
+        f.pxRing(16, 16, 10.6, 9.8, '#ffffff');
+        [[7, 7], [25, 7], [25, 25], [7, 25]].forEach(([x, y], i) => {
+          f.pxDiamond(x, y, 2.4, 2.4, cols[i]);
+          f.px(x, y, '#ffffff');
+        });
+        frames.push(f.cv);
+
+        // F4: Parting radiant arcs
+        f = makePxCanvas32();
+        f.pxArc(16, 16, 13.5, -2.5, -1.6, '#fde047', 1);
+        f.pxArc(16, 16, 13.5, -0.9, 0.0, '#e879f9', 1);
+        f.pxArc(16, 16, 13.5, 0.7, 1.6, '#38bdf8', 1);
+        f.pxArc(16, 16, 13.5, 2.2, 3.0, '#4ade80', 1);
+        [[16, 2], [30, 16], [16, 30], [2, 16]].forEach(([x, y], i) => f.pxRect(x, y, 2, 2, cols[i]));
+        frames.push(f.cv);
+
+        // F5: Sparkling residue
+        f = makePxCanvas32();
+        [[8, 5], [24, 5], [28, 17], [16, 29], [4, 17], [15, 3]].forEach(([x, y], i) => {
+          f.px(x, y, i % 2 === 0 ? '#ffffff' : cols[i % cols.length]);
+        });
+        frames.push(f.cv);
+        return frames;
+      })();
+    }
+
+    function spawnPixelVfx(kind, x, y, opts = {}) {
+      const sheetKey = PIXEL_VFX_SHEETS[kind] ? kind : 'omni';
+      if (!PIXEL_VFX_SHEETS[sheetKey]) return;
+      if (pixelVfxAnims.length >= 24) pixelVfxAnims.shift();
+      pixelVfxAnims.push({
+        kind: sheetKey,
+        x: Math.round(x),
+        y: Math.round(y),
+        size: Math.round(opts.size || 84),
+        duration: opts.duration || 340,
+        glowColor: opts.glowColor || PIXEL_VFX_GLOW[sheetKey] || '#fef08a',
+        glowAlpha: typeof opts.glowAlpha === 'number' ? opts.glowAlpha : 0.48,
+        flipX: typeof opts.flipX === 'boolean' ? opts.flipX : Math.random() < 0.5,
+        startTime: performance.now()
+      });
+      startFxIfIdle();
+    }
 
     function resizeFxCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -5184,10 +5693,11 @@
         const a = (Math.PI * 2 * i) / count + Math.random() * 0.35;
         const sp = 1.8 + Math.random() * 4.4;
         particles.push({
+          kind: i % 2 === 0 ? 'pxspark' : 'star',
           x, y,
           vx: Math.cos(a) * sp,
           vy: Math.sin(a) * sp - 0.6,
-          size: 2.8 + Math.random() * 4.2,
+          size: i % 2 === 0 ? (4 + Math.round(Math.random() * 2) * 2) : (2.8 + Math.random() * 4.2),
           color: i % 2 === 0 ? gem.secondary : gem.primary,
           life: 1,
           decay: 0.04 + Math.random() * 0.025,
@@ -5228,139 +5738,125 @@
     function spawnMonsterElementalBurst(elementKey, cx, cy, tier) {
       const scaleMult = tier === 'grand' ? 1.38 : (tier === 'strong' ? 1.15 : 0.92);
       const burstR = 54 * scaleMult;
+      const vfxKind = PIXEL_VFX_SHEETS[elementKey] ? elementKey : 'topaz';
+      spawnPixelVfx(vfxKind, cx, cy, {
+        size: Math.round(88 * scaleMult),
+        duration: tier === 'grand' ? 400 : 330,
+        glowAlpha: tier === 'grand' ? 0.56 : 0.46
+      });
+      if (tier === 'grand') {
+        setTimeout(() => {
+          spawnPixelVfx(vfxKind, cx + (Math.random() - 0.5) * 34, cy + (Math.random() - 0.5) * 20, {
+            size: Math.round(64 * scaleMult),
+            duration: 300,
+            glowAlpha: 0.42
+          });
+        }, 75);
+      }
 
       if (elementKey === 'ruby') {
-        shockwaves.push({ x: cx, y: cy, r: 6, maxR: burstR * 1.15, color: '#fb7185', subColor: '#fef08a', alpha: 0.95 });
-        shockwaves.push({ x: cx, y: cy, r: 4, maxR: burstR * 0.78, color: '#f97316', subColor: '#fffbeb', alpha: 0.9 });
-        for (let i = 0; i < Math.round(20 * scaleMult); i++) {
+        shockwaves.push({ x: cx, y: cy, r: 6, maxR: burstR * 1.15, color: '#fb7185', subColor: '#fef08a', alpha: 0.92 });
+        for (let i = 0; i < Math.round(12 * scaleMult); i++) {
           const a = Math.random() * Math.PI * 2;
-          const sp = 1.6 + Math.random() * 4.4;
+          const sp = 1.8 + Math.random() * 4.2;
           particles.push({
-            kind: 'flame',
-            x: cx + (Math.random() - 0.5) * 26,
-            y: cy + (Math.random() - 0.5) * 22,
+            kind: 'pxspark',
+            x: cx + (Math.random() - 0.5) * 20,
+            y: cy + (Math.random() - 0.5) * 18,
             vx: Math.cos(a) * sp,
-            vy: Math.sin(a) * sp - 1.5,
-            size: (8 + Math.random() * 10) * scaleMult,
-            color: i % 2 === 0 ? '#f97316' : '#f43f5e',
+            vy: Math.sin(a) * sp - 1.3,
+            size: i % 3 === 0 ? 6 : 4,
+            color: i % 3 === 0 ? '#fef08a' : (i % 3 === 1 ? '#f97316' : '#fb7185'),
             life: 1,
-            decay: 0.036 + Math.random() * 0.02,
+            decay: 0.038 + Math.random() * 0.02,
             rot: 0
           });
         }
       } else if (elementKey === 'sapphire') {
-        shockwaves.push({ x: cx, y: cy, r: 6, maxR: burstR * 1.15, color: '#60a5fa', subColor: '#e0f2fe', alpha: 0.95 });
-        magicCircles.push({ x: cx, y: cy, r: 10, maxR: burstR * 0.85, color: '#93c5fd', subColor: '#ffffff', rot: 0, life: 1 });
-        const count = Math.round(16 * scaleMult);
+        shockwaves.push({ x: cx, y: cy, r: 6, maxR: burstR * 1.12, color: '#60a5fa', subColor: '#e0f2fe', alpha: 0.90 });
+        magicCircles.push({ x: cx, y: cy, r: 10, maxR: burstR * 0.85, color: '#93c5fd', subColor: '#ffffff', rot: 0, life: 0.9 });
+        const count = Math.round(10 * scaleMult);
         for (let i = 0; i < count; i++) {
           const a = (Math.PI * 2 * i) / count + Math.random() * 0.2;
-          const sp = 2.0 + Math.random() * 4.6;
+          const sp = 2.2 + Math.random() * 4.2;
           particles.push({
-            kind: 'icicle',
-            x: cx + (Math.random() - 0.5) * 18,
-            y: cy + (Math.random() - 0.5) * 16,
+            kind: i % 2 === 0 ? 'pxspark' : 'icicle',
+            x: cx + (Math.random() - 0.5) * 16,
+            y: cy + (Math.random() - 0.5) * 14,
             vx: Math.cos(a) * sp,
             vy: Math.sin(a) * sp,
-            size: (7 + Math.random() * 6) * scaleMult,
-            color: '#bfdbfe',
+            size: i % 2 === 0 ? 4 : (6 + Math.random() * 4) * scaleMult,
+            color: i % 2 === 0 ? '#e0f2fe' : '#93c5fd',
             life: 1,
-            decay: 0.034 + Math.random() * 0.018,
+            decay: 0.036 + Math.random() * 0.018,
             rot: a + Math.PI / 2
           });
         }
-        for (let i = 0; i < Math.round(10 * scaleMult); i++) {
-          particles.push({
-            kind: 'frost',
-            x: cx + (Math.random() - 0.5) * 34,
-            y: cy + (Math.random() - 0.5) * 28,
-            vx: (Math.random() - 0.5) * 1.6,
-            vy: -0.5 + Math.random() * 1.2,
-            size: 4.5 + Math.random() * 4.5,
-            color: '#e0f2fe',
-            life: 1,
-            decay: 0.03,
-            rot: Math.random() * Math.PI
-          });
-        }
       } else if (elementKey === 'emerald') {
-        shockwaves.push({ x: cx, y: cy, r: 6, maxR: burstR * 1.15, color: '#84cc16', subColor: '#ecfccb', alpha: 0.95 });
-        const count = Math.round(18 * scaleMult);
+        shockwaves.push({ x: cx, y: cy, r: 6, maxR: burstR * 1.12, color: '#84cc16', subColor: '#ecfccb', alpha: 0.90 });
+        const count = Math.round(12 * scaleMult);
         for (let i = 0; i < count; i++) {
           const a = (Math.PI * 2 * i) / count + Math.random() * 0.3;
-          const sp = 1.8 + Math.random() * 4.2;
+          const sp = 2.0 + Math.random() * 4.0;
           particles.push({
-            kind: 'leaf',
-            x: cx + (Math.random() - 0.5) * 20,
-            y: cy + (Math.random() - 0.5) * 18,
+            kind: i % 3 === 0 ? 'pxspark' : 'leaf',
+            x: cx + (Math.random() - 0.5) * 18,
+            y: cy + (Math.random() - 0.5) * 16,
             vx: Math.cos(a) * sp,
             vy: Math.sin(a) * sp - 0.5,
-            size: (6 + Math.random() * 5.5) * scaleMult,
-            color: i % 2 === 0 ? '#a3e635' : '#4ade80',
+            size: i % 3 === 0 ? 4 : (5.5 + Math.random() * 4.5) * scaleMult,
+            color: i % 2 === 0 ? '#bef264' : '#4ade80',
             life: 1,
-            decay: 0.028 + Math.random() * 0.016,
+            decay: 0.032 + Math.random() * 0.016,
             rot: Math.random() * Math.PI * 2,
             swirl: (Math.random() < 0.5 ? 1 : -1) * (0.05 + Math.random() * 0.04)
           });
         }
-        for (let i = 0; i < Math.round(10 * scaleMult); i++) {
-          particles.push({
-            kind: 'breath',
-            x: cx + (Math.random() - 0.5) * 32,
-            y: cy + (Math.random() - 0.5) * 26,
-            vx: (Math.random() - 0.5) * 1.8,
-            vy: -0.8 - Math.random() * 1.3,
-            size: (6 + Math.random() * 8) * scaleMult,
-            color: '#bef264',
-            life: 1,
-            decay: 0.034,
-            rot: 0
-          });
-        }
       } else if (elementKey === 'omni') {
-        shockwaves.push({ x: cx, y: cy, r: 6, maxR: burstR * 1.35, color: '#e879f9', subColor: '#fef08a', alpha: 0.98 });
-        magicCircles.push({ x: cx, y: cy, r: 12, maxR: burstR * 0.95, color: '#fde047', subColor: '#e879f9', rot: 0, life: 1 });
+        shockwaves.push({ x: cx, y: cy, r: 6, maxR: burstR * 1.32, color: '#e879f9', subColor: '#fef08a', alpha: 0.96 });
+        magicCircles.push({ x: cx, y: cy, r: 12, maxR: burstR * 0.95, color: '#fde047', subColor: '#e879f9', rot: 0, life: 0.95 });
         const cols = ['#fb7185', '#60a5fa', '#a3e635', '#facc15', '#e879f9'];
-        for (let i = 0; i < 24; i++) {
+        for (let i = 0; i < 14; i++) {
           const a = Math.random() * Math.PI * 2;
-          const sp = 2.4 + Math.random() * 5.6;
+          const sp = 2.6 + Math.random() * 5.2;
           particles.push({
-            kind: 'star',
+            kind: 'pxspark',
             x: cx, y: cy,
             vx: Math.cos(a) * sp,
             vy: Math.sin(a) * sp,
-            size: 4 + Math.random() * 5,
+            size: i % 3 === 0 ? 6 : 4,
             color: cols[i % cols.length],
             life: 1,
-            decay: 0.034,
-            rot: Math.random() * Math.PI
+            decay: 0.036,
+            rot: 0
           });
         }
       } else {
-        shockwaves.push({ x: cx, y: cy, r: 6, maxR: burstR * 1.15, color: '#facc15', subColor: '#fefce8', alpha: 0.98 });
-        for (let b = 0; b < 3; b++) {
+        shockwaves.push({ x: cx, y: cy, r: 6, maxR: burstR * 1.12, color: '#facc15', subColor: '#fefce8', alpha: 0.95 });
+        for (let b = 0; b < 2; b++) {
           const a1 = Math.random() * Math.PI * 2;
           const a2 = a1 + Math.PI * (0.7 + Math.random() * 0.6);
           lightningArcs.push({
-            points: buildJaggedPoints(cx + Math.cos(a1) * 34, cy + Math.sin(a1) * 26, cx + Math.cos(a2) * 34, cy + Math.sin(a2) * 26, 6, 12),
+            points: buildJaggedPoints(cx + Math.cos(a1) * 32, cy + Math.sin(a1) * 24, cx + Math.cos(a2) * 32, cy + Math.sin(a2) * 24, 6, 12),
             color: '#facc15',
-            thick: tier === 'grand' ? 4.8 : 3.6,
-            life: 1
+            thick: tier === 'grand' ? 4.4 : 3.2,
+            life: 0.92
           });
         }
-        for (let i = 0; i < Math.round(18 * scaleMult); i++) {
+        for (let i = 0; i < Math.round(12 * scaleMult); i++) {
           const a = Math.random() * Math.PI * 2;
-          const sp = 2.6 + Math.random() * 5.8;
+          const sp = 2.6 + Math.random() * 5.4;
           particles.push({
-            kind: 'star',
-            x: cx + (Math.random() - 0.5) * 20,
-            y: cy + (Math.random() - 0.5) * 18,
+            kind: 'pxspark',
+            x: cx + (Math.random() - 0.5) * 18,
+            y: cy + (Math.random() - 0.5) * 16,
             vx: Math.cos(a) * sp,
             vy: Math.sin(a) * sp,
-            size: 3.2 + Math.random() * 4.5,
-            color: i % 2 === 0 ? '#fef08a' : '#facc15',
+            size: i % 3 === 0 ? 6 : 4,
+            color: i % 2 === 0 ? '#fef08a' : '#ffffff',
             life: 1,
-            decay: 0.042,
-            rot: Math.random() * Math.PI
+            decay: 0.044,
+            rot: 0
           });
         }
       }
@@ -5482,7 +5978,13 @@
     }
 
     function spawnMonsterDefeatFx(cx, cy, isBoss = false) {
-      // 몬스터 처치 시 선명하고 상쾌한 황금·하늘빛 폭발 + 별빛 산란 (텍스트 없음)
+      // HD-2D 하이브리드: 선명한 도트 성광 피니시 코어 + 부드러운 황금·하늘빛 광원 충격파
+      spawnPixelVfx('omni', cx, cy, {
+        size: isBoss ? 142 : 104,
+        duration: isBoss ? 480 : 380,
+        glowColor: '#fde047',
+        glowAlpha: 0.58
+      });
       shockwaves.push({ x: cx, y: cy, r: 12, maxR: isBoss ? 124 : 86, color: '#ffffff', subColor: '#fde047', alpha: 1.0 });
       shockwaves.push({ x: cx, y: cy, r: 8, maxR: isBoss ? 98 : 68, color: '#fde047', subColor: '#ffffff', alpha: 0.98 });
       shockwaves.push({ x: cx, y: cy, r: 5, maxR: isBoss ? 76 : 52, color: '#38bdf8', subColor: '#fef9c3', alpha: 0.92 });
@@ -5561,21 +6063,27 @@
     }
 
     function spawnBombExplosionFx(cx, cy) {
-      shockwaves.push({ x: cx, y: cy, r: 12, maxR: 118, color: '#a855f7', subColor: '#f5d0fe', alpha: 0.98 });
-      shockwaves.push({ x: cx, y: cy, r: 6, maxR: 82, color: '#e9d5ff', subColor: '#ffffff', alpha: 0.92 });
-      for (let i = 0; i < 24; i++) {
-        const ang = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.2;
-        const spd = 2.8 + Math.random() * 5.8;
+      spawnPixelVfx('bomb', cx, cy, {
+        size: 132,
+        duration: 420,
+        glowColor: '#c084fc',
+        glowAlpha: 0.56
+      });
+      shockwaves.push({ x: cx, y: cy, r: 12, maxR: 118, color: '#a855f7', subColor: '#f5d0fe', alpha: 0.96 });
+      shockwaves.push({ x: cx, y: cy, r: 6, maxR: 82, color: '#e9d5ff', subColor: '#ffffff', alpha: 0.90 });
+      for (let i = 0; i < 14; i++) {
+        const ang = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.2;
+        const spd = 2.8 + Math.random() * 5.6;
         particles.push({
-          kind: 'star',
+          kind: 'pxspark',
           x: cx, y: cy,
           vx: Math.cos(ang) * spd,
           vy: Math.sin(ang) * spd,
-          size: i % 2 === 0 ? (6.5 + Math.random() * 3.5) : (4 + Math.random() * 2.5),
-          color: i % 3 === 0 ? '#faf5ff' : (i % 3 === 1 ? '#c084fc' : '#a855f7'),
+          size: i % 2 === 0 ? 6 : 4,
+          color: i % 3 === 0 ? '#fef08a' : (i % 3 === 1 ? '#f5d0fe' : '#a855f7'),
           life: 0.95,
-          decay: 0.045,
-          rot: Math.random() * Math.PI
+          decay: 0.044,
+          rot: 0
         });
       }
       startFxIfIdle();
@@ -5629,7 +6137,13 @@
     }
 
     function spawnOmniSupernovaFx(cx, cy, targetColorHex = '#e879f9') {
-      // 현자의 수정구: 균형 잡힌 중규모 초신성 마력 폭발 (이전 초신성의 절반 스케일)
+      // HD-2D 하이브리드: 도트 프리즘 성광 코어 + 부드러운 8갈래 광선 & 마법진
+      spawnPixelVfx('omni', cx, cy, {
+        size: 118,
+        duration: 420,
+        glowColor: targetColorHex || '#e879f9',
+        glowAlpha: 0.54
+      });
       omniNovas.push({
         x: cx, y: cy,
         color: targetColorHex,
@@ -6406,6 +6920,13 @@
           fxCtx.lineTo(0, p.size * 0.45);
           fxCtx.lineTo(p.size, -p.size * 0.3);
           fxCtx.stroke();
+        } else if (p.kind === 'pxspark') {
+          p.vx *= 0.93;
+          p.vy = p.vy * 0.93 + 0.04;
+          const s = Math.max(2, Math.round(p.size / 2) * 2);
+          fxCtx.fillStyle = p.color;
+          fxCtx.imageSmoothingEnabled = false;
+          fxCtx.fillRect(Math.round(p.x - s / 2), Math.round(p.y - s / 2), s, s);
         } else {
           p.vx *= 0.94;
           p.vy = p.vy * 0.94 + 0.08;
@@ -6415,6 +6936,53 @@
           fxCtx.fill();
         }
 
+        fxCtx.restore();
+      }
+
+      // 7-2) HD-2D Hybrid Pixel VFX Cores (Soft Additive HD Glow + Crisp 32x32 Nearest-Neighbor Sprite)
+      for (let i = pixelVfxAnims.length - 1; i >= 0; i--) {
+        const anim = pixelVfxAnims[i];
+        const frames = PIXEL_VFX_SHEETS[anim.kind];
+        const t = (now - anim.startTime) / anim.duration;
+        if (!frames || !frames.length || t >= 1) {
+          pixelVfxAnims.splice(i, 1);
+          continue;
+        }
+        const tt = Math.max(0, t);
+        const frameIdx = Math.min(frames.length - 1, Math.floor(tt * frames.length));
+        const frameCv = frames[frameIdx];
+
+        // Pass A: Soft additive HD bloom behind the crisp pixel burst
+        const gAlpha = Math.sin(tt * Math.PI) * anim.glowAlpha;
+        if (gAlpha > 0.01) {
+          const gr = anim.size * 0.72;
+          fxCtx.save();
+          fxCtx.globalCompositeOperation = 'lighter';
+          fxCtx.globalAlpha = gAlpha;
+          const grad = fxCtx.createRadialGradient(anim.x, anim.y, 2, anim.x, anim.y, gr);
+          grad.addColorStop(0, '#ffffff');
+          grad.addColorStop(0.32, anim.glowColor);
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          fxCtx.fillStyle = grad;
+          fxCtx.beginPath();
+          fxCtx.arc(anim.x, anim.y, gr, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+        }
+
+        // Pass B: Crisp integer-aligned 32x32 pixel-art VFX core
+        const drawSz = Math.round(anim.size / 2) * 2;
+        const halfSz = drawSz / 2;
+        fxCtx.save();
+        fxCtx.imageSmoothingEnabled = false;
+        fxCtx.globalAlpha = tt > 0.78 ? Math.max(0, 1 - (tt - 0.78) / 0.22) : 1;
+        if (anim.flipX) {
+          fxCtx.translate(anim.x, anim.y);
+          fxCtx.scale(-1, 1);
+          fxCtx.drawImage(frameCv, -halfSz, -halfSz, drawSz, drawSz);
+        } else {
+          fxCtx.drawImage(frameCv, Math.round(anim.x - halfSz), Math.round(anim.y - halfSz), drawSz, drawSz);
+        }
         fxCtx.restore();
       }
 
@@ -6560,7 +7128,8 @@
         }
 
         if (t >= 1) {
-          shockwaves.push({ x: ha.tx, y: ha.ty, r: 5, maxR: 34, color: ha.color, subColor: '#ffffff', alpha: 0.92 });
+          spawnPixelVfx(PIXEL_VFX_SHEETS[elKey] ? elKey : 'omni', ha.tx, ha.ty, { size: 60, duration: 280, glowAlpha: 0.36 });
+          shockwaves.push({ x: ha.tx, y: ha.ty, r: 5, maxR: 34, color: ha.color, subColor: '#ffffff', alpha: 0.90 });
           if (elKey === 'topaz') {
             lightningArcs.push({
               points: buildJaggedPoints(ha.sx, ha.sy, ha.tx, ha.ty, 6, 12),
@@ -6580,7 +7149,7 @@
       if (
         particles.length || shockwaves.length || magicCircles.length ||
         spellLances.length || projectiles.length || lightningArcs.length ||
-        arenaFlashes.length || fireworkBeams.length || omniNovas.length || homingArrows.length
+        arenaFlashes.length || fireworkBeams.length || omniNovas.length || homingArrows.length || pixelVfxAnims.length
       ) {
         fxAnimId = requestAnimationFrame(stepFxLoop);
       } else {
@@ -11896,6 +12465,7 @@ dLine('obj.ambush.1', t('speaker.cat'), 'angry', null, { choices: [ { label: t('
       prebakeObjectSprites(ADV_PIXEL_ICONS);
       prebakeObjectSprites(ADV_SPRITES);
       prebakeStaticDomPixelSvgs();
+      prebakePixelVfxSheets();
     }
 
 
