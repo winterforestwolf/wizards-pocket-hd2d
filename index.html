@@ -458,9 +458,9 @@
       filter: brightness(1.12);
     }
     .gem-actor.gem-popping .gem-inner {
-      transform: scale(1.32) rotate(16deg);
+      transform: scale(1.18);
       opacity: 0;
-      filter: brightness(2.0);
+      filter: brightness(2.35);
     }
 
     @keyframes specialMaterialize {
@@ -2462,40 +2462,38 @@
               <circle cx="100" cy="100" r="88" fill="url(#dialGlowBg)"/>
 
               <!-- Translucent Golden Track Between Outer & Inner Borders -->
-              <circle cx="100" cy="100" r="81" stroke="#facc15" stroke-width="14" opacity="0.05"/>
+              <circle cx="100" cy="100" r="79" stroke="#facc15" stroke-width="18" opacity="0.05"/>
 
               <!-- Static Soft Glow Halos (Zero Per-Frame Blur Cost) -->
-              <circle cx="100" cy="100" r="88" stroke="#f59e0b" stroke-width="6" opacity="0.20"/>
-              <circle cx="100" cy="100" r="74" stroke="#facc15" stroke-width="4" opacity="0.06"/>
+              <circle cx="100" cy="100" r="88" stroke="#f59e0b" stroke-width="7.2" opacity="0.18"/>
+              <circle cx="100" cy="100" r="70" stroke="#facc15" stroke-width="5.2" opacity="0.05"/>
 
-              <!-- Double Gold Borders Framing Centered 360° Rune Band -->
-              <circle cx="100" cy="100" r="88" stroke="url(#runeGold)" stroke-width="2.6"/>
-              <circle cx="100" cy="100" r="85.5" stroke="#fef9c3" stroke-width="0.7" opacity="0.24"/>
-              <circle cx="100" cy="100" r="76.5" stroke="#fde047" stroke-width="0.7" opacity="0.20"/>
-              <circle cx="100" cy="100" r="74" stroke="#fef9c3" stroke-width="1.8" opacity="0.42"/>
+              <!-- 2px-Dot Baseline Double Gold Borders Framing 360° Rune Band -->
+              <circle cx="100" cy="100" r="88" stroke="url(#runeGold)" stroke-width="3.2"/>
+              <circle cx="100" cy="100" r="70" stroke="#fef9c3" stroke-width="3.2" opacity="0.34"/>
 
-              <!-- 24 Centered Geometric Elder Futhark Runes + Divider Pips (Populated by JS) -->
-              <g id="magicCircleRunes" opacity="0.50"></g>
+              <!-- 16 Centered Geometric Elder Futhark Runes + Square Pips (Populated by JS) -->
+              <g id="magicCircleRunes" opacity="0.38"></g>
 
-              <!-- Refined Interior Sacred Geometry -->
-              <circle cx="100" cy="100" r="44" stroke="#fef9c3" stroke-width="0.9" stroke-dasharray="3.5 3.5" opacity="0.16"/>
-              <g stroke="#fef9c3" stroke-width="1.25" opacity="0.20" stroke-linejoin="round">
-                <polygon points="100,28 162.4,136 37.6,136"/>
-                <polygon points="100,172 162.4,64 37.6,64"/>
+              <!-- Refined Interior Sacred Geometry (2px-Dot Baseline) -->
+              <circle cx="100" cy="100" r="44" stroke="#fef9c3" stroke-width="3.0" stroke-dasharray="4 6" stroke-linecap="butt" opacity="0.14"/>
+              <g stroke="#fef9c3" stroke-width="3.0" opacity="0.15" stroke-linejoin="miter">
+                <polygon points="100,34 157.2,133 42.8,133"/>
+                <polygon points="100,166 157.2,67 42.8,67"/>
               </g>
-              <g fill="#fffbeb" opacity="0.40">
-                <polygon points="100,24.5 102.3,28 100,31.5 97.7,28"/>
-                <polygon points="162.4,60.5 164.7,64 162.4,67.5 160.1,64"/>
-                <polygon points="162.4,132.5 164.7,136 162.4,139.5 160.1,136"/>
-                <polygon points="100,168.5 102.3,172 100,175.5 97.7,172"/>
-                <polygon points="37.6,132.5 39.9,136 37.6,139.5 35.3,136"/>
-                <polygon points="37.6,60.5 39.9,64 37.6,67.5 35.3,64"/>
+              <g fill="#fffbeb" opacity="0.34">
+                <rect x="98.4" y="32.4" width="3.2" height="3.2"/>
+                <rect x="155.6" y="65.4" width="3.2" height="3.2"/>
+                <rect x="155.6" y="131.4" width="3.2" height="3.2"/>
+                <rect x="98.4" y="164.4" width="3.2" height="3.2"/>
+                <rect x="41.2" y="131.4" width="3.2" height="3.2"/>
+                <rect x="41.2" y="65.4" width="3.2" height="3.2"/>
               </g>
 
-              <!-- Translucent Cat Ears (Top) -->
-              <g id="magicCircleCatMotif" opacity="0.82">
+              <!-- Translucent Cat Ears (Top, 2px-Dot Baseline) -->
+              <g id="magicCircleCatMotif" opacity="0.84">
                 <!-- Soft Outer Glow Halos -->
-                <g fill="none" stroke="#f59e0b" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.16">
+                <g fill="none" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter" opacity="0.15">
                   <path d="M 61.4,20.9 Q 45.5,14.5 36.5,14.8 Q 32.0,15.2 32.0,20.0 Q 32.0,31.0 33.6,42.3"/>
                   <path d="M 138.6,20.9 Q 154.5,14.5 163.5,14.8 Q 168.0,15.2 168.0,20.0 Q 168.0,31.0 166.4,42.3"/>
                 </g>
@@ -2505,11 +2503,11 @@
                 <path d="M 138.6,20.9 Q 154.5,14.5 163.5,14.8 Q 168.0,15.2 168.0,20.0 Q 168.0,31.0 166.4,42.3 A 88,88 0 0,0 138.6,20.9 Z" fill="url(#catMagicFill)" stroke="none"/>
 
                 <!-- Crisp Gold Outlines & Ear Inner Accents (No Double Seam on Ring) -->
-                <path d="M 61.4,20.9 Q 45.5,14.5 36.5,14.8 Q 32.0,15.2 32.0,20.0 Q 32.0,31.0 33.6,42.3" fill="none" stroke="url(#runeGold)" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M 54.5,24.2 Q 43.5,20.2 37.8,21.2 Q 36.6,27.5 38.4,36.2" fill="none" stroke="#fef9c3" stroke-width="1.15" stroke-linecap="round" opacity="0.60"/>
+                <path d="M 61.4,20.9 Q 45.5,14.5 36.5,14.8 Q 32.0,15.2 32.0,20.0 Q 32.0,31.0 33.6,42.3" fill="none" stroke="url(#runeGold)" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+                <path d="M 54.5,24.2 Q 43.5,20.2 37.8,21.2 Q 36.6,27.5 38.4,36.2" fill="none" stroke="#fef9c3" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter" opacity="0.46"/>
 
-                <path d="M 138.6,20.9 Q 154.5,14.5 163.5,14.8 Q 168.0,15.2 168.0,20.0 Q 168.0,31.0 166.4,42.3" fill="none" stroke="url(#runeGold)" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M 145.5,24.2 Q 156.5,20.2 162.2,21.2 Q 163.4,27.5 161.6,36.2" fill="none" stroke="#fef9c3" stroke-width="1.15" stroke-linecap="round" opacity="0.60"/>
+                <path d="M 138.6,20.9 Q 154.5,14.5 163.5,14.8 Q 168.0,15.2 168.0,20.0 Q 168.0,31.0 166.4,42.3" fill="none" stroke="url(#runeGold)" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+                <path d="M 145.5,24.2 Q 156.5,20.2 162.2,21.2 Q 163.4,27.5 161.6,36.2" fill="none" stroke="#fef9c3" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter" opacity="0.46"/>
               </g>
             </svg>
           </div>
@@ -5082,6 +5080,7 @@
     let homingArrows = [];
     let pixelVfxAnims = [];
     const PIXEL_VFX_SHEETS = {};
+    const PIXEL_PROJ_SHEETS = {};
     const PIXEL_VFX_GLOW = {
       ruby: '#fb7185',
       sapphire: '#60a5fa',
@@ -5092,28 +5091,28 @@
     };
     let fxAnimId = null;
 
-    function makePxCanvas32() {
+    function makePxCanvas(w = 32, h = 32) {
       const cv = document.createElement('canvas');
-      cv.width = 32;
-      cv.height = 32;
+      cv.width = w;
+      cv.height = h;
       const c = cv.getContext('2d');
       c.imageSmoothingEnabled = false;
       const px = (x, y, col) => {
         const ix = x | 0, iy = y | 0;
-        if (ix < 0 || ix >= 32 || iy < 0 || iy >= 32) return;
+        if (ix < 0 || ix >= w || iy < 0 || iy >= h) return;
         c.fillStyle = col;
         c.fillRect(ix, iy, 1, 1);
       };
-      const pxRect = (x, y, w, h, col) => {
+      const pxRect = (x, y, rw, rh, col) => {
         c.fillStyle = col;
-        c.fillRect(x | 0, y | 0, w | 0, h | 0);
+        c.fillRect(x | 0, y | 0, rw | 0, rh | 0);
       };
       const pxDisc = (cx, cy, r, col) => {
         const rr = r * r;
         const x0 = Math.max(0, Math.floor(cx - r));
-        const x1 = Math.min(31, Math.ceil(cx + r));
+        const x1 = Math.min(w - 1, Math.ceil(cx + r));
         const y0 = Math.max(0, Math.floor(cy - r));
-        const y1 = Math.min(31, Math.ceil(cy + r));
+        const y1 = Math.min(h - 1, Math.ceil(cy + r));
         c.fillStyle = col;
         for (let y = y0; y <= y1; y++) {
           for (let x = x0; x <= x1; x++) {
@@ -5126,9 +5125,9 @@
         const ro2 = rOut * rOut;
         const ri2 = rIn * rIn;
         const x0 = Math.max(0, Math.floor(cx - rOut));
-        const x1 = Math.min(31, Math.ceil(cx + rOut));
+        const x1 = Math.min(w - 1, Math.ceil(cx + rOut));
         const y0 = Math.max(0, Math.floor(cy - rOut));
-        const y1 = Math.min(31, Math.ceil(cy + rOut));
+        const y1 = Math.min(h - 1, Math.ceil(cy + rOut));
         c.fillStyle = col;
         for (let y = y0; y <= y1; y++) {
           for (let x = x0; x <= x1; x++) {
@@ -5139,9 +5138,9 @@
       };
       const pxDiamond = (cx, cy, rx, ry, col) => {
         const x0 = Math.max(0, Math.floor(cx - rx));
-        const x1 = Math.min(31, Math.ceil(cx + rx));
+        const x1 = Math.min(w - 1, Math.ceil(cx + rx));
         const y0 = Math.max(0, Math.floor(cy - ry));
-        const y1 = Math.min(31, Math.ceil(cy + ry));
+        const y1 = Math.min(h - 1, Math.ceil(cy + ry));
         c.fillStyle = col;
         for (let y = y0; y <= y1; y++) {
           for (let x = x0; x <= x1; x++) {
@@ -5176,6 +5175,10 @@
         }
       };
       return { cv, px, pxRect, pxDisc, pxRing, pxDiamond, pxLine, pxArc };
+    }
+
+    function makePxCanvas32() {
+      return makePxCanvas(32, 32);
     }
 
     function prebakePixelVfxSheets() {
@@ -5571,12 +5574,237 @@
         frames.push(f.cv);
         return frames;
       })();
+
+      // 7) PIXEL PROJECTILE HEADS (20x20, 2 animated frames each, facing +X right)
+      PIXEL_PROJ_SHEETS.ruby = [0, 1].map((fi) => {
+        const f = makePxCanvas(20, 20);
+        // Dark crimson rim
+        f.pxDisc(12, 10, 5.2, '#5c0b24');
+        f.pxLine(12, 5, 17, 10, '#be123c', 3);
+        f.pxLine(12, 15, 17, 10, '#be123c', 3);
+        // Flickering split flame tail
+        f.pxLine(9, fi === 0 ? 7 : 6, fi === 0 ? 2 : 3, fi === 0 ? 6 : 7, '#be123c', 3);
+        f.pxLine(9, fi === 0 ? 13 : 14, fi === 0 ? 3 : 2, fi === 0 ? 14 : 13, '#be123c', 3);
+        f.pxLine(10, 10, 2, 10, '#f97316', 3);
+        f.pxLine(9, fi === 0 ? 7 : 6, 3, fi === 0 ? 6 : 7, '#f97316', 2);
+        f.pxLine(9, fi === 0 ? 13 : 14, 3, fi === 0 ? 14 : 13, '#f97316', 2);
+        // Main orange fireball & gold heart
+        f.pxDisc(12, 10, 4.1, '#f97316');
+        f.pxDiamond(13, 10, 4.8, 3.2, '#f97316');
+        f.pxDisc(12, 10, 2.9, '#fde047');
+        f.pxLine(12, 10, fi === 0 ? 5 : 6, 10, '#fde047', 2);
+        f.pxRect(13, 9, 3, 2, '#fffbeb');
+        f.px(16, 10, '#fffbeb');
+        // Trailing ember pixels
+        if (fi === 0) {
+          f.px(1, 8, '#fde047'); f.px(2, 12, '#fb7185'); f.px(0, 10, '#f97316');
+        } else {
+          f.px(1, 11, '#fde047'); f.px(2, 7, '#fb7185'); f.px(1, 10, '#fef08a');
+        }
+        return f.cv;
+      });
+
+      PIXEL_PROJ_SHEETS.sapphire = [0, 1].map((fi) => {
+        const f = makePxCanvas(20, 20);
+        // Rear swept frost barbs
+        f.pxLine(8, 8, 3, 5, '#1d4ed8', 2);
+        f.pxLine(8, 12, 3, 15, '#1d4ed8', 2);
+        f.pxLine(8, 8, 4, 6, '#7dd3fc', 1);
+        f.pxLine(8, 12, 4, 14, '#7dd3fc', 1);
+        // Outer crystal rim
+        f.pxLine(19, 10, 8, 5, '#1d4ed8', 2);
+        f.pxLine(19, 10, 8, 15, '#1d4ed8', 2);
+        f.pxLine(8, 5, 3, 10, '#1d4ed8', 2);
+        f.pxLine(8, 15, 3, 10, '#1d4ed8', 2);
+        // Upper bright icy facet
+        for (let x = 5; x <= 17; x++) {
+          const top = x >= 8 ? Math.round(6 + ((x - 8) * 4) / 11) : Math.round(10 - ((x - 4) * 4) / 4);
+          for (let y = top; y <= 9; y++) f.px(x, y, y <= top + 1 ? '#f0f9ff' : '#bae6fd');
+        }
+        // Lower deep sapphire facet
+        for (let x = 5; x <= 17; x++) {
+          const bot = x >= 8 ? Math.round(14 - ((x - 8) * 4) / 11) : Math.round(10 + ((x - 4) * 4) / 4);
+          for (let y = 10; y <= bot; y++) f.px(x, y, y >= bot - 1 ? '#2563eb' : '#38bdf8');
+        }
+        // Crisp center ridge & specular glint
+        f.pxLine(5, 10, 18, 10, '#ffffff', 1);
+        f.px(19, 10, '#e0f2fe');
+        if (fi === 0) {
+          f.pxRect(11, 7, 2, 1, '#ffffff');
+          f.px(1, 9, '#bae6fd');
+        } else {
+          f.pxRect(14, 8, 2, 1, '#ffffff');
+          f.px(2, 11, '#f0f9ff');
+        }
+        return f.cv;
+      });
+
+      PIXEL_PROJ_SHEETS.emerald = [0, 1].map((fi) => {
+        const f = makePxCanvas(20, 20);
+        // Leading wind-cut crescent arc
+        const ax = fi === 0 ? 13 : 12;
+        f.pxArc(ax, 10, 6, -0.78, 0.78, '#bef264', 1);
+        f.pxArc(ax + 1, 10, 5.5, -0.58, 0.58, '#f7fee7', 1);
+        // Leaf dark border & stem
+        f.pxLine(3, 10, 1, 10, '#14532d', 2);
+        f.pxLine(4, 10, 9, 6, '#14532d', 2);
+        f.pxLine(9, 6, 15, 10, '#14532d', 2);
+        f.pxLine(4, 10, 9, 14, '#14532d', 2);
+        f.pxLine(9, 14, 15, 10, '#14532d', 2);
+        // Upper bright lime blade
+        for (let x = 5; x <= 14; x++) {
+          const span = x <= 9 ? Math.round(((x - 4) * 3) / 5) : Math.round(((15 - x) * 3) / 6);
+          for (let y = 10 - span; y <= 9; y++) f.px(x, y, y === 10 - span ? '#bef264' : '#a3e635');
+        }
+        // Lower deep emerald blade
+        for (let x = 5; x <= 14; x++) {
+          const span = x <= 9 ? Math.round(((x - 4) * 3) / 5) : Math.round(((15 - x) * 3) / 6);
+          for (let y = 11; y <= 10 + span; y++) f.px(x, y, y === 10 + span ? '#15803d' : '#16a34a');
+        }
+        // Central pale vein & fluttering leaf specks
+        f.pxLine(4, 10, 14, 10, '#f7fee7', 1);
+        f.px(15, 10, '#f7fee7');
+        if (fi === 0) {
+          f.pxRect(2, 6, 2, 1, '#bef264'); f.px(4, 15, '#4ade80');
+        } else {
+          f.pxRect(2, 13, 2, 1, '#bef264'); f.px(4, 5, '#4ade80');
+        }
+        return f.cv;
+      });
+
+      PIXEL_PROJ_SHEETS.topaz = [0, 1].map((fi) => {
+        const f = makePxCanvas(20, 20);
+        // High-voltage spearhead
+        f.pxDiamond(11, 10, 7, 4.2, '#92400e');
+        f.pxDiamond(11, 10, 6, 3.2, '#fde047');
+        f.pxDiamond(12, 10, 3.8, 1.8, '#ffffff');
+        f.pxRect(17, 10, 2, 1, '#fef08a');
+        // Crackling lightning forks (2 distinct frames)
+        if (fi === 0) {
+          f.pxLine(11, 7, 9, 4, '#fde047', 1); f.pxLine(9, 4, 12, 2, '#ffffff', 1);
+          f.pxLine(9, 13, 7, 16, '#fde047', 1); f.pxLine(7, 16, 4, 17, '#ffffff', 1);
+          f.pxLine(5, 10, 2, 8, '#fde047', 1); f.px(1, 9, '#ffffff');
+        } else {
+          f.pxLine(10, 7, 13, 4, '#fde047', 1); f.pxLine(13, 4, 10, 1, '#ffffff', 1);
+          f.pxLine(12, 13, 10, 16, '#fde047', 1); f.pxLine(10, 16, 13, 18, '#ffffff', 1);
+          f.pxLine(5, 10, 2, 12, '#fde047', 1); f.px(1, 11, '#ffffff');
+        }
+        return f.cv;
+      });
+
+      PIXEL_PROJ_SHEETS.omni = [0, 1].map((fi) => {
+        const f = makePxCanvas(20, 20);
+        const starCols = ['#e879f9', '#38bdf8', '#4ade80', '#fde047'];
+        // Prismatic comet glow rim
+        f.pxDiamond(11, 10, 6.2, 6.2, '#4c1d95');
+        // 4 directional colored star spikes
+        f.pxLine(11, 10, 18, 10, starCols[fi === 0 ? 3 : 1], 2);
+        f.pxLine(11, 10, 4, 10, starCols[fi === 0 ? 0 : 2], 2);
+        f.pxLine(11, 10, 11, 3, starCols[fi === 0 ? 1 : 0], 2);
+        f.pxLine(11, 10, 11, 17, starCols[fi === 0 ? 2 : 3], 2);
+        f.pxDiamond(11, 10, 3.2, 3.2, '#fef08a');
+        f.pxRect(10, 9, 3, 3, '#ffffff');
+        // Trailing prismatic sparkles
+        if (fi === 0) {
+          f.px(2, 7, '#e879f9'); f.px(1, 11, '#38bdf8'); f.px(3, 14, '#4ade80');
+        } else {
+          f.px(1, 8, '#fde047'); f.px(2, 13, '#e879f9'); f.px(3, 6, '#4ade80');
+        }
+        return f.cv;
+      });
+
+      // 8) GEM MATCH SHATTER SHEETS (24x24, 4 crisp frames per gem -> 1 dot = 2px at size 48)
+      const buildGemPopSheet = (dark, primary, secondary, coreLight) => {
+        const frames = [];
+        // F0: Bright crystal crack flash
+        let f = makePxCanvas(24, 24);
+        f.pxLine(12, 5, 12, 19, primary, 3);
+        f.pxLine(5, 12, 19, 12, primary, 3);
+        f.pxDiamond(12, 12, 4.5, 4.5, secondary);
+        f.pxDiamond(12, 12, 3.0, 3.0, coreLight);
+        f.pxRect(11, 11, 2, 2, '#ffffff');
+        [[12, 4], [19, 12], [12, 19], [4, 12]].forEach(([x, y]) => f.px(x, y, dark));
+        frames.push(f.cv);
+
+        // F1: Expanding hollow shatter ring of angular pixel crystal chunks
+        f = makePxCanvas(24, 24);
+        const chunks1 = [
+          [11, 3, 3, 2], [17, 5, 2, 3], [19, 11, 2, 3], [17, 17, 2, 2],
+          [11, 19, 3, 2], [5, 17, 2, 2], [3, 11, 2, 3], [5, 5, 2, 3]
+        ];
+        chunks1.forEach(([x, y, rw, rh], i) => {
+          f.pxRect(x, y, rw, rh, dark);
+          f.pxRect(x, y, Math.max(1, rw - 1), Math.max(1, rh - 1), i % 2 === 0 ? primary : secondary);
+          f.px(x, y, '#ffffff');
+        });
+        f.pxRing(12, 12, 6.2, 5.2, secondary);
+        f.pxDiamond(12, 12, 2.2, 2.2, '#ffffff');
+        frames.push(f.cv);
+
+        // F2: Outward-flying 2x2 / 2x1 shards + crisp glints
+        f = makePxCanvas(24, 24);
+        const shards2 = [
+          [11, 1], [19, 3], [21, 11], [19, 19],
+          [11, 21], [3, 19], [1, 11], [3, 3]
+        ];
+        shards2.forEach(([x, y], i) => {
+          f.pxRect(x, y, i % 2 === 0 ? 2 : 2, i % 2 === 0 ? 2 : 1, i % 3 === 0 ? secondary : primary);
+          f.px(x, y, coreLight);
+        });
+        [[8, 6], [16, 7], [17, 16], [7, 17]].forEach(([x, y]) => f.px(x, y, '#ffffff'));
+        frames.push(f.cv);
+
+        // F3: Scattered 1px crystal dust
+        f = makePxCanvas(24, 24);
+        [[11, 0], [21, 4], [23, 12], [20, 21], [12, 23], [2, 20], [0, 11], [4, 2]].forEach(([x, y], i) => {
+          f.px(x, y, i % 2 === 0 ? coreLight : secondary);
+        });
+        frames.push(f.cv);
+        return frames;
+      };
+
+      PIXEL_VFX_SHEETS.gem_pop_ruby = buildGemPopSheet('#5c0b24', '#f43f5e', '#fda4af', '#fff1f2');
+      PIXEL_VFX_SHEETS.gem_pop_sapphire = buildGemPopSheet('#162d66', '#3b82f6', '#93c5fd', '#eff6ff');
+      PIXEL_VFX_SHEETS.gem_pop_emerald = buildGemPopSheet('#14532d', '#4ade80', '#bef264', '#f7fee7');
+      PIXEL_VFX_SHEETS.gem_pop_topaz = buildGemPopSheet('#78350f', '#facc15', '#fef08a', '#ffffff');
+      PIXEL_VFX_SHEETS.gem_pop_omni = (() => {
+        const cols = ['#fb7185', '#38bdf8', '#4ade80', '#fde047'];
+        const frames = [];
+        let f = makePxCanvas(24, 24);
+        f.pxLine(12, 5, 12, 19, '#e879f9', 3);
+        f.pxLine(5, 12, 19, 12, '#38bdf8', 3);
+        f.pxDiamond(12, 12, 4.2, 4.2, '#fef08a');
+        f.pxRect(11, 11, 2, 2, '#ffffff');
+        frames.push(f.cv);
+
+        f = makePxCanvas(24, 24);
+        [[11, 3], [17, 5], [19, 11], [17, 17], [11, 19], [5, 17], [3, 11], [5, 5]].forEach(([x, y], i) => {
+          f.pxRect(x, y, 2, 2, cols[i % 4]);
+          f.px(x, y, '#ffffff');
+        });
+        f.pxRing(12, 12, 6.2, 5.2, '#fef08a');
+        frames.push(f.cv);
+
+        f = makePxCanvas(24, 24);
+        [[11, 1], [19, 3], [21, 11], [19, 19], [11, 21], [3, 19], [1, 11], [3, 3]].forEach(([x, y], i) => {
+          f.pxRect(x, y, 2, 2, cols[i % 4]);
+          f.px(x, y, '#ffffff');
+        });
+        frames.push(f.cv);
+
+        f = makePxCanvas(24, 24);
+        [[11, 0], [21, 4], [23, 12], [20, 21], [12, 23], [2, 20], [0, 11], [4, 2]].forEach(([x, y], i) => {
+          f.px(x, y, i % 2 === 0 ? '#ffffff' : cols[i % 4]);
+        });
+        frames.push(f.cv);
+        return frames;
+      })();
     }
 
     function spawnPixelVfx(kind, x, y, opts = {}) {
       const sheetKey = PIXEL_VFX_SHEETS[kind] ? kind : 'omni';
       if (!PIXEL_VFX_SHEETS[sheetKey]) return;
-      if (pixelVfxAnims.length >= 24) pixelVfxAnims.shift();
+      if (pixelVfxAnims.length >= 44) pixelVfxAnims.shift();
       pixelVfxAnims.push({
         kind: sheetKey,
         x: Math.round(x),
@@ -5688,20 +5916,28 @@
 
     function spawnGemBurstParticles(x, y, gemKey, count = 10) {
       const gem = GEMS[gemKey] || GEMS.topaz;
-      shockwaves.push({ x, y, r: 4, maxR: 38, color: gem.primary, subColor: gem.secondary, alpha: 0.85 });
+      const popKey = PIXEL_VFX_SHEETS['gem_pop_' + gemKey] ? ('gem_pop_' + gemKey) : 'gem_pop_omni';
+      // HD-2D 하이브리드: 24x24 보석 파쇄 도트 스프라이트(size 48 = 정확히 1도트 2px) + 은은한 광원
+      spawnPixelVfx(popKey, x, y, {
+        size: 48,
+        duration: 230,
+        glowColor: gem.primary,
+        glowAlpha: 0.30
+      });
+      const palette = [gem.coreLight || '#ffffff', gem.secondary, gem.primary];
       for (let i = 0; i < count; i++) {
         const a = (Math.PI * 2 * i) / count + Math.random() * 0.35;
         const sp = 1.8 + Math.random() * 4.4;
         particles.push({
-          kind: i % 2 === 0 ? 'pxspark' : 'star',
+          kind: 'pxspark',
           x, y,
           vx: Math.cos(a) * sp,
           vy: Math.sin(a) * sp - 0.6,
-          size: i % 2 === 0 ? (4 + Math.round(Math.random() * 2) * 2) : (2.8 + Math.random() * 4.2),
-          color: i % 2 === 0 ? gem.secondary : gem.primary,
+          size: i % 3 === 0 ? 6 : (i % 2 === 0 ? 4 : 2),
+          color: palette[i % palette.length],
           life: 1,
-          decay: 0.04 + Math.random() * 0.025,
-          rot: Math.random() * Math.PI
+          decay: 0.045 + Math.random() * 0.025,
+          rot: 0
         });
       }
       startFxIfIdle();
@@ -5995,15 +6231,15 @@
         const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18;
         const spd = 2.6 + Math.random() * (isBoss ? 6.4 : 4.8);
         particles.push({
-          kind: 'star',
+          kind: 'pxspark',
           x: cx, y: cy,
           vx: Math.cos(ang) * spd,
           vy: Math.sin(ang) * spd - 0.9,
-          size: 5.2 + Math.random() * 4.5,
+          size: i % 3 === 0 ? 6 : (i % 2 === 0 ? 4 : 2),
           color: i % 3 === 0 ? '#ffffff' : (i % 3 === 1 ? '#fef08a' : '#38bdf8'),
           life: 1.0,
           decay: 0.022,
-          rot: Math.random() * Math.PI
+          rot: 0
         });
       }
       startFxIfIdle();
@@ -6047,15 +6283,15 @@
         const ang = (Math.PI * 2 * i) / 12 + Math.random() * 0.2;
         const spd = 1.8 + Math.random() * 2.8;
         particles.push({
-          kind: 'star',
+          kind: 'pxspark',
           x: cx, y: cy,
           vx: Math.cos(ang) * spd,
           vy: Math.sin(ang) * spd,
-          size: 4 + Math.random() * 2.5,
+          size: i % 3 === 0 ? 6 : (i % 2 === 0 ? 4 : 2),
           color: i % 2 === 0 ? sub : col,
           life: 1.0,
           decay: 0.125,
-          rot: Math.random() * Math.PI,
+          rot: 0,
           specialBorn: true
         });
       }
@@ -6103,6 +6339,7 @@
 
       fireworkBeams.push({
         x1, y1, x2, y2,
+        cx: center.x, cy: center.y,
         isVert,
         width: 22,
         life: 1.0,
@@ -6110,7 +6347,14 @@
         clipRect: { x: rect.left, y: rect.top, w: rect.width, h: rect.height }
       });
 
-      // 블랙홀 광선 가장자리에서 빨려드는 미세 성광·강착 불꽃 (퍼즐 영역 내부로 제한)
+      spawnPixelVfx('omni', center.x, center.y, {
+        size: 72,
+        duration: 260,
+        glowColor: '#c084fc',
+        glowAlpha: 0.44
+      });
+
+      // 블랙홀 광선 가장자리에서 빨려드는 2px 도트 강착 불꽃 (퍼즐 영역 내부로 제한)
       for (let i = 0; i < 20; i++) {
         const t = 0.05 + Math.random() * 0.9;
         const edgeSign = i % 2 === 0 ? 1 : -1;
@@ -6120,19 +6364,19 @@
         const pull = -edgeSign * (0.45 + Math.random() * 0.85);
         const drift = (Math.random() - 0.5) * 1.2;
         particles.push({
-          kind: i % 3 === 0 ? 'star' : 'orb',
+          kind: 'pxspark',
           x: px, y: py,
           vx: isVert ? pull : drift,
           vy: isVert ? drift : pull,
-          size: i % 3 === 0 ? (2.8 + Math.random() * 2.4) : (1.8 + Math.random() * 2.0),
+          gravity: 0,
+          size: i % 3 === 0 ? 4 : 2,
           color: ['#fde047', '#c084fc', '#f59e0b', '#e0f2fe', '#a855f7'][i % 5],
           life: 0.9,
           decay: 0.048 + Math.random() * 0.015,
-          rot: Math.random() * Math.PI
+          rot: 0
         });
       }
 
-      shockwaves.push({ x: center.x, y: center.y, r: 8, maxR: 54, color: '#a855f7', subColor: '#fde047', alpha: 0.92 });
       startFxIfIdle();
     }
 
@@ -6158,21 +6402,21 @@
       shockwaves.push({ x: cx, y: cy, r: 10, maxR: 86, color: '#fde047', subColor: '#ffffff', alpha: 0.92 });
       shockwaves.push({ x: cx, y: cy, r: 6, maxR: 60, color: targetColorHex, subColor: '#ffffff', alpha: 0.85 });
 
-      // 20개의 성광 별빛·원소 입자
+      // 20개의 도트 성광 입자
       const burstPalette = ['#ffffff', '#fef08a', '#e879f9', '#38bdf8', '#4ade80', targetColorHex];
       for (let i = 0; i < 20; i++) {
         const ang = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.2;
         const spd = 2.0 + Math.random() * 3.8;
         particles.push({
-          kind: i % 3 === 0 ? 'orb' : 'star',
+          kind: 'pxspark',
           x: cx, y: cy,
           vx: Math.cos(ang) * spd,
           vy: Math.sin(ang) * spd,
-          size: i % 3 === 0 ? (2.6 + Math.random() * 2.2) : (3.6 + Math.random() * 3.0),
+          size: i % 3 === 0 ? 6 : (i % 2 === 0 ? 4 : 2),
           color: burstPalette[i % burstPalette.length],
           life: 0.95,
           decay: 0.030 + Math.random() * 0.012,
-          rot: Math.random() * Math.PI
+          rot: 0
         });
       }
       startFxIfIdle();
@@ -6414,277 +6658,62 @@
     }
 
     function drawElementalHead(ctx, x, y, angle, elementKey, scale, progress, nowMs) {
+      const key = PIXEL_PROJ_SHEETS[elementKey] ? elementKey : 'omni';
+      const frames = PIXEL_PROJ_SHEETS[key];
+      if (!frames || !frames.length) return;
+      const fIdx = Math.floor(nowMs / 68) % frames.length;
+      const glowCol = PIXEL_VFX_GLOW[key] || '#fef08a';
+
+      // Pass A: Subtle soft additive HD glow behind the pixel projectile
       ctx.save();
-      ctx.translate(x, y);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = 0.42;
+      const gr = 18 * scale;
+      const grad = ctx.createRadialGradient(x, y, 1, x, y, gr);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.38, glowCol);
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, gr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Pass B: Crisp nearest-neighbor 20x20 pixel sprite (1 dot = 2px at scale 1.0)
+      const drawSz = Math.max(20, Math.round((40 * scale) / 2) * 2);
+      const halfSz = drawSz / 2;
+      ctx.save();
+      ctx.translate(Math.round(x), Math.round(y));
       ctx.rotate(angle);
-
-      if (elementKey === 'ruby') {
-        // 화염탄 (Blazing Teardrop Fireball)
-        const flick = 0.92 + Math.sin(nowMs * 0.04) * 0.12;
-        const hr = 18 * scale;
-        const halo = ctx.createRadialGradient(0, 0, 2, 0, 0, hr);
-        halo.addColorStop(0, 'rgba(255, 251, 235, 0.95)');
-        halo.addColorStop(0.32, 'rgba(253, 224, 71, 0.78)');
-        halo.addColorStop(0.65, 'rgba(249, 115, 22, 0.42)');
-        halo.addColorStop(1, 'rgba(225, 29, 72, 0)');
-        ctx.fillStyle = halo;
-        ctx.beginPath(); ctx.arc(0, 0, hr, 0, Math.PI * 2); ctx.fill();
-
-        // 후방 불꽃 꼬리
-        ctx.fillStyle = '#f97316';
-        ctx.beginPath();
-        ctx.moveTo(10 * scale, 0);
-        ctx.quadraticCurveTo(0, -10 * scale, -18 * flick * scale, -4.5 * scale);
-        ctx.lineTo(-10 * scale, 0);
-        ctx.lineTo(-19 * flick * scale, 4.5 * scale);
-        ctx.quadraticCurveTo(0, 10 * scale, 10 * scale, 0);
-        ctx.closePath();
-        ctx.fill();
-
-        // 밝은 금빛 화염 코어
-        ctx.fillStyle = '#fde047';
-        ctx.beginPath();
-        ctx.moveTo(9 * scale, 0);
-        ctx.quadraticCurveTo(1 * scale, -5.8 * scale, -10 * flick * scale, 0);
-        ctx.quadraticCurveTo(1 * scale, 5.8 * scale, 9 * scale, 0);
-        ctx.closePath();
-        ctx.fill();
-
-        // 백열 핵
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(2.2 * scale, 0, 3.8 * scale, 0, Math.PI * 2); ctx.fill();
-      } else if (elementKey === 'sapphire') {
-        // 빙결 고드름 (Faceted Crystalline Icicle Spear)
-        ctx.globalAlpha = 0.28;
-        ctx.fillStyle = '#2563eb';
-        ctx.beginPath();
-        ctx.moveTo(22 * scale, 0);
-        ctx.lineTo(-4 * scale, -9.5 * scale);
-        ctx.lineTo(-15 * scale, 0);
-        ctx.lineTo(-4 * scale, 9.5 * scale);
-        ctx.closePath();
-        ctx.fill();
-        ctx.globalAlpha = 1;
-
-        // 양옆 보조 서리 날개 조각
-        ctx.fillStyle = '#7dd3fc';
-        ctx.beginPath();
-        ctx.moveTo(-2 * scale, -4.5 * scale);
-        ctx.lineTo(-13 * scale, -9.5 * scale);
-        ctx.lineTo(-9 * scale, -2.5 * scale);
-        ctx.closePath();
-        ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(-2 * scale, 4.5 * scale);
-        ctx.lineTo(-13 * scale, 9.5 * scale);
-        ctx.lineTo(-9 * scale, 2.5 * scale);
-        ctx.closePath();
-        ctx.fill();
-
-        // 위쪽 밝은 빙백색 단면
-        ctx.fillStyle = '#f0f9ff';
-        ctx.beginPath();
-        ctx.moveTo(19 * scale, 0);
-        ctx.lineTo(-3 * scale, -6.5 * scale);
-        ctx.lineTo(-12 * scale, 0);
-        ctx.closePath();
-        ctx.fill();
-
-        // 아래쪽 깊은 사파이어 단면
-        ctx.fillStyle = '#38bdf8';
-        ctx.beginPath();
-        ctx.moveTo(19 * scale, 0);
-        ctx.lineTo(-3 * scale, 6.5 * scale);
-        ctx.lineTo(-12 * scale, 0);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.strokeStyle = '#1d4ed8';
-        ctx.lineWidth = 1.3 * scale;
-        ctx.beginPath();
-        ctx.moveTo(19 * scale, 0);
-        ctx.lineTo(-3 * scale, -6.5 * scale);
-        ctx.lineTo(-12 * scale, 0);
-        ctx.lineTo(-3 * scale, 6.5 * scale);
-        ctx.closePath();
-        ctx.stroke();
-
-        // 중앙 날 선 하이라이트
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 1.2 * scale;
-        ctx.beginPath(); ctx.moveTo(-9 * scale, 0); ctx.lineTo(17 * scale, 0); ctx.stroke();
-      } else if (elementKey === 'emerald') {
-        // 나뭇잎 칼날 (Razor Crescent Emerald Leaf Blade)
-        const tilt = Math.sin(nowMs * 0.025) * 0.16;
-        ctx.rotate(tilt);
-
-        // 전방 바람 베기 초승달 아크
-        ctx.strokeStyle = 'rgba(236, 252, 203, 0.78)';
-        ctx.lineWidth = 2.6 * scale;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.arc(0, 0, 13.5 * scale, -0.85, 0.85);
-        ctx.stroke();
-
-        // 밝은 라임 위쪽 잎날
-        ctx.fillStyle = '#a3e635';
-        ctx.beginPath();
-        ctx.moveTo(15 * scale, 0);
-        ctx.quadraticCurveTo(2 * scale, -9.5 * scale, -13 * scale, 0);
-        ctx.lineTo(-4 * scale, 0);
-        ctx.closePath();
-        ctx.fill();
-
-        // 진한 에메랄드 아래쪽 잎날
-        ctx.fillStyle = '#16a34a';
-        ctx.beginPath();
-        ctx.moveTo(15 * scale, 0);
-        ctx.quadraticCurveTo(2 * scale, 9.5 * scale, -13 * scale, 0);
-        ctx.lineTo(-4 * scale, 0);
-        ctx.closePath();
-        ctx.fill();
-
-        // 외곽 & 중앙 잎맥 하이라이트
-        ctx.strokeStyle = '#14532d';
-        ctx.lineWidth = 1.1 * scale;
-        ctx.beginPath();
-        ctx.moveTo(15 * scale, 0);
-        ctx.quadraticCurveTo(2 * scale, -9.5 * scale, -13 * scale, 0);
-        ctx.quadraticCurveTo(2 * scale, 9.5 * scale, 15 * scale, 0);
-        ctx.stroke();
-
-        ctx.strokeStyle = '#f7fee7';
-        ctx.lineWidth = 1.4 * scale;
-        ctx.beginPath(); ctx.moveTo(-10 * scale, 0); ctx.lineTo(13 * scale, 0); ctx.stroke();
-      } else if (elementKey === 'topaz') {
-        // 번개 줄기 선두 전기 창촉 (High-Voltage Lightning Lance Node)
-        const pr = 16 * scale;
-        const glow = ctx.createRadialGradient(0, 0, 1, 0, 0, pr);
-        glow.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
-        glow.addColorStop(0.35, 'rgba(253, 224, 71, 0.72)');
-        glow.addColorStop(0.75, 'rgba(245, 158, 11, 0.25)');
-        glow.addColorStop(1, 'rgba(245, 158, 11, 0)');
-        ctx.fillStyle = glow;
-        ctx.beginPath(); ctx.arc(0, 0, pr, 0, Math.PI * 2); ctx.fill();
-
-        ctx.fillStyle = '#fde047';
-        ctx.beginPath();
-        ctx.moveTo(17 * scale, 0);
-        ctx.lineTo(-2 * scale, -6.8 * scale);
-        ctx.lineTo(-9 * scale, 0);
-        ctx.lineTo(-2 * scale, 6.8 * scale);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.moveTo(12.5 * scale, 0);
-        ctx.lineTo(-1 * scale, -3.5 * scale);
-        ctx.lineTo(-5.5 * scale, 0);
-        ctx.lineTo(-1 * scale, 3.5 * scale);
-        ctx.closePath();
-        ctx.fill();
-
-        // 선두에서 튀는 3개의 미세 전기 스파크
-        const tk = Math.floor(nowMs / 40);
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 1.2 * scale;
-        for (let k = 0; k < 3; k++) {
-          const sa = (k - 1) * 0.95 + (fxFastHash(tk * 7 + k) - 0.5) * 0.5;
-          const r1 = (7 + fxFastHash(tk + k * 5) * 5) * scale;
-          const r2 = r1 + 5 * scale;
-          ctx.beginPath();
-          ctx.moveTo(Math.cos(sa) * 4 * scale, Math.sin(sa) * 4 * scale);
-          ctx.lineTo(Math.cos(sa + 0.25) * r1, Math.sin(sa + 0.25) * r1);
-          ctx.lineTo(Math.cos(sa - 0.15) * r2, Math.sin(sa - 0.15) * r2);
-          ctx.stroke();
-        }
-      } else {
-        // 만능 프리즘 코멧
-        const gr = 17 * scale;
-        const grad = ctx.createRadialGradient(0, 0, 2, 0, 0, gr);
-        grad.addColorStop(0, '#ffffff');
-        grad.addColorStop(0.35, '#fef08a');
-        grad.addColorStop(0.7, '#e879f9');
-        grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath(); ctx.arc(0, 0, gr, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        drawStar(ctx, 0, 0, 4, 10 * scale, 3.6 * scale, nowMs * 0.01);
-        ctx.fill();
-      }
-
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(frames[fIdx], -halfSz, -halfSz, drawSz, drawSz);
       ctx.restore();
     }
 
     function emitElementalWakeParticle(x, y, elementKey, scale) {
       if (particles.length >= 135) return;
-      if (elementKey === 'ruby') {
-        particles.push({
-          kind: Math.random() < 0.65 ? 'flame' : 'spark',
-          x: x + (Math.random() - 0.5) * 8,
-          y: y + (Math.random() - 0.5) * 8,
-          vx: (Math.random() - 0.5) * 1.4,
-          vy: (Math.random() - 0.5) * 1.2 - 0.4,
-          size: (Math.random() < 0.65 ? 6.5 : 4.2) * scale,
-          color: Math.random() < 0.5 ? '#fb923c' : '#fef08a',
-          life: 0.85,
-          decay: 0.075,
-          rot: Math.random() * Math.PI * 2
-        });
-      } else if (elementKey === 'sapphire') {
-        particles.push({
-          kind: Math.random() < 0.6 ? 'frost' : 'icicle',
-          x: x + (Math.random() - 0.5) * 9,
-          y: y + (Math.random() - 0.5) * 9,
-          vx: (Math.random() - 0.5) * 1.6,
-          vy: (Math.random() - 0.5) * 1.6,
-          size: 4.2 * scale,
-          color: Math.random() < 0.5 ? '#e0f2fe' : '#7dd3fc',
-          life: 0.88,
-          decay: 0.068,
-          rot: Math.random() * Math.PI
-        });
-      } else if (elementKey === 'emerald') {
-        particles.push({
-          kind: Math.random() < 0.72 ? 'leaf' : 'breath',
-          x: x + (Math.random() - 0.5) * 11,
-          y: y + (Math.random() - 0.5) * 11,
-          vx: (Math.random() - 0.5) * 2.0,
-          vy: (Math.random() - 0.5) * 1.8,
-          size: 5.8 * scale,
-          color: Math.random() < 0.5 ? '#bef264' : '#4ade80',
-          life: 0.9,
-          decay: 0.055,
-          rot: Math.random() * Math.PI * 2,
-          swirl: (Math.random() < 0.5 ? 1 : -1) * 0.08
-        });
-      } else if (elementKey === 'topaz') {
-        particles.push({
-          kind: 'spark',
-          x: x + (Math.random() - 0.5) * 10,
-          y: y + (Math.random() - 0.5) * 10,
-          vx: (Math.random() - 0.5) * 2.6,
-          vy: (Math.random() - 0.5) * 2.6,
-          size: 4.8 * scale,
-          color: Math.random() < 0.45 ? '#ffffff' : '#fde047',
-          life: 0.78,
-          decay: 0.09,
-          rot: Math.random() * Math.PI * 2
-        });
-      } else {
-        particles.push({
-          kind: 'star',
-          x, y,
-          vx: (Math.random() - 0.5) * 1.8,
-          vy: (Math.random() - 0.5) * 1.8,
-          size: 4.2 * scale,
-          color: Math.random() < 0.5 ? '#fde047' : '#e879f9',
-          life: 0.85,
-          decay: 0.068,
-          rot: Math.random() * Math.PI
-        });
-      }
+      const wakePalettes = {
+        ruby: ['#fffbeb', '#fde047', '#f97316'],
+        sapphire: ['#f0f9ff', '#bae6fd', '#38bdf8'],
+        emerald: ['#f7fee7', '#bef264', '#4ade80'],
+        topaz: ['#ffffff', '#fde047', '#f59e0b'],
+        omni: ['#ffffff', '#fde047', '#e879f9']
+      };
+      const pal = wakePalettes[elementKey] || wakePalettes.omni;
+      const spread = elementKey === 'emerald' ? 11 : 9;
+      particles.push({
+        kind: 'pxspark',
+        x: x + (Math.random() - 0.5) * spread,
+        y: y + (Math.random() - 0.5) * spread,
+        vx: (Math.random() - 0.5) * (elementKey === 'topaz' ? 2.4 : 1.7),
+        vy: (Math.random() - 0.5) * (elementKey === 'topaz' ? 2.4 : 1.5) + (elementKey === 'ruby' ? -0.35 : 0),
+        gravity: elementKey === 'ruby' ? -0.05 : 0.02,
+        size: Math.random() < 0.42 ? 4 : 2,
+        color: pal[Math.floor(Math.random() * pal.length)],
+        life: 0.85,
+        decay: elementKey === 'topaz' ? 0.088 : 0.068,
+        rot: 0
+      });
     }
 
     function stepFxLoop() {
@@ -6921,12 +6950,13 @@
           fxCtx.lineTo(p.size, -p.size * 0.3);
           fxCtx.stroke();
         } else if (p.kind === 'pxspark') {
+          const grav = typeof p.gravity === 'number' ? p.gravity : 0.04;
           p.vx *= 0.93;
-          p.vy = p.vy * 0.93 + 0.04;
+          p.vy = p.vy * 0.93 + grav;
           const s = Math.max(2, Math.round(p.size / 2) * 2);
           fxCtx.fillStyle = p.color;
           fxCtx.imageSmoothingEnabled = false;
-          fxCtx.fillRect(Math.round(p.x - s / 2), Math.round(p.y - s / 2), s, s);
+          fxCtx.fillRect(Math.round(p.x / 2) * 2 - s / 2, Math.round(p.y / 2) * 2 - s / 2, s, s);
         } else {
           p.vx *= 0.94;
           p.vy = p.vy * 0.94 + 0.08;
@@ -6986,7 +7016,7 @@
         fxCtx.restore();
       }
 
-      // 8) Firework Beams (Sleek Black-Hole Event-Horizon Ray clipped strictly inside puzzle board)
+      // 8) Firework Beams (HD-2D Hybrid: Soft Violet Aura + Crisp 2px-Dot-Grid Black-Hole Pixel Ray)
       for (let i = fireworkBeams.length - 1; i >= 0; i--) {
         const fb = fireworkBeams[i];
         fb.life -= 0.056;
@@ -6994,7 +7024,14 @@
         const alpha = Math.min(1, fb.life * 1.3);
         const wScale = 0.38 + 0.62 * Math.sin(Math.min(1, fb.life) * Math.PI * 0.5);
         const coreW = fb.width * wScale;
-        const rimOff = coreW * 0.54;
+        const snap2 = v => Math.round(v / 2) * 2;
+        const halfCore = Math.max(2, snap2(coreW * 0.44));
+        const axisC = snap2(fb.isVert ? fb.x1 : fb.y1);
+        const bStart = snap2(fb.isVert ? fb.y1 : fb.x1);
+        const bEnd = snap2(fb.isVert ? fb.y2 : fb.x2);
+        const bLen = Math.max(2, bEnd - bStart);
+        const originAlong = snap2(fb.isVert ? (typeof fb.cy === 'number' ? fb.cy : (bStart + bEnd) / 2) : (typeof fb.cx === 'number' ? fb.cx : (bStart + bEnd) / 2));
+        const fTick = Math.floor(now / 48) + Math.floor((fb.seed || 0) * 10);
 
         fxCtx.save();
         if (fb.clipRect) {
@@ -7002,57 +7039,80 @@
           fxCtx.rect(fb.clipRect.x, fb.clipRect.y, fb.clipRect.w, fb.clipRect.h);
           fxCtx.clip();
         }
-        fxCtx.lineCap = 'butt';
 
-        // 8-A) 외곽 중력렌즈 보라빛 광휘 (이중 알파 패스, shadowBlur 제거)
+        // Pass A: Soft HD additive violet outer aura
+        fxCtx.save();
+        fxCtx.globalCompositeOperation = 'lighter';
+        fxCtx.lineCap = 'butt';
         fxCtx.beginPath();
         fxCtx.moveTo(fb.x1, fb.y1);
         fxCtx.lineTo(fb.x2, fb.y2);
         fxCtx.globalAlpha = alpha * 0.24;
-        fxCtx.strokeStyle = '#7c3aed';
+        fxCtx.strokeStyle = '#9333ea';
         fxCtx.lineWidth = coreW + 14;
         fxCtx.stroke();
-        fxCtx.globalAlpha = alpha * 0.52;
-        fxCtx.strokeStyle = '#a855f7';
-        fxCtx.lineWidth = coreW + 6;
-        fxCtx.stroke();
+        fxCtx.restore();
 
-        // 8-B) 양쪽 강착원반 금빛·백색 사건의 지평선 테두리
-        [-1, 1].forEach((side) => {
-          const ox = fb.isVert ? side * rimOff : 0;
-          const oy = fb.isVert ? 0 : side * rimOff;
-          fxCtx.save();
-          fxCtx.beginPath();
-          fxCtx.moveTo(fb.x1 + ox, fb.y1 + oy);
-          fxCtx.lineTo(fb.x2 + ox, fb.y2 + oy);
-          fxCtx.globalAlpha = alpha * 0.32;
-          fxCtx.strokeStyle = side === 1 ? '#f59e0b' : '#c084fc';
-          fxCtx.lineWidth = Math.max(3.6, 6.0 * wScale);
-          fxCtx.stroke();
-          fxCtx.globalAlpha = alpha * 0.92;
-          fxCtx.strokeStyle = side === 1 ? '#fde047' : '#e9d5ff';
-          fxCtx.lineWidth = Math.max(1.8, 3.0 * wScale);
-          fxCtx.stroke();
-          fxCtx.restore();
-        });
+        // Pass B: Strict 2px-dot-grid pixel black-hole beam
+        fxCtx.imageSmoothingEnabled = false;
+        const putStrip = (along, cross, lenA, lenC, col, op) => {
+          fxCtx.globalAlpha = op;
+          fxCtx.fillStyle = col;
+          if (fb.isVert) fxCtx.fillRect(axisC + cross, along, lenC, lenA);
+          else fxCtx.fillRect(along, axisC + cross, lenA, lenC);
+        };
 
-        // 8-C) 중심 칠흑 같은 블랙홀 광선 코어 (Event Horizon Void)
-        fxCtx.globalAlpha = alpha * 0.98;
-        fxCtx.strokeStyle = '#03010a';
-        fxCtx.lineWidth = coreW * 0.78;
-        fxCtx.beginPath();
-        fxCtx.moveTo(fb.x1, fb.y1);
-        fxCtx.lineTo(fb.x2, fb.y2);
-        fxCtx.stroke();
+        // 8-B1) Outer 2px violet rim + animated plasma teeth
+        putStrip(bStart, halfCore + 2, bLen, 2, '#7e22ce', alpha * 0.85);
+        putStrip(bStart, -(halfCore + 4), bLen, 2, '#a855f7', alpha * 0.85);
+        for (let a = bStart; a < bEnd; a += 8) {
+          const h1 = fxFastHash(fTick * 1.7 + a * 0.13);
+          const h2 = fxFastHash(fTick * 2.3 + a * 0.19 + 5);
+          if (h1 > 0.56) putStrip(a, halfCore + 4, 4, 2, '#a855f7', alpha * 0.72);
+          if (h2 > 0.56) putStrip(a + 2, -(halfCore + 6), 4, 2, '#c084fc', alpha * 0.72);
+        }
 
-        // 8-D) 미세한 중력 왜곡 중심 실선
-        fxCtx.globalAlpha = alpha * 0.35;
-        fxCtx.strokeStyle = '#6366f1';
-        fxCtx.lineWidth = 1.2;
-        fxCtx.beginPath();
-        fxCtx.moveTo(fb.x1, fb.y1);
-        fxCtx.lineTo(fb.x2, fb.y2);
-        fxCtx.stroke();
+        // 8-B2) Event-horizon 2px gold & lilac accretion rims with bright pixel dashes
+        putStrip(bStart, halfCore, bLen, 2, '#fde047', alpha * 0.96);
+        putStrip(bStart, -(halfCore + 2), bLen, 2, '#e9d5ff', alpha * 0.96);
+        for (let a = bStart; a < bEnd; a += 10) {
+          const hA = fxFastHash(fTick * 3.1 + a * 0.11);
+          const hB = fxFastHash(fTick * 2.9 + a * 0.17 + 9);
+          if (hA > 0.58) putStrip(a, halfCore, 4, 2, hA > 0.82 ? '#ffffff' : '#f59e0b', alpha);
+          if (hB > 0.58) putStrip(a + 2, -(halfCore + 2), 4, 2, hB > 0.82 ? '#ffffff' : '#c084fc', alpha);
+        }
+
+        // 8-B3) Pitch-black void core (Event Horizon)
+        putStrip(bStart, -halfCore, bLen, halfCore * 2, '#05020f', alpha * 0.98);
+
+        // 8-B4) Scrolling 2px pixel energy streaks streaming outward from beam origin
+        const drift = (fTick * 6) % 24;
+        const streakCols = ['#6366f1', '#c084fc', '#fef08a'];
+        for (let d = drift; d < bLen; d += 24) {
+          const cIdx = Math.floor((d + fTick) / 24) % 3;
+          const sCol = streakCols[(cIdx + 3) % 3];
+          const pPos = originAlong + d;
+          const pNeg = originAlong - d - 8;
+          if (pPos < bEnd) putStrip(pPos, -2, Math.min(8, bEnd - pPos), 2, sCol, alpha * 0.72);
+          if (pNeg >= bStart) putStrip(pNeg, 0, Math.min(8, bEnd - pNeg), 2, sCol, alpha * 0.72);
+        }
+
+        // 8-B5) Crisp stepped pixel diamond origin flare while beam is fresh
+        if (fb.life > 0.45 && typeof fb.cx === 'number' && typeof fb.cy === 'number') {
+          const fx = snap2(fb.cx);
+          const fy = snap2(fb.cy);
+          const fAlpha = Math.min(1, (fb.life - 0.45) / 0.35);
+          fxCtx.globalAlpha = fAlpha * 0.92;
+          fxCtx.fillStyle = '#c084fc';
+          fxCtx.fillRect(fx - 12, fy - 2, 24, 4);
+          fxCtx.fillRect(fx - 2, fy - 12, 4, 24);
+          fxCtx.fillRect(fx - 6, fy - 6, 12, 12);
+          fxCtx.fillStyle = '#fde047';
+          fxCtx.fillRect(fx - 8, fy - 2, 16, 4);
+          fxCtx.fillRect(fx - 2, fy - 8, 4, 16);
+          fxCtx.fillStyle = '#ffffff';
+          fxCtx.fillRect(fx - 2, fy - 2, 4, 4);
+        }
 
         fxCtx.restore();
       }
@@ -8683,53 +8743,49 @@
     function populateMagicCircleRunes() {
       const group = document.getElementById('magicCircleRunes');
       if (!group || group.childNodes.length > 0) return;
-      // 24 distinct geometric Elder Futhark-inspired strokes centered cleanly at (0,0) in [-3..3] x [-4.5..4.5]
+      // 16 open, angular Elder Futhark glyphs spaced at 22.5° for crisp 2px-dot stroke clarity
       const glyphs = [
-        'M-2,4.2 V-4.2 M-2,-3.8 L2.4,-1.8 M-2,-0.6 L2,1.2',          // Fehu
-        'M-2.2,4.2 V-4 L1.8,-1.8 L2.2,4.2',                            // Uruz
-        'M-1.8,4.2 V-4.2 M-1.8,-2.2 L2.2,0 L-1.8,2.2',                 // Thurisaz
-        'M-2,4.2 V-4.2 M-2,-3.8 L2.2,-1.6 M-2,-0.8 L2.2,1.4',          // Ansuz
-        'M-2,4.2 V-4.2 L2,-2 L-2,0.2 L2.2,4.2',                        // Raido
-        'M1.8,-4 L-2.2,0 L1.8,4',                                      // Kaunan
-        'M-2.4,-3.8 L2.4,3.8 M2.4,-3.8 L-2.4,3.8',                     // Gebo
-        'M-2,4.2 V-4.2 L2.2,-1.8 L-2,0.6',                             // Wunjo
-        'M-2,4.2 V-4.2 M2,4.2 V-4.2 M-2,-1.6 L2,1.6',                  // Hagalaz
-        'M0,4.2 V-4.2 M-2.4,-1.8 L2.4,1.8',                            // Nauthiz
-        'M0,4.2 V-4.2',                                                // Isa
-        'M-0.4,-4.2 L2.4,-1.2 L-0.4,1.6 M0.4,-1.6 L-2.4,1.2 L0.4,4.2', // Jera
-        'M0,4.2 V-4.2 M0,-4 L2.4,-1.6 M0,4 L-2.4,1.6',                 // Eihwaz
-        'M-2.2,-4 L-2.2,4 M-2.2,-4 L2,-1.8 M-2.2,4 L2,1.8',            // Perthro
-        'M0,4.2 V-4.2 M-2.6,-1.6 L0,-0.2 L2.6,-1.6',                   // Algiz
-        'M2,-4.2 L-1.8,-0.6 L1.8,0.6 L-2,4.2',                         // Sowilo
-        'M0,4.2 V-4.2 M-2.4,-1.6 L0,-4.2 L2.4,-1.6',                   // Tiwaz
-        'M-2,4.2 V-4.2 L1.8,-2.2 L-2,0 L2,2 L-2,4.2',                  // Berkano
-        'M-2.2,4.2 V-4 L0,-1.4 L2.2,-4 V4.2',                          // Ehwaz
-        'M-2.2,4.2 V-4 L2.2,0.2 M2.2,4.2 V-4 L-2.2,0.2',               // Mannaz
-        'M-1.6,4.2 V-4.2 L2.2,-1.2',                                   // Laguz
-        'M0,-3.4 L2.6,0 L0,3.4 L-2.6,0 Z',                             // Ingwaz
-        'M-2.4,4 L-2.4,-4 L2.4,4 L2.4,-4 Z',                           // Dagaz
-        'M0,4.2 L-2.4,1.2 L0,-4.2 L2.4,1.2 Z M-1.6,2.4 L1.6,4.2 M1.6,2.4 L-1.6,4.2' // Othala
+        'M-2.4,4.2 V-4.2 M-2.4,-3.8 L2.8,-1.8 M-2.4,-0.2 L2.0,1.6', // Fehu
+        'M-2.8,4.2 V-4.0 L2.4,-1.4 L2.8,4.2',                      // Uruz
+        'M-2.2,4.2 V-4.2 M-2.2,-2.2 L2.6,0 L-2.2,2.2',             // Thurisaz
+        'M-2.4,4.2 V-4.2 L2.6,-2.0 L-2.4,0.4 L2.8,4.2',            // Raido
+        'M2.2,-4.2 L-2.6,0 L2.2,4.2',                              // Kaunan
+        'M-2.8,-3.8 L2.8,3.8 M2.8,-3.8 L-2.8,3.8',                 // Gebo
+        'M0,4.2 V-4.2 M-2.8,-1.8 L2.8,1.8',                        // Nauthiz
+        'M0,4.2 V-4.2',                                            // Isa
+        'M0,4.2 V-4.2 M0,-4.0 L2.8,-1.4 M0,4.0 L-2.8,1.4',         // Eihwaz
+        'M0,4.2 V-4.2 M-3.0,-1.8 L0,0 L3.0,-1.8',                  // Algiz
+        'M2.4,-4.2 L-2.4,-0.8 L2.4,0.8 L-2.4,4.2',                 // Sowilo
+        'M0,4.2 V-4.2 M-2.8,-1.4 L0,-4.2 L2.8,-1.4',               // Tiwaz
+        'M-2.8,4.2 V-4.2 L0,-1.2 L2.8,-4.2 V4.2',                  // Ehwaz
+        'M-2.2,4.2 V-4.2 L2.6,-1.0',                               // Laguz
+        'M0,-3.6 L3.0,0 L0,3.6 L-3.0,0 Z',                         // Ingwaz
+        'M-2.6,4.2 L-2.6,-4.2 L2.6,4.2 L2.6,-4.2 Z'                // Dagaz
       ];
       const ns = 'http://www.w3.org/2000/svg';
-      const rMid = 81;
-      for (let i = 0; i < 24; i++) {
-        const deg = i * 15;
+      const rMid = 79;
+      for (let i = 0; i < 16; i++) {
+        const deg = i * 22.5;
         const p = document.createElementNS(ns, 'path');
         p.setAttribute('d', glyphs[i]);
-        p.setAttribute('transform', `translate(100,100) rotate(${deg}) translate(0,-${rMid}) scale(0.92)`);
+        p.setAttribute('transform', `translate(100,100) rotate(${deg}) translate(0,-${rMid})`);
         p.setAttribute('stroke', '#fffdf2');
-        p.setAttribute('stroke-width', '1.35');
-        p.setAttribute('stroke-linecap', 'round');
-        p.setAttribute('stroke-linejoin', 'round');
+        p.setAttribute('stroke-width', '2.6');
+        p.setAttribute('stroke-linecap', 'square');
+        p.setAttribute('stroke-linejoin', 'miter');
+        p.setAttribute('stroke-miterlimit', '3');
         p.setAttribute('fill', 'none');
-        p.setAttribute('opacity', '0.96');
+        p.setAttribute('opacity', '0.95');
         group.appendChild(p);
 
-        const pip = document.createElementNS(ns, 'polygon');
-        pip.setAttribute('points', '0,-1.4 1.1,0 0,1.4 -1.1,0');
-        pip.setAttribute('transform', `translate(100,100) rotate(${deg + 7.5}) translate(0,-${rMid})`);
+        const pip = document.createElementNS(ns, 'rect');
+        pip.setAttribute('x', '-1.6');
+        pip.setAttribute('y', '-1.6');
+        pip.setAttribute('width', '3.2');
+        pip.setAttribute('height', '3.2');
+        pip.setAttribute('transform', `translate(100,100) rotate(${deg + 11.25}) translate(0,-${rMid})`);
         pip.setAttribute('fill', '#fde047');
-        pip.setAttribute('opacity', '0.78');
+        pip.setAttribute('opacity', '0.72');
         group.appendChild(pip);
       }
     }
