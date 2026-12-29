@@ -4099,10 +4099,12 @@
       if (ctx.state === 'suspended') {
         ctx.resume().then(() => {
           audioUnlocked = true;
+          if (typeof warmDecodeAllExternalSfx === 'function') warmDecodeAllExternalSfx(ctx);
           if (!isSkippingPrologue && !isPrologueBgmToggle) syncBgmState();
         }).catch(() => {});
       } else {
         audioUnlocked = true;
+        if (typeof warmDecodeAllExternalSfx === 'function') warmDecodeAllExternalSfx(ctx);
         if (!isSkippingPrologue && !isPrologueBgmToggle) syncBgmState();
       }
     }
@@ -5210,8 +5212,154 @@
       });
     }
 
+    // =========================================================================
+    // 3-C. 외부 음원 효과음 엔진 (Web Audio AudioBuffer 폴리포닉 + iOS Safari 호환)
+    // =========================================================================
+    const EXTERNAL_SFX_TRACKS = {
+      ui_click:          { src: './assets/audio/sfx/sfx_ui_click.mp3',          vol: 0.58 },
+      ui_page_turn:      { src: './assets/audio/sfx/sfx_ui_page_turn.m4a',      vol: 0.72 },
+      adv_interact:      { src: './assets/audio/sfx/sfx_adv_interact.mp3',      vol: 0.55 },
+      barrier_break:     { src: './assets/audio/sfx/sfx_barrier_break.mp3',     vol: 0.78 },
+      story_magic_chime: { src: './assets/audio/sfx/sfx_story_magic_chime.mp3', vol: 0.72 },
+    };
+    const externalSfxRawBytes = {};
+    const externalSfxFetchPromises = {};
+    const externalSfxBuffers = {};
+    const externalSfxDecodePromises = {};
+    const externalSfxFailed = {};
+
+    function preloadExternalSfxBytes(key = null) {
+      const keys = key ? [key] : Object.keys(EXTERNAL_SFX_TRACKS);
+      const tasks = keys.map((k) => {
+        const track = EXTERNAL_SFX_TRACKS[k];
+        if (!track || externalSfxFailed[k]) return Promise.resolve(null);
+        if (externalSfxRawBytes[k]) return Promise.resolve(externalSfxRawBytes[k]);
+        if (!externalSfxFetchPromises[k]) {
+          externalSfxFetchPromises[k] = fetch(track.src)
+            .then((res) => {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.arrayBuffer();
+            })
+            .then((buf) => {
+              externalSfxRawBytes[k] = buf;
+              return buf;
+            })
+            .catch((err) => {
+              externalSfxFailed[k] = true;
+              console.warn('[SFX] Failed to fetch', k, err && err.message ? err.message : err);
+              return null;
+            });
+        }
+        return externalSfxFetchPromises[k];
+      });
+      return key ? tasks[0] : Promise.all(tasks);
+    }
+
+    function decodeAudioDataCompat(ctx, arrayBuf) {
+      return new Promise((resolve, reject) => {
+        try {
+          const maybePromise = ctx.decodeAudioData(arrayBuf, resolve, reject);
+          if (maybePromise && typeof maybePromise.then === 'function') {
+            maybePromise.then(resolve, reject);
+          }
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    function decodeExternalSfx(key, ctx) {
+      if (!ctx || externalSfxFailed[key]) return Promise.resolve(null);
+      if (externalSfxBuffers[key]) return Promise.resolve(externalSfxBuffers[key]);
+      if (!externalSfxDecodePromises[key]) {
+        externalSfxDecodePromises[key] = preloadExternalSfxBytes(key)
+          .then((raw) => {
+            if (!raw) return null;
+            return decodeAudioDataCompat(ctx, raw.slice(0));
+          })
+          .then((decoded) => {
+            if (decoded) externalSfxBuffers[key] = decoded;
+            return decoded || null;
+          })
+          .catch((err) => {
+            externalSfxFailed[key] = true;
+            console.warn('[SFX] Failed to decode', key, err && err.message ? err.message : err);
+            return null;
+          });
+      }
+      return externalSfxDecodePromises[key];
+    }
+
+    function warmDecodeAllExternalSfx(ctx) {
+      if (!ctx) return;
+      Object.keys(EXTERNAL_SFX_TRACKS).forEach((k) => {
+        if (!externalSfxBuffers[k] && !externalSfxFailed[k]) {
+          decodeExternalSfx(k, ctx);
+        }
+      });
+    }
+
+    function playDecodedSfxBuffer(ctx, buf, vol) {
+      try {
+        const src = ctx.createBufferSource();
+        const gain = ctx.createGain();
+        src.buffer = buf;
+        gain.gain.value = vol;
+        src.connect(gain);
+        gain.connect(ctx.destination);
+        src.start(0);
+      } catch (err) {}
+    }
+
+    function playExternalSfx(key, fallbackFn) {
+      if (!soundEnabled) return;
+      const track = EXTERNAL_SFX_TRACKS[key];
+      if (!track || externalSfxFailed[key]) {
+        if (typeof fallbackFn === 'function') fallbackFn();
+        return;
+      }
+      runAudio((ctx) => {
+        const cached = externalSfxBuffers[key];
+        if (cached) {
+          playDecodedSfxBuffer(ctx, cached, track.vol);
+          return;
+        }
+        decodeExternalSfx(key, ctx).then((decoded) => {
+          if (!soundEnabled) return;
+          if (decoded && ctx.state === 'running') {
+            playDecodedSfxBuffer(ctx, decoded, track.vol);
+          } else if (typeof fallbackFn === 'function') {
+            fallbackFn();
+          }
+        });
+      });
+    }
+
+    function sfxUiClick() {
+      playExternalSfx('ui_click', () => playGlassStrike(1820, 0.11, 0));
+    }
+
+    function sfxUiPageTurn() {
+      playExternalSfx('ui_page_turn', () => playGlassStrike(1820, 0.11, 0));
+    }
+
+    function sfxAdvInteract() {
+      playExternalSfx('adv_interact', () => playGlassStrike(1820, 0.11, 0));
+    }
+
+    function sfxBarrierBreak() {
+      playExternalSfx('barrier_break', () => {
+        sfxPhaseShift();
+        sfxGemCrystalShatter(3);
+      });
+    }
+
+    function sfxStoryMagicChime() {
+      playExternalSfx('story_magic_chime', () => sfxPhaseShift());
+    }
+
     function sfxGlassPick() {
-      playGlassStrike(1820, 0.11, 0);
+      sfxUiClick();
     }
 
     let longNoiseBuf = null;
@@ -12042,7 +12190,7 @@
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
             ensureAudio();
-            sfxGlassPick();
+            sfxUiPageTurn();
             if (ch.onPick) ch.onPick();
             else {
               advState.dialogueIdx += 1;
@@ -12113,7 +12261,7 @@
           advState.wizardJoined = true;
           advState.followerX = 308;
           advState.followerY = 1248;
-          sfxPhaseShift();
+          sfxStoryMagicChime();
           showZoneToast(t('toast.wizard_joined'));
           renderAdventureUI();
           updateAdvCamera();
@@ -12131,7 +12279,7 @@
 
     function triggerAdvObjectEvent(objKey) {
       ensureAudio();
-      sfxGlassPick();
+      sfxAdvInteract();
 
       if (objKey === 'pouch') {
         if (!advState.hasPouch) {
@@ -12139,7 +12287,7 @@
             showCatEmote('dots');
             openAdvDialogue(dSeq('pouch.barrier', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }), () => {
               advState.hasPouch = true;
-              sfxPhaseShift();
+              sfxStoryMagicChime();
               renderAdventureUI();
               triggerPouchAmbushSequence();
             });
@@ -12156,8 +12304,7 @@
               barrierEl.classList.add('breaking');
             }
             spawnPouchBarrierShards();
-            sfxPhaseShift();
-            sfxGemCrystalShatter(3);
+            sfxBarrierBreak();
             showCatEmote('bulb');
             setTimeout(() => {
               advState.pouchBarrierBroken = true;
@@ -12397,7 +12544,7 @@
             openAdvDialogue(dSeq('obj.staff.inspect', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'shock' }), () => {
               advState.stars -= 1;
               advState.inspectedStaff = true;
-              sfxPhaseShift();
+              sfxStoryMagicChime();
               renderAdventureUI();
             });
           } else {
@@ -12812,7 +12959,7 @@
           if (offBtn) {
             const objKey = offBtn.dataset.targetObj;
             if (objKey && ADV_OBJ_POS[objKey] && ADV_OBJ_POS[objKey].map === advState.currentMap) {
-              sfxGlassPick();
+              sfxAdvInteract();
               walkCatToWorld(ADV_OBJ_POS[objKey].x, ADV_OBJ_POS[objKey].y, objKey);
             }
             return;
@@ -12833,7 +12980,7 @@
           const wx = (e.clientX - rect.left) / scale + advState.camX;
           const wy = (e.clientY - rect.top) / scale + advState.camY;
           spawnAdvTapRing(wx, wy);
-          sfxGlassPick();
+          sfxAdvInteract();
           walkCatToWorld(wx, wy, null);
         });
       }
@@ -12862,7 +13009,7 @@
         prologueOverlay.addEventListener('click', () => {
           if (prologueOverlay.classList.contains('hidden') || prologueOverlay.classList.contains('closing')) return;
           ensureAudio();
-          sfxGlassPick();
+          sfxUiPageTurn();
           if (advState.prologueIdx + 1 < getPrologueScenes().length) {
             syncBgmState();
             advState.prologueIdx += 1;
@@ -12904,7 +13051,7 @@
         prologueSkipBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           ensureAudio();
-          sfxGlassPick();
+          sfxUiPageTurn();
           if (!externalBgmUnlockedOnce && bgmEnabled) {
             primeExternalBgmForTrack('adventure');
           }
@@ -12918,7 +13065,7 @@
           const cur = advState.dialogueQueue[advState.dialogueIdx];
           if (cur && cur.choices && cur.choices.length > 0) return;
           ensureAudio();
-          sfxGlassPick();
+          sfxUiPageTurn();
           advState.dialogueIdx += 1;
           renderAdvDialogueStep();
         });
@@ -12929,7 +13076,7 @@
         skipBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           ensureAudio();
-          sfxGlassPick();
+          sfxUiPageTurn();
           closeAdvDialogue(true);
         });
       }
@@ -12939,7 +13086,7 @@
         closeDialogueBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           ensureAudio();
-          sfxGlassPick();
+          sfxUiPageTurn();
           closeAdvDialogue(false);
         });
       }
@@ -12947,12 +13094,14 @@
       const nbBtn = document.getElementById('btnAdvNotebook');
       if (nbBtn) nbBtn.addEventListener('click', () => {
         ensureAudio();
-        sfxGlassPick();
+        sfxUiPageTurn();
         renderAdventureUI();
         document.getElementById('advNotebookModal').classList.remove('hidden');
       });
       const closeNb = document.getElementById('btnCloseNotebook');
       if (closeNb) closeNb.addEventListener('click', () => {
+        ensureAudio();
+        sfxUiPageTurn();
         document.getElementById('advNotebookModal').classList.add('hidden');
       });
 
@@ -13014,7 +13163,7 @@
         advState.stars += 1;
         advState.clearedStages[1] = true;
         advState.clearedStages[2] = true;
-        sfxPhaseShift();
+        sfxStoryMagicChime();
         renderAdventureUI();
       });
 
@@ -13022,7 +13171,7 @@
       if (reloadTextsBtn) reloadTextsBtn.addEventListener('click', () => {
         closeAdvSettingsDropdown();
         ensureAudio();
-        sfxGlassPick();
+        sfxUiPageTurn();
         syncGameTextsFromSheet({ showToast: true });
       });
 
@@ -13303,6 +13452,7 @@
 
 
     const initialSheetSyncPromise = syncGameTextsFromSheet({ showToast: false });
+    preloadExternalSfxBytes();
 
     window.onload = async () => {
       prebakeAllPixelSprites();
