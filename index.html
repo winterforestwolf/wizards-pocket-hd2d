@@ -4085,9 +4085,7 @@
       const isSkippingPrologue = !!(e && e.target && e.target.closest && e.target.closest('#btnPrologueSkip'));
       const isPrologueBgmToggle = !!(e && e.target && e.target.closest && e.target.closest('#btnPrologueBgm'));
       const ctx = ensureAudio();
-      if (!isSkippingPrologue && !isPrologueBgmToggle && bgmEnabled && !document.hidden && EXTERNAL_BGM_TRACKS[bgmTrackMode] && !externalBgmFailed[bgmTrackMode] && !externalBgmFadingOut) {
-        startExternalBgm(bgmTrackMode);
-      }
+      const shouldStartExtBgm = !isSkippingPrologue && !isPrologueBgmToggle && bgmEnabled && !document.hidden && EXTERNAL_BGM_TRACKS[bgmTrackMode] && !externalBgmFailed[bgmTrackMode] && !externalBgmFadingOut;
       if (!ctx) return;
       try {
         const silentBuf = ctx.createBuffer(1, 1, ctx.sampleRate);
@@ -4100,11 +4098,13 @@
         ctx.resume().then(() => {
           audioUnlocked = true;
           if (typeof warmDecodeAllExternalSfx === 'function') warmDecodeAllExternalSfx(ctx);
+          if (shouldStartExtBgm) startExternalBgm(bgmTrackMode);
           if (!isSkippingPrologue && !isPrologueBgmToggle) syncBgmState();
         }).catch(() => {});
       } else {
         audioUnlocked = true;
         if (typeof warmDecodeAllExternalSfx === 'function') warmDecodeAllExternalSfx(ctx);
+        if (shouldStartExtBgm) startExternalBgm(bgmTrackMode);
         if (!isSkippingPrologue && !isPrologueBgmToggle) syncBgmState();
       }
     }
@@ -4135,43 +4135,51 @@
     const BGM_DUCKED_GAIN = 0.08;
     let bgmDucked = false;
 
-    // 외부 음원(MP3 등) 우선 재생 테이블 — 파일 미등록/로드 실패 시 기존 Web Audio 신스로 자동 폴백
-    // iOS Safari에서 트랙 전환 시 자동재생 차단을 방지하기 위해 단일 <audio> 요소를 재사용
+    // 외부 음원(MP3 등) 우선 재생 테이블 — Web Audio AudioBufferSourceNode + GainNode 사용
+    // iOS Safari에서도 <audio>.volume 무시 문제 없이 PC와 동일한 볼륨·덕킹·페이드아웃 적용!
     const EXTERNAL_BGM_TRACKS = {
       prologue: {
         src: './assets/audio/bgm/bgm_prologue.mp3',
-        volume: 0.46,
+        volume: 0.36,
         loop: true
       },
       adventure: {
         src: './assets/audio/bgm/bgm_forest_adventure.mp3',
-        volume: 0.46,
+        volume: 0.36,
         loop: true
       },
       village: {
         src: './assets/audio/bgm/bgm_crescent_village.mp3',
-        volume: 0.46,
+        volume: 0.36,
         loop: true
       },
       battle: {
         src: './assets/audio/bgm/bgm_battle_normal.mp3',
-        volume: 0.46,
+        volume: 0.36,
         loop: true
       },
       zombie_boss: {
         src: './assets/audio/bgm/bgm_battle_zombie.mp3',
-        volume: 0.46,
+        volume: 0.36,
         loop: true
       }
     };
-    let externalBgmEl = null;
-    let externalBgmLoadedKey = null;
+    const EXTERNAL_BGM_CACHE_LIMIT = 2;
+    let externalBgmGainNode = null;
+    let externalBgmSourceNode = null;
+    let externalBgmPlayingKey = null;
+    let externalBgmPlayToken = 0;
+    let externalBgmMutedPrime = false;
     let activeExternalBgmKey = null;
     let externalBgmUnlockedOnce = false;
     let externalBgmBlocked = false;
     let externalBgmFadeTimer = null;
     let externalBgmFadingOut = false;
-    let externalBgmFailed = {};
+    const externalBgmFailed = {};
+    const externalBgmFetchPromises = {};
+    const externalBgmRawCache = {};
+    const externalBgmBuffers = {};
+    const externalBgmBufferOrder = [];
 
     function updatePrologueBgmUi() {
       const btn = document.getElementById('btnPrologueBgm');
@@ -4194,47 +4202,136 @@
 
     function getExternalBgmTargetVol(mode) {
       const cfg = EXTERNAL_BGM_TRACKS[mode];
-      return (cfg ? cfg.volume : 0.45) * (bgmDucked ? 0.3 : 1.0);
+      return (cfg ? cfg.volume : 0.36) * (bgmDucked ? 0.28 : 1.0);
     }
 
-    function ensureExternalBgmElement() {
-      if (!externalBgmEl) {
-        const audio = new Audio();
-        audio.preload = 'auto';
-        audio.playsInline = true;
-        audio.addEventListener('error', () => {
-          const key = activeExternalBgmKey || externalBgmLoadedKey;
-          const cfg = key ? EXTERNAL_BGM_TRACKS[key] : null;
-          if (key && cfg && audio.getAttribute('src') === cfg.src) {
-            externalBgmFailed[key] = true;
-            if (activeExternalBgmKey === key) activeExternalBgmKey = null;
-            externalBgmLoadedKey = null;
-            externalBgmBlocked = false;
-            updatePrologueBgmUi();
-            syncBgmState();
-          }
-        });
-        externalBgmEl = audio;
+    function ensureExternalBgmGainNode(ctx) {
+      if (!ctx) return null;
+      if (!externalBgmGainNode || externalBgmGainNode.context !== ctx) {
+        externalBgmGainNode = ctx.createGain();
+        externalBgmGainNode.gain.value = 0.0001;
+        externalBgmGainNode.connect(ctx.destination);
       }
-      return externalBgmEl;
+      return externalBgmGainNode;
+    }
+
+    function setExternalBgmGain(val, rampSec = 0) {
+      if (!externalBgmGainNode || !audioCtx) return;
+      const target = Math.max(0.0001, val);
+      const g = externalBgmGainNode.gain;
+      const now = audioCtx.currentTime;
+      try {
+        g.cancelScheduledValues(now);
+        if (rampSec > 0 && audioCtx.state === 'running') {
+          g.setValueAtTime(Math.max(0.0001, g.value), now);
+          g.linearRampToValueAtTime(target, now + rampSec);
+        } else {
+          g.setValueAtTime(target, now);
+        }
+      } catch (e) {
+        try { g.value = target; } catch (e2) {}
+      }
+    }
+
+    function preloadExternalBgmBytes(mode) {
+      const cfg = EXTERNAL_BGM_TRACKS[mode];
+      if (!cfg || externalBgmFailed[mode]) return Promise.resolve(null);
+      if (externalBgmBuffers[mode]) return Promise.resolve(null);
+      if (externalBgmRawCache[mode]) return Promise.resolve(externalBgmRawCache[mode]);
+      if (!externalBgmFetchPromises[mode]) {
+        externalBgmFetchPromises[mode] = fetch(cfg.src)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.arrayBuffer();
+          })
+          .then((buf) => {
+            externalBgmRawCache[mode] = buf;
+            return buf;
+          })
+          .catch((err) => {
+            externalBgmFailed[mode] = true;
+            console.warn('[BGM] Failed to fetch', mode, err && err.message ? err.message : err);
+            return null;
+          })
+          .finally(() => {
+            delete externalBgmFetchPromises[mode];
+          });
+      }
+      return externalBgmFetchPromises[mode];
+    }
+
+    function touchExternalBgmLru(mode) {
+      const idx = externalBgmBufferOrder.indexOf(mode);
+      if (idx >= 0) externalBgmBufferOrder.splice(idx, 1);
+      externalBgmBufferOrder.push(mode);
+      while (externalBgmBufferOrder.length > EXTERNAL_BGM_CACHE_LIMIT) {
+        const oldest = externalBgmBufferOrder[0];
+        if (oldest === externalBgmPlayingKey) {
+          if (externalBgmBufferOrder.length > 1) {
+            const second = externalBgmBufferOrder[1];
+            externalBgmBufferOrder.splice(1, 1);
+            delete externalBgmBuffers[second];
+            continue;
+          }
+          break;
+        }
+        externalBgmBufferOrder.shift();
+        delete externalBgmBuffers[oldest];
+      }
+    }
+
+    function loadExternalBgmBuffer(mode, ctx) {
+      if (!ctx || externalBgmFailed[mode]) return Promise.resolve(null);
+      if (externalBgmBuffers[mode]) {
+        touchExternalBgmLru(mode);
+        return Promise.resolve(externalBgmBuffers[mode]);
+      }
+      return preloadExternalBgmBytes(mode)
+        .then((raw) => {
+          if (!raw) return null;
+          return decodeAudioDataCompat(ctx, raw.slice(0));
+        })
+        .then((decoded) => {
+          delete externalBgmRawCache[mode];
+          if (decoded) {
+            externalBgmBuffers[mode] = decoded;
+            touchExternalBgmLru(mode);
+          }
+          return decoded || null;
+        })
+        .catch((err) => {
+          delete externalBgmRawCache[mode];
+          externalBgmFailed[mode] = true;
+          console.warn('[BGM] Failed to decode', mode, err && err.message ? err.message : err);
+          return null;
+        });
+    }
+
+    function stopExternalBgmNodeOnly() {
+      if (externalBgmSourceNode) {
+        try {
+          externalBgmSourceNode.stop();
+        } catch (e) {}
+        try {
+          externalBgmSourceNode.disconnect();
+        } catch (e) {}
+        externalBgmSourceNode = null;
+      }
+      externalBgmPlayingKey = null;
     }
 
     function clearExternalBgmFade() {
       if (externalBgmFadeTimer) {
-        clearInterval(externalBgmFadeTimer);
+        clearTimeout(externalBgmFadeTimer);
         externalBgmFadeTimer = null;
       }
       externalBgmFadingOut = false;
     }
 
     function stopExternalBgm(resetTime = false) {
+      externalBgmPlayToken += 1;
       clearExternalBgmFade();
-      if (externalBgmEl) {
-        try {
-          externalBgmEl.pause();
-          if (resetTime) externalBgmEl.currentTime = 0;
-        } catch (e) {}
-      }
+      stopExternalBgmNodeOnly();
       if (resetTime) {
         activeExternalBgmKey = null;
       }
@@ -4244,69 +4341,85 @@
 
     function fadeOutExternalBgm(durationMs = 340, onDone = null) {
       clearExternalBgmFade();
-      if (!externalBgmEl || externalBgmEl.paused) {
+      if (!externalBgmSourceNode || !externalBgmGainNode || !audioCtx || audioCtx.state !== 'running') {
         stopExternalBgm(true);
         if (onDone) onDone();
         return;
       }
-      const el = externalBgmEl;
-      const startVol = Math.max(0.01, el.volume);
-      const startAt = Date.now();
       externalBgmFadingOut = true;
-      externalBgmFadeTimer = setInterval(() => {
-        const t = Math.min(1, (Date.now() - startAt) / Math.max(50, durationMs));
-        try { el.volume = Math.max(0, startVol * (1 - t)); } catch (e) {}
-        if (t >= 1) {
-          stopExternalBgm(true);
-          if (onDone) onDone();
-        }
-      }, 25);
+      setExternalBgmGain(0.0001, Math.max(50, durationMs) / 1000);
+      externalBgmFadeTimer = setTimeout(() => {
+        externalBgmFadeTimer = null;
+        externalBgmFadingOut = false;
+        stopExternalBgm(true);
+        if (onDone) onDone();
+      }, Math.max(50, durationMs) + 20);
     }
 
     function startExternalBgm(mode) {
       if (!bgmEnabled || document.hidden || externalBgmFadingOut) return false;
       const cfg = EXTERNAL_BGM_TRACKS[mode];
       if (!cfg || externalBgmFailed[mode]) return false;
-      const audio = ensureExternalBgmElement();
-      if (externalBgmLoadedKey !== mode) {
-        try { audio.pause(); } catch (e) {}
-        externalBgmLoadedKey = mode;
-        audio.loop = cfg.loop !== false;
-        audio.src = cfg.src;
-        audio.load();
-      }
+
       activeExternalBgmKey = mode;
-      try { audio.volume = getExternalBgmTargetVol(mode); } catch (e) {}
-      if (!audio.paused) {
+      externalBgmMutedPrime = false;
+      preloadExternalBgmBytes(mode);
+
+      if (externalBgmSourceNode && externalBgmPlayingKey === mode && audioCtx && audioCtx.state === 'running') {
+        setExternalBgmGain(getExternalBgmTargetVol(mode), 0.08);
         externalBgmUnlockedOnce = true;
         externalBgmBlocked = false;
         updatePrologueBgmUi();
         return true;
       }
-      try {
-        const p = audio.play();
-        if (p && typeof p.then === 'function') {
-          p.then(() => {
-            if (activeExternalBgmKey === mode) {
-              externalBgmUnlockedOnce = true;
-              externalBgmBlocked = false;
-              updatePrologueBgmUi();
-            }
-          }).catch(() => {
-            if (activeExternalBgmKey === mode) {
-              externalBgmBlocked = true;
-              updatePrologueBgmUi();
-            }
-          });
-        } else {
-          externalBgmUnlockedOnce = true;
-          externalBgmBlocked = false;
-          updatePrologueBgmUi();
-        }
-      } catch (e) {
+
+      const ctx = ensureAudio();
+      if (!ctx) return false;
+
+      if (ctx.state !== 'running') {
         externalBgmBlocked = true;
         updatePrologueBgmUi();
+        ctx.resume().then(() => {
+          audioUnlocked = true;
+          if (typeof warmDecodeAllExternalSfx === 'function') warmDecodeAllExternalSfx(ctx);
+          if (bgmEnabled && !document.hidden && activeExternalBgmKey === mode && !externalBgmFadingOut && ctx.state === 'running') {
+            startExternalBgm(mode);
+          }
+        }).catch(() => {});
+        return true;
       }
+
+      const token = ++externalBgmPlayToken;
+      loadExternalBgmBuffer(mode, ctx).then((decoded) => {
+        if (token !== externalBgmPlayToken) return;
+        if (!bgmEnabled || document.hidden || activeExternalBgmKey !== mode || externalBgmFadingOut) return;
+        if (!decoded) {
+          externalBgmFailed[mode] = true;
+          if (activeExternalBgmKey === mode) activeExternalBgmKey = null;
+          externalBgmBlocked = false;
+          updatePrologueBgmUi();
+          syncBgmState();
+          return;
+        }
+        if (ctx.state !== 'running') {
+          externalBgmBlocked = true;
+          updatePrologueBgmUi();
+          return;
+        }
+        stopExternalBgmNodeOnly();
+        const gainNode = ensureExternalBgmGainNode(ctx);
+        const src = ctx.createBufferSource();
+        src.buffer = decoded;
+        src.loop = cfg.loop !== false;
+        src.connect(gainNode);
+        setExternalBgmGain(externalBgmMutedPrime ? 0.0001 : getExternalBgmTargetVol(mode), 0);
+        src.start(0);
+        externalBgmSourceNode = src;
+        externalBgmPlayingKey = mode;
+        externalBgmUnlockedOnce = true;
+        externalBgmBlocked = false;
+        updatePrologueBgmUi();
+      });
       return true;
     }
 
@@ -4314,36 +4427,20 @@
       if (!bgmEnabled || document.hidden) return;
       const cfg = EXTERNAL_BGM_TRACKS[mode];
       if (!cfg || externalBgmFailed[mode]) return;
-      const audio = ensureExternalBgmElement();
-      if (externalBgmLoadedKey !== mode) {
-        try { audio.pause(); } catch (e) {}
-        externalBgmLoadedKey = mode;
-        audio.loop = cfg.loop !== false;
-        audio.src = cfg.src;
-        audio.load();
+      const ctx = ensureAudio();
+      preloadExternalBgmBytes(mode);
+      if (ctx) {
+        if (typeof warmDecodeAllExternalSfx === 'function') warmDecodeAllExternalSfx(ctx);
+        loadExternalBgmBuffer(mode, ctx);
+        externalBgmUnlockedOnce = true;
+        externalBgmBlocked = false;
       }
-      activeExternalBgmKey = mode;
-      try { audio.volume = 0; } catch (e) {}
-      try {
-        const p = audio.play();
-        if (p && typeof p.then === 'function') {
-          p.then(() => {
-            externalBgmUnlockedOnce = true;
-            externalBgmBlocked = false;
-          }).catch(() => {
-            externalBgmBlocked = true;
-          });
-        } else {
-          externalBgmUnlockedOnce = true;
-          externalBgmBlocked = false;
-        }
-      } catch (e) {}
     }
 
     function setBgmDucking(ducked) {
       bgmDucked = !!ducked;
-      if (externalBgmEl && activeExternalBgmKey && !externalBgmFadingOut) {
-        try { externalBgmEl.volume = getExternalBgmTargetVol(activeExternalBgmKey); } catch (e) {}
+      if (externalBgmSourceNode && activeExternalBgmKey && !externalBgmFadingOut) {
+        setExternalBgmGain(getExternalBgmTargetVol(activeExternalBgmKey), 0.16);
       }
       if (bgmMasterGain && audioCtx) {
         const now = audioCtx.currentTime;
@@ -5216,11 +5313,11 @@
     // 3-C. 외부 음원 효과음 엔진 (Web Audio AudioBuffer 폴리포닉 + iOS Safari 호환)
     // =========================================================================
     const EXTERNAL_SFX_TRACKS = {
-      ui_click:          { src: './assets/audio/sfx/sfx_ui_click.mp3',          vol: 0.58 },
-      ui_page_turn:      { src: './assets/audio/sfx/sfx_ui_page_turn.m4a',      vol: 0.72 },
-      adv_interact:      { src: './assets/audio/sfx/sfx_adv_interact.mp3',      vol: 0.55 },
-      barrier_break:     { src: './assets/audio/sfx/sfx_barrier_break.mp3',     vol: 0.78 },
-      story_magic_chime: { src: './assets/audio/sfx/sfx_story_magic_chime.mp3', vol: 0.72 },
+      ui_click:          { src: './assets/audio/sfx/sfx_ui_click.mp3',          vol: 0.92 },
+      ui_page_turn:      { src: './assets/audio/sfx/sfx_ui_page_turn.m4a',      vol: 1.28 },
+      adv_interact:      { src: './assets/audio/sfx/sfx_adv_interact.mp3',      vol: 0.88 },
+      barrier_break:     { src: './assets/audio/sfx/sfx_barrier_break.mp3',     vol: 1.12 },
+      story_magic_chime: { src: './assets/audio/sfx/sfx_story_magic_chime.mp3', vol: 1.05 },
     };
     const externalSfxRawBytes = {};
     const externalSfxFetchPromises = {};
@@ -11577,17 +11674,8 @@
       setTimeout(() => {
         overlay.classList.add('hidden');
         overlay.classList.remove('closing');
-        if (activeExternalBgmKey === 'adventure' && externalBgmEl) {
-          bgmTrackMode = 'adventure';
-          bgmStep = 0;
-          try { externalBgmEl.volume = getExternalBgmTargetVol('adventure'); } catch (e) {}
-          if (externalBgmEl.paused && bgmEnabled && !document.hidden) {
-            startExternalBgm('adventure');
-          }
-        } else {
-          stopExternalBgm(true);
-          setBgmTrack('adventure');
-        }
+        stopExternalBgm(true);
+        setBgmTrack('adventure');
         startCampsiteForcedEvent();
       }, 360);
     }
@@ -13453,6 +13541,7 @@
 
     const initialSheetSyncPromise = syncGameTextsFromSheet({ showToast: false });
     preloadExternalSfxBytes();
+    preloadExternalBgmBytes('prologue');
 
     window.onload = async () => {
       prebakeAllPixelSprites();
