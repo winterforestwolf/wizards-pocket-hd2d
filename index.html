@@ -2811,10 +2811,15 @@
       <div id="advPrologueOverlay" class="hidden">
         <div class="flex items-center justify-between gap-2">
           <span class="px-2.5 py-1 bg-[#1c1730] border-2 border-[#483d6e] text-[10.5px] text-[#d9b86c] tracking-wider" data-i18n="ui.prologue_badge">PROLOGUE</span>
-          <button id="btnPrologueSkip" type="button" class="px-2.5 py-1.5 rpg-metal-btn text-[10.5px] inline-flex items-center gap-1.5">
-            <span data-i18n="ui.skip">건너뛰기</span>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="w-3.5 h-3.5"><rect x="2" y="2" width="2" height="12" fill="#fde047"/><rect x="4" y="4" width="2" height="8" fill="#fde047"/><rect x="6" y="6" width="2" height="4" fill="#fde047"/><rect x="8" y="2" width="2" height="12" fill="#fef08a"/><rect x="10" y="4" width="2" height="8" fill="#fef08a"/><rect x="12" y="6" width="2" height="4" fill="#fef08a"/></svg>
-          </button>
+          <div class="flex items-center gap-1.5">
+            <button id="btnPrologueBgm" type="button" class="px-2 py-1.5 rpg-metal-btn text-[10.5px] inline-flex items-center gap-1 text-[#fde047]" aria-label="프롤로그 배경음 켜기/끄기" title="배경음">
+              <span id="prologueBgmLabel">♪ 배경음</span>
+            </button>
+            <button id="btnPrologueSkip" type="button" class="px-2.5 py-1.5 rpg-metal-btn text-[10.5px] inline-flex items-center gap-1.5">
+              <span data-i18n="ui.skip">건너뛰기</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="w-3.5 h-3.5"><rect x="2" y="2" width="2" height="12" fill="#fde047"/><rect x="4" y="4" width="2" height="8" fill="#fde047"/><rect x="6" y="6" width="2" height="4" fill="#fde047"/><rect x="8" y="2" width="2" height="12" fill="#fef08a"/><rect x="10" y="4" width="2" height="8" fill="#fef08a"/><rect x="12" y="6" width="2" height="4" fill="#fef08a"/></svg>
+            </button>
+          </div>
         </div>
 
         <div class="prologue-cg-stage">
@@ -4054,9 +4059,14 @@
       }
     }
 
-    function unlockAudioOnGesture() {
+    function unlockAudioOnGesture(e) {
       if (!soundEnabled && !bgmEnabled) return;
+      const isSkippingPrologue = !!(e && e.target && e.target.closest && e.target.closest('#btnPrologueSkip'));
+      const isPrologueBgmToggle = !!(e && e.target && e.target.closest && e.target.closest('#btnPrologueBgm'));
       const ctx = ensureAudio();
+      if (!isSkippingPrologue && !isPrologueBgmToggle && bgmEnabled && !document.hidden && EXTERNAL_BGM_TRACKS[bgmTrackMode] && !externalBgmFailed[bgmTrackMode] && !externalBgmFadingOut) {
+        startExternalBgm(bgmTrackMode);
+      }
       if (!ctx) return;
       try {
         const silentBuf = ctx.createBuffer(1, 1, ctx.sampleRate);
@@ -4064,15 +4074,15 @@
         src.buffer = silentBuf;
         src.connect(ctx.destination);
         src.start(0);
-      } catch (e) {}
+      } catch (err) {}
       if (ctx.state === 'suspended') {
         ctx.resume().then(() => {
           audioUnlocked = true;
-          syncBgmState();
+          if (!isSkippingPrologue && !isPrologueBgmToggle) syncBgmState();
         }).catch(() => {});
       } else {
         audioUnlocked = true;
-        syncBgmState();
+        if (!isSkippingPrologue && !isPrologueBgmToggle) syncBgmState();
       }
     }
 
@@ -4095,15 +4105,169 @@
     let bgmStep = 0;
     let bgmNextTime = 0;
     let bgmRunning = false;
-    let bgmTrackMode = 'adventure'; // 'adventure' | 'battle'
+    let bgmTrackMode = 'adventure'; // 'prologue' | 'adventure' | 'battle'
     let battleIntroTimer = null;
     let battleIntroActive = false;
     const BGM_NORMAL_GAIN = 0.27;
     const BGM_DUCKED_GAIN = 0.08;
     let bgmDucked = false;
 
+    // 외부 음원(MP3 등) 우선 재생 테이블 — 파일 미등록/로드 실패 시 기존 Web Audio 신스로 자동 폴백
+    const EXTERNAL_BGM_TRACKS = {
+      prologue: {
+        src: './assets/audio/bgm/bgm_prologue.mp3',
+        volume: 0.46,
+        loop: true
+      }
+    };
+    let externalBgmCache = {};
+    let activeExternalBgmKey = null;
+    let externalBgmEl = null;
+    let externalBgmBlocked = false;
+    let externalBgmFadeTimer = null;
+    let externalBgmFadingOut = false;
+    let externalBgmFailed = {};
+
+    function updatePrologueBgmUi() {
+      const btn = document.getElementById('btnPrologueBgm');
+      const label = document.getElementById('prologueBgmLabel');
+      if (!btn || !label) return;
+      if (!bgmEnabled) {
+        label.textContent = '♪ OFF';
+        btn.style.color = '#94a3b8';
+        btn.classList.remove('animate-pulse');
+      } else if (externalBgmBlocked) {
+        label.textContent = '♪ 소리 켜기';
+        btn.style.color = '#fde047';
+        btn.classList.add('animate-pulse');
+      } else {
+        label.textContent = '♪ ON';
+        btn.style.color = '#fde047';
+        btn.classList.remove('animate-pulse');
+      }
+    }
+
+    function getExternalBgmTargetVol(mode) {
+      const cfg = EXTERNAL_BGM_TRACKS[mode];
+      return (cfg ? cfg.volume : 0.45) * (bgmDucked ? 0.3 : 1.0);
+    }
+
+    function getExternalBgmAudio(mode) {
+      const cfg = EXTERNAL_BGM_TRACKS[mode];
+      if (!cfg || externalBgmFailed[mode]) return null;
+      if (!externalBgmCache[mode]) {
+        const audio = new Audio(cfg.src);
+        audio.loop = cfg.loop !== false;
+        audio.preload = 'auto';
+        audio.playsInline = true;
+        audio.addEventListener('error', () => {
+          externalBgmFailed[mode] = true;
+          if (activeExternalBgmKey === mode) {
+            externalBgmEl = null;
+            activeExternalBgmKey = null;
+          }
+          externalBgmBlocked = false;
+          updatePrologueBgmUi();
+          syncBgmState();
+        });
+        externalBgmCache[mode] = audio;
+      }
+      return externalBgmCache[mode];
+    }
+
+    function clearExternalBgmFade() {
+      if (externalBgmFadeTimer) {
+        clearInterval(externalBgmFadeTimer);
+        externalBgmFadeTimer = null;
+      }
+      externalBgmFadingOut = false;
+    }
+
+    function stopExternalBgm(resetTime = false) {
+      clearExternalBgmFade();
+      if (externalBgmEl) {
+        try {
+          externalBgmEl.pause();
+          if (resetTime) externalBgmEl.currentTime = 0;
+        } catch (e) {}
+      }
+      if (resetTime) {
+        activeExternalBgmKey = null;
+        externalBgmEl = null;
+      }
+      externalBgmBlocked = false;
+      updatePrologueBgmUi();
+    }
+
+    function fadeOutExternalBgm(durationMs = 340, onDone = null) {
+      clearExternalBgmFade();
+      if (!externalBgmEl || externalBgmEl.paused) {
+        stopExternalBgm(true);
+        if (onDone) onDone();
+        return;
+      }
+      const el = externalBgmEl;
+      const startVol = Math.max(0.01, el.volume);
+      const startAt = Date.now();
+      externalBgmFadingOut = true;
+      externalBgmFadeTimer = setInterval(() => {
+        const t = Math.min(1, (Date.now() - startAt) / Math.max(50, durationMs));
+        try { el.volume = Math.max(0, startVol * (1 - t)); } catch (e) {}
+        if (t >= 1) {
+          stopExternalBgm(true);
+          if (onDone) onDone();
+        }
+      }, 25);
+    }
+
+    function startExternalBgm(mode) {
+      if (!bgmEnabled || document.hidden || externalBgmFadingOut) return false;
+      const audio = getExternalBgmAudio(mode);
+      if (!audio) return false;
+      if (externalBgmEl && externalBgmEl !== audio) {
+        try {
+          externalBgmEl.pause();
+          externalBgmEl.currentTime = 0;
+        } catch (e) {}
+      }
+      activeExternalBgmKey = mode;
+      externalBgmEl = audio;
+      try { audio.volume = getExternalBgmTargetVol(mode); } catch (e) {}
+      if (!audio.paused) {
+        externalBgmBlocked = false;
+        updatePrologueBgmUi();
+        return true;
+      }
+      try {
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (activeExternalBgmKey === mode) {
+              externalBgmBlocked = false;
+              updatePrologueBgmUi();
+            }
+          }).catch(() => {
+            if (activeExternalBgmKey === mode) {
+              externalBgmBlocked = true;
+              updatePrologueBgmUi();
+            }
+          });
+        } else {
+          externalBgmBlocked = false;
+          updatePrologueBgmUi();
+        }
+      } catch (e) {
+        externalBgmBlocked = true;
+        updatePrologueBgmUi();
+      }
+      return true;
+    }
+
     function setBgmDucking(ducked) {
       bgmDucked = !!ducked;
+      if (externalBgmEl && activeExternalBgmKey && !externalBgmFadingOut) {
+        try { externalBgmEl.volume = getExternalBgmTargetVol(activeExternalBgmKey); } catch (e) {}
+      }
       if (bgmMasterGain && audioCtx) {
         const now = audioCtx.currentTime;
         const target = bgmDucked ? BGM_DUCKED_GAIN : BGM_NORMAL_GAIN;
@@ -4212,8 +4376,13 @@
     };
 
     function setBgmTrack(mode) {
-      bgmTrackMode = mode === 'battle' ? 'battle' : 'adventure';
+      const nextMode = (mode === 'battle' || mode === 'prologue') ? mode : 'adventure';
+      const changed = bgmTrackMode !== nextMode;
+      bgmTrackMode = nextMode;
       bgmStep = 0;
+      if (changed && activeExternalBgmKey && activeExternalBgmKey !== nextMode) {
+        stopExternalBgm(true);
+      }
       if (bgmRunning && audioCtx && audioCtx.state === 'running') {
         bgmNextTime = audioCtx.currentTime + 0.06;
       }
@@ -4808,19 +4977,7 @@
       }
     }
 
-    function startAdventureBgm() {
-      if (!bgmEnabled) return;
-      const ctx = ensureAudio();
-      if (!ctx || ctx.state !== 'running') return;
-      if (bgmRunning) return;
-      ensureBgmBus(ctx);
-      bgmRunning = true;
-      bgmNextTime = ctx.currentTime + 0.06;
-      scheduleBgmTick();
-      bgmTimer = setInterval(scheduleBgmTick, 65);
-    }
-
-    function stopAdventureBgm() {
+    function stopSynthBgm() {
       bgmRunning = false;
       if (bgmTimer) {
         clearInterval(bgmTimer);
@@ -4840,11 +4997,47 @@
       }
     }
 
+    function startAdventureBgm() {
+      if (!bgmEnabled) return;
+      if (EXTERNAL_BGM_TRACKS[bgmTrackMode] && !externalBgmFailed[bgmTrackMode]) {
+        stopSynthBgm();
+        startExternalBgm(bgmTrackMode);
+        return;
+      }
+      const ctx = ensureAudio();
+      if (!ctx || ctx.state !== 'running') return;
+      if (bgmRunning) return;
+      ensureBgmBus(ctx);
+      bgmRunning = true;
+      bgmNextTime = ctx.currentTime + 0.06;
+      scheduleBgmTick();
+      bgmTimer = setInterval(scheduleBgmTick, 65);
+    }
+
+    function stopAdventureBgm() {
+      stopSynthBgm();
+      stopExternalBgm(false);
+    }
+
     function syncBgmState() {
-      if (bgmEnabled && !document.hidden && audioCtx && audioCtx.state === 'running') {
+      if (!bgmEnabled || document.hidden) {
+        stopSynthBgm();
+        stopExternalBgm(false);
+        return;
+      }
+      const hasExternal = !!(EXTERNAL_BGM_TRACKS[bgmTrackMode] && !externalBgmFailed[bgmTrackMode]);
+      if (hasExternal) {
+        stopSynthBgm();
+        if (!externalBgmFadingOut) {
+          startExternalBgm(bgmTrackMode);
+        }
+        return;
+      }
+      stopExternalBgm(true);
+      if (audioCtx && audioCtx.state === 'running') {
         startAdventureBgm();
       } else {
-        stopAdventureBgm();
+        stopSynthBgm();
       }
     }
 
@@ -10266,6 +10459,7 @@
         } else {
           stopAdventureBgm();
         }
+        updatePrologueBgmUi();
         if (soundEnabled) sfxGlassPick();
       });
 
@@ -10278,9 +10472,18 @@
         }
       });
 
-      // 첫 조작 즉시 오디오 잠금 해제 & 모험 BGM 시작 (첫 회전 무음 버그 방지)
+      // 첫 조작 즉시 오디오 잠금 해제 & BGM 시작 (iOS Safari 자동재생 제한 대응)
       ['pointerdown', 'touchstart', 'keydown'].forEach((evt) => {
         window.addEventListener(evt, unlockAudioOnGesture, { capture: true, passive: true, once: true });
+      });
+
+      const retryExternalBgmUnlock = (e) => {
+        if (!bgmEnabled || !externalBgmBlocked) return;
+        if (e && e.target && e.target.closest && (e.target.closest('#btnPrologueSkip') || e.target.closest('#btnPrologueBgm') || e.target.closest('#btnBgm') || e.target.closest('#btnAdvBgm'))) return;
+        unlockAudioOnGesture(e);
+      };
+      ['touchend', 'click', 'keydown'].forEach((evt) => {
+        window.addEventListener(evt, retryExternalBgmUnlock, { capture: true, passive: true });
       });
 
       document.addEventListener('visibilitychange', () => {
@@ -10872,6 +11075,7 @@
       const overlay = document.getElementById('advPrologueOverlay');
       if (!overlay) return;
       if (getPrologueScenes().length === 0) {
+        setBgmTrack('adventure');
         startCampsiteForcedEvent();
         return;
       }
@@ -10880,6 +11084,8 @@
       const img = document.getElementById('prologueCgImg');
       if (img) img.dataset.currentCg = '';
       overlay.classList.remove('hidden', 'closing');
+      setBgmTrack('prologue');
+      updatePrologueBgmUi();
       renderPrologueScene();
       renderAdventureUI();
     }
@@ -10888,6 +11094,7 @@
       const overlay = document.getElementById('advPrologueOverlay');
       if (!overlay || overlay.classList.contains('closing') || overlay.classList.contains('hidden')) return;
       overlay.classList.add('closing');
+      fadeOutExternalBgm(340);
       advState.catX = 405;
       advState.catY = 1375;
       advState.targetX = 405;
@@ -10898,6 +11105,8 @@
       setTimeout(() => {
         overlay.classList.add('hidden');
         overlay.classList.remove('closing');
+        stopExternalBgm(true);
+        setBgmTrack('adventure');
         startCampsiteForcedEvent();
       }, 360);
     }
@@ -12221,9 +12430,9 @@
         prologueOverlay.addEventListener('click', () => {
           if (prologueOverlay.classList.contains('hidden') || prologueOverlay.classList.contains('closing')) return;
           ensureAudio();
-          syncBgmState();
           sfxGlassPick();
           if (advState.prologueIdx + 1 < getPrologueScenes().length) {
+            syncBgmState();
             advState.prologueIdx += 1;
             renderPrologueScene();
           } else {
@@ -12232,12 +12441,34 @@
         });
       }
 
+      const prologueBgmBtn = document.getElementById('btnPrologueBgm');
+      if (prologueBgmBtn) {
+        prologueBgmBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (bgmEnabled && externalBgmBlocked) {
+            unlockAudioOnGesture();
+            syncBgmState();
+          } else {
+            bgmEnabled = !bgmEnabled;
+            renderHUD();
+            renderAdventureUI();
+            if (bgmEnabled) {
+              unlockAudioOnGesture();
+              syncBgmState();
+            } else {
+              stopAdventureBgm();
+            }
+          }
+          updatePrologueBgmUi();
+          if (soundEnabled) sfxGlassPick();
+        });
+      }
+
       const prologueSkipBtn = document.getElementById('btnPrologueSkip');
       if (prologueSkipBtn) {
         prologueSkipBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           ensureAudio();
-          syncBgmState();
           sfxGlassPick();
           finishPrologueCutscene();
         });
