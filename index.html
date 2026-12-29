@@ -4107,7 +4107,7 @@
     let bgmStep = 0;
     let bgmNextTime = 0;
     let bgmRunning = false;
-    let bgmTrackMode = 'adventure'; // 'prologue' | 'adventure' | 'battle'
+    let bgmTrackMode = 'adventure'; // 'prologue' | 'adventure' | 'village' | 'battle' | 'zombie_boss'
     let battleIntroTimer = null;
     let battleIntroActive = false;
     const BGM_NORMAL_GAIN = 0.27;
@@ -4124,6 +4124,21 @@
       },
       adventure: {
         src: './assets/audio/bgm/bgm_forest_adventure.mp3',
+        volume: 0.46,
+        loop: true
+      },
+      village: {
+        src: './assets/audio/bgm/bgm_crescent_village.mp3',
+        volume: 0.46,
+        loop: true
+      },
+      battle: {
+        src: './assets/audio/bgm/bgm_battle_normal.mp3',
+        volume: 0.46,
+        loop: true
+      },
+      zombie_boss: {
+        src: './assets/audio/bgm/bgm_battle_zombie.mp3',
         volume: 0.46,
         loop: true
       }
@@ -4416,8 +4431,19 @@
       120: ['E5', 4], 124: ['B4', 2], 126: ['D#5', 2]
     };
 
+    function getAdventureMapBgmMode() {
+      return (typeof advState !== 'undefined' && advState.currentMap === 'village') ? 'village' : 'adventure';
+    }
+
+    function getBattleBgmMode(stageNum = (typeof state !== 'undefined' ? state.stage : 1)) {
+      const hasZombieBoss = (typeof state !== 'undefined' && Array.isArray(state.activeEnemies))
+        && state.activeEnemies.some(m => m && m.svg === ZOMBIE_BOSS_SVG);
+      return (stageNum === 3 || hasZombieBoss) ? 'zombie_boss' : 'battle';
+    }
+
     function setBgmTrack(mode) {
-      const nextMode = (mode === 'battle' || mode === 'prologue') ? mode : 'adventure';
+      const validModes = ['prologue', 'adventure', 'village', 'battle', 'zombie_boss'];
+      const nextMode = validModes.includes(mode) ? mode : 'adventure';
       const changed = bgmTrackMode !== nextMode;
       bgmTrackMode = nextMode;
       bgmStep = 0;
@@ -4498,7 +4524,7 @@
       if (advState.activeScreen === 'battle' && !state.stageEnded) {
         state.rotateCW = true;
         resetMagicCircleUpright(true);
-        setBgmTrack('battle');
+        setBgmTrack(getBattleBgmMode(state.stage));
         maybeStartTutorialForStage1();
       }
     }
@@ -4922,7 +4948,7 @@
       if (!bgmRunning || !bgmEnabled || !audioCtx || audioCtx.state !== 'running') return;
       const lookahead = 0.22;
       while (bgmNextTime < audioCtx.currentTime + lookahead) {
-        const isBattle = (bgmTrackMode === 'battle');
+        const isBattle = (bgmTrackMode === 'battle' || bgmTrackMode === 'zombie_boss');
         const stepDur = isBattle ? BAT_STEP_DUR : ADV_STEP_DUR;
         const chords = isBattle ? BAT_BGM_CHORDS : ADV_BGM_CHORDS;
         const melody = isBattle ? BAT_BGM_MELODY : ADV_BGM_MELODY;
@@ -10608,7 +10634,10 @@
 
       document.getElementById('btnPrevStage').addEventListener('click', () => {
         ensureAudio();
-        if (state.stage > 1 && !cascadeRunning) initPuzzleStage(state.stage - 1, false);
+        if (state.stage > 1 && !cascadeRunning) {
+          initPuzzleStage(state.stage - 1, false);
+          if (advState.activeScreen === 'battle' && !battleIntroActive) setBgmTrack(getBattleBgmMode(state.stage));
+        }
       });
 
       document.getElementById('btnRestartStage').addEventListener('click', () => {
@@ -10616,12 +10645,16 @@
         if (!cascadeRunning) {
           if (TUTORIAL_SCRIPTS[state.stage]) tutorialDoneByStage[state.stage] = false;
           initPuzzleStage(state.stage, false);
+          if (advState.activeScreen === 'battle' && !battleIntroActive) setBgmTrack(getBattleBgmMode(state.stage));
         }
       });
 
       document.getElementById('btnNextStage').addEventListener('click', () => {
         ensureAudio();
-        if (!cascadeRunning) initPuzzleStage(state.stage + 1, false);
+        if (!cascadeRunning) {
+          initPuzzleStage(state.stage + 1, false);
+          if (advState.activeScreen === 'battle' && !battleIntroActive) setBgmTrack(getBattleBgmMode(state.stage));
+        }
       });
 
       window.addEventListener('keydown', (e) => {
@@ -11278,6 +11311,7 @@
 
       const curtain = document.getElementById('advMapTransition');
       if (curtain) curtain.classList.add('active');
+      if (targetMap !== advState.currentMap) fadeOutExternalBgm(220);
       sfxPhaseShift();
 
       setTimeout(() => {
@@ -11301,6 +11335,7 @@
 
         renderAdventureUI();
         updateAdvCamera();
+        setBgmTrack(getAdventureMapBgmMode());
         if (targetMap === 'village') showZoneToast(t('map.village'));
 
         setTimeout(() => {
@@ -11754,7 +11789,7 @@
       renderAdventureUI();
       updateAdvCamera();
       setBgmDucking(false);
-      setBgmTrack('adventure');
+      setBgmTrack(getAdventureMapBgmMode());
       if (advState.walking || Object.keys(advState.keysDown).length > 0) {
         ensureAdvLoopRunning();
       }
