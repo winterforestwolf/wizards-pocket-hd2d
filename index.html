@@ -4113,16 +4113,23 @@
     let bgmDucked = false;
 
     // 외부 음원(MP3 등) 우선 재생 테이블 — 파일 미등록/로드 실패 시 기존 Web Audio 신스로 자동 폴백
+    // iOS Safari에서 트랙 전환 시 자동재생 차단을 방지하기 위해 단일 <audio> 요소를 재사용
     const EXTERNAL_BGM_TRACKS = {
       prologue: {
         src: './assets/audio/bgm/bgm_prologue.mp3',
         volume: 0.46,
         loop: true
+      },
+      adventure: {
+        src: './assets/audio/bgm/bgm_forest_adventure.mp3',
+        volume: 0.46,
+        loop: true
       }
     };
-    let externalBgmCache = {};
-    let activeExternalBgmKey = null;
     let externalBgmEl = null;
+    let externalBgmLoadedKey = null;
+    let activeExternalBgmKey = null;
+    let externalBgmUnlockedOnce = false;
     let externalBgmBlocked = false;
     let externalBgmFadeTimer = null;
     let externalBgmFadingOut = false;
@@ -4152,27 +4159,26 @@
       return (cfg ? cfg.volume : 0.45) * (bgmDucked ? 0.3 : 1.0);
     }
 
-    function getExternalBgmAudio(mode) {
-      const cfg = EXTERNAL_BGM_TRACKS[mode];
-      if (!cfg || externalBgmFailed[mode]) return null;
-      if (!externalBgmCache[mode]) {
-        const audio = new Audio(cfg.src);
-        audio.loop = cfg.loop !== false;
+    function ensureExternalBgmElement() {
+      if (!externalBgmEl) {
+        const audio = new Audio();
         audio.preload = 'auto';
         audio.playsInline = true;
         audio.addEventListener('error', () => {
-          externalBgmFailed[mode] = true;
-          if (activeExternalBgmKey === mode) {
-            externalBgmEl = null;
-            activeExternalBgmKey = null;
+          const key = activeExternalBgmKey || externalBgmLoadedKey;
+          const cfg = key ? EXTERNAL_BGM_TRACKS[key] : null;
+          if (key && cfg && audio.getAttribute('src') === cfg.src) {
+            externalBgmFailed[key] = true;
+            if (activeExternalBgmKey === key) activeExternalBgmKey = null;
+            externalBgmLoadedKey = null;
+            externalBgmBlocked = false;
+            updatePrologueBgmUi();
+            syncBgmState();
           }
-          externalBgmBlocked = false;
-          updatePrologueBgmUi();
-          syncBgmState();
         });
-        externalBgmCache[mode] = audio;
+        externalBgmEl = audio;
       }
-      return externalBgmCache[mode];
+      return externalBgmEl;
     }
 
     function clearExternalBgmFade() {
@@ -4193,7 +4199,6 @@
       }
       if (resetTime) {
         activeExternalBgmKey = null;
-        externalBgmEl = null;
       }
       externalBgmBlocked = false;
       updatePrologueBgmUi();
@@ -4222,18 +4227,20 @@
 
     function startExternalBgm(mode) {
       if (!bgmEnabled || document.hidden || externalBgmFadingOut) return false;
-      const audio = getExternalBgmAudio(mode);
-      if (!audio) return false;
-      if (externalBgmEl && externalBgmEl !== audio) {
-        try {
-          externalBgmEl.pause();
-          externalBgmEl.currentTime = 0;
-        } catch (e) {}
+      const cfg = EXTERNAL_BGM_TRACKS[mode];
+      if (!cfg || externalBgmFailed[mode]) return false;
+      const audio = ensureExternalBgmElement();
+      if (externalBgmLoadedKey !== mode) {
+        try { audio.pause(); } catch (e) {}
+        externalBgmLoadedKey = mode;
+        audio.loop = cfg.loop !== false;
+        audio.src = cfg.src;
+        audio.load();
       }
       activeExternalBgmKey = mode;
-      externalBgmEl = audio;
       try { audio.volume = getExternalBgmTargetVol(mode); } catch (e) {}
       if (!audio.paused) {
+        externalBgmUnlockedOnce = true;
         externalBgmBlocked = false;
         updatePrologueBgmUi();
         return true;
@@ -4243,6 +4250,7 @@
         if (p && typeof p.then === 'function') {
           p.then(() => {
             if (activeExternalBgmKey === mode) {
+              externalBgmUnlockedOnce = true;
               externalBgmBlocked = false;
               updatePrologueBgmUi();
             }
@@ -4253,6 +4261,7 @@
             }
           });
         } else {
+          externalBgmUnlockedOnce = true;
           externalBgmBlocked = false;
           updatePrologueBgmUi();
         }
@@ -4261,6 +4270,36 @@
         updatePrologueBgmUi();
       }
       return true;
+    }
+
+    function primeExternalBgmForTrack(mode) {
+      if (!bgmEnabled || document.hidden) return;
+      const cfg = EXTERNAL_BGM_TRACKS[mode];
+      if (!cfg || externalBgmFailed[mode]) return;
+      const audio = ensureExternalBgmElement();
+      if (externalBgmLoadedKey !== mode) {
+        try { audio.pause(); } catch (e) {}
+        externalBgmLoadedKey = mode;
+        audio.loop = cfg.loop !== false;
+        audio.src = cfg.src;
+        audio.load();
+      }
+      activeExternalBgmKey = mode;
+      try { audio.volume = 0; } catch (e) {}
+      try {
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            externalBgmUnlockedOnce = true;
+            externalBgmBlocked = false;
+          }).catch(() => {
+            externalBgmBlocked = true;
+          });
+        } else {
+          externalBgmUnlockedOnce = true;
+          externalBgmBlocked = false;
+        }
+      } catch (e) {}
     }
 
     function setBgmDucking(ducked) {
@@ -11094,7 +11133,9 @@
       const overlay = document.getElementById('advPrologueOverlay');
       if (!overlay || overlay.classList.contains('closing') || overlay.classList.contains('hidden')) return;
       overlay.classList.add('closing');
-      fadeOutExternalBgm(340);
+      if (activeExternalBgmKey === 'prologue') {
+        fadeOutExternalBgm(340);
+      }
       advState.catX = 405;
       advState.catY = 1375;
       advState.targetX = 405;
@@ -11105,8 +11146,17 @@
       setTimeout(() => {
         overlay.classList.add('hidden');
         overlay.classList.remove('closing');
-        stopExternalBgm(true);
-        setBgmTrack('adventure');
+        if (activeExternalBgmKey === 'adventure' && externalBgmEl) {
+          bgmTrackMode = 'adventure';
+          bgmStep = 0;
+          try { externalBgmEl.volume = getExternalBgmTargetVol('adventure'); } catch (e) {}
+          if (externalBgmEl.paused && bgmEnabled && !document.hidden) {
+            startExternalBgm('adventure');
+          }
+        } else {
+          stopExternalBgm(true);
+          setBgmTrack('adventure');
+        }
         startCampsiteForcedEvent();
       }, 360);
     }
@@ -12436,6 +12486,9 @@
             advState.prologueIdx += 1;
             renderPrologueScene();
           } else {
+            if (!externalBgmUnlockedOnce && bgmEnabled) {
+              primeExternalBgmForTrack('adventure');
+            }
             finishPrologueCutscene();
           }
         });
@@ -12470,6 +12523,9 @@
           e.stopPropagation();
           ensureAudio();
           sfxGlassPick();
+          if (!externalBgmUnlockedOnce && bgmEnabled) {
+            primeExternalBgmForTrack('adventure');
+          }
           finishPrologueCutscene();
         });
       }
