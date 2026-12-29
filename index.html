@@ -1596,31 +1596,52 @@
       opacity: 1;
       pointer-events: auto;
     }
-    /* 스크롤되는 대형 픽셀 오버월드 (남쪽 숲 436x1768 / 깊은 숲 1080x760 / 북쪽 길 436x884 / 마을 640x960) */
+    /* 통합 3청크 심리스 마나숲 (1080x3313: 북쪽길 436x884 + 깊은숲 1080x760 + 남쪽야영지 436x1768) / 마을 640x960 */
     #advWorld {
       position: absolute;
       left: 0;
       top: 0;
-      width: 436px;
-      height: 1768px;
-      background-image: url("./assets/map-forest.jpg");
-      background-size: 436px 1768px;
-      background-repeat: no-repeat;
+      width: 1080px;
+      height: 3313px;
+      background: #0c140e;
       image-rendering: auto;
       transform-origin: 0 0;
       will-change: transform;
     }
-    #advWorld.map-forest-deep {
-      width: 1080px;
-      height: 760px;
-      background-image: url("./assets/map-forest-deep.jpg");
-      background-size: 1080px 760px;
+    .adv-forest-chunk {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      display: block;
     }
-    #advWorld.map-forest-north {
+    #advChunkNorth {
+      left: 322px;
+      top: 0px;
       width: 436px;
       height: 884px;
-      background-image: url("./assets/map-forest-north.jpg");
-      background-size: 436px 884px;
+      z-index: 2;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 48px), transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 48px), transparent 100%);
+    }
+    #advChunkDeep {
+      left: 0px;
+      top: 840px;
+      width: 1080px;
+      height: 760px;
+      z-index: 1;
+    }
+    #advChunkSouth {
+      left: 322px;
+      top: 1545px;
+      width: 436px;
+      height: 1768px;
+      z-index: 2;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 58px, #000 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 58px, #000 100%);
+    }
+    #advWorld.map-village .adv-forest-chunk {
+      display: none;
     }
     #advForceScrim {
       position: absolute;
@@ -3084,42 +3105,45 @@
         <button id="advOffscreenBubble" type="button" class="hidden dir-top" aria-label="메인 이벤트"><span id="advOffscreenIcon"></span></button>
 
         <div id="advWorld">
+          <img id="advChunkNorth" class="adv-forest-chunk" src="./assets/map-forest-north.jpg" alt="" draggable="false">
+          <img id="advChunkDeep" class="adv-forest-chunk" src="./assets/map-forest-deep.jpg" alt="" draggable="false">
+          <img id="advChunkSouth" class="adv-forest-chunk" src="./assets/map-forest.jpg" alt="" draggable="false">
           <div id="advForceScrim" class="hidden" aria-hidden="true"></div>
-          <!-- 반딧불이 마력 입자 (숲 월드 전용) -->
-          <span class="adv-firefly" data-adv-map="forest" style="left:98px;top:1310px;animation-delay:0s;"></span>
-          <span class="adv-firefly" data-adv-map="forest" style="left:342px;top:1330px;animation-delay:1.3s;"></span>
-          <span class="adv-firefly" data-adv-map="forest" style="left:118px;top:525px;animation-delay:0.9s;"></span>
-          <span class="adv-firefly" data-adv-map="forest" style="left:322px;top:248px;animation-delay:1.8s;"></span>
+          <!-- 반딧불이 마력 입자 (통합 마나숲 월드 전용) -->
+          <span class="adv-firefly" data-adv-map="forest" style="left:420px;top:2855px;animation-delay:0s;"></span>
+          <span class="adv-firefly" data-adv-map="forest" style="left:664px;top:2875px;animation-delay:1.3s;"></span>
+          <span class="adv-firefly" data-adv-map="forest" style="left:440px;top:2070px;animation-delay:0.9s;"></span>
+          <span class="adv-firefly" data-adv-map="forest" style="left:644px;top:1793px;animation-delay:1.8s;"></span>
 
-          <!-- ===== [숲 맵] 남쪽 구역: 마나숲 야영지 (세로 1화면 · 넓은 공터 배치 · 남쪽 숲 벽 마감) ===== -->
-          <div class="adv-obj hidden" id="advAmbushObj" data-adv-map="forest" data-adv-obj="ambush" role="button" aria-label="야영지 습격 마물" style="left:214px;top:1264px;">
+          <!-- ===== [통합 마나숲] 남쪽 구역: 야영지 (+322 X, +1545 Y) ===== -->
+          <div class="adv-obj hidden" id="advAmbushObj" data-adv-map="forest" data-adv-obj="ambush" role="button" aria-label="야영지 습격 마물" style="left:536px;top:2809px;">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 32" width="40" height="32" shape-rendering="crispEdges"><rect x="12" y="0" width="16" height="2" fill="#1c0912"/><rect x="8" y="2" width="4" height="2" fill="#1c0912"/><rect x="12" y="2" width="16" height="2" fill="#e11d48"/><rect x="28" y="2" width="4" height="2" fill="#1c0912"/><rect x="6" y="4" width="2" height="2" fill="#1c0912"/><rect x="8" y="4" width="4" height="2" fill="#e11d48"/><rect x="12" y="4" width="12" height="2" fill="#fda4af"/><rect x="24" y="4" width="8" height="2" fill="#e11d48"/><rect x="32" y="4" width="2" height="2" fill="#1c0912"/><rect x="4" y="6" width="2" height="2" fill="#1c0912"/><rect x="6" y="6" width="4" height="2" fill="#e11d48"/><rect x="10" y="6" width="4" height="2" fill="#fda4af"/><rect x="14" y="6" width="20" height="2" fill="#e11d48"/><rect x="34" y="6" width="2" height="2" fill="#1c0912"/><rect x="4" y="8" width="2" height="2" fill="#1c0912"/><rect x="6" y="8" width="28" height="2" fill="#e11d48"/><rect x="34" y="8" width="2" height="2" fill="#1c0912"/><rect x="2" y="10" width="2" height="2" fill="#1c0912"/><rect x="4" y="10" width="6" height="2" fill="#e11d48"/><rect x="10" y="10" width="2" height="2" fill="#1c0912"/><rect x="12" y="10" width="4" height="2" fill="#0f172a"/><rect x="16" y="10" width="2" height="2" fill="#1c0912"/><rect x="18" y="10" width="8" height="2" fill="#e11d48"/><rect x="26" y="10" width="2" height="2" fill="#1c0912"/><rect x="28" y="10" width="4" height="2" fill="#0f172a"/><rect x="32" y="10" width="2" height="2" fill="#1c0912"/><rect x="34" y="10" width="2" height="2" fill="#e11d48"/><rect x="36" y="10" width="2" height="2" fill="#1c0912"/><rect x="2" y="12" width="2" height="2" fill="#1c0912"/><rect x="4" y="12" width="6" height="2" fill="#e11d48"/><rect x="10" y="12" width="2" height="2" fill="#1c0912"/><rect x="12" y="12" width="2" height="2" fill="#ffffff"/><rect x="14" y="12" width="2" height="2" fill="#0f172a"/><rect x="16" y="12" width="8" height="2" fill="#1c0912"/><rect x="24" y="12" width="2" height="2" fill="#e11d48"/><rect x="26" y="12" width="2" height="2" fill="#1c0912"/><rect x="28" y="12" width="2" height="2" fill="#ffffff"/><rect x="30" y="12" width="2" height="2" fill="#0f172a"/><rect x="32" y="12" width="2" height="2" fill="#1c0912"/><rect x="34" y="12" width="2" height="2" fill="#e11d48"/><rect x="36" y="12" width="2" height="2" fill="#1c0912"/><rect x="2" y="14" width="2" height="2" fill="#1c0912"/><rect x="4" y="14" width="8" height="2" fill="#e11d48"/><rect x="12" y="14" width="4" height="2" fill="#1c0912"/><rect x="16" y="14" width="12" height="2" fill="#e11d48"/><rect x="28" y="14" width="2" height="2" fill="#1c0912"/><rect x="30" y="14" width="4" height="2" fill="#e11d48"/><rect x="34" y="14" width="2" height="2" fill="#1c0912"/><rect x="2" y="16" width="2" height="2" fill="#1c0912"/><rect x="4" y="16" width="12" height="2" fill="#e11d48"/><rect x="16" y="16" width="8" height="2" fill="#1c0912"/><rect x="24" y="16" width="12" height="2" fill="#e11d48"/><rect x="36" y="16" width="2" height="2" fill="#1c0912"/><rect x="2" y="18" width="2" height="2" fill="#1c0912"/><rect x="4" y="18" width="32" height="2" fill="#e11d48"/><rect x="36" y="18" width="2" height="2" fill="#1c0912"/><rect x="2" y="20" width="2" height="2" fill="#1c0912"/><rect x="4" y="20" width="4" height="2" fill="#e11d48"/><rect x="8" y="20" width="4" height="2" fill="#9f1239"/><rect x="12" y="20" width="16" height="2" fill="#e11d48"/><rect x="28" y="20" width="4" height="2" fill="#9f1239"/><rect x="32" y="20" width="4" height="2" fill="#e11d48"/><rect x="36" y="20" width="2" height="2" fill="#1c0912"/><rect x="4" y="22" width="2" height="2" fill="#1c0912"/><rect x="6" y="22" width="4" height="2" fill="#e11d48"/><rect x="10" y="22" width="20" height="2" fill="#9f1239"/><rect x="30" y="22" width="4" height="2" fill="#e11d48"/><rect x="34" y="22" width="2" height="2" fill="#1c0912"/><rect x="4" y="24" width="4" height="2" fill="#1c0912"/><rect x="8" y="24" width="4" height="2" fill="#e11d48"/><rect x="12" y="24" width="16" height="2" fill="#9f1239"/><rect x="28" y="24" width="4" height="2" fill="#e11d48"/><rect x="32" y="24" width="4" height="2" fill="#1c0912"/><rect x="8" y="26" width="24" height="2" fill="#1c0912"/></svg>
             <div class="adv-obj-shadow"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="patrol" role="button" aria-label="피에 이끌린 마물" style="left:204px;top:785px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="patrol" role="button" aria-label="피에 이끌린 마물" style="left:526px;top:2330px;">
             <div class="adv-roam-sprite" id="advSpritePatrol"></div>
             <div class="adv-obj-shadow"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="tent" role="button" aria-label="야영 텐트" style="left:122px;top:1218px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="tent" role="button" aria-label="야영 텐트" style="left:444px;top:2763px;">
             <span class="adv-obj-marker bubble-icon hidden" id="advMarkerTent"></span>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 48" width="60" height="48" shape-rendering="crispEdges"><rect x="28" y="0" width="4" height="2" fill="#140c1c"/><rect x="26" y="2" width="2" height="2" fill="#140c1c"/><rect x="28" y="2" width="4" height="2" fill="#facc15"/><rect x="32" y="2" width="2" height="2" fill="#140c1c"/><rect x="24" y="4" width="2" height="2" fill="#140c1c"/><rect x="26" y="4" width="8" height="2" fill="#3b82f6"/><rect x="34" y="4" width="4" height="2" fill="#140c1c"/><rect x="22" y="6" width="2" height="2" fill="#140c1c"/><rect x="24" y="6" width="4" height="2" fill="#3b82f6"/><rect x="28" y="6" width="2" height="2" fill="#2563eb"/><rect x="30" y="6" width="8" height="2" fill="#3b82f6"/><rect x="38" y="6" width="2" height="2" fill="#140c1c"/><rect x="20" y="8" width="2" height="2" fill="#140c1c"/><rect x="22" y="8" width="4" height="2" fill="#3b82f6"/><rect x="26" y="8" width="2" height="2" fill="#2563eb"/><rect x="28" y="8" width="8" height="2" fill="#3b82f6"/><rect x="36" y="8" width="2" height="2" fill="#2563eb"/><rect x="38" y="8" width="2" height="2" fill="#3b82f6"/><rect x="40" y="8" width="2" height="2" fill="#140c1c"/><rect x="18" y="10" width="2" height="2" fill="#140c1c"/><rect x="20" y="10" width="4" height="2" fill="#3b82f6"/><rect x="24" y="10" width="2" height="2" fill="#2563eb"/><rect x="26" y="10" width="12" height="2" fill="#3b82f6"/><rect x="38" y="10" width="2" height="2" fill="#2563eb"/><rect x="40" y="10" width="2" height="2" fill="#3b82f6"/><rect x="42" y="10" width="2" height="2" fill="#140c1c"/><rect x="16" y="12" width="2" height="2" fill="#140c1c"/><rect x="18" y="12" width="4" height="2" fill="#3b82f6"/><rect x="22" y="12" width="2" height="2" fill="#2563eb"/><rect x="24" y="12" width="4" height="2" fill="#3b82f6"/><rect x="28" y="12" width="4" height="2" fill="#facc15"/><rect x="32" y="12" width="8" height="2" fill="#3b82f6"/><rect x="40" y="12" width="2" height="2" fill="#2563eb"/><rect x="42" y="12" width="2" height="2" fill="#3b82f6"/><rect x="44" y="12" width="2" height="2" fill="#140c1c"/><rect x="14" y="14" width="2" height="2" fill="#140c1c"/><rect x="16" y="14" width="4" height="2" fill="#3b82f6"/><rect x="20" y="14" width="2" height="2" fill="#2563eb"/><rect x="22" y="14" width="4" height="2" fill="#3b82f6"/><rect x="26" y="14" width="8" height="2" fill="#facc15"/><rect x="34" y="14" width="8" height="2" fill="#3b82f6"/><rect x="42" y="14" width="2" height="2" fill="#2563eb"/><rect x="44" y="14" width="2" height="2" fill="#3b82f6"/><rect x="46" y="14" width="2" height="2" fill="#140c1c"/><rect x="12" y="16" width="2" height="2" fill="#140c1c"/><rect x="14" y="16" width="4" height="2" fill="#3b82f6"/><rect x="18" y="16" width="2" height="2" fill="#2563eb"/><rect x="20" y="16" width="8" height="2" fill="#3b82f6"/><rect x="28" y="16" width="4" height="2" fill="#facc15"/><rect x="32" y="16" width="12" height="2" fill="#3b82f6"/><rect x="44" y="16" width="2" height="2" fill="#2563eb"/><rect x="46" y="16" width="2" height="2" fill="#3b82f6"/><rect x="48" y="16" width="2" height="2" fill="#140c1c"/><rect x="10" y="18" width="2" height="2" fill="#140c1c"/><rect x="12" y="18" width="4" height="2" fill="#3b82f6"/><rect x="16" y="18" width="2" height="2" fill="#2563eb"/><rect x="18" y="18" width="28" height="2" fill="#3b82f6"/><rect x="46" y="18" width="2" height="2" fill="#2563eb"/><rect x="48" y="18" width="2" height="2" fill="#3b82f6"/><rect x="50" y="18" width="2" height="2" fill="#140c1c"/><rect x="8" y="20" width="2" height="2" fill="#140c1c"/><rect x="10" y="20" width="4" height="2" fill="#3b82f6"/><rect x="14" y="20" width="2" height="2" fill="#2563eb"/><rect x="16" y="20" width="10" height="2" fill="#3b82f6"/><rect x="26" y="20" width="4" height="2" fill="#140c1c"/><rect x="30" y="20" width="18" height="2" fill="#3b82f6"/><rect x="48" y="20" width="2" height="2" fill="#2563eb"/><rect x="50" y="20" width="2" height="2" fill="#3b82f6"/><rect x="52" y="20" width="2" height="2" fill="#140c1c"/><rect x="6" y="22" width="2" height="2" fill="#140c1c"/><rect x="8" y="22" width="4" height="2" fill="#3b82f6"/><rect x="12" y="22" width="2" height="2" fill="#2563eb"/><rect x="14" y="22" width="10" height="2" fill="#3b82f6"/><rect x="24" y="22" width="2" height="2" fill="#140c1c"/><rect x="26" y="22" width="4" height="2" fill="#0f172a"/><rect x="30" y="22" width="2" height="2" fill="#140c1c"/><rect x="32" y="22" width="18" height="2" fill="#3b82f6"/><rect x="50" y="22" width="2" height="2" fill="#2563eb"/><rect x="52" y="22" width="2" height="2" fill="#3b82f6"/><rect x="54" y="22" width="2" height="2" fill="#140c1c"/><rect x="4" y="24" width="2" height="2" fill="#140c1c"/><rect x="6" y="24" width="4" height="2" fill="#3b82f6"/><rect x="10" y="24" width="2" height="2" fill="#2563eb"/><rect x="12" y="24" width="10" height="2" fill="#3b82f6"/><rect x="22" y="24" width="2" height="2" fill="#140c1c"/><rect x="24" y="24" width="8" height="2" fill="#0f172a"/><rect x="32" y="24" width="2" height="2" fill="#140c1c"/><rect x="34" y="24" width="18" height="2" fill="#3b82f6"/><rect x="52" y="24" width="2" height="2" fill="#2563eb"/><rect x="54" y="24" width="2" height="2" fill="#3b82f6"/><rect x="56" y="24" width="2" height="2" fill="#140c1c"/><rect x="2" y="26" width="2" height="2" fill="#140c1c"/><rect x="4" y="26" width="4" height="2" fill="#3b82f6"/><rect x="8" y="26" width="2" height="2" fill="#2563eb"/><rect x="10" y="26" width="10" height="2" fill="#3b82f6"/><rect x="20" y="26" width="2" height="2" fill="#140c1c"/><rect x="22" y="26" width="12" height="2" fill="#0f172a"/><rect x="34" y="26" width="2" height="2" fill="#140c1c"/><rect x="36" y="26" width="18" height="2" fill="#3b82f6"/><rect x="54" y="26" width="2" height="2" fill="#2563eb"/><rect x="56" y="26" width="2" height="2" fill="#3b82f6"/><rect x="58" y="26" width="2" height="2" fill="#140c1c"/><rect x="2" y="28" width="2" height="2" fill="#140c1c"/><rect x="4" y="28" width="2" height="2" fill="#3b82f6"/><rect x="6" y="28" width="2" height="2" fill="#2563eb"/><rect x="8" y="28" width="10" height="2" fill="#3b82f6"/><rect x="18" y="28" width="2" height="2" fill="#140c1c"/><rect x="20" y="28" width="6" height="2" fill="#0f172a"/><rect x="26" y="28" width="4" height="2" fill="#fef08a"/><rect x="30" y="28" width="6" height="2" fill="#0f172a"/><rect x="36" y="28" width="2" height="2" fill="#140c1c"/><rect x="38" y="28" width="16" height="2" fill="#3b82f6"/><rect x="54" y="28" width="2" height="2" fill="#2563eb"/><rect x="56" y="28" width="2" height="2" fill="#3b82f6"/><rect x="58" y="28" width="2" height="2" fill="#140c1c"/><rect x="2" y="30" width="2" height="2" fill="#140c1c"/><rect x="4" y="30" width="14" height="2" fill="#3b82f6"/><rect x="18" y="30" width="2" height="2" fill="#140c1c"/><rect x="20" y="30" width="4" height="2" fill="#0f172a"/><rect x="24" y="30" width="8" height="2" fill="#fef08a"/><rect x="32" y="30" width="4" height="2" fill="#0f172a"/><rect x="36" y="30" width="2" height="2" fill="#140c1c"/><rect x="38" y="30" width="20" height="2" fill="#3b82f6"/><rect x="58" y="30" width="2" height="2" fill="#140c1c"/><rect x="2" y="32" width="2" height="2" fill="#140c1c"/><rect x="4" y="32" width="14" height="2" fill="#3b82f6"/><rect x="18" y="32" width="2" height="2" fill="#140c1c"/><rect x="20" y="32" width="6" height="2" fill="#0f172a"/><rect x="26" y="32" width="4" height="2" fill="#fef08a"/><rect x="30" y="32" width="6" height="2" fill="#0f172a"/><rect x="36" y="32" width="2" height="2" fill="#140c1c"/><rect x="38" y="32" width="20" height="2" fill="#3b82f6"/><rect x="58" y="32" width="2" height="2" fill="#140c1c"/><rect x="2" y="34" width="2" height="2" fill="#140c1c"/><rect x="4" y="34" width="14" height="2" fill="#3b82f6"/><rect x="18" y="34" width="2" height="2" fill="#140c1c"/><rect x="20" y="34" width="16" height="2" fill="#0f172a"/><rect x="36" y="34" width="2" height="2" fill="#140c1c"/><rect x="38" y="34" width="20" height="2" fill="#3b82f6"/><rect x="58" y="34" width="2" height="2" fill="#140c1c"/><rect x="2" y="36" width="2" height="2" fill="#140c1c"/><rect x="4" y="36" width="14" height="2" fill="#3b82f6"/><rect x="18" y="36" width="2" height="2" fill="#140c1c"/><rect x="20" y="36" width="16" height="2" fill="#0f172a"/><rect x="36" y="36" width="2" height="2" fill="#140c1c"/><rect x="38" y="36" width="20" height="2" fill="#3b82f6"/><rect x="58" y="36" width="2" height="2" fill="#140c1c"/><rect x="2" y="38" width="2" height="2" fill="#140c1c"/><rect x="4" y="38" width="4" height="2" fill="#3b82f6"/><rect x="8" y="38" width="4" height="2" fill="#1d4ed8"/><rect x="12" y="38" width="6" height="2" fill="#3b82f6"/><rect x="18" y="38" width="2" height="2" fill="#140c1c"/><rect x="20" y="38" width="16" height="2" fill="#0f172a"/><rect x="36" y="38" width="2" height="2" fill="#140c1c"/><rect x="38" y="38" width="6" height="2" fill="#3b82f6"/><rect x="44" y="38" width="4" height="2" fill="#1d4ed8"/><rect x="48" y="38" width="10" height="2" fill="#3b82f6"/><rect x="58" y="38" width="2" height="2" fill="#140c1c"/><rect x="2" y="40" width="2" height="2" fill="#140c1c"/><rect x="4" y="40" width="2" height="2" fill="#3b82f6"/><rect x="6" y="40" width="8" height="2" fill="#1d4ed8"/><rect x="14" y="40" width="4" height="2" fill="#3b82f6"/><rect x="18" y="40" width="2" height="2" fill="#140c1c"/><rect x="20" y="40" width="16" height="2" fill="#0f172a"/><rect x="36" y="40" width="2" height="2" fill="#140c1c"/><rect x="38" y="40" width="4" height="2" fill="#3b82f6"/><rect x="42" y="40" width="8" height="2" fill="#1d4ed8"/><rect x="50" y="40" width="8" height="2" fill="#3b82f6"/><rect x="58" y="40" width="2" height="2" fill="#140c1c"/><rect x="2" y="42" width="18" height="2" fill="#140c1c"/><rect x="20" y="42" width="16" height="2" fill="#0f172a"/><rect x="36" y="42" width="24" height="2" fill="#140c1c"/></svg>
             <div class="adv-obj-shadow"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="wizard" role="button" aria-label="쓰러진 반려인간" style="left:308px;top:1248px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="wizard" role="button" aria-label="쓰러진 반려인간" style="left:630px;top:2793px;">
             <span class="adv-obj-marker bubble-icon" id="advMarkerWizard"></span>
             <div id="advWizardSprite"></div>
             <div class="adv-obj-shadow"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="campfire" role="button" aria-label="모닥불" style="left:214px;top:1368px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="campfire" role="button" aria-label="모닥불" style="left:536px;top:2913px;">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" shape-rendering="crispEdges"><rect x="18" y="0" width="4" height="2" fill="#1c1008"/><rect x="16" y="2" width="2" height="2" fill="#1c1008"/><rect x="18" y="2" width="4" height="2" fill="#fef08a"/><rect x="22" y="2" width="2" height="2" fill="#1c1008"/><rect x="14" y="4" width="2" height="2" fill="#1c1008"/><rect x="16" y="4" width="2" height="2" fill="#fef08a"/><rect x="18" y="4" width="4" height="2" fill="#fb923c"/><rect x="22" y="4" width="2" height="2" fill="#fef08a"/><rect x="24" y="4" width="2" height="2" fill="#1c1008"/><rect x="12" y="6" width="2" height="2" fill="#1c1008"/><rect x="14" y="6" width="2" height="2" fill="#fef08a"/><rect x="16" y="6" width="2" height="2" fill="#fb923c"/><rect x="18" y="6" width="4" height="2" fill="#fef08a"/><rect x="22" y="6" width="2" height="2" fill="#fb923c"/><rect x="24" y="6" width="2" height="2" fill="#fef08a"/><rect x="26" y="6" width="2" height="2" fill="#1c1008"/><rect x="10" y="8" width="2" height="2" fill="#1c1008"/><rect x="12" y="8" width="2" height="2" fill="#ef4444"/><rect x="14" y="8" width="4" height="2" fill="#fb923c"/><rect x="18" y="8" width="4" height="2" fill="#fef08a"/><rect x="22" y="8" width="4" height="2" fill="#fb923c"/><rect x="26" y="8" width="2" height="2" fill="#ef4444"/><rect x="28" y="8" width="2" height="2" fill="#1c1008"/><rect x="10" y="10" width="2" height="2" fill="#1c1008"/><rect x="12" y="10" width="2" height="2" fill="#ef4444"/><rect x="14" y="10" width="2" height="2" fill="#fb923c"/><rect x="16" y="10" width="8" height="2" fill="#fef08a"/><rect x="24" y="10" width="2" height="2" fill="#fb923c"/><rect x="26" y="10" width="2" height="2" fill="#ef4444"/><rect x="28" y="10" width="2" height="2" fill="#1c1008"/><rect x="8" y="12" width="2" height="2" fill="#1c1008"/><rect x="10" y="12" width="4" height="2" fill="#ef4444"/><rect x="14" y="12" width="2" height="2" fill="#fb923c"/><rect x="16" y="12" width="8" height="2" fill="#fef08a"/><rect x="24" y="12" width="2" height="2" fill="#fb923c"/><rect x="26" y="12" width="4" height="2" fill="#ef4444"/><rect x="30" y="12" width="2" height="2" fill="#1c1008"/><rect x="8" y="14" width="2" height="2" fill="#1c1008"/><rect x="10" y="14" width="4" height="2" fill="#ef4444"/><rect x="14" y="14" width="4" height="2" fill="#fb923c"/><rect x="18" y="14" width="4" height="2" fill="#fef08a"/><rect x="22" y="14" width="4" height="2" fill="#fb923c"/><rect x="26" y="14" width="4" height="2" fill="#ef4444"/><rect x="30" y="14" width="2" height="2" fill="#1c1008"/><rect x="10" y="16" width="2" height="2" fill="#1c1008"/><rect x="12" y="16" width="4" height="2" fill="#ef4444"/><rect x="16" y="16" width="8" height="2" fill="#fb923c"/><rect x="24" y="16" width="4" height="2" fill="#ef4444"/><rect x="28" y="16" width="2" height="2" fill="#1c1008"/><rect x="8" y="18" width="4" height="2" fill="#1c1008"/><rect x="12" y="18" width="4" height="2" fill="#92400e"/><rect x="16" y="18" width="2" height="2" fill="#1c1008"/><rect x="18" y="18" width="4" height="2" fill="#ef4444"/><rect x="22" y="18" width="2" height="2" fill="#1c1008"/><rect x="24" y="18" width="4" height="2" fill="#92400e"/><rect x="28" y="18" width="4" height="2" fill="#1c1008"/><rect x="6" y="20" width="2" height="2" fill="#1c1008"/><rect x="8" y="20" width="4" height="2" fill="#92400e"/><rect x="12" y="20" width="4" height="2" fill="#78350f"/><rect x="16" y="20" width="8" height="2" fill="#92400e"/><rect x="24" y="20" width="4" height="2" fill="#78350f"/><rect x="28" y="20" width="4" height="2" fill="#92400e"/><rect x="32" y="20" width="2" height="2" fill="#1c1008"/><rect x="4" y="22" width="2" height="2" fill="#1c1008"/><rect x="6" y="22" width="4" height="2" fill="#94a3b8"/><rect x="10" y="22" width="4" height="2" fill="#1c1008"/><rect x="14" y="22" width="12" height="2" fill="#92400e"/><rect x="26" y="22" width="4" height="2" fill="#1c1008"/><rect x="30" y="22" width="4" height="2" fill="#94a3b8"/><rect x="34" y="22" width="2" height="2" fill="#1c1008"/><rect x="2" y="24" width="2" height="2" fill="#1c1008"/><rect x="4" y="24" width="4" height="2" fill="#94a3b8"/><rect x="8" y="24" width="4" height="2" fill="#475569"/><rect x="12" y="24" width="2" height="2" fill="#94a3b8"/><rect x="14" y="24" width="12" height="2" fill="#1c1008"/><rect x="26" y="24" width="2" height="2" fill="#475569"/><rect x="28" y="24" width="4" height="2" fill="#94a3b8"/><rect x="32" y="24" width="4" height="2" fill="#475569"/><rect x="2" y="26" width="2" height="2" fill="#1c1008"/><rect x="4" y="26" width="2" height="2" fill="#94a3b8"/><rect x="6" y="26" width="4" height="2" fill="#475569"/><rect x="10" y="26" width="4" height="2" fill="#94a3b8"/><rect x="14" y="26" width="2" height="2" fill="#1c1008"/><rect x="16" y="26" width="8" height="2" fill="#92400e"/><rect x="24" y="26" width="2" height="2" fill="#1c1008"/><rect x="26" y="26" width="4" height="2" fill="#94a3b8"/><rect x="30" y="26" width="4" height="2" fill="#475569"/><rect x="34" y="26" width="2" height="2" fill="#94a3b8"/><rect x="36" y="26" width="2" height="2" fill="#1c1008"/><rect x="4" y="28" width="4" height="2" fill="#1c1008"/><rect x="8" y="28" width="4" height="2" fill="#94a3b8"/><rect x="12" y="28" width="2" height="2" fill="#1c1008"/><rect x="14" y="28" width="4" height="2" fill="#92400e"/><rect x="18" y="28" width="4" height="2" fill="#78350f"/><rect x="22" y="28" width="4" height="2" fill="#92400e"/><rect x="26" y="28" width="2" height="2" fill="#1c1008"/><rect x="28" y="28" width="4" height="2" fill="#94a3b8"/><rect x="32" y="28" width="4" height="2" fill="#1c1008"/><rect x="6" y="30" width="8" height="2" fill="#1c1008"/><rect x="14" y="30" width="12" height="2" fill="#94a3b8"/><rect x="26" y="30" width="8" height="2" fill="#1c1008"/><rect x="8" y="32" width="2" height="2" fill="#1c1008"/><rect x="10" y="32" width="4" height="2" fill="#94a3b8"/><rect x="14" y="32" width="4" height="2" fill="#475569"/><rect x="18" y="32" width="4" height="2" fill="#94a3b8"/><rect x="22" y="32" width="4" height="2" fill="#475569"/><rect x="26" y="32" width="4" height="2" fill="#94a3b8"/><rect x="30" y="32" width="2" height="2" fill="#1c1008"/><rect x="10" y="34" width="20" height="2" fill="#1c1008"/></svg>
             <div class="adv-obj-shadow"></div>
           </div>
 
-          <div class="adv-obj hidden" data-adv-map="forest" data-adv-obj="pouch" role="button" aria-label="마법사의 주머니" style="left:280px;top:1288px;">
+          <div class="adv-obj hidden" data-adv-map="forest" data-adv-obj="pouch" role="button" aria-label="마법사의 주머니" style="left:602px;top:2833px;">
             <span id="advPouchFocusRing" class="pouch-focus-ring hidden" aria-hidden="true"></span>
             <span class="adv-obj-marker bubble-icon" id="advMarkerPouch"></span>
             <div class="adv-pouch-wrap">
@@ -3131,102 +3155,117 @@
             <div class="adv-obj-shadow" style="width:24px;"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="feather" role="button" aria-label="수상한 깃털" style="left:126px;top:1482px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="feather" role="button" aria-label="수상한 깃털" style="left:448px;top:3027px;">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges"><rect x="22" y="0" width="4" height="2" fill="#090d16"/><rect x="20" y="2" width="2" height="2" fill="#090d16"/><rect x="22" y="2" width="4" height="2" fill="#1e1b4b"/><rect x="26" y="2" width="4" height="2" fill="#090d16"/><rect x="18" y="4" width="2" height="2" fill="#090d16"/><rect x="20" y="4" width="2" height="2" fill="#1e1b4b"/><rect x="22" y="4" width="2" height="2" fill="#a855f7"/><rect x="24" y="4" width="6" height="2" fill="#1e1b4b"/><rect x="30" y="4" width="2" height="2" fill="#090d16"/><rect x="16" y="6" width="2" height="2" fill="#090d16"/><rect x="18" y="6" width="4" height="2" fill="#1e1b4b"/><rect x="22" y="6" width="2" height="2" fill="#a855f7"/><rect x="24" y="6" width="6" height="2" fill="#1e1b4b"/><rect x="30" y="6" width="2" height="2" fill="#090d16"/><rect x="14" y="8" width="2" height="2" fill="#090d16"/><rect x="16" y="8" width="4" height="2" fill="#1e1b4b"/><rect x="20" y="8" width="4" height="2" fill="#a855f7"/><rect x="24" y="8" width="4" height="2" fill="#1e1b4b"/><rect x="28" y="8" width="2" height="2" fill="#090d16"/><rect x="12" y="10" width="2" height="2" fill="#090d16"/><rect x="14" y="10" width="4" height="2" fill="#1e1b4b"/><rect x="18" y="10" width="4" height="2" fill="#a855f7"/><rect x="22" y="10" width="4" height="2" fill="#1e1b4b"/><rect x="26" y="10" width="2" height="2" fill="#090d16"/><rect x="10" y="12" width="2" height="2" fill="#090d16"/><rect x="12" y="12" width="4" height="2" fill="#1e1b4b"/><rect x="16" y="12" width="4" height="2" fill="#a855f7"/><rect x="20" y="12" width="4" height="2" fill="#1e1b4b"/><rect x="24" y="12" width="2" height="2" fill="#090d16"/><rect x="8" y="14" width="2" height="2" fill="#090d16"/><rect x="10" y="14" width="4" height="2" fill="#1e1b4b"/><rect x="14" y="14" width="4" height="2" fill="#a855f7"/><rect x="18" y="14" width="4" height="2" fill="#1e1b4b"/><rect x="22" y="14" width="2" height="2" fill="#090d16"/><rect x="6" y="16" width="2" height="2" fill="#090d16"/><rect x="8" y="16" width="4" height="2" fill="#1e1b4b"/><rect x="12" y="16" width="4" height="2" fill="#a855f7"/><rect x="16" y="16" width="4" height="2" fill="#1e1b4b"/><rect x="20" y="16" width="2" height="2" fill="#090d16"/><rect x="26" y="16" width="2" height="2" fill="#fde047"/><rect x="6" y="18" width="2" height="2" fill="#090d16"/><rect x="8" y="18" width="4" height="2" fill="#1e1b4b"/><rect x="12" y="18" width="2" height="2" fill="#a855f7"/><rect x="14" y="18" width="4" height="2" fill="#1e1b4b"/><rect x="18" y="18" width="2" height="2" fill="#090d16"/><rect x="24" y="18" width="6" height="2" fill="#fde047"/><rect x="4" y="20" width="2" height="2" fill="#090d16"/><rect x="6" y="20" width="4" height="2" fill="#1e1b4b"/><rect x="10" y="20" width="4" height="2" fill="#a855f7"/><rect x="14" y="20" width="2" height="2" fill="#1e1b4b"/><rect x="16" y="20" width="2" height="2" fill="#090d16"/><rect x="26" y="20" width="2" height="2" fill="#fde047"/><rect x="4" y="22" width="2" height="2" fill="#090d16"/><rect x="6" y="22" width="6" height="2" fill="#1e1b4b"/><rect x="12" y="22" width="2" height="2" fill="#090d16"/><rect x="2" y="24" width="2" height="2" fill="#090d16"/><rect x="4" y="24" width="4" height="2" fill="#cbd5e1"/><rect x="8" y="24" width="4" height="2" fill="#090d16"/><rect x="2" y="26" width="2" height="2" fill="#090d16"/><rect x="4" y="26" width="2" height="2" fill="#cbd5e1"/><rect x="6" y="26" width="2" height="2" fill="#090d16"/><rect x="4" y="28" width="2" height="2" fill="#090d16"/></svg>
             <div class="adv-obj-shadow"></div>
           </div>
 
-          <!-- ===== [숲 맵] 북쪽 구역: 북쪽 마나숲 길 (세로 1화면) ===== -->
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="footprints" role="button" aria-label="수상한 발자국" style="left:200px;top:540px;">
+          <!-- 야영지 & 남쪽 숲길 신규 탐색 오브젝트 (황당한 결계 오작동 단서) -->
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="barrier_manual" role="button" aria-label="결계 안내서" style="left:644px;top:2948px;">
+            <span class="adv-obj-marker bubble-icon hidden" id="advMarkerBarrierManual"></span>
+            <div class="adv-sprite-slot" id="advSpriteBarrierManual"></div>
+            <div class="adv-obj-shadow" style="width:20px;"></div>
+          </div>
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="sleep_vial" role="button" aria-label="수면제 빈 병" style="left:422px;top:2968px;">
+            <span class="adv-obj-marker bubble-icon hidden" id="advMarkerSleepVial"></span>
+            <div class="adv-sprite-slot" id="advSpriteSleepVial"></div>
+            <div class="adv-obj-shadow" style="width:18px;"></div>
+          </div>
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="snack_box" role="button" aria-label="간식 상자" style="left:414px;top:2822px;">
+            <div class="adv-sprite-slot" id="advSpriteSnackBox"></div>
+            <div class="adv-obj-shadow" style="width:22px;"></div>
+          </div>
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="thief_memo" role="button" aria-label="도둑단의 메모" style="left:640px;top:2180px;">
+            <span class="adv-obj-marker bubble-icon hidden" id="advMarkerThiefMemo"></span>
+            <div class="adv-sprite-slot" id="advSpriteThiefMemo"></div>
+            <div class="adv-obj-shadow" style="width:18px;"></div>
+          </div>
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="herb_bush" role="button" aria-label="약초 덤불" style="left:414px;top:2025px;">
+            <div class="adv-sprite-slot" id="advSpriteHerbBush"></div>
+            <div class="adv-obj-shadow" style="width:22px;"></div>
+          </div>
+
+          <!-- ===== [통합 마나숲] 남쪽 숲길 ===== -->
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="footprints" role="button" aria-label="수상한 발자국" style="left:522px;top:2085px;">
             <span class="adv-obj-marker bubble-icon" id="advMarkerFootprints"></span>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 28" width="36" height="28" shape-rendering="crispEdges"><rect x="20" y="0" width="8" height="2" fill="#291a10"/><rect x="18" y="2" width="2" height="2" fill="#291a10"/><rect x="20" y="2" width="8" height="2" fill="#451a03"/><rect x="28" y="2" width="4" height="2" fill="#291a10"/><rect x="18" y="4" width="2" height="2" fill="#291a10"/><rect x="20" y="4" width="2" height="2" fill="#451a03"/><rect x="22" y="4" width="2" height="2" fill="#a855f7"/><rect x="24" y="4" width="6" height="2" fill="#451a03"/><rect x="30" y="4" width="2" height="2" fill="#291a10"/><rect x="20" y="6" width="2" height="2" fill="#291a10"/><rect x="22" y="6" width="6" height="2" fill="#451a03"/><rect x="28" y="6" width="2" height="2" fill="#291a10"/><rect x="20" y="8" width="8" height="2" fill="#291a10"/><rect x="6" y="10" width="8" height="2" fill="#291a10"/><rect x="4" y="12" width="2" height="2" fill="#291a10"/><rect x="6" y="12" width="8" height="2" fill="#451a03"/><rect x="14" y="12" width="4" height="2" fill="#291a10"/><rect x="24" y="12" width="2" height="2" fill="#e9d5ff"/><rect x="4" y="14" width="2" height="2" fill="#291a10"/><rect x="6" y="14" width="2" height="2" fill="#451a03"/><rect x="8" y="14" width="2" height="2" fill="#a855f7"/><rect x="10" y="14" width="6" height="2" fill="#451a03"/><rect x="16" y="14" width="2" height="2" fill="#291a10"/><rect x="22" y="14" width="6" height="2" fill="#e9d5ff"/><rect x="6" y="16" width="2" height="2" fill="#291a10"/><rect x="8" y="16" width="6" height="2" fill="#451a03"/><rect x="14" y="16" width="2" height="2" fill="#291a10"/><rect x="24" y="16" width="2" height="2" fill="#e9d5ff"/><rect x="6" y="18" width="8" height="2" fill="#291a10"/><rect x="14" y="20" width="8" height="2" fill="#291a10"/><rect x="12" y="22" width="2" height="2" fill="#291a10"/><rect x="14" y="22" width="8" height="2" fill="#451a03"/><rect x="22" y="22" width="4" height="2" fill="#291a10"/><rect x="12" y="24" width="2" height="2" fill="#291a10"/><rect x="14" y="24" width="4" height="2" fill="#451a03"/><rect x="18" y="24" width="2" height="2" fill="#a855f7"/><rect x="20" y="24" width="4" height="2" fill="#451a03"/><rect x="24" y="24" width="2" height="2" fill="#291a10"/><rect x="14" y="26" width="10" height="2" fill="#291a10"/></svg>
             <div class="adv-obj-shadow"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="broken_staff" role="button" aria-label="부러진 지팡이" style="left:162px;top:356px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="broken_staff" role="button" aria-label="부러진 지팡이" style="left:484px;top:1901px;">
             <span class="adv-obj-marker bubble-icon hidden" id="advMarkerStaff"></span>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 28" width="36" height="28" shape-rendering="crispEdges"><rect x="24" y="0" width="8" height="2" fill="#0f172a"/><rect x="22" y="2" width="2" height="2" fill="#0f172a"/><rect x="24" y="2" width="8" height="2" fill="#a855f7"/><rect x="32" y="2" width="2" height="2" fill="#0f172a"/><rect x="20" y="4" width="2" height="2" fill="#0f172a"/><rect x="22" y="4" width="2" height="2" fill="#a855f7"/><rect x="24" y="4" width="2" height="2" fill="#fef08a"/><rect x="26" y="4" width="6" height="2" fill="#a855f7"/><rect x="32" y="4" width="2" height="2" fill="#0f172a"/><rect x="18" y="6" width="4" height="2" fill="#0f172a"/><rect x="22" y="6" width="4" height="2" fill="#a855f7"/><rect x="26" y="6" width="2" height="2" fill="#6b21a8"/><rect x="28" y="6" width="4" height="2" fill="#a855f7"/><rect x="32" y="6" width="2" height="2" fill="#0f172a"/><rect x="16" y="8" width="2" height="2" fill="#0f172a"/><rect x="18" y="8" width="4" height="2" fill="#eab308"/><rect x="22" y="8" width="8" height="2" fill="#0f172a"/><rect x="14" y="10" width="2" height="2" fill="#0f172a"/><rect x="16" y="10" width="2" height="2" fill="#57534e"/><rect x="18" y="10" width="4" height="2" fill="#eab308"/><rect x="22" y="10" width="4" height="2" fill="#0f172a"/><rect x="12" y="12" width="2" height="2" fill="#0f172a"/><rect x="14" y="12" width="4" height="2" fill="#57534e"/><rect x="18" y="12" width="2" height="2" fill="#292524"/><rect x="20" y="12" width="2" height="2" fill="#0f172a"/><rect x="10" y="14" width="2" height="2" fill="#0f172a"/><rect x="12" y="14" width="4" height="2" fill="#57534e"/><rect x="16" y="14" width="2" height="2" fill="#292524"/><rect x="18" y="14" width="2" height="2" fill="#0f172a"/><rect x="8" y="16" width="2" height="2" fill="#0f172a"/><rect x="10" y="16" width="4" height="2" fill="#57534e"/><rect x="14" y="16" width="2" height="2" fill="#292524"/><rect x="16" y="16" width="2" height="2" fill="#0f172a"/><rect x="24" y="16" width="2" height="2" fill="#fef08a"/><rect x="6" y="18" width="2" height="2" fill="#0f172a"/><rect x="8" y="18" width="4" height="2" fill="#57534e"/><rect x="12" y="18" width="2" height="2" fill="#292524"/><rect x="14" y="18" width="2" height="2" fill="#0f172a"/><rect x="22" y="18" width="6" height="2" fill="#fef08a"/><rect x="4" y="20" width="2" height="2" fill="#0f172a"/><rect x="6" y="20" width="4" height="2" fill="#57534e"/><rect x="10" y="20" width="2" height="2" fill="#292524"/><rect x="12" y="20" width="2" height="2" fill="#0f172a"/><rect x="24" y="20" width="2" height="2" fill="#fef08a"/><rect x="2" y="22" width="2" height="2" fill="#0f172a"/><rect x="4" y="22" width="2" height="2" fill="#57534e"/><rect x="6" y="22" width="2" height="2" fill="#292524"/><rect x="8" y="22" width="4" height="2" fill="#0f172a"/><rect x="2" y="24" width="6" height="2" fill="#0f172a"/></svg>
             <div class="adv-obj-shadow"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="signpost" role="button" aria-label="숲길 이정표" style="left:300px;top:428px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="signpost" role="button" aria-label="숲길 이정표" style="left:622px;top:1973px;">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 28" width="36" height="28" shape-rendering="crispEdges"><rect x="12" y="0" width="12" height="2" fill="#27170c"/><rect x="8" y="2" width="4" height="2" fill="#27170c"/><rect x="12" y="2" width="12" height="2" fill="#b45309"/><rect x="24" y="2" width="6" height="2" fill="#27170c"/><rect x="4" y="4" width="4" height="2" fill="#27170c"/><rect x="8" y="4" width="4" height="2" fill="#b45309"/><rect x="12" y="4" width="8" height="2" fill="#78350f"/><rect x="20" y="4" width="8" height="2" fill="#b45309"/><rect x="28" y="4" width="4" height="2" fill="#27170c"/><rect x="2" y="6" width="2" height="2" fill="#27170c"/><rect x="4" y="6" width="26" height="2" fill="#b45309"/><rect x="30" y="6" width="2" height="2" fill="#78350f"/><rect x="32" y="6" width="2" height="2" fill="#27170c"/><rect x="2" y="8" width="2" height="2" fill="#27170c"/><rect x="4" y="8" width="4" height="2" fill="#b45309"/><rect x="8" y="8" width="2" height="2" fill="#78350f"/><rect x="10" y="8" width="2" height="2" fill="#b45309"/><rect x="12" y="8" width="4" height="2" fill="#78350f"/><rect x="16" y="8" width="6" height="2" fill="#b45309"/><rect x="22" y="8" width="2" height="2" fill="#78350f"/><rect x="24" y="8" width="6" height="2" fill="#b45309"/><rect x="30" y="8" width="2" height="2" fill="#78350f"/><rect x="32" y="8" width="2" height="2" fill="#27170c"/><rect x="4" y="10" width="4" height="2" fill="#27170c"/><rect x="8" y="10" width="20" height="2" fill="#b45309"/><rect x="28" y="10" width="4" height="2" fill="#27170c"/><rect x="8" y="12" width="8" height="2" fill="#27170c"/><rect x="16" y="12" width="4" height="2" fill="#b45309"/><rect x="20" y="12" width="8" height="2" fill="#27170c"/><rect x="14" y="14" width="2" height="2" fill="#27170c"/><rect x="16" y="14" width="4" height="2" fill="#b45309"/><rect x="20" y="14" width="2" height="2" fill="#27170c"/><rect x="14" y="16" width="2" height="2" fill="#27170c"/><rect x="16" y="16" width="2" height="2" fill="#b45309"/><rect x="18" y="16" width="2" height="2" fill="#78350f"/><rect x="20" y="16" width="2" height="2" fill="#27170c"/><rect x="14" y="18" width="2" height="2" fill="#27170c"/><rect x="16" y="18" width="2" height="2" fill="#b45309"/><rect x="18" y="18" width="2" height="2" fill="#78350f"/><rect x="20" y="18" width="2" height="2" fill="#27170c"/><rect x="12" y="20" width="4" height="2" fill="#27170c"/><rect x="16" y="20" width="2" height="2" fill="#b45309"/><rect x="18" y="20" width="2" height="2" fill="#78350f"/><rect x="20" y="20" width="4" height="2" fill="#27170c"/><rect x="10" y="22" width="2" height="2" fill="#27170c"/><rect x="12" y="22" width="4" height="2" fill="#4d7c0f"/><rect x="16" y="22" width="4" height="2" fill="#b45309"/><rect x="20" y="22" width="4" height="2" fill="#4d7c0f"/><rect x="24" y="22" width="2" height="2" fill="#27170c"/><rect x="12" y="24" width="12" height="2" fill="#27170c"/></svg>
             <div class="adv-obj-shadow"></div>
           </div>
 
-          <!-- 마나숲 깊은 곳으로 이어지는 북쪽 출구 (동행 합류 후 개방) -->
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="deep_forest_gate" style="left:218px;top:122px;">
-            <div class="adv-sprite-slot" id="advSpriteDeepGate"></div>
-            <div class="adv-obj-shadow" style="width:24px;"></div>
-            <span class="adv-obj-badge forest"><span data-i18n="label.deep_forest_gate">마나숲 깊은 곳</span></span>
-          </div>
+          <!-- ===== [통합 마나숲] 깊은 숲 3갈래 교차로 (+0 X, +840 Y) ===== -->
+          <span class="adv-firefly" data-adv-map="forest" style="left:460px;top:1170px;animation-delay:0.2s;"></span>
+          <span class="adv-firefly" data-adv-map="forest" style="left:640px;top:1270px;animation-delay:1.1s;"></span>
+          <span class="adv-firefly" data-adv-map="forest" style="left:240px;top:1205px;animation-delay:0.7s;"></span>
+          <span class="adv-firefly" data-adv-map="forest" style="left:870px;top:1200px;animation-delay:1.5s;"></span>
 
-          <!-- ===== [깊은 숲 맵] 1080x760 3갈래 신비로운 교차로 ===== -->
-          <span class="adv-firefly" data-adv-map="forest_deep" style="left:460px;top:330px;animation-delay:0.2s;"></span>
-          <span class="adv-firefly" data-adv-map="forest_deep" style="left:640px;top:430px;animation-delay:1.1s;"></span>
-          <span class="adv-firefly" data-adv-map="forest_deep" style="left:240px;top:365px;animation-delay:0.7s;"></span>
-          <span class="adv-firefly" data-adv-map="forest_deep" style="left:870px;top:360px;animation-delay:1.5s;"></span>
-
-          <div class="adv-obj hidden" data-adv-map="forest_deep" data-adv-obj="deep_to_south_gate" style="left:545px;top:706px;">
-            <div class="adv-sprite-slot" id="advSpriteDeepToSouth"></div>
-            <span class="adv-obj-badge forest"><span data-i18n="label.deep_to_south_gate">마나숲 남쪽 길</span></span>
-          </div>
-
-          <div class="adv-obj hidden" data-adv-map="forest_deep" data-adv-obj="trail_patrol" role="button" aria-label="속성 마물" style="left:545px;top:392px;">
-            <div class="adv-roam-sprite" id="advSpriteTrailPatrol"></div>
-            <div class="adv-obj-shadow"></div>
-          </div>
-
-          <div class="adv-obj hidden" data-adv-map="forest_deep" data-adv-obj="deep_to_north_gate" style="left:545px;top:68px;">
-            <div class="adv-sprite-slot" id="advSpriteDeepToNorth"></div>
-            <span class="adv-obj-badge forest"><span data-i18n="label.deep_to_north_gate">마나숲 북쪽 길</span></span>
-          </div>
-
-          <div class="adv-obj hidden" data-adv-map="forest_deep" data-adv-obj="deep_elite" role="button" aria-label="강력한 심연 마물" style="left:265px;top:392px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="deep_elite" role="button" aria-label="강력한 심연 마물" style="left:545px;top:1232px;">
             <div class="adv-roam-sprite" id="advSpriteDeepElite"></div>
             <div class="adv-obj-shadow" style="width:36px;"></div>
           </div>
 
-          <div class="adv-obj hidden" data-adv-map="forest_deep" data-adv-obj="deep_gold" role="button" aria-label="금화 주머니" style="left:178px;top:392px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="mana_crystal" role="button" aria-label="심연의 마력 결정" style="left:262px;top:1205px;">
+            <span class="adv-obj-marker bubble-icon" id="advMarkerManaCrystal"></span>
+            <div class="adv-sprite-slot" id="advSpriteManaCrystal"></div>
+            <div class="adv-obj-shadow" style="width:22px;"></div>
+          </div>
+
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="deep_gold" role="button" aria-label="금화 주머니" style="left:178px;top:1232px;">
             <div class="adv-gold-pickup adv-sprite-slot" id="advSpriteDeepGold"></div>
             <div class="adv-obj-shadow" style="width:20px;"></div>
           </div>
 
-          <div class="adv-obj hidden" data-adv-map="forest_deep" data-adv-obj="deep_watcher" role="button" aria-label="수상한 덤불" style="left:855px;top:392px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="deep_watcher" role="button" aria-label="수상한 덤불" style="left:855px;top:1232px;">
             <span class="adv-obj-marker bubble-icon" id="advMarkerDeepWatcher"></span>
             <div class="adv-sprite-slot" id="advSpriteDeepWatcher"></div>
             <div class="adv-obj-shadow" style="width:28px;"></div>
           </div>
 
-          <!-- ===== [북쪽 숲길 맵] 436x884 햇살 마을 진입로 ===== -->
-          <div class="adv-obj hidden" data-adv-map="forest_north" data-adv-obj="north_to_deep_gate" style="left:208px;top:830px;">
-            <div class="adv-sprite-slot" id="advSpriteNorthToDeep"></div>
-            <span class="adv-obj-badge forest"><span data-i18n="label.north_to_deep_gate">마나숲 깊은 곳</span></span>
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="glow_mushrooms" role="button" aria-label="발광 버섯" style="left:785px;top:1255px;">
+            <div class="adv-sprite-slot" id="advSpriteGlowMushrooms"></div>
+            <div class="adv-obj-shadow" style="width:22px;"></div>
           </div>
 
-          <div class="adv-obj hidden" data-adv-map="forest_north" data-adv-obj="north_gold" role="button" aria-label="금화" style="left:314px;top:583px;">
+          <!-- ===== [통합 마나숲] 북쪽 숲길 (+322 X, +0 Y) ===== -->
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="north_gold" role="button" aria-label="금화" style="left:636px;top:583px;">
             <div class="adv-gold-pickup adv-sprite-slot" id="advSpriteNorthGold"></div>
             <div class="adv-obj-shadow" style="width:18px;"></div>
           </div>
 
-          <div class="adv-obj hidden" data-adv-map="forest_north" data-adv-obj="north_note" role="button" aria-label="버려진 쪽지" style="left:228px;top:520px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="north_note" role="button" aria-label="버려진 쪽지" style="left:550px;top:520px;">
             <span class="adv-obj-marker bubble-icon" id="advMarkerNorthNote"></span>
             <div class="adv-sprite-slot" id="advSpriteNorthNote"></div>
             <div class="adv-obj-shadow" style="width:18px;"></div>
           </div>
 
-          <div class="adv-obj hidden" data-adv-map="forest_north" data-adv-obj="north_shrine" role="button" aria-label="이끼 낀 경계석" style="left:142px;top:336px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="trail_patrol" role="button" aria-label="속성 마물" style="left:540px;top:400px;">
+            <div class="adv-roam-sprite" id="advSpriteTrailPatrol"></div>
+            <div class="adv-obj-shadow"></div>
+          </div>
+
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="north_shrine" role="button" aria-label="이끼 낀 경계석" style="left:464px;top:315px;">
             <div class="adv-sprite-slot" id="advSpriteNorthShrine"></div>
             <div class="adv-obj-shadow" style="width:22px;"></div>
           </div>
 
-          <div class="adv-obj hidden" data-adv-map="forest_north" data-adv-obj="north_patrol" role="button" aria-label="마을 길목 파수 마물" style="left:216px;top:265px;">
-            <div class="adv-roam-sprite" id="advSpriteNorthPatrol"></div>
-            <div class="adv-obj-shadow"></div>
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="mana_spring" role="button" aria-label="마력 샘물" style="left:622px;top:235px;">
+            <span class="adv-obj-marker bubble-icon" id="advMarkerManaSpring"></span>
+            <div class="adv-sprite-slot" id="advSpriteManaSpring"></div>
+            <div class="adv-obj-shadow" style="width:28px;"></div>
           </div>
 
-          <!-- 초승달 마을로 이어지는 북쪽 관문 (Stage 6 파수 마물 처치 후 개방) -->
-          <div class="adv-obj hidden" data-adv-map="forest_north" data-adv-obj="village_gate" style="left:218px;top:108px;">
+          <!-- 초승달 마을로 이어지는 북쪽 관문 (Stage 5 좀비 보스 진정·동행 후 개방) -->
+          <div class="adv-obj hidden" data-adv-map="forest" data-adv-obj="village_gate" style="left:540px;top:108px;">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 28" width="44" height="28" shape-rendering="crispEdges"><rect x="16" y="0" width="12" height="2" fill="#1a1526"/><rect x="12" y="2" width="4" height="2" fill="#1a1526"/><rect x="16" y="2" width="12" height="2" fill="#eab308"/><rect x="28" y="2" width="4" height="2" fill="#1a1526"/><rect x="10" y="4" width="2" height="2" fill="#1a1526"/><rect x="12" y="4" width="4" height="2" fill="#eab308"/><rect x="16" y="4" width="12" height="2" fill="#fef08a"/><rect x="28" y="4" width="4" height="2" fill="#eab308"/><rect x="32" y="4" width="2" height="2" fill="#1a1526"/><rect x="8" y="6" width="2" height="2" fill="#1a1526"/><rect x="10" y="6" width="2" height="2" fill="#eab308"/><rect x="12" y="6" width="4" height="2" fill="#fef08a"/><rect x="16" y="6" width="12" height="2" fill="#ffffff"/><rect x="28" y="6" width="4" height="2" fill="#fef08a"/><rect x="32" y="6" width="2" height="2" fill="#eab308"/><rect x="34" y="6" width="2" height="2" fill="#1a1526"/><rect x="8" y="8" width="2" height="2" fill="#1a1526"/><rect x="10" y="8" width="2" height="2" fill="#eab308"/><rect x="12" y="8" width="4" height="2" fill="#fef08a"/><rect x="16" y="8" width="2" height="2" fill="#ffffff"/><rect x="18" y="8" width="8" height="2" fill="#fef08a"/><rect x="26" y="8" width="2" height="2" fill="#ffffff"/><rect x="28" y="8" width="4" height="2" fill="#fef08a"/><rect x="32" y="8" width="2" height="2" fill="#eab308"/><rect x="34" y="8" width="2" height="2" fill="#1a1526"/><rect x="10" y="10" width="2" height="2" fill="#1a1526"/><rect x="12" y="10" width="4" height="2" fill="#eab308"/><rect x="16" y="10" width="12" height="2" fill="#fef08a"/><rect x="28" y="10" width="4" height="2" fill="#eab308"/><rect x="32" y="10" width="2" height="2" fill="#1a1526"/><rect x="12" y="12" width="4" height="2" fill="#1a1526"/><rect x="16" y="12" width="12" height="2" fill="#cbd5e1"/><rect x="28" y="12" width="4" height="2" fill="#1a1526"/><rect x="10" y="14" width="2" height="2" fill="#1a1526"/><rect x="12" y="14" width="4" height="2" fill="#cbd5e1"/><rect x="16" y="14" width="4" height="2" fill="#64748b"/><rect x="20" y="14" width="4" height="2" fill="#cbd5e1"/><rect x="24" y="14" width="4" height="2" fill="#64748b"/><rect x="28" y="14" width="4" height="2" fill="#cbd5e1"/><rect x="32" y="14" width="2" height="2" fill="#1a1526"/><rect x="8" y="16" width="2" height="2" fill="#1a1526"/><rect x="10" y="16" width="4" height="2" fill="#cbd5e1"/><rect x="14" y="16" width="4" height="2" fill="#64748b"/><rect x="18" y="16" width="8" height="2" fill="#cbd5e1"/><rect x="26" y="16" width="4" height="2" fill="#64748b"/><rect x="30" y="16" width="4" height="2" fill="#cbd5e1"/><rect x="34" y="16" width="2" height="2" fill="#1a1526"/><rect x="6" y="18" width="4" height="2" fill="#1a1526"/><rect x="10" y="18" width="4" height="2" fill="#cbd5e1"/><rect x="14" y="18" width="16" height="2" fill="#64748b"/><rect x="30" y="18" width="4" height="2" fill="#cbd5e1"/><rect x="34" y="18" width="4" height="2" fill="#1a1526"/><rect x="4" y="20" width="2" height="2" fill="#1a1526"/><rect x="6" y="20" width="4" height="2" fill="#eab308"/><rect x="10" y="20" width="4" height="2" fill="#cbd5e1"/><rect x="14" y="20" width="4" height="2" fill="#64748b"/><rect x="18" y="20" width="8" height="2" fill="#cbd5e1"/><rect x="26" y="20" width="4" height="2" fill="#64748b"/><rect x="30" y="20" width="4" height="2" fill="#cbd5e1"/><rect x="34" y="20" width="4" height="2" fill="#eab308"/><rect x="38" y="20" width="2" height="2" fill="#1a1526"/><rect x="4" y="22" width="2" height="2" fill="#1a1526"/><rect x="6" y="22" width="8" height="2" fill="#eab308"/><rect x="14" y="22" width="16" height="2" fill="#cbd5e1"/><rect x="30" y="22" width="8" height="2" fill="#eab308"/><rect x="38" y="22" width="2" height="2" fill="#1a1526"/><rect x="6" y="24" width="32" height="2" fill="#1a1526"/></svg>
             <div class="adv-obj-shadow"></div>
             <span class="adv-obj-badge village"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="6" y="0" width="4" height="2" fill="#140c1c"/><rect x="4" y="2" width="2" height="2" fill="#140c1c"/><rect x="6" y="2" width="4" height="2" fill="#6366f1"/><rect x="10" y="2" width="2" height="2" fill="#140c1c"/><rect x="2" y="4" width="2" height="2" fill="#140c1c"/><rect x="4" y="4" width="8" height="2" fill="#6366f1"/><rect x="12" y="4" width="2" height="2" fill="#140c1c"/><rect x="0" y="6" width="2" height="2" fill="#140c1c"/><rect x="2" y="6" width="12" height="2" fill="#6366f1"/><rect x="14" y="6" width="2" height="2" fill="#140c1c"/><rect x="2" y="8" width="2" height="2" fill="#140c1c"/><rect x="4" y="8" width="8" height="2" fill="#fef3c7"/><rect x="12" y="8" width="2" height="2" fill="#140c1c"/><rect x="2" y="10" width="2" height="2" fill="#140c1c"/><rect x="4" y="10" width="2" height="2" fill="#fef3c7"/><rect x="6" y="10" width="4" height="2" fill="#fde047"/><rect x="10" y="10" width="2" height="2" fill="#fef3c7"/><rect x="12" y="10" width="2" height="2" fill="#140c1c"/><rect x="2" y="12" width="2" height="2" fill="#140c1c"/><rect x="4" y="12" width="2" height="2" fill="#fef3c7"/><rect x="6" y="12" width="4" height="2" fill="#78350f"/><rect x="10" y="12" width="2" height="2" fill="#fef3c7"/><rect x="12" y="12" width="2" height="2" fill="#140c1c"/><rect x="2" y="14" width="12" height="2" fill="#140c1c"/></svg> <span data-i18n="label.village_gate">초승달 마을</span></span>
@@ -3455,8 +3494,8 @@
       "story.zombie_join.3": "\"황혼의 까마귀 결사단\" 놈들이 봉인 열쇠 조각을 노리고 습격했어. 몸이 아직 좀비라 먼저 북쪽 끝 [초승달 마을]로 가자!",
       "story.zombie_join.4": "좋아! 내 뒤를 졸졸 따라와, 좀비 집사! 마을 입구까지 함께 걸어가자.",
       "story.village_open.1": "속성 마물들도 거뜬하네! 이제 바로 앞 [초승달 마을]로 들어가자!",
-      "story.deep_open.1": "좋아, 속성 마물들을 뚫었어! 이제 북쪽 [마나숲 북쪽 길]로 나갈 수 있어!",
-      "story.north_open.1": "드디어 마지막 파수 마물까지 처치했어! 바로 앞 [초승달 마을]로 들어가자!",
+      "story.deep_open.1": "거대한 심연 마물을 물리쳤어! 이제 서쪽 갈래의 [마력 결정]도, 북쪽 [마나숲 북쪽 길]의 [마력 샘물]도 모두 찾을 수 있어!",
+      "story.north_open.1": "속성 마물까지 거뜬히 뚫었어! 바로 앞 [마력 샘물]을 챙기면 반려인간을 되살릴 촉매가 다 모여!",
       "story.village_arrival.1": "우와, 드디어 [초승달 마을]에 도착했어! 숲속만 걷다가 사람 사는 냄새를 맡으니 좀 살 것 같네.",
       "story.village_arrival.2": "으어어... 다행히 마을 경비병이 내 안색을 보고 그냥 야근 많이 한 마법사인 줄 알고 통과시켜 줬어...",
       "story.village_arrival.3": "광장 양옆에 [달빛 잡화점(상점)]이랑 [모험가 길드], 그리고 [서브퀘스트 표지판]이 보이고, 북쪽 계단 위로는 [사냥터]로 이어지나 봐.",
@@ -3476,7 +3515,8 @@
       "obj.campfire.2": "내 평화로운 캠핑을 망친 녀석들, 절대 용서 못 해.",
       "obj.feather.1": "(킁킁) ...콜록! 아주 비싼 향수 냄새랑 썩은 흑마법 냄새가 섞인 검은 깃털이야.",
       "obj.feather.2": "깃털 끝이 북쪽 숲길 방향을 가리키고 있어. 범인들이 저쪽 숲길로 도망친 게 틀림없어!",
-      "obj.tent.before_staff": "반려인간의 야영 텐트야. 안에는 수상한 마법 스크롤이랑 내 간식 창고가 있지. 먼저 북쪽 숲길의 흔적부터 조사해볼까?",
+      "obj.tent.before_staff": "반려인간의 야영 텐트야. 안에는 수상한 마법 스크롤이랑 내 간식 창고가 있지. 먼저 남쪽 숲길의 흔적부터 조사해볼까?",
+      "obj.tent.need_catalysts": "반값 소생 스크롤이 바싹 말라버렸네! 발동하려면 [심연의 마력 결정: {crystal}]과 [마력 샘물: {spring}] 두 가지 촉매가 필요해. 북쪽 깊은 숲으로 가보자!",
       "obj.tent.scroll.1": "짐가방 구석에서 엄청난 걸 찾았다! [반값 할인 네크로맨시 소생 스크롤]!",
       "obj.tent.scroll.2": "뒷면에 \"※ 유통기한: 어제까지 / 영혼 품질 보증 불가\"라고 적혀 있긴 한데... 뭐 어때, 내 집사인데!",
       "obj.tent.scroll.3": "이얍—!! (앞발로 스크롤을 찢어 마법사에게 던졌다!)",
@@ -3490,9 +3530,9 @@
       "obj.patrol.choice1": "피에 이끌린 마물 처치하기",
       "obj.footprints.1": "진흙에 깊게 찍힌 망토 부츠 발자국이야... 세 명 이상이 서둘러 북쪽으로 도망쳤어.",
       "obj.footprints.2": "발자국마다 야영지 깃털과 똑같은 썩은 보라색 마력이 묻어 있어! 범인들은 분명 이 숲 너머로 갔어.",
-      "obj.staff.inspect.1": "부러진 흑마법 지팡이 파편이야! 손잡이에 금박 까마귀 문양이 선명하게 새겨져 있어.",
-      "obj.staff.inspect.2": "내 반려인간이 당하기 직전에 반격해서 부러뜨린 거로군. 역시 내 집사, 완전히 호구는 아니었어.",
-      "obj.staff.inspect.3": "\"황혼의 까마귀 결사단\"... 이 녀석들이 노린 게 뭔지 당사자한테 직접 물어볼 방법이 하나 떠올랐어. 아래 야영지 텐트로 돌아가보자!",
+      "obj.staff.inspect.1": "부러진 흑마법 지팡이 파편이야! 손잡이에 금박 까마귀 문양이 새겨져 있는데, 잘 보니 엄청 싸구려 도금이네.",
+      "obj.staff.inspect.2": "잠깐, 싸운 흔적이 아니라... 지팡이 끝이 역류한 푸른 결계 파편에 그을려 있어! 도둑이 방어 결계를 건드렸다가 자폭한 건가?",
+      "obj.staff.inspect.3": "이 엉뚱한 사건의 전말을 캐려면 반려인간을 먼저 깨워야겠어. 아래 야영지 텐트로 가서 소생 스크롤을 확인해보자!",
       "obj.staff.need_star": "부러진 지팡이에 남은 잔류 마력을 감식하려면 별 1개가 필요해! 앞쪽 마물과 전투해서 별을 얻어오자.",
       "obj.staff.done": "황혼의 까마귀 결사단 지팡이 파편이야. 아래쪽 야영지 텐트를 조사해볼까?",
       "obj.signpost.1": "이끼 낀 나무 이정표에 [↑ 북쪽 초승달 마을 · 깊은 마나숲 방면]이라고 적혀 있어.",
@@ -3523,19 +3563,37 @@
       "obj.deep_to_south_gate.choice_enter": "마나숲 남쪽 길로 돌아가기",
       "obj.deep_to_north_gate.ask": "북쪽 출구 너머는 햇살이 드는 [마나숲 북쪽 길]이야. 이동할까?",
       "obj.deep_to_north_gate.choice_enter": "마나숲 북쪽 길로 이동하기",
-      "obj.deep_elite.battle": "서쪽 덤불에서 엄청난 마력을 두른 심연 마물이 버티고 있어! 뒤쪽에 반짝이는 금화도 보이는데... 도전해볼까?",
+      "obj.deep_elite.battle": "교차로 한복판에 엄청난 마력을 두른 심연 마물이 버티고 있어! 저 녀석을 쓰러뜨려야 서쪽 결정과 북쪽 길로 갈 수 있어!",
       "obj.deep_elite.choice1": "강력한 심연 마물 처치하기",
       "obj.deep_gold.pickup": "반짝이는 금화 50G를 주웠다! 마을 상점이 열리면 츄르부터 사자!",
-      "obj.deep_watcher.1": "……잠깐. 동쪽 보라빛 숲 그림자 사이에서… 누가 계속 우릴 지켜보고 있는 기분이 들어.",
-      "obj.deep_watcher.2": "으어어… 목덜미가 서늘해… 아무도 없는데 시선만 느껴져… 얼른 다른 길로 가자…",
+      "obj.deep_watcher.1": "……잠깐. 동쪽 보라빛 숲 그림자 사이에서, 아까의 엉뚱한 도둑들과는 전혀 다른 묵직하고 서늘한 시선이 느껴져.",
+      "obj.deep_watcher.2": "금빛 눈동자처럼 어둠을 조용히 가라앉히는 존재... 한 발짝도 움직이지 않았는데 숨이 막힐 만큼 깊고 점잖은 위압감이야.",
       "obj.north_to_deep_gate.ask": "남쪽으로 돌아가면 안개 낀 [마나숲 깊은 곳] 교차로가 나와.",
       "obj.north_to_deep_gate.choice_enter": "마나숲 깊은 곳으로 돌아가기",
       "obj.north_gold.pickup": "길가 풀숲에 떨어진 금화 30G를 발견했다!",
-      "obj.north_note.1": "누군가 떨어뜨린 쪽지야. \"—봉인 열쇠 조각은 마법사가 지녔던 보라색 주머니에… 결계를 열 수 없는 한 그 고양이 곁에서 기다릴 수밖에.\"",
-      "obj.north_note.2": "…잠깐, 내 얘기잖아?! 황혼의 까마귀 결사단 녀석들, 아직도 주머니를 노리고 있었어!",
+      "obj.north_note.1": "구겨진 편지야. \"형님 큰일 났습니다! 수면제만 타려다 그 마법사 자동 결계가 터져서...! 제발 군주님껜 비밀로...!\"",
+      "obj.north_note.2": "뒷면엔 다른 필체로 묵직하게 적혀 있어. \"—부하의 어리석음 또한 품은 자의 몫. 숨지 말고 대가를 치러라. 까마귀의 이름으로.\"",
       "obj.north_shrine.1": "이끼 낀 고대 경계석이야. [← 깊은 마나숲 / ↑ 초승달 마을]이라고 희미하게 새겨져 있어.",
       "obj.north_patrol.battle": "마을 등불 바로 앞을 파수 마물이 막고 있어! 저 녀석만 치우면 곧 [초승달 마을]이야!",
       "obj.north_patrol.choice1": "마을 길목 파수 마물 처치하기",
+      "obj.village_gate.need_wizard": "저 앞이 [초승달 마을] 입구지만, 야영지에 쓰러진 반려인간을 두고 혼자 갈 순 없지! 촉매를 모아 먼저 되살리자.",
+      "obj.barrier_manual.1": "반려인간이 직접 쓴 [초과잉 자동방어 결계 설명서]야. \"주머니를 건드리면 즉시 300배 반사! ※단, 예외 1호: 우리 고양이\"",
+      "obj.barrier_manual.2": "...설마 도둑이 주머니를 건드렸다가 자기 결계에 자기가 휘말린 건 아니겠지? 일단 내 이름은 예외 1호라니 기분은 좋네.",
+      "obj.sleep_vial.1": "라벨이 삐뚤빼뚤 붙은 빈 유리병이야. \"[초특가 할인] 3초 숙면 드링크 — 마법사에게 절대 사용 금지(역류 위험)\"",
+      "obj.sleep_vial.2": "아... 범인이 엄청난 흑마법사가 아니라, 싸구려 수면제를 잘못 쓴 얼간이 도둑이었을지도 모르겠는데...?",
+      "obj.snack_box.1": "내 비상용 고급 생선 츄르 상자야! 다행히 결계가 쳐져 있어서 도둑 녀석도 이건 못 훔쳐 갔네.",
+      "obj.snack_box.2": "흠... 반려인간이 날 1순위로 챙긴 건 인정해주지. (꼬리를 살랑거린다.)",
+      "obj.thief_memo.1": "허술한 작전 메모야. \"① 수면제 먹이기 ② 주머니만 살짝 훔치기 ③ 절대 마법사 다치게 하지 말 것(군주님께 혼남!)\"",
+      "obj.thief_memo.2": "결국 3번도 실패하고 도망쳤구나... 그런데 이 조무래기들이 무서워하는 \"군주님\"이란 자는 대체 어떤 인물일까?",
+      "obj.herb_bush.pickup": "향긋한 약초 덤불 속에서 누가 흘린 금화 20G를 발견했다!",
+      "obj.herb_bush.empty": "약초 덤불엔 이제 반짝이는 게 없어. 잎사귀 냄새만 상쾌하네.",
+      "obj.mana_crystal.pickup": "푸른빛을 머금은 [심연의 마력 결정]을 획득했다! 소생 스크롤의 첫 번째 촉매로 딱이야!",
+      "obj.glow_mushrooms.pickup": "보랏빛 발광 버섯 사이에서 금화 15G를 주웠다! 밤길에 예쁘게 빛나네.",
+      "obj.glow_mushrooms.empty": "예쁘게 빛나는 버섯들만 조용히 흔들리고 있어.",
+      "obj.mana_spring.pickup": "맑고 차가운 [마력 샘물]을 병에 담았다! 이 촉매로 스크롤을 다시 깨울 수 있겠어!",
+      "choice.fast_return_tent": "야영지 텐트로 바로 돌아가기",
+      "choice.fast_goto_village": "마을 입구로 바로 이동하기",
+      "choice.stay_here": "조금 더 둘러보기",
       "obj.forest_return.choice_forest": "마나숲 북쪽 길로 돌아가기",
       "obj.forest_return.choice_stay": "{map}{ro} 돌아가기",
       "notebook.title": "고양이의 사건 수첩",
@@ -3562,30 +3620,27 @@
       "task.inspect_staff.title": "[남쪽 숲길] 부러진 흑마법 지팡이 감식",
       "task.inspect_staff.desc": "길가에 버려진 결사단 지팡이 파편의 마력을 분석하자",
       "task.inspect_staff.lock": "북쪽 길 개방 필요",
-      "task.zombie_scroll.title": "[야영지] 유통기한 임박 소생 스크롤 시도",
-      "task.zombie_scroll.desc": "텐트에서 주운 반값 네크로맨시 스크롤을 반려인간에게 써볼까?",
-      "task.zombie_scroll.lock": "지팡이 감식 필요",
-      "task.clear_stage_3.title": "[야영지] 폭주한 좀비 반려인간 진정시키기",
-      "task.clear_stage_3.desc": "마법봉 가로·세로 공격으로 정신을 차리게 하자!",
-      "task.clear_stage_3.lock": "소생 스크롤 필요",
-      "task.clear_stage_4.title": "[깊은 숲] 속성 마물 물리치기",
-      "task.clear_stage_4.desc": "약점 원소 보석으로 북쪽 출구를 열자!",
-      "task.clear_stage_4.lock": "반려인간 동행 필요",
-      "task.enter_deep_forest.title": "[남쪽 길 끝] 마나숲 깊은 곳으로 이동",
-      "task.enter_deep_forest.desc": "동행한 좀비 반려인간과 안개 낀 교차로로 진입하자",
-      "task.enter_deep_forest.lock": "반려인간 동행 필요",
-      "task.deep_watcher_event.title": "[깊은 숲·동쪽] 수상한 시선 조사하기",
-      "task.deep_watcher_event.desc": "보라빛 안개 숲에서 느껴지는 기운을 확인하자",
-      "task.deep_watcher_event.lock": "깊은 숲 진입 필요",
-      "task.deep_elite_battle.title": "[깊은 숲·서쪽] 강력한 마물 도전 (선택)",
-      "task.deep_elite_battle.desc": "강력한 심연 마물을 처치하고 뒤쪽 금화 50G를 챙기자!",
-      "task.deep_elite_battle.lock": "깊은 숲 진입 필요",
-      "task.clear_stage_6.title": "[북쪽 숲길] 파수 마물 물리치기",
-      "task.clear_stage_6.desc": "초승달 마을 바로 앞 길목을 열고 별 1개 획득!",
-      "task.clear_stage_6.lock": "깊은 숲 돌파 필요",
+      "task.zombie_scroll.title": "[야영지] 소생 스크롤 발동하기",
+      "task.zombie_scroll.desc": "모아온 두 촉매로 유통기한 지난 스크롤을 반려인간에게 써볼까?",
+      "task.zombie_scroll.lock": "촉매 2종 획득 필요",
+      "task.clear_stage_3.title": "[깊은 숲] 강력한 심연 마물 처치하기",
+      "task.clear_stage_3.desc": "4매치 마법봉(세로·가로)으로 교차로 중앙을 열자!",
+      "task.clear_stage_3.lock": "지팡이 감식 필요",
+      "task.collect_crystal.title": "[깊은 숲·서쪽] 심연의 마력 결정 획득",
+      "task.collect_crystal.desc": "소생 스크롤 첫 번째 촉매를 찾아 챙기자!",
+      "task.collect_crystal.lock": "심연 마물 처치 필요",
+      "task.clear_stage_4.title": "[북쪽 숲길] 속성 마물 물리치기",
+      "task.clear_stage_4.desc": "약점 원소 보석으로 북쪽 샘물과 마을길을 열자!",
+      "task.clear_stage_4.lock": "심연 마물 처치 필요",
+      "task.collect_spring.title": "[북쪽 숲길] 마력 샘물 획득하기",
+      "task.collect_spring.desc": "소생 스크롤 두 번째 촉매를 병에 담자!",
+      "task.collect_spring.lock": "속성 마물 처치 필요",
+      "task.clear_stage_5.title": "[야영지] 폭주한 좀비 반려인간 진정시키기",
+      "task.clear_stage_5.desc": "보스 2페이즈에서 현자의 수정구로 정신을 차리게 하자!",
+      "task.clear_stage_5.lock": "소생 스크롤 필요",
       "task.go_to_village.title": "[북쪽 끝] 반려인간과 함께 초승달 마을로 가기",
       "task.go_to_village.desc": "등불이 반짝이는 북쪽 입구로 들어가 마을을 둘러보자",
-      "task.go_to_village.lock": "파수 마물 처치 필요",
+      "task.go_to_village.lock": "반려인간 동행 필요",
       "offscreen.default": "! 메인 이벤트",
       "offscreen.claim_pouch": "! 마법사의 주머니",
       "offscreen.clear_stage_1": "야영지 습격 마물",
@@ -3593,13 +3648,12 @@
       "offscreen.clear_stage_2": "피에 이끌린 마물",
       "offscreen.inspect_footprints": "! 수상한 발자국",
       "offscreen.inspect_staff": "! 부러진 지팡이",
-      "offscreen.zombie_scroll": "! 야영 텐트 (소생)",
-      "offscreen.clear_stage_3": "폭주한 좀비 마법사",
+      "offscreen.clear_stage_3": "강력한 심연 마물",
+      "offscreen.collect_crystal": "! 심연의 마력 결정",
       "offscreen.clear_stage_4": "속성 마물",
-      "offscreen.enter_deep_forest": "▲ 마나숲 깊은 곳",
-      "offscreen.deep_watcher_event": "! 동쪽 숲의 기운",
-      "offscreen.deep_elite_battle": "서쪽 심연 마물",
-      "offscreen.clear_stage_6": "마을 길목 파수 마물",
+      "offscreen.collect_spring": "! 마력 샘물",
+      "offscreen.zombie_scroll": "! 야영 텐트 (소생)",
+      "offscreen.clear_stage_5": "폭주한 좀비 마법사",
       "offscreen.go_to_village": "▲ 초승달 마을로",
       "map.campsite": "마나숲 야영지",
       "map.north_trail": "마나숲 남쪽 길",
@@ -3639,6 +3693,14 @@
       "label.village_guild": "모험가 길드",
       "label.village_board": "의뢰 표지판",
       "label.forest_return_gate": "마나숲 숲길 입구",
+      "label.barrier_manual": "결계 안내서",
+      "label.sleep_vial": "수면제 빈 병",
+      "label.snack_box": "간식 상자",
+      "label.thief_memo": "도둑단의 메모",
+      "label.herb_bush": "약초 덤불",
+      "label.mana_crystal": "심연의 마력 결정",
+      "label.glow_mushrooms": "발광 버섯",
+      "label.mana_spring": "마력 샘물",
       "tut.default": "빛나는 4개의 보석 중앙을 눌러보세요.",
       "tut.s1.1": "빛나는 4개의 보석 중앙을 눌러 시계 방향으로 돌려보세요!",
       "tut.s1.2": "원소 보석 3개가 모이면 1의 피해를 줘요! 한 번 더 돌려보세요.",
@@ -3652,6 +3714,8 @@
       "tut.s3.4": "마법봉이 좌·우로 움직이게 돌리면 가로 한 줄을 공격해요!",
       "tut.s4.1": "속성 몬스터는 약점 보석으로만 피해를 입어요! 불 보석을 맞춰보세요.",
       "tut.s4.2": "잘했어요! 이번엔 물 보석을 맞춰 오른쪽 몬스터를 공격해 보세요.",
+      "tut.s5.1": "화염 약점이 열렸어요! 5개를 한 줄로 맞춰 현자의 수정구를 만들어 보세요!",
+      "tut.s5.2": "수정구 오른쪽이 불 보석이 되게 돌리면 화염 유도화살이 쏟아져요!",
       "battle.weakness_blocked": "약점 속성만 피해!",
       "gem.ruby.name": "화염",
       "gem.ruby.weak": "파이어 스파크",
@@ -3692,17 +3756,19 @@
       "monster.element_lord": "심연의 원소 군주",
       "stage.monster.1": "야영지 습격 마물",
       "stage.monster.2": "피에 이끌린 마물",
-      "stage.monster.3": "폭주한 좀비 마법사",
+      "stage.monster.3": "강력한 심연 마물",
       "stage.monster.4": "깊은 숲 속성 마물",
-      "stage.monster.5": "강력한 심연 마물",
-      "stage.monster.6": "마을 길목 파수 마물",
-      "stage.monster.7": "안개 숲 정령 무리",
-      "stage.monster.8": "폭풍의 마력 정령",
+      "stage.monster.5": "폭주한 좀비 마법사",
+      "stage.monster.6": "안개 숲 정령 무리",
+      "stage.monster.7": "폭풍의 마력 정령",
+      "stage.monster.8": "심연의 원소 군주",
       "stage.monster.9": "심연의 원소 군주",
       "stage.monster.endless.1": "별빛 유적 골렘",
       "stage.monster.endless.2": "수정 동굴 마수",
       "stage.monster.endless.3": "고대 마탑 수호자",
       "stage.monster.endless.4": "심연의 마력 군주",
+      "boss.phase.1p_neutral": "1P 무속성",
+      "boss.phase.2p_ruby": "2P 화염",
       "boss.phase.1p_ruby": "1P 화염",
       "boss.phase.2p_sapphire": "2P 빙결",
       "boss.phase.3p_topaz": "3P 번개",
@@ -3719,12 +3785,12 @@
       "stage.map.endless_fmt": "{area} {stage}구역",
       "stage.sub.1": "야영지 습격 마물 2마리",
       "stage.sub.2": "북쪽 길목 마물 4마리",
-      "stage.sub.3": "★ 보스전 · 폭주한 좀비 마법사",
+      "stage.sub.3": "강력한 심연 마물 (무속성 10칸)",
       "stage.sub.4": "속성 마물 2마리 (불·물 약점)",
-      "stage.sub.5": "강력한 심연 마물 무리 (혼합 4마리)",
-      "stage.sub.6": "마을 길목 파수 마물 (혼합 4마리)",
-      "stage.sub.7": "⏱ 60초 타임어택 · 혼합 웨이브",
-      "stage.sub.8": "속성 잠금 몬스터 5마리",
+      "stage.sub.5": "★ 보스전 · 1P 무속성 → 2P 화염",
+      "stage.sub.6": "⏱ 60초 타임어택 · 혼합 웨이브",
+      "stage.sub.7": "속성 잠금 몬스터 5마리",
+      "stage.sub.8": "★ 보스전 · 1P 화염 → 2P 빙결",
       "stage.sub.9": "★ 보스전 · 1P 화염 → 2P 빙결",
       "stage.sub.boss_endless": "★ 대보스전 · 화염 → 빙결 → 번개",
       "stage.sub.endless_time": "⏱ 타임어택 · 속성 웨이브",
@@ -3796,11 +3862,11 @@
       "dev.skip.toast.footprints": "⏭ 발자국 조사 스킵",
       "dev.skip.toast.staff": "⏭ 지팡이 감식 스킵",
       "dev.skip.toast.scroll": "⏭ 소생 스크롤 스킵",
-      "dev.skip.toast.stage3": "⏭ 좀비 보스전 스킵 · 반려인간 합류 (+별 1)",
-      "dev.skip.toast.deep_enter": "⏭ 마나숲 깊은 곳 이동",
-      "dev.skip.toast.stage4": "⏭ 4단계 속성전 스킵 · 북쪽 출구 개방 (+별 1)",
-      "dev.skip.toast.north_enter": "⏭ 마나숲 북쪽 길 이동",
-      "dev.skip.toast.stage6": "⏭ 6단계 파수전 스킵 · 마을 입구 개방 (+별 1)",
+      "dev.skip.toast.stage3": "⏭ 3단계 심연 마물 스킵 · 교차로 개방 (+별 1)",
+      "dev.skip.toast.crystal": "⏭ 심연의 마력 결정 획득 스킵",
+      "dev.skip.toast.stage4": "⏭ 4단계 속성전 스킵 · 북쪽 샘물 개방 (+별 1)",
+      "dev.skip.toast.spring": "⏭ 마력 샘물 획득 스킵",
+      "dev.skip.toast.stage5": "⏭ 5단계 좀비 보스전 스킵 · 반려인간 합류 (+별 1)",
       "dev.skip.toast.village_enter": "⏭ 초승달 마을 이동 완료",
       "dev.skip.toast.all_done": "모든 메인 이벤트 완료!"
     };
@@ -3883,13 +3949,29 @@
       "obj.deep_elite.battle": { speaker: "마법사냥이", mood: "smug" },
       "obj.deep_gold.pickup": { speaker: "마법사냥이", mood: "smug" },
       "obj.deep_watcher.1": { speaker: "마법사냥이", mood: "shock" },
-      "obj.deep_watcher.2": { speaker: "좀비 반려인간", mood: "zombie" },
+      "obj.deep_watcher.2": { speaker: "마법사냥이", mood: "normal" },
       "obj.north_to_deep_gate.ask": { speaker: "마법사냥이", mood: "normal" },
       "obj.north_gold.pickup": { speaker: "마법사냥이", mood: "smug" },
       "obj.north_note.1": { speaker: "마법사냥이", mood: "normal" },
       "obj.north_note.2": { speaker: "마법사냥이", mood: "shock" },
       "obj.north_shrine.1": { speaker: "마법사냥이", mood: "normal" },
       "obj.north_patrol.battle": { speaker: "마법사냥이", mood: "smug" },
+      "obj.tent.need_catalysts": { speaker: "마법사냥이", mood: "normal" },
+      "obj.village_gate.need_wizard": { speaker: "마법사냥이", mood: "normal" },
+      "obj.barrier_manual.1": { speaker: "마법사냥이", mood: "shock" },
+      "obj.barrier_manual.2": { speaker: "마법사냥이", mood: "smug" },
+      "obj.sleep_vial.1": { speaker: "마법사냥이", mood: "normal" },
+      "obj.sleep_vial.2": { speaker: "마법사냥이", mood: "shock" },
+      "obj.snack_box.1": { speaker: "마법사냥이", mood: "smug" },
+      "obj.snack_box.2": { speaker: "마법사냥이", mood: "normal" },
+      "obj.thief_memo.1": { speaker: "마법사냥이", mood: "shock" },
+      "obj.thief_memo.2": { speaker: "마법사냥이", mood: "normal" },
+      "obj.herb_bush.pickup": { speaker: "마법사냥이", mood: "smug" },
+      "obj.herb_bush.empty": { speaker: "마법사냥이", mood: "normal" },
+      "obj.mana_crystal.pickup": { speaker: "마법사냥이", mood: "smug" },
+      "obj.glow_mushrooms.pickup": { speaker: "마법사냥이", mood: "smug" },
+      "obj.glow_mushrooms.empty": { speaker: "마법사냥이", mood: "normal" },
+      "obj.mana_spring.pickup": { speaker: "마법사냥이", mood: "smug" },
       "notebook.need_star_msg": { speaker: "마법사냥이", mood: "normal" }
     };
 
@@ -4039,7 +4121,7 @@
         for (let i = 0; i < 6; i++) STAGE_MAP_NAMES[i] = t('stage.map.' + (i + 1));
       }
       if (typeof STAGE_MONSTER_NAMES !== 'undefined') {
-        for (let i = 0; i < 9; i++) STAGE_MONSTER_NAMES[i] = t('stage.monster.' + (i + 1));
+        for (let i = 0; i < 8; i++) STAGE_MONSTER_NAMES[i] = t('stage.monster.' + (i + 1));
       }
       // Fixed-board tutorials
       if (typeof TUTORIAL_SCRIPTS !== 'undefined') {
@@ -4536,19 +4618,56 @@
           '.......OOO...OOO.......'
         ], { A: '#eab308', B: '#6d28d9', C: '#312e81', D: '#059669', G: '#34d399', H: '#1e293b', I: '#4338ca', K: '#450a0a', L: '#fef08a', M: '#d1fae5', N: '#4c1d95', O: '#0f172a', P: '#475569', R: '#6366f1', S: '#86efac', T: '#334155', U: '#6b21a8', V: '#8b5cf6', W: '#f1f5f9', Y: '#facc15' }, { dot: 2, cls: 'w-[74px] h-[86px] object-contain', explicitWH: true });
 
+    let ABYSS_BEAST_SVG = pxGridToSvg([
+      '............................',
+      '......OO............OO......',
+      '.....OPMO..........OMPO.....',
+      '....OPPMMO..OOOO..OMMPPO....',
+      '....OPPDMMOOBBBBOOMMDPPO....',
+      '.....OPDBBBVVVVVVBBBDPPO....',
+      '.....OOBVVLLLLLLLVVVBOO.....',
+      '....OBBVLLBBBBBBBBLLVBBO....',
+      '...OBBVLBBKBBBBBKBBLVBBO....',
+      '...OBBBBKWWKBBBKKWWKBBBBO...',
+      '..OOBBBBKRRLBBBLKRRLBBBBOO..',
+      '..OBBBBBKKKKBBBBKKKKBBBBBO..',
+      '..OBBBBBBBBBBBBBBBBBBBBBBO..',
+      '..OBBBDDBBWWWWWWBBDDBBBBBO..',
+      '...OBBDDDBKWWKWKBBDDDBBBO...',
+      '...OOBBDDDKKKKKKBDDDDBBOO...',
+      '..OBBMMBBBBDDDDDDDBBBMMBBO..',
+      '.OBBPPPMBBDDBBBBDDBMPPPBBO..',
+      '.OBPPDPMOBBBBBBBBBBOMPPDPBO.',
+      '.OBD..DMOBBBLLBBBBOBB..DDBO.',
+      '..OO..DOOBBDDDDDDBBOO...OO..',
+      '.......OBBDDDDDDDDBBO.......',
+      '.......OBDDDOOODDDDBO.......',
+      '.......OBBBO...OBBBBO.......',
+      '.......OBBDO...ODBBBO.......',
+      '......OODDDDO.ODDDDOO.......',
+      '......OOOOOO...OOOOOO.......',
+      '............................'
+    ], { O: '#0f0a1d', P: '#c084fc', M: '#a855f7', D: '#3b0764', B: '#4c1d95', V: '#6d28d9', L: '#8b5cf6', K: '#1e0a3c', W: '#fef08a', R: '#f43f5e' }, { dot: 2, cls: 'w-[74px] h-[74px] object-contain', explicitWH: true });
+
     function getStageConfig(stageNum) {
       const table = [
         { activeSlots: 2, totalEnemies: 2, rule: 'moves', moves: 12, timeSec: 0, basePips: 3, pool: 'neutral', gridSize: 6, subtitle: t('stage.sub.1') },
         { activeSlots: 2, totalEnemies: 4, rule: 'moves', moves: 16, timeSec: 0, basePips: 3, pool: 'neutral', gridSize: 6, subtitle: t('stage.sub.2') },
-        { activeSlots: 1, totalEnemies: 1, rule: 'moves', moves: 18, timeSec: 0, basePips: 10, pool: 'zombie_boss', gridSize: 7, subtitle: t('stage.sub.3') },
+        { activeSlots: 1, totalEnemies: 1, rule: 'moves', moves: 18, timeSec: 0, basePips: 10, pool: 'abyss_boss', gridSize: 7, subtitle: t('stage.sub.3') },
         { activeSlots: 2, totalEnemies: 2, rule: 'moves', moves: 16, timeSec: 0, basePips: 3, pool: 'tutorial_elemental', fixedKinds: ['thorn', 'cinder'], gridSize: 7, subtitle: t('stage.sub.4') },
-        { activeSlots: 3, totalEnemies: 4, rule: 'moves', moves: 18, timeSec: 0, basePips: 3, pool: 'mixed', gridSize: 7, subtitle: t('stage.sub.5') },
-        { activeSlots: 3, totalEnemies: 4, rule: 'moves', moves: 18, timeSec: 0, basePips: 3, pool: 'mixed', gridSize: 7, subtitle: t('stage.sub.6') },
-        { activeSlots: 3, totalEnemies: 4, rule: 'time', moves: 0, timeSec: 60, basePips: 3, pool: 'mixed', subtitle: t('stage.sub.7') },
-        { activeSlots: 3, totalEnemies: 5, rule: 'moves', moves: 22, timeSec: 0, basePips: 3, pool: 'elemental', subtitle: t('stage.sub.8') },
         {
-          activeSlots: 1, totalEnemies: 1, rule: 'moves', moves: 20, timeSec: 0, basePips: 3, pool: 'boss',
-          subtitle: t('stage.sub.9'),
+          activeSlots: 1, totalEnemies: 1, rule: 'moves', moves: 22, timeSec: 0, basePips: 6, pool: 'zombie_boss', gridSize: 7,
+          subtitle: t('stage.sub.5'),
+          bossPhases: [
+            { label: t('boss.phase.1p_neutral'), weakness: 'neutral', pips: 6 },
+            { label: t('boss.phase.2p_ruby'), weakness: 'ruby', pips: 5 }
+          ]
+        },
+        { activeSlots: 3, totalEnemies: 4, rule: 'time', moves: 0, timeSec: 60, basePips: 3, pool: 'mixed', gridSize: 7, subtitle: t('stage.sub.6') },
+        { activeSlots: 3, totalEnemies: 5, rule: 'moves', moves: 22, timeSec: 0, basePips: 3, pool: 'elemental', gridSize: 7, subtitle: t('stage.sub.7') },
+        {
+          activeSlots: 1, totalEnemies: 1, rule: 'moves', moves: 22, timeSec: 0, basePips: 3, pool: 'boss', gridSize: 7,
+          subtitle: t('stage.sub.8'),
           bossPhases: [
             { label: t('boss.phase.1p_ruby'), weakness: 'ruby', pips: 3 },
             { label: t('boss.phase.2p_sapphire'), weakness: 'sapphire', pips: 3 }
@@ -5155,7 +5274,7 @@
     };
 
     function isForestMapKey(mapKey) {
-      return mapKey === 'forest' || mapKey === 'forest_deep' || mapKey === 'forest_north';
+      return mapKey === 'forest';
     }
 
     function getAdventureMapBgmMode() {
@@ -5165,7 +5284,7 @@
     function getBattleBgmMode(stageNum = (typeof state !== 'undefined' ? state.stage : 1)) {
       const monList = (typeof state !== 'undefined' && Array.isArray(state.monsters)) ? state.monsters : [];
       const hasZombieBoss = monList.some(m => m && m.svg === ZOMBIE_BOSS_SVG);
-      return (stageNum === 3 || hasZombieBoss) ? 'zombie_boss' : 'battle';
+      return (stageNum === 5 || hasZombieBoss) ? 'zombie_boss' : 'battle';
     }
 
     function setBgmTrack(mode) {
@@ -9007,7 +9126,43 @@
       };
     }
 
-    function createZombieBossMonster(slotIdx, totalPips = 10) {
+    function createAbyssMiniBossMonster(slotIdx, totalPips = 10) {
+      const pips = roundHalf(totalPips);
+      return {
+        uid: monsterUidCounter++,
+        slot: slotIdx,
+        name: t('stage.monster.3'),
+        weakness: 'neutral',
+        pips,
+        maxPips: pips,
+        svg: ABYSS_BEAST_SVG,
+        isBoss: true,
+        phases: null,
+        phaseIdx: 0,
+        hitFlag: false,
+        phaseShiftFlag: false
+      };
+    }
+
+    function createZombieBossMonster(slotIdx, totalPips = 6, phases = null) {
+      if (Array.isArray(phases) && phases.length > 0) {
+        const first = phases[0];
+        const pips = roundHalf(first.pips);
+        return {
+          uid: monsterUidCounter++,
+          slot: slotIdx,
+          name: t('monster.zombie_boss'),
+          weakness: first.weakness || 'neutral',
+          pips,
+          maxPips: pips,
+          svg: ZOMBIE_BOSS_SVG,
+          isBoss: true,
+          phases: phases.map(ph => ({ ...ph, rem: roundHalf(ph.pips) })),
+          phaseIdx: 0,
+          hitFlag: false,
+          phaseShiftFlag: false
+        };
+      }
       const pips = roundHalf(totalPips);
       return {
         uid: monsterUidCounter++,
@@ -9119,8 +9274,11 @@
       state.spawnCounter = 0;
       state.monsters = [];
 
-      if (cfg.pool === 'zombie_boss') {
-        state.monsters.push(createZombieBossMonster(0, cfg.basePips));
+      if (cfg.pool === 'abyss_boss') {
+        state.monsters.push(createAbyssMiniBossMonster(0, cfg.basePips));
+        state.reserveEnemies = 0;
+      } else if (cfg.pool === 'zombie_boss') {
+        state.monsters.push(createZombieBossMonster(0, cfg.basePips, cfg.bossPhases || null));
         state.reserveEnemies = 0;
       } else if (cfg.pool === 'tutorial_elemental' && cfg.fixedKinds) {
         cfg.fixedKinds.forEach((kind, idx) => {
@@ -9146,7 +9304,7 @@
       }
 
       const script = TUTORIAL_SCRIPTS[state.stage];
-      if (script && !tutorialDoneByStage[state.stage]) {
+      if (script && !script.phase2Only && !tutorialDoneByStage[state.stage]) {
         state.board = buildFixedBoardFromRows(script.rows);
         activeRefillQueues = cloneRefillQueues(script.refills);
         state.rotateCW = true;
@@ -10229,6 +10387,7 @@
       if (session !== battleSessionId || state.stageEnded) return;
 
       // 연쇄 종료 후 보스 다음 페이즈 쇠사슬 파괴 연출 & 해제!
+      let unlockedZombieOrbPhase = false;
       for (let s = 0; s < state.monsters.length; s++) {
         const m = state.monsters[s];
         if (m && m.isBoss && m.pendingPhaseUnlock && m.phases && m.phaseIdx + 1 < m.phases.length) {
@@ -10250,6 +10409,9 @@
           nextPh.rem = m.pips;
           m.pendingPhaseUnlock = false;
           m.phaseShiftFlag = true;
+          if (state.stage === 5 && m.phaseIdx === 1 && m.svg === ZOMBIE_BOSS_SVG) {
+            unlockedZombieOrbPhase = true;
+          }
           renderMonsters();
         }
       }
@@ -10324,6 +10486,10 @@
         await waitMs(280);
         if (session !== battleSessionId) return;
         openStageFailModal(t('modal.fail.moves_reason'));
+        return;
+      }
+      if (unlockedZombieOrbPhase && !tutorialDoneByStage[5] && state.mode === 'puzzle') {
+        triggerStage5Phase2OrbTutorial();
         return;
       }
       advanceTutorialAfterTurn();
@@ -10999,10 +11165,9 @@
     const STAGE_MONSTER_NAMES = [
       '야영지 습격 마물',
       '피에 이끌린 마물',
-      '폭주한 좀비 마법사',
-      '깊은 숲 속성 마물',
       '강력한 심연 마물',
-      '마을 길목 파수 마물',
+      '깊은 숲 속성 마물',
+      '폭주한 좀비 마법사',
       '안개 숲 정령 무리',
       '폭풍의 마력 정령',
       '심연의 원소 군주'
@@ -11227,7 +11392,7 @@
       const isHunting = (advState.battleSource === 'hunting');
       if (isHunting) {
         advState.huntingLevel = (advState.huntingLevel || 1) + 1;
-        advState.huntingStage = (advState.huntingStage || 7) + 1;
+        advState.huntingStage = (advState.huntingStage || 6) + 1;
       }
       const nextStage = isHunting ? advState.huntingStage : (clearedNum + 1);
       state.stage = isHunting ? advState.huntingStage : Math.max(state.stage, clearedNum + 1);
@@ -11390,8 +11555,34 @@
           { pr: 2, pc: 2, cw: true, msg: '속성 몬스터는 약점 보석으로만 피해를 입어요! 불 보석을 맞춰보세요.' },
           { pr: 3, pc: 3, cw: true, msg: '잘했어요! 이번엔 물 보석을 맞춰 오른쪽 몬스터를 공격해 보세요.' }
         ]
+      },
+      5: {
+        phase2Only: true,
+        rows: ['TESTEST', 'ERTESER', 'STSTERE', 'TRRSRRS', 'ESRETSR', 'RTERSET', 'SETSRTE'],
+        refills: { 0: 'E', 1: 'S', 2: 'R', 3: 'E', 4: 'R', 5: 'T', 6: 'S' },
+        steps: [
+          { pr: 3, pc: 2, cw: true, msg: '화염 약점이 열렸어요! 5개를 한 줄로 맞춰 현자의 수정구를 만들어 보세요!' },
+          { pr: 3, pc: 3, cw: true, msg: '수정구 오른쪽이 불 보석이 되게 돌리면 화염 유도화살이 쏟아져요!' }
+        ]
       }
     };
+
+    function triggerStage5Phase2OrbTutorial() {
+      const script = TUTORIAL_SCRIPTS[5];
+      if (!script || tutorialDoneByStage[5] || state.mode !== 'puzzle') return;
+      state.board = buildFixedBoardFromRows(script.rows);
+      activeRefillQueues = cloneRefillQueues(script.refills);
+      state.rotateCW = true;
+      state.pivotR = script.steps[0].pr;
+      state.pivotC = script.steps[0].pc;
+      rebuildBoardActors(true);
+      sfxStoryMagicChime();
+      tutorialStage = 5;
+      tutorialStep = 0;
+      tutorialAnimating = false;
+      renderAll();
+      showTutorialStep(0);
+    }
 
     function buildFixedBoardFromRows(rows) {
       return rows.map(rowStr =>
@@ -11596,7 +11787,7 @@
     function maybeStartTutorialForStage1() {
       clearAutoHint();
       const script = TUTORIAL_SCRIPTS[state.stage];
-      if (!script || tutorialDoneByStage[state.stage] || state.mode !== 'puzzle') {
+      if (!script || script.phase2Only || tutorialDoneByStage[state.stage] || state.mode !== 'puzzle') {
         hideTutorialOverlayOnly();
         scheduleAutoHint(4500);
         return;
@@ -11968,23 +12159,23 @@
 
 
     // =========================================================================
-    // 10. 4-Zone HD-2D 스크롤 오버월드 (야영지/남쪽 길 -> 깊은 숲 -> 북쪽 길 -> 초승달 마을)
+    // 10. 통합 심리스 HD-2D 오버월드 (마나숲 3청크 1080x3313 -> 초승달 마을 640x960)
     // =========================================================================
-    const ADV_FOREST_W = 436;
-    const ADV_FOREST_H = 1768;
-    const ADV_FOREST_DEEP_W = 1080;
-    const ADV_FOREST_DEEP_H = 760;
-    const ADV_FOREST_NORTH_W = 436;
-    const ADV_FOREST_NORTH_H = 884;
+    const ADV_FOREST_W = 1080;
+    const ADV_FOREST_H = 3313;
+    const ADV_CORRIDOR_OFFSET_X = 322;
+    const ADV_CORRIDOR_W = 436;
     const ADV_VILLAGE_W = 640;
     const ADV_VILLAGE_H = 960;
-    const ADV_NORTH_BORDER_Y = 860; // forest: y < 860 -> 마나숲 남쪽 길, y >= 860 -> 마나숲 야영지
-    const ADV_BLOCK_PATROL_Y = 825; // 2단계 마물 차단선 (야영지 초기 화면 노출 방지)
-    const ADV_BLOCK_TRAIL_Y = 365;  // forest_deep: Stage 4 속성 마물 북쪽 출구 차단선
-    const ADV_NORTH_BLOCK_PATROL_Y = 292; // forest_north: Stage 6 파수 마물 차단선
-    const ADV_FOREST_MIN_X = 76;
-    const ADV_FOREST_MAX_X = 360;
-    const ADV_FOREST_MAX_Y = 1580;  // 남쪽 숲 벽 상단 경계
+    const ADV_DEEP_TOP_Y = 840;      // 0..840: 북쪽 숲길, 840..1600: 깊은 숲 교차로
+    const ADV_DEEP_BOT_Y = 1600;     // 1600..2405: 남쪽 숲길, 2405..3313: 야영지
+    const ADV_NORTH_BORDER_Y = 2405; // forest: y < 2405 -> 남쪽 숲길, y >= 2405 -> 야영지
+    const ADV_BLOCK_PATROL_Y = 2370; // Stage 2 마물 차단선 (남쪽 숲길 진입 차단)
+    const ADV_BLOCK_ELITE_Y = 1265;  // Stage 3 심연 마물 차단선 (깊은 숲 교차로 중앙 차단)
+    const ADV_BLOCK_TRAIL_Y = 428;   // Stage 4 속성 마물 차단선 (북쪽 샘물·마을길 차단)
+    const ADV_FOREST_MIN_X = 398;    // 76 + 322
+    const ADV_FOREST_MAX_X = 682;    // 360 + 322
+    const ADV_FOREST_MAX_Y = 3125;   // 1580 + 1545 (남쪽 숲 벽 상단 경계)
 
     let ADV_GOLD_ICON_SVG = pxGridToSvg([
       '...OOOOOO...',
@@ -12779,6 +12970,137 @@
         '......OO......',
         '..............'
       ], { O: '#1e1b4b', L: '#bbf7d0', C: '#4ade80', D: '#16a34a' }, { dot: 2, explicitWH: true }),
+      // v35 신규 통합 마나숲 탐색 오브젝트 8종 (1 dot = 2px strict 규격)
+      barrierManual: pxGridToSvg([
+        '..OOOOOOOOOO..',
+        '.OBBYYYYYYBBO.',
+        '.OBBRRRRRRBBO.',
+        '.OBBPPPPPPBBO.',
+        '.OBBPPYYPPBBO.',
+        '.OBBPPWWPPBBO.',
+        '.OBBPPYYPPBBO.',
+        '.OBBPPPPPPBBO.',
+        '.OBBPPCCPPBBO.',
+        '.OBBPPPPPPBBO.',
+        '.ODDPPPPPPDDO.',
+        '.OODDDDDDDDOO.',
+        '..OOOOOOOOOO..',
+        '..............'
+      ], { O: '#1a1026', B: '#3b82f6', D: '#1e3a8a', Y: '#eab308', W: '#fef9c3', R: '#ef4444', P: '#fef3c7', C: '#38bdf8' }, { dot: 2, explicitWH: true }),
+      sleepVial: pxGridToSvg([
+        '....OOOO....',
+        '...OWWWWO...',
+        '...OBBBBO...',
+        '....OOOO....',
+        '...OGGGGO...',
+        '..OGPLLPGO..',
+        '.OGPPLLLPGO.',
+        '.OGPPWWPPGO.',
+        '.OGPPPPPPGO.',
+        '.ODPPDDPPDO.',
+        '..ODDDDDDO..',
+        '..OODDDDOO..',
+        '...OOOOOO...',
+        '............'
+      ], { O: '#160d24', W: '#fde68a', B: '#92400e', G: '#cbd5e1', P: '#9333ea', L: '#c084fc', D: '#581c87' }, { dot: 2, explicitWH: true }),
+      snackBox: pxGridToSvg([
+        '................',
+        '..OOOOOOOOOOOO..',
+        '.OWWWWWWWWWWWWO.',
+        '.OYYRRYYRRYYRYO.',
+        '.OYYRRYYRRYYRYO.',
+        '.OOOOOOOOOOOOOO.',
+        '.OABBBBYYBBBBDO.',
+        '.OABBBYWWYBBBDO.',
+        '.OABBBYFFYBBBDO.',
+        '.OABBBBYYBBBBDO.',
+        '.OABBBBBBBBBBDO.',
+        '.ODDDDDDDDDDDDO.',
+        '..OOOOOOOOOOOO..',
+        '................'
+      ], { O: '#2b160d', W: '#fef3c7', Y: '#facc15', R: '#ef4444', A: '#d97706', B: '#b45309', D: '#78350f', F: '#fb923c' }, { dot: 2, explicitWH: true }),
+      thiefMemo: pxGridToSvg([
+        '..............',
+        '..OOOOOOOOOO..',
+        '.OPPPPPPPPPPO.',
+        '.OPWWMMMMWWPO.',
+        '.OPPPPPPPPPPO.',
+        '.OPRRPPWWWWPO.',
+        '.OPPPPPPPPPPO.',
+        '.OPMMMMMMMMPO.',
+        '.OPPPPPPPPPPO.',
+        '.OPPPKRRKPPPO.',
+        '.OPDDKKKKDDPO.',
+        '.ODDDDDDDDDDO.',
+        '..OOOOOOOOOO..',
+        '..............'
+      ], { O: '#24140a', P: '#fef3c7', W: '#ffffff', M: '#78350f', R: '#dc2626', K: '#1e1b4b', D: '#fde68a' }, { dot: 2, explicitWH: true }),
+      herbBush: pxGridToSvg([
+        '................',
+        '.....OOOOOO.....',
+        '...OOGGGGLGOO...',
+        '..OGGLLGGLLLGO..',
+        '.OGLLGGYGGLLGGO.',
+        '.OGGGGYWYGGRRGO.',
+        'OGGDDGGYGGGGGRGO',
+        'OGDDGGGGGDDGGGGO',
+        'OGDGGMMGGDDDGGGO',
+        '.ODDDGGDDDDDDGO.',
+        '.OODDDDBBDDDDOO.',
+        '..OOOOBBBBOOOO..',
+        '......OOOO......',
+        '................'
+      ], { O: '#0a1f10', G: '#16a34a', L: '#4ade80', D: '#14532d', M: '#86efac', Y: '#fef08a', W: '#ffffff', R: '#38bdf8', B: '#78350f' }, { dot: 2, explicitWH: true }),
+      manaCrystal: pxGridToSvg([
+        '......OO......',
+        '.....OLLO.....',
+        '....OLWWLO....',
+        '...OLCWWCLO...',
+        '...OCCLLCCO...',
+        '..OCCWWWWCCO..',
+        '..OCCLCCLCCO..',
+        '..OCDDCCDDCO..',
+        '...ODDCCDDO...',
+        '..OODDDDDDOO..',
+        '.OSSSSWWSSSSO.',
+        '.OSDDSSSSDDDO.',
+        '.OSDDDDDDDDDO.',
+        '..ODDDDDDDDO..',
+        '...OOOOOOOO...',
+        '..............'
+      ], { O: '#11102a', L: '#a5f3fc', W: '#ffffff', C: '#38bdf8', D: '#0284c7', S: '#64748b' }, { dot: 2, explicitWH: true }),
+      glowMushrooms: pxGridToSvg([
+        '................',
+        '....OOOOOO......',
+        '..OOCCWWCCOO....',
+        '.OCLLCCCCLLCO...',
+        '.OCLLCCLLCCCO...',
+        '.OODDDCCDDDOO...',
+        '....OSWWSO..OO..',
+        '....OSDDSO.OCCO.',
+        '...OOSDDSOOCLWCO',
+        '...OSSSSOOCLLCCO',
+        '...OOSSO..OODDO.',
+        '....OOOO...OWO..',
+        '...........OOO..',
+        '................'
+      ], { O: '#0f172a', C: '#a855f7', L: '#e9d5ff', W: '#ffffff', D: '#6b21a8', S: '#cbd5e1' }, { dot: 2, explicitWH: true }),
+      manaSpring: pxGridToSvg([
+        '..................',
+        '.....OOOOOOOO.....',
+        '...OOSSMMMMSSOO...',
+        '..OSSSWLLLLWWSSO..',
+        '.OSDDLLCCCCLLDDSO.',
+        '.OSDLCCCWWCCCLDSO.',
+        'OSDDLCCWWWLCCLDDSO',
+        'OSDDLCLLLLLLCLDDSO',
+        'OSDDDLCCCCCCLDDDSO',
+        '.OSDDDLLCCLLDDDSO.',
+        '.OODDDDDSSDDDDDOO.',
+        '..OODDDDDDDDDDOO..',
+        '...OOOOOOOOOOOO...',
+        '..................'
+      ], { O: '#0f172a', S: '#64748b', M: '#94a3b8', W: '#ffffff', L: '#a5f3fc', C: '#38bdf8', D: '#334155' }, { dot: 2, explicitWH: true }),
     };
 
     function getCatPortraitHtml(mood) {
@@ -12812,8 +13134,8 @@
       battleSource: 'story',     // 'story' | 'hunting'
       activeBattleMonster: '',
       huntingLevel: 1,
-      huntingStage: 7,
-      currentMap: 'forest',      // 'forest' | 'forest_deep' | 'forest_north' | 'village'
+      huntingStage: 6,
+      currentMap: 'forest',      // 'forest' (통합 3청크 마나숲) | 'village'
       currentZone: 'campsite',   // 'campsite' | 'north_trail' | 'forest_deep' | 'forest_north' | 'village'
       stars: 0,
       gold: 0,
@@ -12824,8 +13146,17 @@
       pouchBarrierBroken: false,
       inspectedWizard: false,
       inspectedFeather: false,
+      inspectedBarrierManual: false,
+      inspectedSleepVial: false,
+      inspectedSnackBox: false,
+      inspectedThiefMemo: false,
+      gotHerbGold: false,
+      gotMushroomGold: false,
       inspectedFootprints: false,
       inspectedStaff: false,
+      tentScrollChecked: false,
+      gotManaCrystal: false,
+      gotManaSpring: false,
       wizardResurrected: false,
       wizardJoined: false,
       visitedDeepForest: false,
@@ -12838,14 +13169,14 @@
       prologueSeen: false,
       prologueIdx: 0,
       isTransitioning: false,
-      catX: 258,
-      catY: 1264,
-      followerX: 308,
-      followerY: 1248,
-      targetX: 258,
-      targetY: 1264,
-      camX: 0,
-      camY: 883,
+      catX: 580,
+      catY: 2809,
+      followerX: 630,
+      followerY: 2793,
+      targetX: 580,
+      targetY: 2809,
+      camX: 322,
+      camY: 2450,
       walking: false,
       pendingObj: null,
       dialogueQueue: [],
@@ -12856,38 +13187,41 @@
     };
 
     const ADV_OBJ_POS = {
-      // Forest objects (436x1768 seamless 2-screen vertical-scroll map: 야영지 + 마나숲 남쪽 길)
-      ambush:             { map: 'forest',       x: 214, y: 1264 },
-      patrol:             { map: 'forest',       x: 204, y: 785 },
-      tent:               { map: 'forest',       x: 122, y: 1218 },
-      wizard:             { map: 'forest',       x: 308, y: 1248 },
-      campfire:           { map: 'forest',       x: 214, y: 1368 },
-      pouch:              { map: 'forest',       x: 280, y: 1288 },
-      feather:            { map: 'forest',       x: 126, y: 1482 },
-      footprints:         { map: 'forest',       x: 200, y: 540 },
-      broken_staff:       { map: 'forest',       x: 162, y: 356 },
-      signpost:           { map: 'forest',       x: 300, y: 428 },
-      deep_forest_gate:   { map: 'forest',       x: 218, y: 122 },
-      // Deep Forest Crossroads (1080x760 3갈래 교차로)
-      deep_to_south_gate: { map: 'forest_deep',  x: 545, y: 706 },
-      trail_patrol:       { map: 'forest_deep',  x: 545, y: 392 },
-      deep_to_north_gate: { map: 'forest_deep',  x: 545, y: 68 },
-      deep_elite:         { map: 'forest_deep',  x: 265, y: 392 },
-      deep_gold:          { map: 'forest_deep',  x: 178, y: 392 },
-      deep_watcher:       { map: 'forest_deep',  x: 855, y: 392 },
-      // North Forest Road (436x884 햇살 마을 진입로)
-      north_to_deep_gate: { map: 'forest_north', x: 208, y: 830 },
-      north_gold:         { map: 'forest_north', x: 314, y: 583 },
-      north_note:         { map: 'forest_north', x: 228, y: 520 },
-      north_shrine:       { map: 'forest_north', x: 142, y: 336 },
-      north_patrol:       { map: 'forest_north', x: 216, y: 265 },
-      village_gate:       { map: 'forest_north', x: 218, y: 108 },
+      // 통합 3청크 마나숲 (1080x3313: 북쪽길 0..840 / 깊은숲 교차로 840..1600 / 남쪽숲길 1600..2405 / 야영지 2405..3313)
+      ambush:         { map: 'forest', x: 536, y: 2809 },
+      patrol:         { map: 'forest', x: 526, y: 2330 },
+      tent:           { map: 'forest', x: 444, y: 2763 },
+      wizard:         { map: 'forest', x: 630, y: 2793 },
+      campfire:       { map: 'forest', x: 536, y: 2913 },
+      pouch:          { map: 'forest', x: 602, y: 2833 },
+      feather:        { map: 'forest', x: 448, y: 3027 },
+      barrier_manual: { map: 'forest', x: 644, y: 2948 },
+      sleep_vial:     { map: 'forest', x: 422, y: 2968 },
+      snack_box:      { map: 'forest', x: 414, y: 2822 },
+      thief_memo:     { map: 'forest', x: 640, y: 2180 },
+      herb_bush:      { map: 'forest', x: 414, y: 2025 },
+      footprints:     { map: 'forest', x: 522, y: 2085 },
+      broken_staff:   { map: 'forest', x: 484, y: 1901 },
+      signpost:       { map: 'forest', x: 622, y: 1973 },
+      // Deep Forest Crossroads (+0 X, +840 Y)
+      deep_elite:     { map: 'forest', x: 545, y: 1232 },
+      mana_crystal:   { map: 'forest', x: 262, y: 1205 },
+      deep_gold:      { map: 'forest', x: 178, y: 1232 },
+      deep_watcher:   { map: 'forest', x: 855, y: 1232 },
+      glow_mushrooms: { map: 'forest', x: 785, y: 1255 },
+      // North Forest Road (+322 X, +0 Y)
+      north_gold:     { map: 'forest', x: 636, y: 583 },
+      north_note:     { map: 'forest', x: 550, y: 520 },
+      trail_patrol:   { map: 'forest', x: 540, y: 400 },
+      north_shrine:   { map: 'forest', x: 464, y: 315 },
+      mana_spring:    { map: 'forest', x: 622, y: 235 },
+      village_gate:   { map: 'forest', x: 540, y: 108 },
       // Village objects (초승달 마을 거점)
-      village_hunting:    { map: 'village',      x: 320, y: 275 },
-      village_shop:       { map: 'village',      x: 235, y: 385 },
-      village_guild:      { map: 'village',      x: 405, y: 395 },
-      village_board:      { map: 'village',      x: 210, y: 585 },
-      forest_return_gate: { map: 'village',      x: 320, y: 860 },
+      village_hunting:    { map: 'village', x: 320, y: 275 },
+      village_shop:       { map: 'village', x: 235, y: 385 },
+      village_guild:      { map: 'village', x: 405, y: 395 },
+      village_board:      { map: 'village', x: 210, y: 585 },
+      forest_return_gate: { map: 'village', x: 320, y: 860 },
     };
 
     function getPrologueScenes() {
@@ -13109,10 +13443,10 @@
         fadeOutExternalBgm(340);
       }
       preloadExternalAmbientBytes('forest');
-      advState.catX = 258;
-      advState.catY = 1264;
-      advState.targetX = 258;
-      advState.targetY = 1264;
+      advState.catX = 580;
+      advState.catY = 2809;
+      advState.targetX = 580;
+      advState.targetY = 2809;
       const actor = advDom.actor || document.getElementById('advCatActor');
       if (actor) actor.classList.remove('facing-left', 'walking');
       updateAdvCamera();
@@ -13170,10 +13504,10 @@
     }
 
     function startCampsiteForcedEvent() {
-      advState.catX = 258;
-      advState.catY = 1264;
-      advState.targetX = 258;
-      advState.targetY = 1264;
+      advState.catX = 580;
+      advState.catY = 2809;
+      advState.targetX = 580;
+      advState.targetY = 2809;
       advState.pouchDropped = false;
       advState.forceTouchPouch = false;
       const actor = advDom.actor || document.getElementById('advCatActor');
@@ -13257,7 +13591,7 @@
           setTimeout(() => shard.remove(), 760);
         }
 
-        const pPos = ADV_OBJ_POS.pouch || { x: 280, y: 1288 };
+        const pPos = ADV_OBJ_POS.pouch || { x: 602, y: 2833 };
         const tx = Math.round(advState.catX - pPos.x);
         const ty = Math.round((advState.catY - 12) - pPos.y);
         for (let i = 0; i < 6; i++) {
@@ -13297,7 +13631,7 @@
       advState.pendingObj = null;
       hideCatEmote();
 
-      const wizPos = ADV_OBJ_POS.wizard || { x: 308, y: 1248 };
+      const wizPos = ADV_OBJ_POS.wizard || { x: 630, y: 2793 };
       const sx = Math.round(advState.catX + 10);
       const sy = Math.round(advState.catY - 16);
       const tx = Math.round(wizPos.x);
@@ -13415,30 +13749,38 @@
     }
 
     function getAdvWorldW() {
-      if (advState.currentMap === 'village') return ADV_VILLAGE_W;
-      if (advState.currentMap === 'forest_deep') return ADV_FOREST_DEEP_W;
-      if (advState.currentMap === 'forest_north') return ADV_FOREST_NORTH_W;
-      return ADV_FOREST_W;
+      return advState.currentMap === 'village' ? ADV_VILLAGE_W : ADV_FOREST_W;
     }
 
     function getAdvWorldH() {
-      if (advState.currentMap === 'village') return ADV_VILLAGE_H;
-      if (advState.currentMap === 'forest_deep') return ADV_FOREST_DEEP_H;
-      if (advState.currentMap === 'forest_north') return ADV_FOREST_NORTH_H;
-      return ADV_FOREST_H;
+      return advState.currentMap === 'village' ? ADV_VILLAGE_H : ADV_FOREST_H;
     }
 
     function getAdvWorldScale() {
-      if (advState.currentMap === 'village' || advState.currentMap === 'forest_deep') return 1;
+      if (advState.currentMap === 'village') return 1;
       const viewW = advViewW || 436;
-      return viewW / ADV_FOREST_W;
+      return viewW / ADV_CORRIDOR_W;
     }
 
     function getCurrentMapLabel() {
       if (advState.currentMap === 'village') return t('map.village');
-      if (advState.currentMap === 'forest_deep') return t('map.forest_deep');
-      if (advState.currentMap === 'forest_north') return t('map.forest_north');
+      if (advState.currentZone === 'forest_north') return t('map.forest_north');
+      if (advState.currentZone === 'forest_deep') return t('map.forest_deep');
       return advState.currentZone === 'north_trail' ? t('map.north_trail') : t('map.campsite');
+    }
+
+    function getForestZoneForY(y) {
+      if (y < ADV_DEEP_TOP_Y) return 'forest_north';
+      if (y < ADV_DEEP_BOT_Y) return 'forest_deep';
+      if (y < ADV_NORTH_BORDER_Y) return 'north_trail';
+      return 'campsite';
+    }
+
+    function getForestZoneLabel(zone) {
+      if (zone === 'forest_north') return t('map.forest_north');
+      if (zone === 'forest_deep') return t('map.forest_deep');
+      if (zone === 'north_trail') return t('map.north_trail');
+      return t('map.campsite');
     }
 
     function isNorthRoadOpen() {
@@ -13446,16 +13788,24 @@
     }
 
     function isDeepForestOpen() {
+      return !!advState.clearedStages[3];
+    }
+
+    function isNorthTrailOpen() {
       return !!advState.clearedStages[4];
     }
 
+    function hasAllReviveCatalysts() {
+      return !!(advState.gotManaCrystal && advState.gotManaSpring);
+    }
+
     function isVillageGateOpen() {
-      return !!advState.clearedStages[6];
+      return !!advState.wizardJoined;
     }
 
     function triggerPouchAmbushSequence() {
       const ambushEl = document.getElementById('advAmbushObj');
-      const landX = Math.max(90, Math.min(346, Math.round(advState.catX)));
+      const landX = Math.max(412, Math.min(668, Math.round(advState.catX)));
       const landY = Math.round(Math.max(ADV_BLOCK_PATROL_Y + 60, advState.catY - 58));
       ADV_OBJ_POS.ambush = { map: 'forest', x: landX, y: landY };
       advState.isTransitioning = true;
@@ -13532,28 +13882,21 @@
         const world = document.getElementById('advWorld');
         if (world) {
           world.classList.toggle('map-village', targetMap === 'village');
-          world.classList.toggle('map-forest-deep', targetMap === 'forest_deep');
-          world.classList.toggle('map-forest-north', targetMap === 'forest_north');
         }
 
         if (targetMap === 'village') {
           advState.currentZone = 'village';
-        } else if (targetMap === 'forest_deep') {
-          advState.currentZone = 'forest_deep';
-          advState.visitedDeepForest = true;
-        } else if (targetMap === 'forest_north') {
-          advState.currentZone = 'forest_north';
-          advState.visitedNorthRoad = true;
         } else {
-          advState.currentZone = spawnY < ADV_NORTH_BORDER_Y ? 'north_trail' : 'campsite';
+          advState.currentZone = getForestZoneForY(spawnY);
+          if (advState.currentZone === 'forest_deep') advState.visitedDeepForest = true;
+          if (advState.currentZone === 'forest_north') advState.visitedNorthRoad = true;
         }
 
         renderAdventureUI();
         updateAdvCamera();
         setBgmTrack(getAdventureMapBgmMode());
         if (targetMap === 'village') showZoneToast(t('map.village'));
-        else if (targetMap === 'forest_deep') showZoneToast(t('map.forest_deep'));
-        else if (targetMap === 'forest_north') showZoneToast(t('map.forest_north'));
+        else showZoneToast(getForestZoneLabel(advState.currentZone));
 
         setTimeout(() => {
           if (curtain) curtain.classList.remove('active');
@@ -13562,6 +13905,51 @@
           ensureAdvLoopRunning();
         }, 180);
       }, 240);
+    }
+
+    function teleportInForest(x, y, toastMsg = null, onArrived = null) {
+      if (advState.isTransitioning) return;
+      hideCatEmote();
+      clearCatAndWizardNudge();
+      advState.activeEncounterObj = null;
+      advState.proximityDismissedObj = null;
+      advState.isTransitioning = true;
+      advState.walking = false;
+      advState.pendingObj = null;
+      const actor = advDom.actor || document.getElementById('advCatActor');
+      const follower = advDom.follower || document.getElementById('advFollowerActor');
+      if (actor) actor.classList.remove('walking');
+      if (follower) follower.classList.remove('walking');
+
+      const curtain = document.getElementById('advMapTransition');
+      if (curtain) curtain.classList.add('active');
+      sfxMapTransition();
+
+      setTimeout(() => {
+        advState.currentMap = 'forest';
+        advState.catX = x;
+        advState.catY = y;
+        advState.targetX = x;
+        advState.targetY = y;
+        if (advState.wizardJoined) {
+          advState.followerX = x;
+          advState.followerY = Math.min(ADV_FOREST_MAX_Y, Math.max(96, y + 38));
+        }
+        const world = document.getElementById('advWorld');
+        if (world) world.classList.remove('map-village');
+        advState.currentZone = getForestZoneForY(y);
+        if (advState.currentZone === 'forest_deep') advState.visitedDeepForest = true;
+        if (advState.currentZone === 'forest_north') advState.visitedNorthRoad = true;
+        renderAdventureUI();
+        updateAdvCamera();
+        if (toastMsg) showZoneToast(toastMsg);
+        setTimeout(() => {
+          if (curtain) curtain.classList.remove('active');
+          advState.isTransitioning = false;
+          if (typeof onArrived === 'function') onArrived();
+          ensureAdvLoopRunning();
+        }, 160);
+      }, 180);
     }
 
     function triggerVillageArrivalIfNeeded() {
@@ -13630,12 +14018,27 @@
       const visibleW = viewW / scale;
       const visibleH = viewH / scale;
 
-      // 야영지/북쪽 길은 세로 스크롤 전용, 깊은 숲/마을은 가로+세로 스크롤
+      // 통합 마나숲: 회랑 구간(북/남/야영지)은 가로 중앙 고정, 깊은 숲 교차로는 부드러운 스무스스텝 카메라 레일!
       let cx = 0;
       let cy = advState.catY - visibleH / 2;
-      if (advState.currentMap === 'village' || advState.currentMap === 'forest_deep') {
+      if (advState.currentMap === 'village') {
         cx = advState.catX - visibleW / 2;
         cx = Math.max(0, Math.min(Math.max(0, worldW - visibleW), cx));
+      } else {
+        const centerCx = ADV_CORRIDOR_OFFSET_X;
+        const freeCx = Math.max(0, Math.min(Math.max(0, worldW - visibleW), advState.catX - visibleW / 2));
+        const y = advState.catY;
+        let railT = 0;
+        if (y >= 840 && y <= 1600) {
+          railT = 1;
+        } else if (y > 770 && y < 840) {
+          const u = (y - 770) / 70;
+          railT = u * u * (3 - 2 * u);
+        } else if (y > 1600 && y < 1670) {
+          const u = (1670 - y) / 70;
+          railT = u * u * (3 - 2 * u);
+        }
+        cx = centerCx + (freeCx - centerCx) * railT;
       }
       cy = Math.max(0, Math.min(Math.max(0, worldH - visibleH), cy));
 
@@ -13651,12 +14054,19 @@
       }
 
       if (advState.currentMap === 'forest') {
-        const newZone = advState.catY < ADV_NORTH_BORDER_Y ? 'north_trail' : 'campsite';
+        const newZone = getForestZoneForY(advState.catY);
+        if (newZone === 'forest_deep') advState.visitedDeepForest = true;
+        if (newZone === 'forest_north') advState.visitedNorthRoad = true;
         if (newZone !== advState.currentZone) {
           advState.currentZone = newZone;
-          const zoneLabel = newZone === 'north_trail' ? t('map.north_trail') : t('map.campsite');
+          const zoneLabel = getForestZoneLabel(newZone);
           const titleEl = advDom.titleEl || document.getElementById('advMapTitle');
           if (titleEl) titleEl.textContent = zoneLabel;
+          const proEl = document.getElementById('advPrologueOverlay');
+          const proHidden = !proEl || proEl.classList.contains('hidden');
+          if (!advState.isTransitioning && proHidden) {
+            showZoneToast(zoneLabel);
+          }
         }
       }
       updateOffscreenEventBubble(viewW, viewH);
@@ -13675,13 +14085,12 @@
         clear_stage_2: t('offscreen.clear_stage_2'),
         inspect_footprints: t('offscreen.inspect_footprints'),
         inspect_staff: t('offscreen.inspect_staff'),
-        zombie_scroll: t('offscreen.zombie_scroll'),
         clear_stage_3: t('offscreen.clear_stage_3'),
-        enter_deep_forest: t('offscreen.enter_deep_forest'),
+        collect_crystal: t('offscreen.collect_crystal'),
         clear_stage_4: t('offscreen.clear_stage_4'),
-        deep_watcher_event: t('offscreen.deep_watcher_event'),
-        deep_elite_battle: t('offscreen.deep_elite_battle'),
-        clear_stage_6: t('offscreen.clear_stage_6'),
+        collect_spring: t('offscreen.collect_spring'),
+        zombie_scroll: t('offscreen.zombie_scroll'),
+        clear_stage_5: t('offscreen.clear_stage_5'),
         go_to_village: t('offscreen.go_to_village'),
       };
       return {
@@ -13765,10 +14174,10 @@
     function getAdventureTasks() {
       const cleared1 = !!advState.clearedStages[1];
       const cleared2 = isNorthRoadOpen();
-      const cleared3 = !!advState.clearedStages[3] || !!advState.wizardJoined;
-      const cleared4 = isDeepForestOpen();
-      const cleared5 = !!advState.clearedStages[5];
-      const cleared6 = isVillageGateOpen();
+      const cleared3 = isDeepForestOpen();
+      const cleared4 = isNorthTrailOpen();
+      const cleared5 = !!advState.clearedStages[5] || !!advState.wizardJoined;
+      const catalystsReady = hasAllReviveCatalysts();
       return [
         {
           id: 'claim_pouch',
@@ -13831,34 +14240,25 @@
           lockedReason: cleared2 ? null : t('task.inspect_staff.lock'),
         },
         {
-          id: 'zombie_scroll',
-          title: t('task.zombie_scroll.title'),
-          desc: t('task.zombie_scroll.desc'),
-          obj: 'tent',
-          cost: 1,
-          done: advState.wizardResurrected,
-          lockedReason: advState.inspectedStaff ? null : t('task.zombie_scroll.lock'),
-        },
-        {
           id: 'clear_stage_3',
           title: t('task.clear_stage_3.title'),
           desc: t('task.clear_stage_3.desc'),
-          obj: 'wizard',
+          obj: 'deep_elite',
           cost: 0,
           isBattleTask: true,
           battleStage: 3,
           battleTitle: getStageMonsterName(3),
           done: cleared3,
-          lockedReason: advState.wizardResurrected ? null : t('task.clear_stage_3.lock'),
+          lockedReason: advState.inspectedStaff ? null : t('task.clear_stage_3.lock'),
         },
         {
-          id: 'enter_deep_forest',
-          title: t('task.enter_deep_forest.title'),
-          desc: t('task.enter_deep_forest.desc'),
-          obj: 'deep_forest_gate',
+          id: 'collect_crystal',
+          title: t('task.collect_crystal.title'),
+          desc: t('task.collect_crystal.desc'),
+          obj: 'mana_crystal',
           cost: 0,
-          done: advState.visitedDeepForest,
-          lockedReason: advState.wizardJoined ? null : t('task.enter_deep_forest.lock'),
+          done: !!advState.gotManaCrystal,
+          lockedReason: cleared3 ? null : t('task.collect_crystal.lock'),
         },
         {
           id: 'clear_stage_4',
@@ -13870,40 +14270,37 @@
           battleStage: 4,
           battleTitle: getStageMonsterName(4),
           done: cleared4,
-          lockedReason: advState.wizardJoined ? null : t('task.clear_stage_4.lock'),
+          lockedReason: cleared3 ? null : t('task.clear_stage_4.lock'),
         },
         {
-          id: 'deep_watcher_event',
-          title: t('task.deep_watcher_event.title'),
-          desc: t('task.deep_watcher_event.desc'),
-          obj: 'deep_watcher',
+          id: 'collect_spring',
+          title: t('task.collect_spring.title'),
+          desc: t('task.collect_spring.desc'),
+          obj: 'mana_spring',
           cost: 0,
-          done: advState.seenDeepWatcher,
-          lockedReason: advState.visitedDeepForest ? null : t('task.deep_watcher_event.lock'),
+          done: !!advState.gotManaSpring,
+          lockedReason: cleared4 ? null : t('task.collect_spring.lock'),
         },
         {
-          id: 'deep_elite_battle',
-          title: t('task.deep_elite_battle.title'),
-          desc: t('task.deep_elite_battle.desc'),
-          obj: 'deep_elite',
+          id: 'zombie_scroll',
+          title: t('task.zombie_scroll.title'),
+          desc: t('task.zombie_scroll.desc'),
+          obj: 'tent',
+          cost: 1,
+          done: advState.wizardResurrected,
+          lockedReason: catalystsReady ? null : t('task.zombie_scroll.lock'),
+        },
+        {
+          id: 'clear_stage_5',
+          title: t('task.clear_stage_5.title'),
+          desc: t('task.clear_stage_5.desc'),
+          obj: 'wizard',
           cost: 0,
           isBattleTask: true,
           battleStage: 5,
           battleTitle: getStageMonsterName(5),
           done: cleared5,
-          lockedReason: advState.visitedDeepForest ? null : t('task.deep_elite_battle.lock'),
-        },
-        {
-          id: 'clear_stage_6',
-          title: t('task.clear_stage_6.title'),
-          desc: t('task.clear_stage_6.desc'),
-          obj: 'north_patrol',
-          cost: 0,
-          isBattleTask: true,
-          battleStage: 6,
-          battleTitle: getStageMonsterName(6),
-          done: cleared6,
-          lockedReason: cleared4 ? null : t('task.clear_stage_6.lock'),
+          lockedReason: advState.wizardResurrected ? null : t('task.clear_stage_5.lock'),
         },
         {
           id: 'go_to_village',
@@ -13912,7 +14309,7 @@
           obj: 'village_gate',
           cost: 0,
           done: advState.visitedVillage,
-          lockedReason: cleared6 ? null : t('task.go_to_village.lock'),
+          lockedReason: advState.wizardJoined ? null : t('task.go_to_village.lock'),
         }
       ];
     }
@@ -14180,22 +14577,38 @@
         ensureAdvLoopRunning();
       }
       if (typeof updateDevQuickSkipUi === 'function') updateDevQuickSkipUi();
-      if (advState.currentMap === 'forest' && advState.clearedStages[3] && !advState.wizardJoined) {
+      if (advState.currentMap === 'forest' && advState.clearedStages[5] && !advState.wizardJoined) {
         showCatEmote('dots');
-        openAdvDialogue(dSeq('story.zombie_join', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }), () => {
+        openAdvDialogue(dSeq('story.zombie_join', {
+          fallbackSpeaker: t('speaker.cat'),
+          fallbackMood: 'smug',
+          lastLineExtra: {
+            choices: [
+              {
+                label: t('choice.fast_goto_village'),
+                primary: true,
+                onPick: () => {
+                  closeAdvDialogue(false);
+                  teleportInForest(540, 195, t('map.forest_north'));
+                }
+              },
+              { label: t('choice.stay_here'), onPick: () => { closeAdvDialogue(false); } }
+            ]
+          }
+        }), () => {
           advState.wizardJoined = true;
-          advState.followerX = 308;
-          advState.followerY = 1248;
+          advState.followerX = 630;
+          advState.followerY = 2793;
           sfxStoryMagicChime();
           showZoneToast(t('toast.wizard_joined'));
           renderAdventureUI();
           updateAdvCamera();
         });
-      } else if (advState.currentMap === 'forest_north' && isVillageGateOpen() && !advState._notifiedNorthOpen) {
+      } else if (advState.currentMap === 'forest' && isNorthTrailOpen() && !advState._notifiedNorthOpen) {
         advState._notifiedNorthOpen = true;
         showCatEmote('bulb');
         openAdvDialogue(dSeq('story.north_open', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
-      } else if (advState.currentMap === 'forest_deep' && isDeepForestOpen() && !advState._notifiedDeepOpen) {
+      } else if (advState.currentMap === 'forest' && isDeepForestOpen() && !advState._notifiedDeepOpen) {
         advState._notifiedDeepOpen = true;
         showCatEmote('bulb');
         openAdvDialogue(dSeq('story.deep_open', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
@@ -14295,7 +14708,7 @@
                   primary: true,
                   onPick: () => {
                     closeAdvDialogue(false);
-                    switchToBattleFromAdventure(3, 'story', getStageMonsterName(3));
+                    switchToBattleFromAdventure(5, 'story', getStageMonsterName(5));
                   }
                 }
               ]
@@ -14315,80 +14728,8 @@
         return;
       }
 
-      if (objKey === 'deep_forest_gate') {
-        showCatEmote('bulb');
-        openAdvDialogue(dSeq('obj.deep_forest_gate.ask', {
-          fallbackSpeaker: t('speaker.cat'),
-          fallbackMood: 'normal',
-          keepFallbackIfEmpty: true,
-          lastLineExtra: {
-            choices: [
-              {
-                label: t('obj.deep_forest_gate.choice_enter'),
-                primary: true,
-                onPick: () => {
-                  closeAdvDialogue(false);
-                  transitionToMap('forest_deep', 545, 650);
-                }
-              },
-              { label: t('obj.deep_forest_gate.choice_stay'), onPick: () => { closeAdvDialogue(false); } }
-            ]
-          }
-        }));
-        return;
-      }
-
-      if (objKey === 'deep_to_south_gate') {
-        showCatEmote('bulb');
-        openAdvDialogue(dSeq('obj.deep_to_south_gate.ask', {
-          fallbackSpeaker: t('speaker.cat'),
-          fallbackMood: 'normal',
-          keepFallbackIfEmpty: true,
-          lastLineExtra: {
-            choices: [
-              {
-                label: t('obj.deep_to_south_gate.choice_enter'),
-                onPick: () => {
-                  closeAdvDialogue(false);
-                  transitionToMap('forest', 218, 192);
-                }
-              },
-              { label: t('obj.village_gate.choice_stay'), onPick: () => { closeAdvDialogue(false); } }
-            ]
-          }
-        }));
-        return;
-      }
-
-      if (objKey === 'deep_to_north_gate') {
-        if (!isDeepForestOpen()) {
-          triggerAdvObjectEvent('trail_patrol');
-          return;
-        }
-        showCatEmote('bulb');
-        openAdvDialogue(dSeq('obj.deep_to_north_gate.ask', {
-          fallbackSpeaker: t('speaker.cat'),
-          fallbackMood: 'smug',
-          keepFallbackIfEmpty: true,
-          lastLineExtra: {
-            choices: [
-              {
-                label: t('obj.deep_to_north_gate.choice_enter'),
-                primary: true,
-                onPick: () => {
-                  closeAdvDialogue(false);
-                  transitionToMap('forest_north', 210, 765);
-                }
-              },
-              { label: t('obj.village_gate.choice_stay'), onPick: () => { closeAdvDialogue(false); } }
-            ]
-          }
-        }));
-        return;
-      }
-
       if (objKey === 'deep_elite') {
-        if (!advState.clearedStages[5]) {
+        if (!advState.clearedStages[3]) {
           showCatEmote('sword');
           openAdvDialogue(dSeq('obj.deep_elite.battle', {
             fallbackSpeaker: t('speaker.cat'),
@@ -14396,10 +14737,134 @@
             keepFallbackIfEmpty: true,
             lastLineExtra: {
               choices: [
-                { label: t('obj.deep_elite.choice1'), primary: true, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(5, 'story', getStageMonsterName(5)); } }
+                { label: t('obj.deep_elite.choice1'), primary: true, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(3, 'story', getStageMonsterName(3)); } }
               ]
             }
           }), null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
+        }
+        return;
+      }
+
+      if (objKey === 'barrier_manual') {
+        showCatEmote('bulb');
+        openAdvDialogue(dSeq('obj.barrier_manual', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'shock' }), () => {
+          advState.inspectedBarrierManual = true;
+          renderAdventureUI();
+        });
+        return;
+      }
+
+      if (objKey === 'sleep_vial') {
+        showCatEmote('bulb');
+        openAdvDialogue(dSeq('obj.sleep_vial', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }), () => {
+          advState.inspectedSleepVial = true;
+          renderAdventureUI();
+        });
+        return;
+      }
+
+      if (objKey === 'snack_box') {
+        showCatEmote('bulb');
+        openAdvDialogue(dSeq('obj.snack_box', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }), () => {
+          advState.inspectedSnackBox = true;
+          renderAdventureUI();
+        });
+        return;
+      }
+
+      if (objKey === 'thief_memo') {
+        showCatEmote('bulb');
+        openAdvDialogue(dSeq('obj.thief_memo', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'shock' }), () => {
+          advState.inspectedThiefMemo = true;
+          renderAdventureUI();
+        });
+        return;
+      }
+
+      if (objKey === 'herb_bush') {
+        showCatEmote('bulb');
+        if (!advState.gotHerbGold) {
+          advState.gotHerbGold = true;
+          gainAdvGold(20, 'herb_bush');
+          openAdvDialogue(dSeq('obj.herb_bush.pickup', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
+        } else {
+          openAdvDialogue(dSeq('obj.herb_bush.empty', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }));
+        }
+        return;
+      }
+
+      if (objKey === 'mana_crystal') {
+        if (!advState.gotManaCrystal) {
+          advState.gotManaCrystal = true;
+          sfxStoryMagicChime();
+          renderAdventureUI();
+          showCatEmote('bulb');
+          if (hasAllReviveCatalysts()) {
+            openAdvDialogue(dSeq('obj.mana_crystal.pickup', {
+              fallbackSpeaker: t('speaker.cat'),
+              fallbackMood: 'smug',
+              keepFallbackIfEmpty: true,
+              lastLineExtra: {
+                choices: [
+                  {
+                    label: t('choice.fast_return_tent'),
+                    primary: true,
+                    onPick: () => {
+                      closeAdvDialogue(false);
+                      teleportInForest(486, 2790, t('map.campsite'));
+                    }
+                  },
+                  { label: t('choice.stay_here'), onPick: () => { closeAdvDialogue(false); } }
+                ]
+              }
+            }));
+          } else {
+            openAdvDialogue(dSeq('obj.mana_crystal.pickup', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
+          }
+        }
+        return;
+      }
+
+      if (objKey === 'glow_mushrooms') {
+        showCatEmote('bulb');
+        if (!advState.gotMushroomGold) {
+          advState.gotMushroomGold = true;
+          gainAdvGold(15, 'glow_mushrooms');
+          openAdvDialogue(dSeq('obj.glow_mushrooms.pickup', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
+        } else {
+          openAdvDialogue(dSeq('obj.glow_mushrooms.empty', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }));
+        }
+        return;
+      }
+
+      if (objKey === 'mana_spring') {
+        if (!advState.gotManaSpring) {
+          advState.gotManaSpring = true;
+          sfxStoryMagicChime();
+          renderAdventureUI();
+          showCatEmote('bulb');
+          if (hasAllReviveCatalysts()) {
+            openAdvDialogue(dSeq('obj.mana_spring.pickup', {
+              fallbackSpeaker: t('speaker.cat'),
+              fallbackMood: 'smug',
+              keepFallbackIfEmpty: true,
+              lastLineExtra: {
+                choices: [
+                  {
+                    label: t('choice.fast_return_tent'),
+                    primary: true,
+                    onPick: () => {
+                      closeAdvDialogue(false);
+                      teleportInForest(486, 2790, t('map.campsite'));
+                    }
+                  },
+                  { label: t('choice.stay_here'), onPick: () => { closeAdvDialogue(false); } }
+                ]
+              }
+            }));
+          } else {
+            openAdvDialogue(dSeq('obj.mana_spring.pickup', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
+          }
         }
         return;
       }
@@ -14429,28 +14894,6 @@
         return;
       }
 
-      if (objKey === 'north_to_deep_gate') {
-        showCatEmote('bulb');
-        openAdvDialogue(dSeq('obj.north_to_deep_gate.ask', {
-          fallbackSpeaker: t('speaker.cat'),
-          fallbackMood: 'normal',
-          keepFallbackIfEmpty: true,
-          lastLineExtra: {
-            choices: [
-              {
-                label: t('obj.north_to_deep_gate.choice_enter'),
-                onPick: () => {
-                  closeAdvDialogue(false);
-                  transitionToMap('forest_deep', 545, 130);
-                }
-              },
-              { label: t('obj.village_gate.choice_stay'), onPick: () => { closeAdvDialogue(false); } }
-            ]
-          }
-        }));
-        return;
-      }
-
       if (objKey === 'north_gold') {
         if (!advState.collectedNorthGold) {
           advState.collectedNorthGold = true;
@@ -14476,24 +14919,12 @@
         return;
       }
 
-      if (objKey === 'north_patrol') {
-        if (!isVillageGateOpen()) {
-          showCatEmote('sword');
-          openAdvDialogue(dSeq('obj.north_patrol.battle', {
-            fallbackSpeaker: t('speaker.cat'),
-            fallbackMood: 'smug',
-            keepFallbackIfEmpty: true,
-            lastLineExtra: {
-              choices: [
-                { label: t('obj.north_patrol.choice1'), primary: true, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(6, 'story', getStageMonsterName(6)); } }
-              ]
-            }
-          }), null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
-        }
-        return;
-      }
-
       if (objKey === 'village_gate') {
+        if (!advState.wizardJoined) {
+          showCatEmote('dots');
+          openAdvDialogue(dSeq('obj.village_gate.need_wizard', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }));
+          return;
+        }
         showCatEmote('bulb');
         openAdvDialogue(dSeq('obj.village_gate.ask', {
           fallbackSpeaker: t('speaker.cat'),
@@ -14503,6 +14934,7 @@
             choices: [
               {
                 label: t('obj.village_gate.choice_enter'),
+                primary: true,
                 onPick: () => {
                   closeAdvDialogue(false);
                   transitionToMap('village', 320, 815, () => triggerVillageArrivalIfNeeded());
@@ -14528,7 +14960,7 @@
                 label: t('obj.forest_return.choice_forest'),
                 onPick: () => {
                   closeAdvDialogue(false);
-                  transitionToMap('forest_north', 218, 195);
+                  transitionToMap('forest', 540, 195);
                 }
               },
               { label: t('obj.forest_return.choice_stay', { map: stayMap, ro: josaRo(stayMap) }), onPick: () => { closeAdvDialogue(false); } }
@@ -14560,7 +14992,7 @@
       if (objKey === 'village_hunting') {
         showCatEmote('sword');
         const huntLv = advState.huntingLevel || 1;
-        const nextSt = Math.max(7, advState.huntingStage || 7);
+        const nextSt = Math.max(6, advState.huntingStage || 6);
         openAdvDialogue(dSeq('obj.village_hunting.ask', {
           fallbackSpeaker: t('speaker.cat'),
           fallbackMood: 'smug',
@@ -14593,6 +15025,17 @@
         if (!advState.inspectedStaff) {
           showCatEmote('bulb');
           openAdvDialogue(dSeq('obj.tent.before_staff', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }));
+        } else if (!hasAllReviveCatalysts()) {
+          advState.tentScrollChecked = true;
+          renderAdventureUI();
+          showCatEmote('bulb');
+          const cTxt = advState.gotManaCrystal ? '완료' : '미획득';
+          const sTxt = advState.gotManaSpring ? '완료' : '미획득';
+          openAdvDialogue(dSeq('obj.tent.need_catalysts', {
+            fallbackSpeaker: t('speaker.cat'),
+            fallbackMood: 'normal',
+            vars: { crystal: cTxt, spring: sTxt }
+          }));
         } else if (!advState.wizardResurrected) {
           if (advState.stars >= 1) {
             showCatEmote('bulb');
@@ -14684,10 +15127,8 @@
       }
 
       if (objKey === 'trail_patrol') {
-        showCatEmote('sword');
-        if (!advState.wizardJoined) {
-          openAdvDialogue(dSeq('obj.trail_patrol.need_wizard', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'angry' }), null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
-        } else {
+        if (!isNorthTrailOpen()) {
+          showCatEmote('sword');
           openAdvDialogue(dSeq('obj.trail_patrol.battle', {
             fallbackSpeaker: t('speaker.cat'),
             fallbackMood: 'smug',
@@ -14710,69 +15151,54 @@
         return { x: cx, y: cy, hitBlocker: null };
       }
 
-      if (advState.currentMap === 'forest_deep') {
-        const vMinX = 445, vMaxX = 645, vMinY = 62, vMaxY = 716;
-        const hMinX = 148, hMaxX = 935, hMinY = 335, hMaxY = 460;
-        let cx = wx, cy = wy, hitBlocker = null;
-        const inV = (wx >= vMinX && wx <= vMaxX && wy >= vMinY && wy <= vMaxY);
-        const inH = (wx >= hMinX && wx <= hMaxX && wy >= hMinY && wy <= hMaxY);
-        if (!inV && !inH) {
-          const vpx = Math.max(vMinX, Math.min(vMaxX, wx));
-          const vpy = Math.max(vMinY, Math.min(vMaxY, wy));
-          const hpx = Math.max(hMinX, Math.min(hMaxX, wx));
-          const hpy = Math.max(hMinY, Math.min(hMaxY, wy));
-          const dv = (wx - vpx) * (wx - vpx) + (wy - vpy) * (wy - vpy);
-          const dh = (wx - hpx) * (wx - hpx) + (wy - hpy) * (wy - hpy);
-          if (dv <= dh) { cx = vpx; cy = vpy; } else { cx = hpx; cy = hpy; }
+      // 통합 3청크 마나숲: 4개 보행 박스 합집합 (북쪽길 / 깊은숲 수직 / 깊은숲 수평 / 남쪽길+야영지)
+      const boxes = [
+        { minX: 428, maxX: 664, minY: 96, maxY: 860 },
+        { minX: 445, maxX: 645, minY: 840, maxY: 1600 },
+        { minX: 148, maxX: 935, minY: 1175, maxY: 1300 },
+        { minX: ADV_FOREST_MIN_X, maxX: ADV_FOREST_MAX_X, minY: 1545, maxY: ADV_FOREST_MAX_Y },
+      ];
+      let cx = wx, cy = wy, hitBlocker = null;
+      const inside = boxes.some(b => wx >= b.minX && wx <= b.maxX && wy >= b.minY && wy <= b.maxY);
+      if (!inside) {
+        let bestD = Infinity;
+        for (const b of boxes) {
+          const px = Math.max(b.minX, Math.min(b.maxX, wx));
+          const py = Math.max(b.minY, Math.min(b.maxY, wy));
+          const d2 = (wx - px) * (wx - px) + (wy - py) * (wy - py);
+          if (d2 < bestD) { bestD = d2; cx = px; cy = py; }
         }
-        // Stage 4 미클리어 시 중앙 교차로 북쪽 출구만 차단 (동/서 갈래 자유 탐험!)
-        if (!isDeepForestOpen() && cy < ADV_BLOCK_TRAIL_Y && cx >= vMinX && cx <= vMaxX) {
-          cy = ADV_BLOCK_TRAIL_Y;
-          hitBlocker = 'trail_block';
-        }
-        // Stage 5 미클리어 시 서쪽 금화 접근 차단
-        if (!advState.clearedStages[5] && cx < 250 && cy >= hMinY && cy <= hMaxY) {
-          cx = 250;
-          hitBlocker = 'elite_block';
-        }
-        return { x: cx, y: cy, hitBlocker };
       }
 
-      if (advState.currentMap === 'forest_north') {
-        let cx = Math.max(106, Math.min(342, wx));
-        let cy = Math.max(96, Math.min(842, wy));
-        let hitBlocker = null;
-        if (!isVillageGateOpen() && cy < ADV_NORTH_BLOCK_PATROL_Y) {
-          cy = ADV_NORTH_BLOCK_PATROL_Y;
-          hitBlocker = 'north_block';
-        }
-        return { x: cx, y: cy, hitBlocker };
-      }
-
-      let cx = Math.max(ADV_FOREST_MIN_X, Math.min(ADV_FOREST_MAX_X, wx));
-      let cy = Math.max(110, Math.min(ADV_FOREST_MAX_Y, wy));
-      let hitBlocker = null;
-
-      // 포켓몬식 길막 차단: 2단계 미클리어 시 마물 앞까지만 이동 가능!
+      // 진행형 길막 차단: Stage 2 -> Stage 3 -> Stage 4 순서 개방
       if (!isNorthRoadOpen() && cy < ADV_BLOCK_PATROL_Y) {
         cy = ADV_BLOCK_PATROL_Y;
         hitBlocker = 'patrol_block';
+      } else if (!isDeepForestOpen()) {
+        if (cy < ADV_BLOCK_ELITE_Y && cx <= 670) {
+          cy = ADV_BLOCK_ELITE_Y;
+          hitBlocker = 'elite_block';
+        } else if (cx < 495 && cy < 1310) {
+          cx = 495;
+          hitBlocker = 'elite_block';
+        }
+      } else if (!isNorthTrailOpen() && cy < ADV_BLOCK_TRAIL_Y) {
+        cy = ADV_BLOCK_TRAIL_Y;
+        hitBlocker = 'trail_block';
       }
       return { x: cx, y: cy, hitBlocker };
     }
 
     const ADV_MONSTER_ROAM = {
-      patrol:       { map: 'forest',       homeX: 204, homeY: 785, x: 204, y: 785, tx: 204, ty: 785, rx: 34, ry: 12, speed: 28, pauseUntil: 0, facingLeft: false },
-      trail_patrol: { map: 'forest_deep',  homeX: 545, homeY: 392, x: 545, y: 392, tx: 545, ty: 392, rx: 36, ry: 18, speed: 30, pauseUntil: 0, facingLeft: false },
-      deep_elite:   { map: 'forest_deep',  homeX: 265, homeY: 392, x: 265, y: 392, tx: 265, ty: 392, rx: 26, ry: 16, speed: 26, pauseUntil: 0, facingLeft: false },
-      north_patrol: { map: 'forest_north', homeX: 216, homeY: 265, x: 216, y: 265, tx: 216, ty: 265, rx: 32, ry: 14, speed: 28, pauseUntil: 0, facingLeft: false },
+      patrol:       { map: 'forest', homeX: 526, homeY: 2330, x: 526, y: 2330, tx: 526, ty: 2330, rx: 34, ry: 12, speed: 28, pauseUntil: 0, facingLeft: false },
+      deep_elite:   { map: 'forest', homeX: 545, homeY: 1232, x: 545, y: 1232, tx: 545, ty: 1232, rx: 28, ry: 14, speed: 26, pauseUntil: 0, facingLeft: false },
+      trail_patrol: { map: 'forest', homeX: 540, homeY: 400,  x: 540, y: 400,  tx: 540, ty: 400,  rx: 32, ry: 14, speed: 30, pauseUntil: 0, facingLeft: false },
     };
 
     function isRoamingMonsterAlive(key) {
       if (key === 'patrol') return !isNorthRoadOpen();
-      if (key === 'trail_patrol') return !isDeepForestOpen();
-      if (key === 'deep_elite') return !advState.clearedStages[5];
-      if (key === 'north_patrol') return !isVillageGateOpen();
+      if (key === 'deep_elite') return !isDeepForestOpen();
+      if (key === 'trail_patrol') return !isNorthTrailOpen();
       return false;
     }
 
@@ -14797,8 +15223,8 @@
       const pos = ADV_OBJ_POS[objKey] || { x: advState.catX, y: advState.catY };
       let pad = 28;
       if (['tent', 'wizard', 'village_shop', 'village_guild', 'village_board', 'village_hunting'].includes(objKey)) pad = 36;
-      else if (['ambush', 'patrol', 'trail_patrol', 'deep_elite', 'north_patrol'].includes(objKey)) pad = 40;
-      else if (['deep_forest_gate', 'deep_to_south_gate', 'deep_to_north_gate', 'north_to_deep_gate', 'village_gate', 'forest_return_gate'].includes(objKey)) pad = 24;
+      else if (['ambush', 'patrol', 'trail_patrol', 'deep_elite'].includes(objKey)) pad = 40;
+      else if (['village_gate', 'forest_return_gate'].includes(objKey)) pad = 24;
 
       const dx = advState.catX - pos.x;
       const dy = advState.catY - pos.y;
@@ -14820,6 +15246,7 @@
       for (const key of Object.keys(ADV_MONSTER_ROAM)) {
         const m = ADV_MONSTER_ROAM[key];
         if (m.map !== advState.currentMap || !isRoamingMonsterAlive(key)) continue;
+        if (Math.abs(m.homeY - advState.catY) > 520) continue;
         const objEl = document.querySelector(`[data-adv-obj="${key}"]`);
         const spriteEl = objEl ? objEl.querySelector('.adv-roam-sprite') : null;
         const dx = m.tx - m.x;
@@ -14958,9 +15385,8 @@
         if (clamped.hitBlocker && ts - advState.blockToastLock > 1400) {
           advState.blockToastLock = ts;
           if (clamped.hitBlocker === 'patrol_block') triggerAdvObjectEvent('patrol');
-          else if (clamped.hitBlocker === 'trail_block') triggerAdvObjectEvent('trail_patrol');
           else if (clamped.hitBlocker === 'elite_block') triggerAdvObjectEvent('deep_elite');
-          else if (clamped.hitBlocker === 'north_block') triggerAdvObjectEvent('north_patrol');
+          else if (clamped.hitBlocker === 'trail_block') triggerAdvObjectEvent('trail_patrol');
         }
       } else if (advState.walking) {
         const dx = advState.targetX - advState.catX;
@@ -14976,9 +15402,8 @@
           const obj = advState.pendingObj;
           advState.pendingObj = null;
           if (obj === 'patrol_block') triggerAdvObjectEvent('patrol');
-          else if (obj === 'trail_block') triggerAdvObjectEvent('trail_patrol');
           else if (obj === 'elite_block') triggerAdvObjectEvent('deep_elite');
-          else if (obj === 'north_block') triggerAdvObjectEvent('north_patrol');
+          else if (obj === 'trail_block') triggerAdvObjectEvent('trail_patrol');
           else if (obj) triggerAdvObjectEvent(obj);
         } else {
           keepRunning = true;
@@ -15033,17 +15458,12 @@
 
       const titleEl = document.getElementById('advMapTitle');
       if (titleEl) {
-        if (advState.currentMap === 'village') titleEl.textContent = t('map.village');
-        else if (advState.currentMap === 'forest_deep') titleEl.textContent = t('map.forest_deep');
-        else if (advState.currentMap === 'forest_north') titleEl.textContent = t('map.forest_north');
-        else titleEl.textContent = advState.currentZone === 'north_trail' ? t('map.north_trail') : t('map.campsite');
+        titleEl.textContent = getCurrentMapLabel();
       }
 
       const world = document.getElementById('advWorld');
       if (world) {
         world.classList.toggle('map-village', advState.currentMap === 'village');
-        world.classList.toggle('map-forest-deep', advState.currentMap === 'forest_deep');
-        world.classList.toggle('map-forest-north', advState.currentMap === 'forest_north');
       }
 
       // 현재 맵에 속한 오브젝트만 기본 표시, 다른 맵 오브젝트는 숨김
@@ -15054,14 +15474,16 @@
 
       const roadOpen = isNorthRoadOpen();
       const deepOpen = isDeepForestOpen();
+      const northOpen = isNorthTrailOpen();
       const villageOpen = isVillageGateOpen();
+      const catalystsReady = hasAllReviveCatalysts();
       const showForceScrim = !!(advState.forceTouchPouch && !advState.hasPouch && advState.currentMap === 'forest');
       const scrimEl = document.getElementById('advForceScrim');
       if (scrimEl) scrimEl.classList.toggle('hidden', !showForceScrim);
       const pouchRingEl = document.getElementById('advPouchFocusRing');
       if (pouchRingEl) pouchRingEl.classList.toggle('hidden', !showForceScrim);
 
-      // 남쪽 숲/야영지 조건부 오브젝트 표시/숨김
+      // 통합 3청크 마나숲 조건부 오브젝트 표시/숨김 & 마커 갱신
       if (advState.currentMap === 'forest') {
         const pouchEl = document.querySelector('[data-adv-obj="pouch"]');
         if (pouchEl) {
@@ -15086,48 +15508,36 @@
         if (patrolEl) patrolEl.classList.toggle('hidden', roadOpen);
         const wizardEl = document.querySelector('[data-adv-obj="wizard"]');
         if (wizardEl) wizardEl.classList.toggle('hidden', advState.wizardJoined);
-        const deepGateEl = document.querySelector('[data-adv-obj="deep_forest_gate"]');
-        if (deepGateEl) deepGateEl.classList.toggle('hidden', !advState.wizardJoined);
-      }
-
-      // 깊은 숲 교차로 조건부 오브젝트
-      if (advState.currentMap === 'forest_deep') {
-        const trailPatrolEl = document.querySelector('[data-adv-obj="trail_patrol"]');
-        if (trailPatrolEl) trailPatrolEl.classList.toggle('hidden', deepOpen);
-        const northGateEl = document.querySelector('[data-adv-obj="deep_to_north_gate"]');
-        if (northGateEl) northGateEl.classList.toggle('hidden', !deepOpen);
-        const eliteEl = document.querySelector('[data-adv-obj="deep_elite"]');
-        if (eliteEl) eliteEl.classList.toggle('hidden', !!advState.clearedStages[5]);
+        const deepEliteEl = document.querySelector('[data-adv-obj="deep_elite"]');
+        if (deepEliteEl) deepEliteEl.classList.toggle('hidden', deepOpen);
+        const crystalEl = document.querySelector('[data-adv-obj="mana_crystal"]');
+        if (crystalEl) crystalEl.classList.toggle('hidden', !!advState.gotManaCrystal);
         const dGoldEl = document.querySelector('[data-adv-obj="deep_gold"]');
         if (dGoldEl) dGoldEl.classList.toggle('hidden', !!advState.collectedDeepGold);
-        const mWatch = document.getElementById('advMarkerDeepWatcher');
-        if (mWatch) {
-          if (advState.seenDeepWatcher) {
-            mWatch.className = 'adv-obj-marker bubble-icon hidden';
-          } else {
-            mWatch.innerHTML = getAdvBubbleIcon('quest', 'excl', 'bottom');
-            mWatch.className = 'adv-obj-marker bubble-icon';
-          }
-        }
-      }
-
-      // 북쪽 숲길 조건부 오브젝트
-      if (advState.currentMap === 'forest_north') {
+        const trailPatrolEl = document.querySelector('[data-adv-obj="trail_patrol"]');
+        if (trailPatrolEl) trailPatrolEl.classList.toggle('hidden', northOpen);
         const nGoldEl = document.querySelector('[data-adv-obj="north_gold"]');
         if (nGoldEl) nGoldEl.classList.toggle('hidden', !!advState.collectedNorthGold);
-        const nPatrolEl = document.querySelector('[data-adv-obj="north_patrol"]');
-        if (nPatrolEl) nPatrolEl.classList.toggle('hidden', villageOpen);
         const vGateEl = document.querySelector('[data-adv-obj="village_gate"]');
-        if (vGateEl) vGateEl.classList.toggle('hidden', !villageOpen);
-        const mNote = document.getElementById('advMarkerNorthNote');
-        if (mNote) {
-          if (advState.inspectedNorthNote) {
-            mNote.className = 'adv-obj-marker bubble-icon hidden';
+        if (vGateEl) vGateEl.classList.toggle('hidden', !northOpen && !villageOpen);
+
+        const setBubbleMarker = (id, show, glyph = 'excl') => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (!show) {
+            el.className = 'adv-obj-marker bubble-icon hidden';
           } else {
-            mNote.innerHTML = getAdvBubbleIcon('quest', 'excl', 'bottom');
-            mNote.className = 'adv-obj-marker bubble-icon';
+            el.innerHTML = getAdvBubbleIcon('quest', glyph, 'bottom');
+            el.className = 'adv-obj-marker bubble-icon';
           }
-        }
+        };
+        setBubbleMarker('advMarkerDeepWatcher', !advState.seenDeepWatcher, 'excl');
+        setBubbleMarker('advMarkerNorthNote', !advState.inspectedNorthNote, 'excl');
+        setBubbleMarker('advMarkerManaCrystal', !advState.gotManaCrystal, 'star');
+        setBubbleMarker('advMarkerManaSpring', !advState.gotManaSpring, 'star');
+        setBubbleMarker('advMarkerBarrierManual', advState.inspectedWizard && !advState.inspectedBarrierManual, 'excl');
+        setBubbleMarker('advMarkerSleepVial', advState.inspectedWizard && !advState.inspectedSleepVial, 'excl');
+        setBubbleMarker('advMarkerThiefMemo', roadOpen && !advState.inspectedThiefMemo, 'excl');
       }
 
       // 동행 팔로워 표시 (숲/마을 공통)
@@ -15176,7 +15586,10 @@
       }
       const mTent = document.getElementById('advMarkerTent');
       if (mTent) {
-        if (advState.inspectedStaff && !advState.wizardResurrected) {
+        if (advState.inspectedStaff && !advState.tentScrollChecked && !catalystsReady) {
+          mTent.innerHTML = getAdvBubbleIcon('quest', 'excl', 'bottom');
+          mTent.className = 'adv-obj-marker bubble-icon';
+        } else if (catalystsReady && !advState.wizardResurrected) {
           mTent.innerHTML = getAdvBubbleIcon('quest', 'star', 'bottom');
           mTent.className = 'adv-obj-marker bubble-icon';
         } else {
@@ -15255,12 +15668,16 @@
               } else if (advState.stars < task.cost) {
                 openAdvDialogue(dSeq('notebook.need_star_msg', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal', vars: { cost: task.cost } }));
               } else {
-                const pos = ADV_OBJ_POS[task.obj] || { map: 'forest', x: 214, y: 1368 };
+                const pos = ADV_OBJ_POS[task.obj] || { map: 'forest', x: 536, y: 2913 };
                 if (pos.map !== advState.currentMap) {
                   transitionToMap(pos.map, pos.x, Math.min(getAdvWorldH() - 60, pos.y + 28));
                 } else {
                   const ap = getApproachPointForObj(task.obj);
-                  walkCatToWorld(ap.x, ap.y, task.obj);
+                  if (advState.currentMap === 'forest' && Math.hypot(pos.x - advState.catX, pos.y - advState.catY) > 520) {
+                    teleportInForest(ap.x, ap.y, null, () => triggerAdvObjectEvent(task.obj));
+                  } else {
+                    walkCatToWorld(ap.x, ap.y, task.obj);
+                  }
                 }
               }
             });
@@ -15346,7 +15763,7 @@
         advState.forceTouchPouch = false;
         advState.pouchBarrierBroken = true;
         advState.hasPouch = true;
-        ADV_OBJ_POS.ambush = { map: 'forest', x: 214, y: 1264 };
+        ADV_OBJ_POS.ambush = { map: 'forest', x: 536, y: 2809 };
         renderAdventureUI();
         updateAdvCamera();
         showZoneToast(t('dev.skip.toast.pouch'));
@@ -15376,47 +15793,42 @@
         advState.inspectedStaff = true;
         renderAdventureUI();
         showZoneToast(t('dev.skip.toast.staff'));
+      } else if (!advState.clearedStages[3]) {
+        advState.clearedStages[3] = true;
+        advState._notifiedDeepOpen = true;
+        advState.visitedDeepForest = true;
+        advState.stars += 1;
+        state.stage = Math.max(state.stage, 4);
+        teleportInForest(545, 1232, t('dev.skip.toast.stage3'));
+      } else if (!advState.gotManaCrystal) {
+        advState.gotManaCrystal = true;
+        renderAdventureUI();
+        showZoneToast(t('dev.skip.toast.crystal'));
+      } else if (!advState.clearedStages[4]) {
+        advState.clearedStages[4] = true;
+        advState._notifiedNorthOpen = true;
+        advState.visitedNorthRoad = true;
+        advState.stars += 1;
+        state.stage = Math.max(state.stage, 5);
+        teleportInForest(540, 400, t('dev.skip.toast.stage4'));
+      } else if (!advState.gotManaSpring) {
+        advState.gotManaSpring = true;
+        renderAdventureUI();
+        showZoneToast(t('dev.skip.toast.spring'));
       } else if (!advState.wizardResurrected) {
         if (advState.stars >= 1) advState.stars -= 1;
         advState.wizardResurrected = true;
-        renderAdventureUI();
-        showZoneToast(t('dev.skip.toast.scroll'));
+        teleportInForest(486, 2790, t('dev.skip.toast.scroll'));
       } else if (!advState.wizardJoined) {
-        advState.clearedStages[3] = true;
+        advState.clearedStages[5] = true;
         advState.wizardJoined = true;
         advState.stars += 1;
-        state.stage = Math.max(state.stage, 4);
+        state.stage = Math.max(state.stage, 6);
         advState.followerX = advState.catX;
-        advState.followerY = Math.min(getAdvWorldH() - 40, advState.catY + 36);
+        advState.followerY = Math.min(ADV_FOREST_MAX_Y, advState.catY + 36);
         renderAdventureUI();
         updateAdvCamera();
-        showZoneToast(t('dev.skip.toast.stage3'));
-      } else if (!advState.visitedDeepForest) {
-        transitionToMap('forest_deep', 545, 650, () => showZoneToast(t('dev.skip.toast.deep_enter')));
-      } else if (!advState.clearedStages[4]) {
-        advState.clearedStages[4] = true;
-        advState._notifiedDeepOpen = true;
-        advState.stars += 1;
-        state.stage = Math.max(state.stage, 5);
-        if (advState.currentMap !== 'forest_deep') {
-          transitionToMap('forest_deep', 545, 392, () => showZoneToast(t('dev.skip.toast.stage4')));
-        } else {
-          renderAdventureUI();
-          showZoneToast(t('dev.skip.toast.stage4'));
-        }
-      } else if (!advState.visitedNorthRoad) {
-        transitionToMap('forest_north', 210, 765, () => showZoneToast(t('dev.skip.toast.north_enter')));
-      } else if (!advState.clearedStages[6]) {
-        advState.clearedStages[6] = true;
-        advState._notifiedNorthOpen = true;
-        advState.stars += 1;
-        state.stage = Math.max(state.stage, 7);
-        if (advState.currentMap !== 'forest_north') {
-          transitionToMap('forest_north', 216, 265, () => showZoneToast(t('dev.skip.toast.stage6')));
-        } else {
-          renderAdventureUI();
-          showZoneToast(t('dev.skip.toast.stage6'));
-        }
+        showZoneToast(t('dev.skip.toast.stage5'));
       } else if (!advState.visitedVillage) {
         transitionToMap('village', 320, 815, () => {
           advState.visitedVillage = true;
@@ -15837,11 +16249,13 @@
         advState.clearedStages[3] = true;
         advState.clearedStages[4] = true;
         advState.clearedStages[5] = true;
-        advState.clearedStages[6] = true;
-        state.stage = Math.max(7, state.stage || 7);
-        advState.huntingStage = Math.max(7, advState.huntingStage || 7);
+        state.stage = Math.max(6, state.stage || 6);
+        advState.huntingStage = Math.max(6, advState.huntingStage || 6);
         advState.inspectedFootprints = true;
         advState.inspectedStaff = true;
+        advState.tentScrollChecked = true;
+        advState.gotManaCrystal = true;
+        advState.gotManaSpring = true;
         advState.wizardResurrected = true;
         advState.wizardJoined = true;
         advState.visitedDeepForest = true;
@@ -15853,19 +16267,22 @@
       bgmStep = 0;
       initAdvDomCache();
       const spriteInjectMap = {
-        advSpritePatrol:      ADV_SPRITES.patrolSlime,
-        advSpriteTrailPatrol: ADV_SPRITES.trailPatrol,
-        advSpriteDeepElite:   ADV_SPRITES.deepElite,
-        advSpriteNorthPatrol: ADV_SPRITES.northPatrol,
-        advSpriteDeepWatcher: ADV_SPRITES.deepWatcher,
-        advSpriteDeepGold:    ADV_SPRITES.goldPile,
-        advSpriteNorthGold:   ADV_SPRITES.goldCoin,
-        advSpriteNorthNote:   ADV_SPRITES.northNote,
-        advSpriteNorthShrine: ADV_SPRITES.northShrine,
-        advSpriteDeepGate:    ADV_SPRITES.gateArrowUp,
-        advSpriteDeepToNorth: ADV_SPRITES.gateArrowUp,
-        advSpriteDeepToSouth: ADV_SPRITES.gateArrowDown,
-        advSpriteNorthToDeep: ADV_SPRITES.gateArrowDown,
+        advSpritePatrol:        ADV_SPRITES.patrolSlime,
+        advSpriteTrailPatrol:   ADV_SPRITES.trailPatrol,
+        advSpriteDeepElite:     ADV_SPRITES.deepElite,
+        advSpriteDeepWatcher:   ADV_SPRITES.deepWatcher,
+        advSpriteDeepGold:      ADV_SPRITES.goldPile,
+        advSpriteNorthGold:     ADV_SPRITES.goldCoin,
+        advSpriteNorthNote:     ADV_SPRITES.northNote,
+        advSpriteNorthShrine:   ADV_SPRITES.northShrine,
+        advSpriteBarrierManual: ADV_SPRITES.barrierManual,
+        advSpriteSleepVial:     ADV_SPRITES.sleepVial,
+        advSpriteSnackBox:      ADV_SPRITES.snackBox,
+        advSpriteThiefMemo:     ADV_SPRITES.thiefMemo,
+        advSpriteHerbBush:      ADV_SPRITES.herbBush,
+        advSpriteManaCrystal:   ADV_SPRITES.manaCrystal,
+        advSpriteGlowMushrooms: ADV_SPRITES.glowMushrooms,
+        advSpriteManaSpring:    ADV_SPRITES.manaSpring,
       };
       Object.keys(spriteInjectMap).forEach((elId) => {
         const el = document.getElementById(elId);
@@ -16093,6 +16510,10 @@
         stripDropShadowClass: true
       });
       ZOMBIE_BOSS_SVG = rasterizeStaticPixelSvgString(ZOMBIE_BOSS_SVG, {
+        shadowY: 4,
+        shadowColor: 'rgba(12,16,28,0.58)'
+      });
+      ABYSS_BEAST_SVG = rasterizeStaticPixelSvgString(ABYSS_BEAST_SVG, {
         shadowY: 4,
         shadowColor: 'rgba(12,16,28,0.58)'
       });
