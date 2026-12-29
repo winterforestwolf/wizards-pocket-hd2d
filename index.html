@@ -2533,10 +2533,19 @@
       -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
-    #advChoiceRow button {
+    #advChoiceRow button,
+    #btnPrologueBgm,
+    #btnPrologueSkip {
       touch-action: manipulation;
     }
-    #advTapNextHint.invisible {
+    #advDialogueText,
+    #prologueDialogueText,
+    #advTapNextHint,
+    #prologueTapNextHint {
+      pointer-events: none;
+    }
+    #advTapNextHint.invisible,
+    #prologueTapNextHint.invisible {
       visibility: hidden;
     }
     /* 프롤로그 도트 CG 컷씬 오버레이 */
@@ -2551,7 +2560,7 @@
       padding: 14px 12px 17vh 12px;
       gap: 12px;
       cursor: pointer;
-      touch-action: manipulation;
+      touch-action: none;
       user-select: none;
       -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -3479,36 +3488,41 @@
             <div class="adv-obj-shadow" style="width:24px;"></div>
           </div>
 
-          <div class="adv-obj adv-glint-obj glint-hidden" data-adv-map="forest" data-adv-obj="feather" role="button" aria-label="수상한 깃털" style="left:448px;top:3027px;">
-            <div class="adv-glint-visual" data-glint-theme="violet"></div>
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="feather" role="button" aria-label="수상한 깃털" style="left:448px;top:3027px;">
+            <div class="adv-sprite-slot" id="advSpriteFeather"></div>
+            <div class="adv-obj-shadow" style="width:22px;"></div>
           </div>
 
-          <!-- 야영지 & 남쪽 숲길 탐색 광점 (황당한 결계 오작동 단서) -->
-          <div class="adv-obj adv-glint-obj glint-hidden" data-adv-map="forest" data-adv-obj="barrier_manual" role="button" aria-label="결계 안내서" style="left:644px;top:2948px;">
-            <div class="adv-glint-visual" data-glint-theme="gold"></div>
+          <!-- 야영지 & 남쪽 숲길 오브젝트 (비히든 도트 아이콘 복원 · 히든 단서만 광점 유지) -->
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="barrier_manual" role="button" aria-label="결계 안내서" style="left:644px;top:2948px;">
+            <div class="adv-sprite-slot" id="advSpriteBarrierManual"></div>
+            <div class="adv-obj-shadow" style="width:20px;"></div>
           </div>
           <div class="adv-obj adv-glint-obj glint-hidden" data-adv-map="forest" data-adv-obj="sleep_vial" role="button" aria-label="수면제 빈 병" style="left:422px;top:2968px;">
             <div class="adv-glint-visual" data-glint-theme="violet"></div>
           </div>
-          <div class="adv-obj adv-glint-obj glint-hidden" data-adv-map="forest" data-adv-obj="snack_box" role="button" aria-label="간식 상자" style="left:414px;top:2822px;">
-            <div class="adv-glint-visual" data-glint-theme="amber"></div>
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="snack_box" role="button" aria-label="간식 상자" style="left:414px;top:2822px;">
+            <div class="adv-sprite-slot" id="advSpriteSnackBox"></div>
+            <div class="adv-obj-shadow" style="width:24px;"></div>
           </div>
           <div class="adv-obj adv-glint-obj glint-hidden" data-adv-map="forest" data-adv-obj="thief_memo" role="button" aria-label="도둑단의 메모" style="left:640px;top:2180px;">
             <div class="adv-glint-visual" data-glint-theme="gold"></div>
           </div>
-          <div class="adv-obj adv-glint-obj glint-hidden" data-adv-map="forest" data-adv-obj="herb_bush" role="button" aria-label="약초 덤불" style="left:437px;top:2025px;">
-            <div class="adv-glint-visual" data-glint-theme="emerald"></div>
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="herb_bush" role="button" aria-label="약초 덤불" style="left:437px;top:2025px;">
+            <div class="adv-sprite-slot" id="advSpriteHerbBush"></div>
+            <div class="adv-obj-shadow" style="width:26px;"></div>
           </div>
 
           <!-- ===== [통합 마나숲] 남쪽 숲길 ===== -->
-          <div class="adv-obj adv-glint-obj glint-story" data-adv-map="forest" data-adv-obj="footprints" role="button" aria-label="수상한 발자국" style="left:522px;top:2085px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="footprints" role="button" aria-label="수상한 발자국" style="left:522px;top:2085px;">
             <span class="adv-obj-marker bubble-icon" id="advMarkerFootprints"></span>
-            <div class="adv-glint-visual" data-glint-theme="violet"></div>
+            <div class="adv-sprite-slot" id="advSpriteFootprints"></div>
           </div>
 
-          <div class="adv-obj adv-glint-obj glint-story" data-adv-map="forest" data-adv-obj="broken_staff" role="button" aria-label="부러진 지팡이" style="left:484px;top:1901px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="broken_staff" role="button" aria-label="부러진 지팡이" style="left:484px;top:1901px;">
             <span class="adv-obj-marker bubble-icon hidden" id="advMarkerStaff"></span>
-            <div class="adv-glint-visual" data-glint-theme="violet"></div>
+            <div class="adv-sprite-slot" id="advSpriteBrokenStaff"></div>
+            <div class="adv-obj-shadow" style="width:24px;"></div>
           </div>
 
           <div class="adv-obj" data-adv-map="forest" data-adv-obj="signpost" role="button" aria-label="숲길 이정표" style="left:622px;top:1973px;">
@@ -3533,16 +3547,18 @@
             <div class="adv-obj-shadow" style="width:22px;"></div>
           </div>
 
-          <div class="adv-obj adv-glint-obj glint-hidden" data-adv-map="forest" data-adv-obj="deep_gold" role="button" aria-label="금화 주머니" style="left:178px;top:1232px;">
-            <div class="adv-glint-visual" data-glint-theme="gold"></div>
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="deep_gold" role="button" aria-label="금화 주머니" style="left:178px;top:1232px;">
+            <div class="adv-sprite-slot" id="advSpriteDeepGold"></div>
+            <div class="adv-obj-shadow" style="width:22px;"></div>
           </div>
 
           <div class="adv-obj adv-glint-obj glint-story" data-adv-map="forest" data-adv-obj="deep_watcher" role="button" aria-label="수상한 기운" style="left:892px;top:1236px;">
             <div class="adv-glint-visual" data-glint-theme="violet"></div>
           </div>
 
-          <div class="adv-obj adv-glint-obj glint-hidden" data-adv-map="forest" data-adv-obj="glow_mushrooms" role="button" aria-label="발광 버섯" style="left:828px;top:1208px;">
-            <div class="adv-glint-visual" data-glint-theme="violet"></div>
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="glow_mushrooms" role="button" aria-label="발광 버섯" style="left:828px;top:1208px;">
+            <div class="adv-sprite-slot" id="advSpriteGlowMushrooms"></div>
+            <div class="adv-obj-shadow" style="width:24px;"></div>
           </div>
 
           <!-- ===== [통합 마나숲] 북쪽 숲길 (+322 X, +0 Y) ===== -->
@@ -3550,8 +3566,9 @@
             <div class="adv-glint-visual" data-glint-theme="gold"></div>
           </div>
 
-          <div class="adv-obj adv-glint-obj glint-story" data-adv-map="forest" data-adv-obj="north_note" role="button" aria-label="버려진 쪽지" style="left:550px;top:520px;">
-            <div class="adv-glint-visual" data-glint-theme="gold"></div>
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="north_note" role="button" aria-label="버려진 쪽지" style="left:550px;top:520px;">
+            <div class="adv-sprite-slot" id="advSpriteNorthNote"></div>
+            <div class="adv-obj-shadow" style="width:18px;"></div>
           </div>
 
           <div class="adv-obj" data-adv-map="forest" data-adv-obj="trail_patrol" role="button" aria-label="속성 마물" style="left:540px;top:400px;">
@@ -3707,7 +3724,7 @@
               <p id="prologueDialogueText" class="text-[12.5px] leading-[1.65] text-[#f5f3ff] min-h-[54px]"></p>
             </div>
           </div>
-          <div class="text-right text-[10px] text-[#fde047] animate-pulse" data-i18n="ui.tap_next">▼ 터치하여 계속</div>
+          <div id="prologueTapNextHint" class="text-right text-[10px] text-[#fde047] animate-pulse" data-i18n="ui.tap_next">▼ 터치하여 계속</div>
         </div>
       </div>
     </section>
@@ -4485,6 +4502,10 @@
             if (sName) sName.textContent = scene.speaker || t('speaker.cat');
             const dText = document.getElementById('prologueDialogueText');
             if (dText) dText.textContent = scene.text;
+            const pHint = document.getElementById('prologueTapNextHint');
+            if (pHint && typeof prologueTypewriter !== 'undefined' && !prologueTypewriter.isActive()) {
+              pHint.classList.remove('invisible');
+            }
             const prog = document.getElementById('prologueProgress');
             if (prog) prog.textContent = `${advState.prologueIdx + 1} / ${scenes.length}`;
             const pBox = document.getElementById('prologuePortraitBox');
@@ -14263,19 +14284,10 @@
     };
 
     const GLINT_CONFIG = {
-      feather:        { theme: 'violet',  story: false, isDone: () => !!advState.inspectedFeather },
-      barrier_manual: { theme: 'gold',    story: false, isDone: () => !!advState.inspectedBarrierManual },
-      sleep_vial:     { theme: 'violet',  story: false, isDone: () => !!advState.inspectedSleepVial },
-      snack_box:      { theme: 'amber',   story: false, isDone: () => !!advState.inspectedSnackBox },
-      footprints:     { theme: 'violet',  story: true,  isDone: () => !!advState.inspectedFootprints },
-      thief_memo:     { theme: 'gold',    story: false, isDone: () => !!advState.inspectedThiefMemo },
-      herb_bush:      { theme: 'emerald', story: false, isDone: () => !!advState.gotHerbGold },
-      broken_staff:   { theme: 'violet',  story: true,  isDone: () => !!advState.inspectedStaff },
-      deep_gold:      { theme: 'gold',    story: false, isDone: () => !!advState.collectedDeepGold },
-      deep_watcher:   { theme: 'violet',  story: true,  isDone: () => !!advState.seenDeepWatcher },
-      glow_mushrooms: { theme: 'violet',  story: false, isDone: () => !!advState.gotMushroomGold },
-      north_gold:     { theme: 'gold',    story: false, isDone: () => !!advState.collectedNorthGold },
-      north_note:     { theme: 'gold',    story: true,  isDone: () => !!advState.inspectedNorthNote },
+      sleep_vial:   { theme: 'violet', story: false, isDone: () => !!advState.inspectedSleepVial },
+      thief_memo:   { theme: 'gold',   story: false, isDone: () => !!advState.inspectedThiefMemo },
+      deep_watcher: { theme: 'violet', story: true,  isDone: () => !!advState.seenDeepWatcher },
+      north_gold:   { theme: 'gold',   story: false, isDone: () => !!advState.collectedNorthGold },
     };
 
     function getDiscoverySpec(objKey, badgeOverride = null) {
@@ -14690,6 +14702,8 @@
     const prologueTypewriter = createTypewriterController();
     const advDialogueTypewriter = createTypewriterController();
 
+    let prologueOpenedAt = 0;
+
     function renderPrologueScene(opts = {}) {
       const scenes = getPrologueScenes();
       const scene = scenes[advState.prologueIdx];
@@ -14709,11 +14723,16 @@
       const prog = document.getElementById('prologueProgress');
       if (prog) prog.textContent = `${advState.prologueIdx + 1} / ${scenes.length}`;
       const dText = document.getElementById('prologueDialogueText');
+      const pHint = document.getElementById('prologueTapNextHint');
+      if (pHint) pHint.classList.add('invisible');
       if (dText) {
         prologueTypewriter.start(dText, scene.text, {
           mood: scene.mood || 'normal',
           playAudio: opts.playSound !== false,
-          audioStartDelayMs: opts.fromAdvance ? 115 : 0
+          audioStartDelayMs: opts.fromAdvance ? 115 : 0,
+          onComplete: () => {
+            if (pHint) pHint.classList.remove('invisible');
+          }
         });
       }
     }
@@ -14734,6 +14753,7 @@
       if (img) img.dataset.currentCg = '';
       renderPrologueScene({ playSound: false });
       overlay.classList.remove('hidden', 'closing', 'prologue-loading');
+      prologueOpenedAt = performance.now();
       setBgmTrack('prologue');
       updatePrologueBgmUi();
       renderAdventureUI();
@@ -17440,8 +17460,14 @@
 
       const prologueOverlay = document.getElementById('advPrologueOverlay');
       if (prologueOverlay) {
-        prologueOverlay.addEventListener('click', () => {
-          if (prologueOverlay.classList.contains('hidden') || prologueOverlay.classList.contains('closing')) return;
+        let lastPrologueAdvanceTs = 0;
+        const advancePrologue = (e) => {
+          if (prologueOverlay.classList.contains('hidden') || prologueOverlay.classList.contains('closing') || prologueOverlay.classList.contains('prologue-loading')) return;
+          if (e && e.target && e.target.closest && e.target.closest('#btnPrologueBgm, #btnPrologueSkip')) return;
+          const now = performance.now();
+          if (now - prologueOpenedAt < 150) return;
+          if (now - lastPrologueAdvanceTs < 220) return;
+          lastPrologueAdvanceTs = now;
           ensureAudio();
           if (prologueTypewriter.isActive()) {
             prologueTypewriter.completeNow();
@@ -17458,11 +17484,17 @@
             }
             finishPrologueCutscene();
           }
+        };
+        prologueOverlay.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          advancePrologue(e);
         });
+        prologueOverlay.addEventListener('click', (e) => advancePrologue(e));
       }
 
       const prologueBgmBtn = document.getElementById('btnPrologueBgm');
       if (prologueBgmBtn) {
+        prologueBgmBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
         prologueBgmBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           if (bgmEnabled && externalBgmBlocked) {
@@ -17486,6 +17518,7 @@
 
       const prologueSkipBtn = document.getElementById('btnPrologueSkip');
       if (prologueSkipBtn) {
+        prologueSkipBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
         prologueSkipBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           prologueTypewriter.cancel();
@@ -17685,12 +17718,21 @@
       bgmStep = 0;
       initAdvDomCache();
       const spriteInjectMap = {
-        advSpritePatrol:      ADV_SPRITES.patrolSlime,
-        advSpriteTrailPatrol: ADV_SPRITES.trailPatrol,
-        advSpriteDeepElite:   ADV_SPRITES.deepElite,
-        advSpriteNorthShrine: ADV_SPRITES.northShrine,
-        advSpriteManaCrystal: ADV_SPRITES.manaCrystal,
-        advSpriteManaSpring:  ADV_SPRITES.manaSpring,
+        advSpritePatrol:        ADV_SPRITES.patrolSlime,
+        advSpriteTrailPatrol:   ADV_SPRITES.trailPatrol,
+        advSpriteDeepElite:     ADV_SPRITES.deepElite,
+        advSpriteNorthShrine:   ADV_SPRITES.northShrine,
+        advSpriteManaCrystal:   ADV_SPRITES.manaCrystal,
+        advSpriteManaSpring:    ADV_SPRITES.manaSpring,
+        advSpriteFeather:       ADV_SPRITES.feather,
+        advSpriteBarrierManual: ADV_SPRITES.barrierManual,
+        advSpriteSnackBox:      ADV_SPRITES.snackBox,
+        advSpriteHerbBush:      ADV_SPRITES.herbBush,
+        advSpriteFootprints:    ADV_SPRITES.footprints,
+        advSpriteBrokenStaff:   ADV_SPRITES.brokenStaff,
+        advSpriteDeepGold:      ADV_SPRITES.goldPile,
+        advSpriteGlowMushrooms: ADV_SPRITES.glowMushrooms,
+        advSpriteNorthNote:     ADV_SPRITES.northNote,
       };
       Object.keys(spriteInjectMap).forEach((elId) => {
         const el = document.getElementById(elId);
