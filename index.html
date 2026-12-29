@@ -2496,6 +2496,11 @@
       padding: 12px 12px 17vh 12px;
       background: transparent;
       isolation: isolate;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
     #advDialogueOverlay::before {
       content: '';
@@ -2523,6 +2528,13 @@
       flex-direction: column;
       gap: 8px;
       cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #advChoiceRow button {
+      touch-action: manipulation;
     }
     /* 프롤로그 도트 CG 컷씬 오버레이 */
     #advPrologueOverlay {
@@ -2536,6 +2548,10 @@
       padding: 14px 12px 17vh 12px;
       gap: 12px;
       cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
       opacity: 1;
       transition: opacity 0.36s ease;
     }
@@ -5120,12 +5136,14 @@
           if (typeof warmDecodeAllExternalSfx === 'function') warmDecodeAllExternalSfx(ctx);
           if (shouldStartExtBgm) startExternalBgm(bgmTrackMode);
           if (!isSkippingPrologue && !isPrologueBgmToggle) syncBgmState();
+          else if (typeof syncAmbientState === 'function') syncAmbientState();
         }).catch(() => {});
       } else {
         audioUnlocked = true;
         if (typeof warmDecodeAllExternalSfx === 'function') warmDecodeAllExternalSfx(ctx);
         if (shouldStartExtBgm) startExternalBgm(bgmTrackMode);
         if (!isSkippingPrologue && !isPrologueBgmToggle) syncBgmState();
+        else if (typeof syncAmbientState === 'function') syncAmbientState();
       }
     }
 
@@ -6583,7 +6601,7 @@
     function sfxCatEmote(category = 'bulb') {
       if (category === 'sword') {
         playExternalSfx('emote_cat_threat', null);
-      } else {
+      } else if (category === 'dots') {
         playExternalSfx('emote_cat', null);
       }
     }
@@ -6678,25 +6696,28 @@
     }
 
     // =========================================================================
-    // 3-D. 외부 환경음 루프 엔진 (마나숲 전용 — Lazy Load + iOS Safari 볼륨 호환)
+    // 3-D. 외부 환경음 루프 엔진 (마나숲 전용 — Lazy Load + 중복 디코드 방지 + HTMLAudio 폴백)
     // =========================================================================
     const EXTERNAL_AMBIENT_TRACKS = {
-      forest: { src: './assets/audio/sfx/amb_campfire_forest.mp3', volume: 0.24, loop: true }
+      forest: { src: './assets/audio/sfx/amb_campfire_forest.mp3', volume: 0.58, loop: true }
     };
     let externalAmbientGainNode = null;
     let externalAmbientSourceNode = null;
+    let externalAmbientFallbackAudio = null;
     let externalAmbientPlayingKey = null;
+    let externalAmbientPendingKey = null;
     let externalAmbientPlayToken = 0;
     let externalAmbientFadeTimer = null;
     let externalAmbientFadingOut = false;
     const externalAmbientFailed = {};
     const externalAmbientFetchPromises = {};
+    const externalAmbientDecodePromises = {};
     const externalAmbientRawCache = {};
     const externalAmbientBuffers = {};
 
     function getExternalAmbientTargetVol(mode = 'forest') {
       const cfg = EXTERNAL_AMBIENT_TRACKS[mode];
-      return (cfg ? cfg.volume : 0.24) * (bgmDucked ? 0.55 : 1.0);
+      return (cfg ? cfg.volume : 0.58) * (bgmDucked ? 0.65 : 1.0);
     }
 
     function ensureExternalAmbientGainNode(ctx) {
@@ -6710,6 +6731,9 @@
     }
 
     function setExternalAmbientGain(val, rampSec = 0) {
+      if (externalAmbientFallbackAudio) {
+        try { externalAmbientFallbackAudio.volume = Math.max(0, Math.min(1, val)); } catch (e) {}
+      }
       if (!externalAmbientGainNode || !audioCtx) return;
       const target = Math.max(0.0001, val);
       const g = externalAmbientGainNode.gain;
@@ -6757,7 +6781,8 @@
     function loadExternalAmbientBuffer(mode, ctx) {
       if (!ctx || externalAmbientFailed[mode]) return Promise.resolve(null);
       if (externalAmbientBuffers[mode]) return Promise.resolve(externalAmbientBuffers[mode]);
-      return preloadExternalAmbientBytes(mode)
+      if (externalAmbientDecodePromises[mode]) return externalAmbientDecodePromises[mode];
+      externalAmbientDecodePromises[mode] = preloadExternalAmbientBytes(mode)
         .then((raw) => {
           if (!raw) return null;
           return decodeAudioDataCompat(ctx, raw.slice(0));
@@ -6772,7 +6797,30 @@
           externalAmbientFailed[mode] = true;
           console.warn('[AMBIENT] Failed to decode', mode, err && err.message ? err.message : err);
           return null;
+        })
+        .finally(() => {
+          delete externalAmbientDecodePromises[mode];
         });
+      return externalAmbientDecodePromises[mode];
+    }
+
+    function startExternalAmbientHtmlFallback(mode = 'forest') {
+      const cfg = EXTERNAL_AMBIENT_TRACKS[mode];
+      if (!cfg || !shouldPlayForestAmbient()) return false;
+      try {
+        if (!externalAmbientFallbackAudio) {
+          externalAmbientFallbackAudio = new Audio(cfg.src);
+          externalAmbientFallbackAudio.loop = cfg.loop !== false;
+          externalAmbientFallbackAudio.preload = 'auto';
+        }
+        externalAmbientFallbackAudio.volume = Math.max(0, Math.min(1, getExternalAmbientTargetVol(mode)));
+        const p = externalAmbientFallbackAudio.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+        externalAmbientPlayingKey = mode;
+        return true;
+      } catch (e) {
+        return false;
+      }
     }
 
     function stopExternalAmbientNodeOnly() {
@@ -6781,7 +6829,13 @@
         try { externalAmbientSourceNode.disconnect(); } catch (e) {}
         externalAmbientSourceNode = null;
       }
+      if (externalAmbientFallbackAudio) {
+        try { externalAmbientFallbackAudio.pause(); } catch (e) {}
+        try { externalAmbientFallbackAudio.currentTime = 0; } catch (e) {}
+        externalAmbientFallbackAudio = null;
+      }
       externalAmbientPlayingKey = null;
+      externalAmbientPendingKey = null;
     }
 
     function clearExternalAmbientFade() {
@@ -6800,6 +6854,11 @@
 
     function fadeOutExternalAmbient(durationMs = 240, onDone = null) {
       clearExternalAmbientFade();
+      if (!externalAmbientSourceNode && !externalAmbientFallbackAudio) {
+        stopExternalAmbient();
+        if (onDone) onDone();
+        return;
+      }
       if (!externalAmbientSourceNode || !externalAmbientGainNode || !audioCtx || audioCtx.state !== 'running') {
         stopExternalAmbient();
         if (onDone) onDone();
@@ -6826,21 +6885,48 @@
     function startExternalAmbient(mode = 'forest') {
       if (!shouldPlayForestAmbient() || externalAmbientFadingOut) return false;
       const cfg = EXTERNAL_AMBIENT_TRACKS[mode];
-      if (!cfg || externalAmbientFailed[mode]) return false;
+      if (!cfg) return false;
+      if (externalAmbientFailed[mode]) return startExternalAmbientHtmlFallback(mode);
 
-      preloadExternalAmbientBytes(mode);
+      const ctx = ensureAudio();
+      if (!ctx) return startExternalAmbientHtmlFallback(mode);
 
-      if (externalAmbientSourceNode && externalAmbientPlayingKey === mode && audioCtx && audioCtx.state === 'running') {
+      if (externalAmbientSourceNode && externalAmbientPlayingKey === mode && ctx.state === 'running') {
         setExternalAmbientGain(getExternalAmbientTargetVol(mode), 0.15);
         return true;
       }
+      if (externalAmbientFallbackAudio && externalAmbientPlayingKey === mode) {
+        setExternalAmbientGain(getExternalAmbientTargetVol(mode), 0.15);
+        return true;
+      }
+      if (externalAmbientPendingKey === mode) {
+        return true;
+      }
 
-      if (!audioCtx || audioCtx.state !== 'running') return false;
-      const ctx = audioCtx;
+      preloadExternalAmbientBytes(mode);
+
+      if (ctx.state !== 'running') {
+        ctx.resume().then(() => {
+          audioUnlocked = true;
+          if (shouldPlayForestAmbient() && !externalAmbientFadingOut) {
+            startExternalAmbient(mode);
+          }
+        }).catch(() => {
+          startExternalAmbientHtmlFallback(mode);
+        });
+        return true;
+      }
+
+      externalAmbientPendingKey = mode;
       const token = ++externalAmbientPlayToken;
       loadExternalAmbientBuffer(mode, ctx).then((decoded) => {
         if (token !== externalAmbientPlayToken) return;
-        if (!decoded || !shouldPlayForestAmbient() || externalAmbientFadingOut || ctx.state !== 'running') return;
+        externalAmbientPendingKey = null;
+        if (!shouldPlayForestAmbient() || externalAmbientFadingOut || ctx.state !== 'running') return;
+        if (!decoded) {
+          startExternalAmbientHtmlFallback(mode);
+          return;
+        }
         stopExternalAmbientNodeOnly();
         const gainNode = ensureExternalAmbientGainNode(ctx);
         const src = ctx.createBufferSource();
@@ -6849,7 +6935,7 @@
         src.connect(gainNode);
         setExternalAmbientGain(0.0001, 0);
         src.start(0);
-        setExternalAmbientGain(getExternalAmbientTargetVol(mode), 0.6);
+        setExternalAmbientGain(getExternalAmbientTargetVol(mode), 0.5);
         externalAmbientSourceNode = src;
         externalAmbientPlayingKey = mode;
       });
@@ -12348,9 +12434,14 @@
       });
 
       const retryExternalBgmUnlock = (e) => {
-        if (!bgmEnabled || !externalBgmBlocked) return;
-        if (e && e.target && e.target.closest && (e.target.closest('#btnPrologueSkip') || e.target.closest('#btnPrologueBgm') || e.target.closest('#btnBgm') || e.target.closest('#btnAdvBgm'))) return;
-        unlockAudioOnGesture(e);
+        const isToggleBtn = !!(e && e.target && e.target.closest && (e.target.closest('#btnPrologueSkip') || e.target.closest('#btnPrologueBgm') || e.target.closest('#btnBgm') || e.target.closest('#btnAdvBgm') || e.target.closest('#btnSound') || e.target.closest('#btnAdvSound')));
+        if (isToggleBtn) return;
+        if (bgmEnabled && externalBgmBlocked) {
+          unlockAudioOnGesture(e);
+        }
+        if (typeof shouldPlayForestAmbient === 'function' && shouldPlayForestAmbient() && !externalAmbientSourceNode && !externalAmbientFallbackAudio) {
+          syncAmbientState();
+        }
       };
       ['touchend', 'click', 'keydown'].forEach((evt) => {
         window.addEventListener(evt, retryExternalBgmUnlock, { capture: true, passive: true });
@@ -15606,11 +15697,13 @@
       return (p && !p.classList.contains('hidden')) || (d && !d.classList.contains('hidden')) || (n && !n.classList.contains('hidden'));
     }
 
+    let advDialogueOpenedAt = 0;
     function openAdvDialogue(lines, onDone = null, opts = null) {
       if (!Array.isArray(lines) || lines.length === 0) {
         if (typeof onDone === 'function') onDone();
         return;
       }
+      advDialogueOpenedAt = performance.now();
       advState.walking = false;
       advState.pendingObj = null;
       const actor = document.getElementById('advCatActor');
@@ -15818,6 +15911,17 @@
       }
       if (typeof updateDevQuickSkipUi === 'function') updateDevQuickSkipUi();
       if (advState.currentMap === 'forest' && advState.clearedStages[5] && !advState.wizardJoined) {
+        const completeWizardJoin = (forTeleport = false) => {
+          if (advState.wizardJoined) return;
+          advState.wizardJoined = true;
+          advState.followerX = forTeleport ? 540 : 630;
+          advState.followerY = forTeleport ? 233 : 2793;
+          sfxStoryMagicChime();
+          showZoneToast(t('toast.wizard_joined'));
+          renderAdventureUI();
+          updateAdvCamera();
+          ensureAdvLoopRunning();
+        };
         showCatEmote('dots');
         openAdvDialogue(dSeq('story.zombie_join', {
           fallbackSpeaker: t('speaker.cat'),
@@ -15829,21 +15933,20 @@
                 primary: true,
                 onPick: () => {
                   closeAdvDialogue(false);
+                  completeWizardJoin(true);
                   teleportInForest(540, 195, t('map.forest_north'));
                 }
               },
-              { label: t('choice.stay_here'), onPick: () => { closeAdvDialogue(false); } }
+              {
+                label: t('choice.stay_here'),
+                onPick: () => {
+                  closeAdvDialogue(false);
+                  completeWizardJoin(false);
+                }
+              }
             ]
           }
-        }), () => {
-          advState.wizardJoined = true;
-          advState.followerX = 630;
-          advState.followerY = 2793;
-          sfxStoryMagicChime();
-          showZoneToast(t('toast.wizard_joined'));
-          renderAdventureUI();
-          updateAdvCamera();
-        });
+        }), () => completeWizardJoin(false));
       } else if (advState.currentMap === 'forest' && isNorthTrailOpen() && !advState._notifiedNorthOpen) {
         advState._notifiedNorthOpen = true;
         showCatEmote('bulb');
@@ -17380,10 +17483,18 @@
         });
       }
 
-      const dBox = document.getElementById('advDialogueBox');
-      if (dBox) {
-        dBox.addEventListener('click', () => {
+      const dOverlay = document.getElementById('advDialogueOverlay');
+      if (dOverlay) {
+        let dlgDownX = 0, dlgDownY = 0, dlgPointerDown = false, lastAdvDlgAdvanceTs = 0;
+        const advanceAdvDialogue = (e) => {
+          if (dOverlay.classList.contains('hidden')) return;
+          if (e && e.target && e.target.closest && e.target.closest('#btnAdvSkipDialogue, #btnAdvCloseDialogue, #advChoiceRow button')) return;
+          const now = performance.now();
+          if (now - advDialogueOpenedAt < 150) return;
+          if (now - lastAdvDlgAdvanceTs < 120) return;
+          lastAdvDlgAdvanceTs = now;
           ensureAudio();
+          if (typeof syncAmbientState === 'function') syncAmbientState();
           if (advDialogueTypewriter.isActive()) {
             advDialogueTypewriter.completeNow();
             return;
@@ -17393,7 +17504,22 @@
           sfxUiPageTurn();
           advState.dialogueIdx += 1;
           renderAdvDialogueStep({ fromAdvance: true });
+        };
+        dOverlay.addEventListener('pointerdown', (e) => {
+          if (dOverlay.classList.contains('hidden')) return;
+          if (e.target && e.target.closest && e.target.closest('#btnAdvSkipDialogue, #btnAdvCloseDialogue, #advChoiceRow button')) return;
+          dlgPointerDown = true;
+          dlgDownX = e.clientX;
+          dlgDownY = e.clientY;
         });
+        dOverlay.addEventListener('pointerup', (e) => {
+          if (!dlgPointerDown) return;
+          dlgPointerDown = false;
+          if (Math.hypot(e.clientX - dlgDownX, e.clientY - dlgDownY) > 28) return;
+          advanceAdvDialogue(e);
+        });
+        dOverlay.addEventListener('pointercancel', () => { dlgPointerDown = false; });
+        dOverlay.addEventListener('click', (e) => advanceAdvDialogue(e));
       }
 
       const skipBtn = document.getElementById('btnAdvSkipDialogue');
