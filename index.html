@@ -2183,6 +2183,258 @@
       font-weight: 400;
       line-height: 1;
     }
+    /* ===== v36: HD-2D 픽셀 광점(Glint) · 고양이 킁킁 스캔 · 발견 카드 ===== */
+    .adv-glint-obj .adv-obj-shadow {
+      display: none !important;
+    }
+    .adv-glint-visual {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: transform 0.2s ease, opacity 0.22s ease, filter 0.22s ease;
+    }
+    .adv-glint-visual::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.72;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.55) 0%, rgba(250, 204, 21, 0) 70%);
+    }
+    .adv-glint-visual[data-glint-theme="violet"]::before {
+      background: radial-gradient(circle, rgba(216, 180, 254, 0.62) 0%, rgba(168, 85, 247, 0) 70%);
+    }
+    .adv-glint-visual[data-glint-theme="gold"]::before {
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.64) 0%, rgba(234, 179, 8, 0) 70%);
+    }
+    .adv-glint-visual[data-glint-theme="amber"]::before {
+      background: radial-gradient(circle, rgba(253, 186, 116, 0.62) 0%, rgba(249, 115, 22, 0) 70%);
+    }
+    .adv-glint-visual[data-glint-theme="emerald"]::before {
+      background: radial-gradient(circle, rgba(134, 239, 172, 0.62) 0%, rgba(34, 197, 94, 0) 70%);
+    }
+    .adv-glint-visual img,
+    .adv-glint-visual svg {
+      width: 24px;
+      height: 24px;
+      image-rendering: pixelated;
+      position: relative;
+      z-index: 1;
+    }
+    .adv-glint-obj.glint-story .adv-glint-visual {
+      animation: advGlintTwinkle 2.1s ease-in-out infinite;
+    }
+    .adv-glint-obj.glint-hidden .adv-glint-visual {
+      opacity: 0.42;
+      transform: scale(0.84);
+      animation: advGlintSubtle 2.8s ease-in-out infinite;
+    }
+    .adv-glint-obj.glint-near .adv-glint-visual {
+      opacity: 1 !important;
+      transform: scale(1.18) !important;
+      filter: drop-shadow(0 0 6px rgba(254, 240, 138, 0.85));
+    }
+    .adv-glint-obj.sniff-revealed .adv-glint-visual {
+      opacity: 1 !important;
+      filter: drop-shadow(0 0 8px rgba(254, 240, 138, 0.96));
+      animation: advGlintSniffPop 0.52s ease-in-out infinite alternate !important;
+    }
+    .adv-glint-obj.glint-done .adv-glint-visual {
+      opacity: 0.18;
+      transform: scale(0.72);
+      animation: none;
+      filter: none;
+    }
+    @keyframes advGlintTwinkle {
+      0%, 100% { opacity: 0.72; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    @keyframes advGlintSubtle {
+      0%, 100% { opacity: 0.30; transform: scale(0.78); }
+      50% { opacity: 0.58; transform: scale(0.92); }
+    }
+    @keyframes advGlintSniffPop {
+      0% { transform: scale(1.12); }
+      100% { transform: scale(1.38); }
+    }
+    .adv-glint-ping {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      margin-left: -9px;
+      margin-top: -9px;
+      border-radius: 50%;
+      border: 2px solid #fef08a;
+      box-shadow: 0 0 10px rgba(254, 240, 138, 0.9);
+      pointer-events: none;
+      z-index: 0;
+      animation: advGlintPingAnim 0.72s ease-out forwards;
+    }
+    @keyframes advGlintPingAnim {
+      0% { transform: scale(0.45); opacity: 0.95; }
+      100% { transform: scale(2.8); opacity: 0; }
+    }
+    /* 고양이 킁킁(후각 탐색) 버튼 & 레이더 파동 */
+    #btnAdvSniff {
+      position: absolute;
+      bottom: 14px;
+      left: 12px;
+      z-index: 24;
+      height: 38px;
+      padding: 0 11px 0 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #231b3b;
+      border: 2px solid #eab308;
+      box-shadow: 0 0 0 2px #0f0a1d, inset 0 0 0 1px #4c3d75, 0 4px 12px rgba(5, 4, 14, 0.7);
+      color: #fef08a;
+      font-size: 11.5px;
+      font-weight: 400;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease, filter 0.15s ease;
+    }
+    #btnAdvSniff:active {
+      transform: translateY(2px);
+    }
+    #btnAdvSniff.hidden {
+      display: none !important;
+    }
+    #btnAdvSniff.is-cooling {
+      opacity: 0.55;
+      pointer-events: none;
+      filter: grayscale(0.35);
+    }
+    #advSniffIcon {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #advSniffIcon img,
+    #advSniffIcon svg {
+      width: 22px;
+      height: 22px;
+      image-rendering: pixelated;
+    }
+    .adv-sniff-wave {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 3px solid rgba(254, 240, 138, 0.92);
+      box-shadow: 0 0 18px rgba(192, 132, 252, 0.65), inset 0 0 18px rgba(254, 240, 138, 0.35);
+      pointer-events: none;
+      z-index: 13;
+      transform: translate(-50%, -50%) scale(0.12);
+      animation: advSniffWaveAnim 0.88s cubic-bezier(0.16, 0.82, 0.3, 1) forwards;
+    }
+    .adv-sniff-wave.inner {
+      width: 240px;
+      height: 240px;
+      border-color: rgba(192, 132, 252, 0.88);
+      animation-delay: 0.12s;
+    }
+    @keyframes advSniffWaveAnim {
+      0% { transform: translate(-50%, -50%) scale(0.12); opacity: 0.95; }
+      72% { opacity: 0.58; }
+      100% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
+    }
+    #advCatSpriteWrap.cat-sniffing {
+      animation: catSniffTwitch 0.42s ease-in-out;
+    }
+    @keyframes catSniffTwitch {
+      0%, 100% { transform: translateY(0) scale(1); }
+      25% { transform: translateY(-4px) scale(1.06, 0.95); }
+      55% { transform: translateY(1px) scale(0.97, 1.04); }
+      80% { transform: translateY(-3px) scale(1.04, 0.97); }
+    }
+    /* RPG 도트 아이템 발견 카드 (대화창 상단 확대 팝업) */
+    #advDiscoveryCard {
+      position: relative;
+      z-index: 2;
+      align-self: center;
+      margin-bottom: 10px;
+      min-width: 148px;
+      max-width: 210px;
+      padding: 10px 16px 11px;
+      background: #1a142d;
+      border: 2px solid #eab308;
+      box-shadow: 0 0 0 2px #0f0a1d, inset 0 0 0 2px #362d57, 0 12px 26px rgba(4, 2, 12, 0.86);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    #advDiscoveryCard.hidden {
+      display: none !important;
+    }
+    #advDiscoveryCard.pop-in {
+      animation: advDiscoveryPop 0.32s cubic-bezier(0.22, 1.28, 0.36, 1);
+    }
+    @keyframes advDiscoveryPop {
+      0% { transform: translateY(14px) scale(0.76); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    #advDiscoveryCard.theme-clue { border-color: #c084fc; color: #e9d5ff; }
+    #advDiscoveryCard.theme-catalyst { border-color: #38bdf8; color: #bae6fd; }
+    #advDiscoveryCard.theme-gold { border-color: #facc15; color: #fef08a; }
+    #advDiscoveryCard.theme-aura { border-color: #a855f7; color: #d8b4fe; }
+    #advDiscoveryCard.theme-item { border-color: #fb923c; color: #fed7aa; }
+    #advDiscoveryBadge {
+      font-size: 9.5px;
+      padding: 2px 7px;
+      line-height: 1.2;
+      border: 1px solid currentColor;
+      background: rgba(15, 10, 29, 0.65);
+      color: inherit;
+    }
+    #advDiscoverySpriteBox {
+      width: 72px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.22) 0%, rgba(26, 20, 45, 0) 72%);
+    }
+    #advDiscoveryCard.theme-clue #advDiscoverySpriteBox,
+    #advDiscoveryCard.theme-aura #advDiscoverySpriteBox {
+      background: radial-gradient(circle, rgba(192, 132, 252, 0.28) 0%, rgba(26, 20, 45, 0) 72%);
+    }
+    #advDiscoveryCard.theme-catalyst #advDiscoverySpriteBox {
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.30) 0%, rgba(26, 20, 45, 0) 72%);
+    }
+    #advDiscoverySpriteBox img,
+    #advDiscoverySpriteBox svg {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 3px 0 rgba(10, 8, 22, 0.72));
+      animation: advDiscoveryFloat 2.4s ease-in-out infinite;
+    }
+    @keyframes advDiscoveryFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    #advDiscoveryTitle {
+      font-size: 12px;
+      color: #fef3c7;
+      text-align: center;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
     /* RPG 대화창 오버레이 */
     #advDialogueOverlay {
       position: absolute;
@@ -3103,6 +3355,10 @@
         </button>
         <div id="advZoneToast">마나숲 야영지</div>
         <button id="advOffscreenBubble" type="button" class="hidden dir-top" aria-label="메인 이벤트"><span id="advOffscreenIcon"></span></button>
+        <button id="btnAdvSniff" type="button" aria-label="킁킁 후각 탐색" title="주변의 숨겨진 단서와 보물을 냄새로 탐색">
+          <span id="advSniffIcon"></span>
+          <span data-i18n="ui.sniff_btn">킁킁</span>
+        </button>
 
         <div id="advWorld">
           <img id="advChunkNorth" class="adv-forest-chunk" src="./assets/map-forest-north.jpg" alt="" draggable="false">
@@ -3155,47 +3411,36 @@
             <div class="adv-obj-shadow" style="width:24px;"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="feather" role="button" aria-label="수상한 깃털" style="left:448px;top:3027px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges"><rect x="22" y="0" width="4" height="2" fill="#090d16"/><rect x="20" y="2" width="2" height="2" fill="#090d16"/><rect x="22" y="2" width="4" height="2" fill="#1e1b4b"/><rect x="26" y="2" width="4" height="2" fill="#090d16"/><rect x="18" y="4" width="2" height="2" fill="#090d16"/><rect x="20" y="4" width="2" height="2" fill="#1e1b4b"/><rect x="22" y="4" width="2" height="2" fill="#a855f7"/><rect x="24" y="4" width="6" height="2" fill="#1e1b4b"/><rect x="30" y="4" width="2" height="2" fill="#090d16"/><rect x="16" y="6" width="2" height="2" fill="#090d16"/><rect x="18" y="6" width="4" height="2" fill="#1e1b4b"/><rect x="22" y="6" width="2" height="2" fill="#a855f7"/><rect x="24" y="6" width="6" height="2" fill="#1e1b4b"/><rect x="30" y="6" width="2" height="2" fill="#090d16"/><rect x="14" y="8" width="2" height="2" fill="#090d16"/><rect x="16" y="8" width="4" height="2" fill="#1e1b4b"/><rect x="20" y="8" width="4" height="2" fill="#a855f7"/><rect x="24" y="8" width="4" height="2" fill="#1e1b4b"/><rect x="28" y="8" width="2" height="2" fill="#090d16"/><rect x="12" y="10" width="2" height="2" fill="#090d16"/><rect x="14" y="10" width="4" height="2" fill="#1e1b4b"/><rect x="18" y="10" width="4" height="2" fill="#a855f7"/><rect x="22" y="10" width="4" height="2" fill="#1e1b4b"/><rect x="26" y="10" width="2" height="2" fill="#090d16"/><rect x="10" y="12" width="2" height="2" fill="#090d16"/><rect x="12" y="12" width="4" height="2" fill="#1e1b4b"/><rect x="16" y="12" width="4" height="2" fill="#a855f7"/><rect x="20" y="12" width="4" height="2" fill="#1e1b4b"/><rect x="24" y="12" width="2" height="2" fill="#090d16"/><rect x="8" y="14" width="2" height="2" fill="#090d16"/><rect x="10" y="14" width="4" height="2" fill="#1e1b4b"/><rect x="14" y="14" width="4" height="2" fill="#a855f7"/><rect x="18" y="14" width="4" height="2" fill="#1e1b4b"/><rect x="22" y="14" width="2" height="2" fill="#090d16"/><rect x="6" y="16" width="2" height="2" fill="#090d16"/><rect x="8" y="16" width="4" height="2" fill="#1e1b4b"/><rect x="12" y="16" width="4" height="2" fill="#a855f7"/><rect x="16" y="16" width="4" height="2" fill="#1e1b4b"/><rect x="20" y="16" width="2" height="2" fill="#090d16"/><rect x="26" y="16" width="2" height="2" fill="#fde047"/><rect x="6" y="18" width="2" height="2" fill="#090d16"/><rect x="8" y="18" width="4" height="2" fill="#1e1b4b"/><rect x="12" y="18" width="2" height="2" fill="#a855f7"/><rect x="14" y="18" width="4" height="2" fill="#1e1b4b"/><rect x="18" y="18" width="2" height="2" fill="#090d16"/><rect x="24" y="18" width="6" height="2" fill="#fde047"/><rect x="4" y="20" width="2" height="2" fill="#090d16"/><rect x="6" y="20" width="4" height="2" fill="#1e1b4b"/><rect x="10" y="20" width="4" height="2" fill="#a855f7"/><rect x="14" y="20" width="2" height="2" fill="#1e1b4b"/><rect x="16" y="20" width="2" height="2" fill="#090d16"/><rect x="26" y="20" width="2" height="2" fill="#fde047"/><rect x="4" y="22" width="2" height="2" fill="#090d16"/><rect x="6" y="22" width="6" height="2" fill="#1e1b4b"/><rect x="12" y="22" width="2" height="2" fill="#090d16"/><rect x="2" y="24" width="2" height="2" fill="#090d16"/><rect x="4" y="24" width="4" height="2" fill="#cbd5e1"/><rect x="8" y="24" width="4" height="2" fill="#090d16"/><rect x="2" y="26" width="2" height="2" fill="#090d16"/><rect x="4" y="26" width="2" height="2" fill="#cbd5e1"/><rect x="6" y="26" width="2" height="2" fill="#090d16"/><rect x="4" y="28" width="2" height="2" fill="#090d16"/></svg>
-            <div class="adv-obj-shadow"></div>
+          <div class="adv-obj adv-glint-obj glint-hidden" data-adv-map="forest" data-adv-obj="feather" role="button" aria-label="수상한 깃털" style="left:448px;top:3027px;">
+            <div class="adv-glint-visual" data-glint-theme="violet"></div>
           </div>
 
-          <!-- 야영지 & 남쪽 숲길 신규 탐색 오브젝트 (황당한 결계 오작동 단서) -->
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="barrier_manual" role="button" aria-label="결계 안내서" style="left:644px;top:2948px;">
-            <span class="adv-obj-marker bubble-icon hidden" id="advMarkerBarrierManual"></span>
-            <div class="adv-sprite-slot" id="advSpriteBarrierManual"></div>
-            <div class="adv-obj-shadow" style="width:20px;"></div>
+          <!-- 야영지 & 남쪽 숲길 탐색 광점 (황당한 결계 오작동 단서) -->
+          <div class="adv-obj adv-glint-obj glint-hidden" data-adv-map="forest" data-adv-obj="barrier_manual" role="button" aria-label="결계 안내서" style="left:644px;top:2948px;">
+            <div class="adv-glint-visual" data-glint-theme="gold"></div>
           </div>
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="sleep_vial" role="button" aria-label="수면제 빈 병" style="left:422px;top:2968px;">
-            <span class="adv-obj-marker bubble-icon hidden" id="advMarkerSleepVial"></span>
-            <div class="adv-sprite-slot" id="advSpriteSleepVial"></div>
-            <div class="adv-obj-shadow" style="width:18px;"></div>
+          <div class="adv-obj adv-glint-obj glint-hidden" data-adv-map="forest" data-adv-obj="sleep_vial" role="button" aria-label="수면제 빈 병" style="left:422px;top:2968px;">
+            <div class="adv-glint-visual" data-glint-theme="violet"></div>
           </div>
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="snack_box" role="button" aria-label="간식 상자" style="left:414px;top:2822px;">
-            <div class="adv-sprite-slot" id="advSpriteSnackBox"></div>
-            <div class="adv-obj-shadow" style="width:22px;"></div>
+          <div class="adv-obj adv-glint-obj glint-hidden" data-adv-map="forest" data-adv-obj="snack_box" role="button" aria-label="간식 상자" style="left:414px;top:2822px;">
+            <div class="adv-glint-visual" data-glint-theme="amber"></div>
           </div>
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="thief_memo" role="button" aria-label="도둑단의 메모" style="left:640px;top:2180px;">
-            <span class="adv-obj-marker bubble-icon hidden" id="advMarkerThiefMemo"></span>
-            <div class="adv-sprite-slot" id="advSpriteThiefMemo"></div>
-            <div class="adv-obj-shadow" style="width:18px;"></div>
+          <div class="adv-obj adv-glint-obj glint-hidden" data-adv-map="forest" data-adv-obj="thief_memo" role="button" aria-label="도둑단의 메모" style="left:640px;top:2180px;">
+            <div class="adv-glint-visual" data-glint-theme="gold"></div>
           </div>
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="herb_bush" role="button" aria-label="약초 덤불" style="left:414px;top:2025px;">
-            <div class="adv-sprite-slot" id="advSpriteHerbBush"></div>
-            <div class="adv-obj-shadow" style="width:22px;"></div>
+          <div class="adv-obj adv-glint-obj glint-hidden" data-adv-map="forest" data-adv-obj="herb_bush" role="button" aria-label="약초 덤불" style="left:437px;top:2025px;">
+            <div class="adv-glint-visual" data-glint-theme="emerald"></div>
           </div>
 
           <!-- ===== [통합 마나숲] 남쪽 숲길 ===== -->
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="footprints" role="button" aria-label="수상한 발자국" style="left:522px;top:2085px;">
+          <div class="adv-obj adv-glint-obj glint-story" data-adv-map="forest" data-adv-obj="footprints" role="button" aria-label="수상한 발자국" style="left:522px;top:2085px;">
             <span class="adv-obj-marker bubble-icon" id="advMarkerFootprints"></span>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 28" width="36" height="28" shape-rendering="crispEdges"><rect x="20" y="0" width="8" height="2" fill="#291a10"/><rect x="18" y="2" width="2" height="2" fill="#291a10"/><rect x="20" y="2" width="8" height="2" fill="#451a03"/><rect x="28" y="2" width="4" height="2" fill="#291a10"/><rect x="18" y="4" width="2" height="2" fill="#291a10"/><rect x="20" y="4" width="2" height="2" fill="#451a03"/><rect x="22" y="4" width="2" height="2" fill="#a855f7"/><rect x="24" y="4" width="6" height="2" fill="#451a03"/><rect x="30" y="4" width="2" height="2" fill="#291a10"/><rect x="20" y="6" width="2" height="2" fill="#291a10"/><rect x="22" y="6" width="6" height="2" fill="#451a03"/><rect x="28" y="6" width="2" height="2" fill="#291a10"/><rect x="20" y="8" width="8" height="2" fill="#291a10"/><rect x="6" y="10" width="8" height="2" fill="#291a10"/><rect x="4" y="12" width="2" height="2" fill="#291a10"/><rect x="6" y="12" width="8" height="2" fill="#451a03"/><rect x="14" y="12" width="4" height="2" fill="#291a10"/><rect x="24" y="12" width="2" height="2" fill="#e9d5ff"/><rect x="4" y="14" width="2" height="2" fill="#291a10"/><rect x="6" y="14" width="2" height="2" fill="#451a03"/><rect x="8" y="14" width="2" height="2" fill="#a855f7"/><rect x="10" y="14" width="6" height="2" fill="#451a03"/><rect x="16" y="14" width="2" height="2" fill="#291a10"/><rect x="22" y="14" width="6" height="2" fill="#e9d5ff"/><rect x="6" y="16" width="2" height="2" fill="#291a10"/><rect x="8" y="16" width="6" height="2" fill="#451a03"/><rect x="14" y="16" width="2" height="2" fill="#291a10"/><rect x="24" y="16" width="2" height="2" fill="#e9d5ff"/><rect x="6" y="18" width="8" height="2" fill="#291a10"/><rect x="14" y="20" width="8" height="2" fill="#291a10"/><rect x="12" y="22" width="2" height="2" fill="#291a10"/><rect x="14" y="22" width="8" height="2" fill="#451a03"/><rect x="22" y="22" width="4" height="2" fill="#291a10"/><rect x="12" y="24" width="2" height="2" fill="#291a10"/><rect x="14" y="24" width="4" height="2" fill="#451a03"/><rect x="18" y="24" width="2" height="2" fill="#a855f7"/><rect x="20" y="24" width="4" height="2" fill="#451a03"/><rect x="24" y="24" width="2" height="2" fill="#291a10"/><rect x="14" y="26" width="10" height="2" fill="#291a10"/></svg>
-            <div class="adv-obj-shadow"></div>
+            <div class="adv-glint-visual" data-glint-theme="violet"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="broken_staff" role="button" aria-label="부러진 지팡이" style="left:484px;top:1901px;">
+          <div class="adv-obj adv-glint-obj glint-story" data-adv-map="forest" data-adv-obj="broken_staff" role="button" aria-label="부러진 지팡이" style="left:484px;top:1901px;">
             <span class="adv-obj-marker bubble-icon hidden" id="advMarkerStaff"></span>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 28" width="36" height="28" shape-rendering="crispEdges"><rect x="24" y="0" width="8" height="2" fill="#0f172a"/><rect x="22" y="2" width="2" height="2" fill="#0f172a"/><rect x="24" y="2" width="8" height="2" fill="#a855f7"/><rect x="32" y="2" width="2" height="2" fill="#0f172a"/><rect x="20" y="4" width="2" height="2" fill="#0f172a"/><rect x="22" y="4" width="2" height="2" fill="#a855f7"/><rect x="24" y="4" width="2" height="2" fill="#fef08a"/><rect x="26" y="4" width="6" height="2" fill="#a855f7"/><rect x="32" y="4" width="2" height="2" fill="#0f172a"/><rect x="18" y="6" width="4" height="2" fill="#0f172a"/><rect x="22" y="6" width="4" height="2" fill="#a855f7"/><rect x="26" y="6" width="2" height="2" fill="#6b21a8"/><rect x="28" y="6" width="4" height="2" fill="#a855f7"/><rect x="32" y="6" width="2" height="2" fill="#0f172a"/><rect x="16" y="8" width="2" height="2" fill="#0f172a"/><rect x="18" y="8" width="4" height="2" fill="#eab308"/><rect x="22" y="8" width="8" height="2" fill="#0f172a"/><rect x="14" y="10" width="2" height="2" fill="#0f172a"/><rect x="16" y="10" width="2" height="2" fill="#57534e"/><rect x="18" y="10" width="4" height="2" fill="#eab308"/><rect x="22" y="10" width="4" height="2" fill="#0f172a"/><rect x="12" y="12" width="2" height="2" fill="#0f172a"/><rect x="14" y="12" width="4" height="2" fill="#57534e"/><rect x="18" y="12" width="2" height="2" fill="#292524"/><rect x="20" y="12" width="2" height="2" fill="#0f172a"/><rect x="10" y="14" width="2" height="2" fill="#0f172a"/><rect x="12" y="14" width="4" height="2" fill="#57534e"/><rect x="16" y="14" width="2" height="2" fill="#292524"/><rect x="18" y="14" width="2" height="2" fill="#0f172a"/><rect x="8" y="16" width="2" height="2" fill="#0f172a"/><rect x="10" y="16" width="4" height="2" fill="#57534e"/><rect x="14" y="16" width="2" height="2" fill="#292524"/><rect x="16" y="16" width="2" height="2" fill="#0f172a"/><rect x="24" y="16" width="2" height="2" fill="#fef08a"/><rect x="6" y="18" width="2" height="2" fill="#0f172a"/><rect x="8" y="18" width="4" height="2" fill="#57534e"/><rect x="12" y="18" width="2" height="2" fill="#292524"/><rect x="14" y="18" width="2" height="2" fill="#0f172a"/><rect x="22" y="18" width="6" height="2" fill="#fef08a"/><rect x="4" y="20" width="2" height="2" fill="#0f172a"/><rect x="6" y="20" width="4" height="2" fill="#57534e"/><rect x="10" y="20" width="2" height="2" fill="#292524"/><rect x="12" y="20" width="2" height="2" fill="#0f172a"/><rect x="24" y="20" width="2" height="2" fill="#fef08a"/><rect x="2" y="22" width="2" height="2" fill="#0f172a"/><rect x="4" y="22" width="2" height="2" fill="#57534e"/><rect x="6" y="22" width="2" height="2" fill="#292524"/><rect x="8" y="22" width="4" height="2" fill="#0f172a"/><rect x="2" y="24" width="6" height="2" fill="#0f172a"/></svg>
-            <div class="adv-obj-shadow"></div>
+            <div class="adv-glint-visual" data-glint-theme="violet"></div>
           </div>
 
           <div class="adv-obj" data-adv-map="forest" data-adv-obj="signpost" role="button" aria-label="숲길 이정표" style="left:622px;top:1973px;">
@@ -3220,32 +3465,25 @@
             <div class="adv-obj-shadow" style="width:22px;"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="deep_gold" role="button" aria-label="금화 주머니" style="left:178px;top:1232px;">
-            <div class="adv-gold-pickup adv-sprite-slot" id="advSpriteDeepGold"></div>
-            <div class="adv-obj-shadow" style="width:20px;"></div>
+          <div class="adv-obj adv-glint-obj glint-hidden" data-adv-map="forest" data-adv-obj="deep_gold" role="button" aria-label="금화 주머니" style="left:178px;top:1232px;">
+            <div class="adv-glint-visual" data-glint-theme="gold"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="deep_watcher" role="button" aria-label="수상한 덤불" style="left:855px;top:1232px;">
-            <span class="adv-obj-marker bubble-icon" id="advMarkerDeepWatcher"></span>
-            <div class="adv-sprite-slot" id="advSpriteDeepWatcher"></div>
-            <div class="adv-obj-shadow" style="width:28px;"></div>
+          <div class="adv-obj adv-glint-obj glint-story" data-adv-map="forest" data-adv-obj="deep_watcher" role="button" aria-label="수상한 기운" style="left:892px;top:1236px;">
+            <div class="adv-glint-visual" data-glint-theme="violet"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="glow_mushrooms" role="button" aria-label="발광 버섯" style="left:785px;top:1255px;">
-            <div class="adv-sprite-slot" id="advSpriteGlowMushrooms"></div>
-            <div class="adv-obj-shadow" style="width:22px;"></div>
+          <div class="adv-obj adv-glint-obj glint-hidden" data-adv-map="forest" data-adv-obj="glow_mushrooms" role="button" aria-label="발광 버섯" style="left:828px;top:1208px;">
+            <div class="adv-glint-visual" data-glint-theme="violet"></div>
           </div>
 
           <!-- ===== [통합 마나숲] 북쪽 숲길 (+322 X, +0 Y) ===== -->
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="north_gold" role="button" aria-label="금화" style="left:636px;top:583px;">
-            <div class="adv-gold-pickup adv-sprite-slot" id="advSpriteNorthGold"></div>
-            <div class="adv-obj-shadow" style="width:18px;"></div>
+          <div class="adv-obj adv-glint-obj glint-hidden" data-adv-map="forest" data-adv-obj="north_gold" role="button" aria-label="금화" style="left:636px;top:583px;">
+            <div class="adv-glint-visual" data-glint-theme="gold"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="north_note" role="button" aria-label="버려진 쪽지" style="left:550px;top:520px;">
-            <span class="adv-obj-marker bubble-icon" id="advMarkerNorthNote"></span>
-            <div class="adv-sprite-slot" id="advSpriteNorthNote"></div>
-            <div class="adv-obj-shadow" style="width:18px;"></div>
+          <div class="adv-obj adv-glint-obj glint-story" data-adv-map="forest" data-adv-obj="north_note" role="button" aria-label="버려진 쪽지" style="left:550px;top:520px;">
+            <div class="adv-glint-visual" data-glint-theme="gold"></div>
           </div>
 
           <div class="adv-obj" data-adv-map="forest" data-adv-obj="trail_patrol" role="button" aria-label="속성 마물" style="left:540px;top:400px;">
@@ -3325,6 +3563,12 @@
       <div id="advDialogueOverlay" class="hidden">
         <!-- 대화 암전(scrim z:0) 위, 대화창 카드(z:2) 아래에 밝게 유지되는 고양이 말풍선 아이콘 -->
         <div id="advDialogueCatEmote" class="hidden" aria-hidden="true"></div>
+        <!-- v36: HD-2D 도트 아이템 발견 카드 -->
+        <div id="advDiscoveryCard" class="hidden" aria-hidden="true">
+          <span id="advDiscoveryBadge"></span>
+          <div id="advDiscoverySpriteBox"></div>
+          <div id="advDiscoveryTitle"></div>
+        </div>
         <div id="advSkipWrap" class="flex justify-end mb-1.5">
           <button id="btnAdvSkipDialogue" type="button" class="px-2.5 py-1.5 rpg-metal-btn text-[10.5px] font-bold inline-flex items-center gap-1.5"><span data-i18n="ui.skip">건너뛰기</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="w-3.5 h-3.5"><rect x="2" y="2" width="2" height="12" fill="#fde047"/><rect x="4" y="4" width="2" height="8" fill="#fde047"/><rect x="6" y="6" width="2" height="4" fill="#fde047"/><rect x="8" y="2" width="2" height="12" fill="#fef08a"/><rect x="10" y="4" width="2" height="8" fill="#fef08a"/><rect x="12" y="6" width="2" height="4" fill="#fef08a"/></svg></button>
         </div>
@@ -3662,6 +3906,8 @@
       "map.village": "초승달 마을",
       "toast.gold_gain": "+{n}G 획득!",
       "toast.wizard_joined": "좀비 반려인간이 동행합니다!",
+      "toast.sniff_found": "킁킁! 주변에서 수상한 흔적 {n}곳을 감지했어!",
+      "toast.sniff_none": "킁킁... 주변엔 더 이상 수상한 냄새가 안 나.",
       "toast.sheet_synced": "시트 텍스트 {n}건 반영 완료!",
       "toast.sheet_fallback": "시트 공개 설정 필요 (기본 텍스트 유지)",
       "label.ambush": "야영지 습격 마물",
@@ -3802,6 +4048,12 @@
       "ui.skip": "건너뛰기",
       "ui.tap_next": "▼ 터치하여 계속",
       "ui.close": "닫기",
+      "ui.sniff_btn": "킁킁",
+      "discovery.badge.clue": "단서 발견",
+      "discovery.badge.catalyst": "촉매 획득",
+      "discovery.badge.gold": "금화 발견",
+      "discovery.badge.aura": "수상한 기운",
+      "discovery.badge.item": "소품 발견",
       "battle.start.title": "전투 시작!",
       "battle.start.hint": "화면을 터치하면 바로 시작",
       "battle.start.moves": "{n}회",
@@ -6236,6 +6488,47 @@
 
     function sfxAdvInspect() {
       playExternalSfx('adv_inspect', () => playGlassStrike(1820, 0.11, 0));
+    }
+
+    function sfxAdvSniff() {
+      if (!soundEnabled) return;
+      const ctx = ensureAudio();
+      if (!ctx || ctx.state !== 'running') return;
+      const now = ctx.currentTime + 0.01;
+      // 2연속 고양이 킁킁(부드러운 밴드패스 노이즈) + 맑은 마력 탐지 차임
+      [0, 0.12].forEach((dt) => {
+        const len = Math.floor(ctx.sampleRate * 0.085);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          ch[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(1650 + dt * 2200, now + dt);
+        bp.Q.setValueAtTime(2.6, now + dt);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, now + dt);
+        g.gain.exponentialRampToValueAtTime(0.22, now + dt + 0.018);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dt + 0.085);
+        src.connect(bp); bp.connect(g); g.connect(ctx.destination);
+        src.start(now + dt);
+        src.stop(now + dt + 0.09);
+      });
+      [[659.25, 0.16, 0.18], [987.77, 0.24, 0.22], [1318.51, 0.32, 0.34]].forEach(([f, dt, dur]) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f, now + dt);
+        g.gain.setValueAtTime(0.0001, now + dt);
+        g.gain.exponentialRampToValueAtTime(0.09, now + dt + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dt + dur);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(now + dt);
+        osc.stop(now + dt + dur + 0.02);
+      });
     }
 
     function sfxCatEmote(category = 'bulb') {
@@ -13101,7 +13394,200 @@
         '...OOOOOOOOOOOO...',
         '..................'
       ], { O: '#0f172a', S: '#64748b', M: '#94a3b8', W: '#ffffff', L: '#a5f3fc', C: '#38bdf8', D: '#334155' }, { dot: 2, explicitWH: true }),
+      // v36 발견 카드 전용 보관 스프라이트 (필드에서 광점으로 전환된 기존 도트 3종 보존)
+      feather: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges"><rect x="22" y="0" width="4" height="2" fill="#090d16"/><rect x="20" y="2" width="2" height="2" fill="#090d16"/><rect x="22" y="2" width="4" height="2" fill="#1e1b4b"/><rect x="26" y="2" width="4" height="2" fill="#090d16"/><rect x="18" y="4" width="2" height="2" fill="#090d16"/><rect x="20" y="4" width="2" height="2" fill="#1e1b4b"/><rect x="22" y="4" width="2" height="2" fill="#a855f7"/><rect x="24" y="4" width="6" height="2" fill="#1e1b4b"/><rect x="30" y="4" width="2" height="2" fill="#090d16"/><rect x="16" y="6" width="2" height="2" fill="#090d16"/><rect x="18" y="6" width="4" height="2" fill="#1e1b4b"/><rect x="22" y="6" width="2" height="2" fill="#a855f7"/><rect x="24" y="6" width="6" height="2" fill="#1e1b4b"/><rect x="30" y="6" width="2" height="2" fill="#090d16"/><rect x="14" y="8" width="2" height="2" fill="#090d16"/><rect x="16" y="8" width="4" height="2" fill="#1e1b4b"/><rect x="20" y="8" width="4" height="2" fill="#a855f7"/><rect x="24" y="8" width="4" height="2" fill="#1e1b4b"/><rect x="28" y="8" width="2" height="2" fill="#090d16"/><rect x="12" y="10" width="2" height="2" fill="#090d16"/><rect x="14" y="10" width="4" height="2" fill="#1e1b4b"/><rect x="18" y="10" width="4" height="2" fill="#a855f7"/><rect x="22" y="10" width="4" height="2" fill="#1e1b4b"/><rect x="26" y="10" width="2" height="2" fill="#090d16"/><rect x="10" y="12" width="2" height="2" fill="#090d16"/><rect x="12" y="12" width="4" height="2" fill="#1e1b4b"/><rect x="16" y="12" width="4" height="2" fill="#a855f7"/><rect x="20" y="12" width="4" height="2" fill="#1e1b4b"/><rect x="24" y="12" width="2" height="2" fill="#090d16"/><rect x="8" y="14" width="2" height="2" fill="#090d16"/><rect x="10" y="14" width="4" height="2" fill="#1e1b4b"/><rect x="14" y="14" width="4" height="2" fill="#a855f7"/><rect x="18" y="14" width="4" height="2" fill="#1e1b4b"/><rect x="22" y="14" width="2" height="2" fill="#090d16"/><rect x="6" y="16" width="2" height="2" fill="#090d16"/><rect x="8" y="16" width="4" height="2" fill="#1e1b4b"/><rect x="12" y="16" width="4" height="2" fill="#a855f7"/><rect x="16" y="16" width="4" height="2" fill="#1e1b4b"/><rect x="20" y="16" width="2" height="2" fill="#090d16"/><rect x="26" y="16" width="2" height="2" fill="#fde047"/><rect x="6" y="18" width="2" height="2" fill="#090d16"/><rect x="8" y="18" width="4" height="2" fill="#1e1b4b"/><rect x="12" y="18" width="2" height="2" fill="#a855f7"/><rect x="14" y="18" width="4" height="2" fill="#1e1b4b"/><rect x="18" y="18" width="2" height="2" fill="#090d16"/><rect x="24" y="18" width="6" height="2" fill="#fde047"/><rect x="4" y="20" width="2" height="2" fill="#090d16"/><rect x="6" y="20" width="4" height="2" fill="#1e1b4b"/><rect x="10" y="20" width="4" height="2" fill="#a855f7"/><rect x="14" y="20" width="2" height="2" fill="#1e1b4b"/><rect x="16" y="20" width="2" height="2" fill="#090d16"/><rect x="26" y="20" width="2" height="2" fill="#fde047"/><rect x="4" y="22" width="2" height="2" fill="#090d16"/><rect x="6" y="22" width="6" height="2" fill="#1e1b4b"/><rect x="12" y="22" width="2" height="2" fill="#090d16"/><rect x="2" y="24" width="2" height="2" fill="#090d16"/><rect x="4" y="24" width="4" height="2" fill="#cbd5e1"/><rect x="8" y="24" width="4" height="2" fill="#090d16"/><rect x="2" y="26" width="2" height="2" fill="#090d16"/><rect x="4" y="26" width="2" height="2" fill="#cbd5e1"/><rect x="6" y="26" width="2" height="2" fill="#090d16"/><rect x="4" y="28" width="2" height="2" fill="#090d16"/></svg>`,
+      footprints: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 28" width="36" height="28" shape-rendering="crispEdges"><rect x="20" y="0" width="8" height="2" fill="#291a10"/><rect x="18" y="2" width="2" height="2" fill="#291a10"/><rect x="20" y="2" width="8" height="2" fill="#451a03"/><rect x="28" y="2" width="4" height="2" fill="#291a10"/><rect x="18" y="4" width="2" height="2" fill="#291a10"/><rect x="20" y="4" width="2" height="2" fill="#451a03"/><rect x="22" y="4" width="2" height="2" fill="#a855f7"/><rect x="24" y="4" width="6" height="2" fill="#451a03"/><rect x="30" y="4" width="2" height="2" fill="#291a10"/><rect x="20" y="6" width="2" height="2" fill="#291a10"/><rect x="22" y="6" width="6" height="2" fill="#451a03"/><rect x="28" y="6" width="2" height="2" fill="#291a10"/><rect x="20" y="8" width="8" height="2" fill="#291a10"/><rect x="6" y="10" width="8" height="2" fill="#291a10"/><rect x="4" y="12" width="2" height="2" fill="#291a10"/><rect x="6" y="12" width="8" height="2" fill="#451a03"/><rect x="14" y="12" width="4" height="2" fill="#291a10"/><rect x="24" y="12" width="2" height="2" fill="#e9d5ff"/><rect x="4" y="14" width="2" height="2" fill="#291a10"/><rect x="6" y="14" width="2" height="2" fill="#451a03"/><rect x="8" y="14" width="2" height="2" fill="#a855f7"/><rect x="10" y="14" width="6" height="2" fill="#451a03"/><rect x="16" y="14" width="2" height="2" fill="#291a10"/><rect x="22" y="14" width="6" height="2" fill="#e9d5ff"/><rect x="6" y="16" width="2" height="2" fill="#291a10"/><rect x="8" y="16" width="6" height="2" fill="#451a03"/><rect x="14" y="16" width="2" height="2" fill="#291a10"/><rect x="24" y="16" width="2" height="2" fill="#e9d5ff"/><rect x="6" y="18" width="8" height="2" fill="#291a10"/><rect x="14" y="20" width="8" height="2" fill="#291a10"/><rect x="12" y="22" width="2" height="2" fill="#291a10"/><rect x="14" y="22" width="8" height="2" fill="#451a03"/><rect x="22" y="22" width="4" height="2" fill="#291a10"/><rect x="12" y="24" width="2" height="2" fill="#291a10"/><rect x="14" y="24" width="4" height="2" fill="#451a03"/><rect x="18" y="24" width="2" height="2" fill="#a855f7"/><rect x="20" y="24" width="4" height="2" fill="#451a03"/><rect x="24" y="24" width="2" height="2" fill="#291a10"/><rect x="14" y="26" width="10" height="2" fill="#291a10"/></svg>`,
+      brokenStaff: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 28" width="36" height="28" shape-rendering="crispEdges"><rect x="24" y="0" width="8" height="2" fill="#0f172a"/><rect x="22" y="2" width="2" height="2" fill="#0f172a"/><rect x="24" y="2" width="8" height="2" fill="#a855f7"/><rect x="32" y="2" width="2" height="2" fill="#0f172a"/><rect x="20" y="4" width="2" height="2" fill="#0f172a"/><rect x="22" y="4" width="2" height="2" fill="#a855f7"/><rect x="24" y="4" width="2" height="2" fill="#fef08a"/><rect x="26" y="4" width="6" height="2" fill="#a855f7"/><rect x="32" y="4" width="2" height="2" fill="#0f172a"/><rect x="18" y="6" width="4" height="2" fill="#0f172a"/><rect x="22" y="6" width="4" height="2" fill="#a855f7"/><rect x="26" y="6" width="2" height="2" fill="#6b21a8"/><rect x="28" y="6" width="4" height="2" fill="#a855f7"/><rect x="32" y="6" width="2" height="2" fill="#0f172a"/><rect x="16" y="8" width="2" height="2" fill="#0f172a"/><rect x="18" y="8" width="4" height="2" fill="#eab308"/><rect x="22" y="8" width="8" height="2" fill="#0f172a"/><rect x="14" y="10" width="2" height="2" fill="#0f172a"/><rect x="16" y="10" width="2" height="2" fill="#57534e"/><rect x="18" y="10" width="4" height="2" fill="#eab308"/><rect x="22" y="10" width="4" height="2" fill="#0f172a"/><rect x="12" y="12" width="2" height="2" fill="#0f172a"/><rect x="14" y="12" width="4" height="2" fill="#57534e"/><rect x="18" y="12" width="2" height="2" fill="#292524"/><rect x="20" y="12" width="2" height="2" fill="#0f172a"/><rect x="10" y="14" width="2" height="2" fill="#0f172a"/><rect x="12" y="14" width="4" height="2" fill="#57534e"/><rect x="16" y="14" width="2" height="2" fill="#292524"/><rect x="18" y="14" width="2" height="2" fill="#0f172a"/><rect x="8" y="16" width="2" height="2" fill="#0f172a"/><rect x="10" y="16" width="4" height="2" fill="#57534e"/><rect x="14" y="16" width="2" height="2" fill="#292524"/><rect x="16" y="16" width="2" height="2" fill="#0f172a"/><rect x="24" y="16" width="2" height="2" fill="#fef08a"/><rect x="6" y="18" width="2" height="2" fill="#0f172a"/><rect x="8" y="18" width="4" height="2" fill="#57534e"/><rect x="12" y="18" width="2" height="2" fill="#292524"/><rect x="14" y="18" width="2" height="2" fill="#0f172a"/><rect x="22" y="18" width="6" height="2" fill="#fef08a"/><rect x="4" y="20" width="2" height="2" fill="#0f172a"/><rect x="6" y="20" width="4" height="2" fill="#57534e"/><rect x="10" y="20" width="2" height="2" fill="#292524"/><rect x="12" y="20" width="2" height="2" fill="#0f172a"/><rect x="24" y="20" width="2" height="2" fill="#fef08a"/><rect x="2" y="22" width="2" height="2" fill="#0f172a"/><rect x="4" y="22" width="2" height="2" fill="#57534e"/><rect x="6" y="22" width="2" height="2" fill="#292524"/><rect x="8" y="22" width="4" height="2" fill="#0f172a"/><rect x="2" y="24" width="6" height="2" fill="#0f172a"/></svg>`,
     };
+
+    // v36: 고양이 킁킁 버튼 아이콘 (14x14, 1 dot = 2px)
+    let ADV_SNIFF_ICON_SVG = pxGridToSvg([
+      '..............',
+      '..Y........Y..',
+      '.Y.Y..OO..Y.Y.',
+      '..Y..OPPO..Y..',
+      '....OPWWPO....',
+      '...OPPPPPPO...',
+      '...OPPPPPPO...',
+      '....OPDDPO....',
+      '.....OPPO.....',
+      '......OO......',
+      '...O..OO..O...',
+      '...OO.OO.OO...',
+      '....OOOOOO....',
+      '..............'
+    ], { O: '#181020', P: '#fb7185', W: '#ffe4e6', D: '#e11d48', Y: '#fef08a' }, { dot: 2, explicitWH: true });
+
+    // v36: HD-2D 픽셀 광점 4테마 (14x14, 1 dot = 2px)
+    const _GLINT_GRID = [
+      '..............',
+      '......OO......',
+      '......MM......',
+      '..D...LL...D..',
+      '......LL......',
+      '.....LWWL.....',
+      '.OMLLWWWWLLMO.',
+      '.OMLLWWWWLLMO.',
+      '.....LWWL.....',
+      '......LL......',
+      '..D...LL...D..',
+      '......MM......',
+      '......OO......',
+      '..............'
+    ];
+    const ADV_GLINT_SVGS = {
+      violet:  pxGridToSvg(_GLINT_GRID, { O: '#581c87', M: '#a855f7', L: '#e9d5ff', W: '#ffffff', D: '#d8b4fe' }, { dot: 2, explicitWH: true }),
+      gold:    pxGridToSvg(_GLINT_GRID, { O: '#78350f', M: '#eab308', L: '#fef08a', W: '#ffffff', D: '#fde047' }, { dot: 2, explicitWH: true }),
+      amber:   pxGridToSvg(_GLINT_GRID, { O: '#7c2d12', M: '#f97316', L: '#fed7aa', W: '#ffffff', D: '#fdba74' }, { dot: 2, explicitWH: true }),
+      emerald: pxGridToSvg(_GLINT_GRID, { O: '#14532d', M: '#22c55e', L: '#bbf7d0', W: '#ffffff', D: '#86efac' }, { dot: 2, explicitWH: true }),
+    };
+
+    const GLINT_CONFIG = {
+      feather:        { theme: 'violet',  story: false, isDone: () => !!advState.inspectedFeather },
+      barrier_manual: { theme: 'gold',    story: false, isDone: () => !!advState.inspectedBarrierManual },
+      sleep_vial:     { theme: 'violet',  story: false, isDone: () => !!advState.inspectedSleepVial },
+      snack_box:      { theme: 'amber',   story: false, isDone: () => !!advState.inspectedSnackBox },
+      footprints:     { theme: 'violet',  story: true,  isDone: () => !!advState.inspectedFootprints },
+      thief_memo:     { theme: 'gold',    story: false, isDone: () => !!advState.inspectedThiefMemo },
+      herb_bush:      { theme: 'emerald', story: false, isDone: () => !!advState.gotHerbGold },
+      broken_staff:   { theme: 'violet',  story: true,  isDone: () => !!advState.inspectedStaff },
+      deep_gold:      { theme: 'gold',    story: false, isDone: () => !!advState.collectedDeepGold },
+      deep_watcher:   { theme: 'violet',  story: true,  isDone: () => !!advState.seenDeepWatcher },
+      glow_mushrooms: { theme: 'violet',  story: false, isDone: () => !!advState.gotMushroomGold },
+      north_gold:     { theme: 'gold',    story: false, isDone: () => !!advState.collectedNorthGold },
+      north_note:     { theme: 'gold',    story: true,  isDone: () => !!advState.inspectedNorthNote },
+    };
+
+    function getDiscoverySpec(objKey, badgeOverride = null) {
+      const map = {
+        feather:        { sprite: ADV_SPRITES.feather,       badge: 'clue',     theme: 'clue' },
+        barrier_manual: { sprite: ADV_SPRITES.barrierManual, badge: 'clue',     theme: 'clue' },
+        sleep_vial:     { sprite: ADV_SPRITES.sleepVial,     badge: 'clue',     theme: 'clue' },
+        snack_box:      { sprite: ADV_SPRITES.snackBox,      badge: 'item',     theme: 'item' },
+        footprints:     { sprite: ADV_SPRITES.footprints,    badge: 'clue',     theme: 'clue' },
+        thief_memo:     { sprite: ADV_SPRITES.thiefMemo,     badge: 'clue',     theme: 'clue' },
+        herb_bush:      { sprite: ADV_SPRITES.herbBush,      badge: 'gold',     theme: 'gold' },
+        broken_staff:   { sprite: ADV_SPRITES.brokenStaff,   badge: 'clue',     theme: 'clue' },
+        deep_gold:      { sprite: ADV_SPRITES.goldPile,      badge: 'gold',     theme: 'gold' },
+        mana_crystal:   { sprite: ADV_SPRITES.manaCrystal,   badge: 'catalyst', theme: 'catalyst' },
+        deep_watcher:   { sprite: ADV_SPRITES.deepWatcher,   badge: 'aura',     theme: 'aura' },
+        glow_mushrooms: { sprite: ADV_SPRITES.glowMushrooms, badge: 'gold',     theme: 'gold' },
+        north_gold:     { sprite: ADV_SPRITES.goldCoin,      badge: 'gold',     theme: 'gold' },
+        north_note:     { sprite: ADV_SPRITES.northNote,     badge: 'clue',     theme: 'clue' },
+        mana_spring:    { sprite: ADV_SPRITES.manaSpring,    badge: 'catalyst', theme: 'catalyst' },
+      };
+      const entry = map[objKey];
+      if (!entry) return null;
+      const badgeKey = badgeOverride || entry.badge;
+      return {
+        spriteHtml: entry.sprite,
+        title: t('label.' + objKey),
+        badge: t('discovery.badge.' + badgeKey),
+        theme: badgeOverride === 'item' ? 'item' : entry.theme,
+      };
+    }
+
+    function updateAdvGlints() {
+      const isForest = advState.currentMap === 'forest';
+      if (isForest) {
+        Object.keys(GLINT_CONFIG).forEach((key) => {
+          const el = document.querySelector(`.adv-glint-obj[data-adv-obj="${key}"]`);
+          if (!el) return;
+          const cfg = GLINT_CONFIG[key];
+          const done = cfg.isDone();
+          el.classList.toggle('glint-done', done);
+          el.classList.toggle('glint-story', !done && cfg.story);
+          el.classList.toggle('glint-hidden', !done && !cfg.story);
+          if (done) el.classList.remove('glint-near', 'sniff-revealed');
+        });
+        updateAdvGlintProximity();
+      }
+      const sniffBtn = document.getElementById('btnAdvSniff');
+      if (sniffBtn) {
+        const hideSniff = !isForest || !!advState.forceTouchPouch || isAdvModalOpen();
+        sniffBtn.classList.toggle('hidden', hideSniff);
+      }
+    }
+
+    function updateAdvGlintProximity() {
+      if (advState.currentMap !== 'forest') return;
+      Object.keys(GLINT_CONFIG).forEach((key) => {
+        const el = document.querySelector(`.adv-glint-obj[data-adv-obj="${key}"]`);
+        if (!el || el.classList.contains('hidden')) return;
+        if (GLINT_CONFIG[key].isDone()) {
+          el.classList.remove('glint-near');
+          return;
+        }
+        const pos = ADV_OBJ_POS[key];
+        if (!pos) return;
+        const dist = Math.hypot(pos.x - advState.catX, pos.y - advState.catY);
+        el.classList.toggle('glint-near', dist <= 120);
+      });
+    }
+
+    const _sniffRevealTimers = new Map();
+    function triggerCatSniffScan() {
+      if (advState.currentMap !== 'forest' || advState.forceTouchPouch || isAdvModalOpen() || advState.isTransitioning) return;
+      const now = performance.now();
+      if (advState.sniffCooldownUntil && now < advState.sniffCooldownUntil) return;
+      advState.sniffCooldownUntil = now + 1800;
+      ensureAudio();
+      sfxAdvSniff();
+
+      const sniffBtn = document.getElementById('btnAdvSniff');
+      if (sniffBtn) {
+        sniffBtn.classList.add('is-cooling');
+        setTimeout(() => sniffBtn.classList.remove('is-cooling'), 1800);
+      }
+      const catWrap = document.getElementById('advCatSpriteWrap');
+      if (catWrap) {
+        catWrap.classList.remove('cat-sniffing');
+        void catWrap.offsetWidth;
+        catWrap.classList.add('cat-sniffing');
+        setTimeout(() => catWrap.classList.remove('cat-sniffing'), 440);
+      }
+      const world = document.getElementById('advWorld');
+      if (world) {
+        ['', 'inner'].forEach((cls) => {
+          const wave = document.createElement('span');
+          wave.className = cls ? `adv-sniff-wave ${cls}` : 'adv-sniff-wave';
+          wave.style.left = `${Math.round(advState.catX)}px`;
+          wave.style.top = `${Math.round(advState.catY - 12)}px`;
+          world.appendChild(wave);
+          setTimeout(() => wave.remove(), 980);
+        });
+      }
+
+      let foundCount = 0;
+      Object.keys(GLINT_CONFIG).forEach((key) => {
+        const cfg = GLINT_CONFIG[key];
+        if (cfg.isDone()) return;
+        const el = document.querySelector(`.adv-glint-obj[data-adv-obj="${key}"]`);
+        if (!el || el.classList.contains('hidden')) return;
+        const pos = ADV_OBJ_POS[key];
+        if (!pos) return;
+        const dist = Math.hypot(pos.x - advState.catX, pos.y - advState.catY);
+        if (dist <= 420) {
+          foundCount += 1;
+          const delay = Math.min(440, Math.round(dist * 1.05));
+          setTimeout(() => {
+            if (cfg.isDone()) return;
+            el.classList.add('sniff-revealed');
+            const ping = document.createElement('span');
+            ping.className = 'adv-glint-ping';
+            el.appendChild(ping);
+            setTimeout(() => ping.remove(), 750);
+            const prev = _sniffRevealTimers.get(key);
+            if (prev) clearTimeout(prev);
+            _sniffRevealTimers.set(key, setTimeout(() => {
+              el.classList.remove('sniff-revealed');
+              _sniffRevealTimers.delete(key);
+            }, 2800));
+          }, delay);
+        }
+      });
+      showZoneToast(foundCount > 0 ? t('toast.sniff_found', { n: foundCount }) : t('toast.sniff_none'));
+    }
 
     function getCatPortraitHtml(mood) {
       const m = mood || 'normal';
@@ -13199,7 +13685,7 @@
       sleep_vial:     { map: 'forest', x: 422, y: 2968 },
       snack_box:      { map: 'forest', x: 414, y: 2822 },
       thief_memo:     { map: 'forest', x: 640, y: 2180 },
-      herb_bush:      { map: 'forest', x: 414, y: 2025 },
+      herb_bush:      { map: 'forest', x: 437, y: 2025 },
       footprints:     { map: 'forest', x: 522, y: 2085 },
       broken_staff:   { map: 'forest', x: 484, y: 1901 },
       signpost:       { map: 'forest', x: 622, y: 1973 },
@@ -13207,8 +13693,8 @@
       deep_elite:     { map: 'forest', x: 545, y: 1232 },
       mana_crystal:   { map: 'forest', x: 262, y: 1205 },
       deep_gold:      { map: 'forest', x: 178, y: 1232 },
-      deep_watcher:   { map: 'forest', x: 855, y: 1232 },
-      glow_mushrooms: { map: 'forest', x: 785, y: 1255 },
+      deep_watcher:   { map: 'forest', x: 892, y: 1236 },
+      glow_mushrooms: { map: 'forest', x: 828, y: 1208 },
       // North Forest Road (+322 X, +0 Y)
       north_gold:     { map: 'forest', x: 636, y: 583 },
       north_note:     { map: 'forest', x: 550, y: 520 },
@@ -14069,6 +14555,7 @@
           }
         }
       }
+      updateAdvGlintProximity();
       updateOffscreenEventBubble(viewW, viewH);
     }
 
@@ -14409,6 +14896,25 @@
       advState.dialogueOpts = opts || {};
       const overlay = document.getElementById('advDialogueOverlay');
       if (overlay) overlay.classList.remove('hidden');
+      const discCard = document.getElementById('advDiscoveryCard');
+      if (discCard) {
+        if (advState.dialogueOpts && advState.dialogueOpts.discovery) {
+          const disc = advState.dialogueOpts.discovery;
+          const bEl = document.getElementById('advDiscoveryBadge');
+          const sEl = document.getElementById('advDiscoverySpriteBox');
+          const tEl = document.getElementById('advDiscoveryTitle');
+          discCard.className = `theme-${disc.theme || 'clue'}`;
+          if (bEl) bEl.textContent = disc.badge || '';
+          if (sEl) sEl.innerHTML = disc.spriteHtml || '';
+          if (tEl) tEl.textContent = disc.title || '';
+          void discCard.offsetWidth;
+          discCard.classList.add('pop-in');
+        } else {
+          discCard.className = 'hidden';
+        }
+      }
+      const sniffBtn = document.getElementById('btnAdvSniff');
+      if (sniffBtn) sniffBtn.classList.add('hidden');
       // 대화 암전 중에는 고양이 말풍선 아이콘을 밝게 유지하고 자동 숨김을 해제
       if (activeCatEmoteKey) {
         clearTimeout(catEmoteTimer);
@@ -14503,6 +15009,12 @@
       advDialogueTypewriter.cancel();
       const overlay = document.getElementById('advDialogueOverlay');
       if (overlay) overlay.classList.add('hidden');
+      const discCard = document.getElementById('advDiscoveryCard');
+      if (discCard) {
+        discCard.className = 'hidden';
+        const sEl = document.getElementById('advDiscoverySpriteBox');
+        if (sEl) sEl.innerHTML = '';
+      }
       hideCatEmote();
       clearCatAndWizardNudge();
       const prevEnc = advState.activeEncounterObj;
@@ -14750,7 +15262,7 @@
         openAdvDialogue(dSeq('obj.barrier_manual', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'shock' }), () => {
           advState.inspectedBarrierManual = true;
           renderAdventureUI();
-        });
+        }, { discovery: getDiscoverySpec('barrier_manual') });
         return;
       }
 
@@ -14759,7 +15271,7 @@
         openAdvDialogue(dSeq('obj.sleep_vial', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }), () => {
           advState.inspectedSleepVial = true;
           renderAdventureUI();
-        });
+        }, { discovery: getDiscoverySpec('sleep_vial') });
         return;
       }
 
@@ -14768,7 +15280,7 @@
         openAdvDialogue(dSeq('obj.snack_box', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }), () => {
           advState.inspectedSnackBox = true;
           renderAdventureUI();
-        });
+        }, { discovery: getDiscoverySpec('snack_box') });
         return;
       }
 
@@ -14777,7 +15289,7 @@
         openAdvDialogue(dSeq('obj.thief_memo', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'shock' }), () => {
           advState.inspectedThiefMemo = true;
           renderAdventureUI();
-        });
+        }, { discovery: getDiscoverySpec('thief_memo') });
         return;
       }
 
@@ -14786,9 +15298,9 @@
         if (!advState.gotHerbGold) {
           advState.gotHerbGold = true;
           gainAdvGold(20, 'herb_bush');
-          openAdvDialogue(dSeq('obj.herb_bush.pickup', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
+          openAdvDialogue(dSeq('obj.herb_bush.pickup', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }), null, { discovery: getDiscoverySpec('herb_bush', 'gold') });
         } else {
-          openAdvDialogue(dSeq('obj.herb_bush.empty', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }));
+          openAdvDialogue(dSeq('obj.herb_bush.empty', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }), null, { discovery: getDiscoverySpec('herb_bush', 'item') });
         }
         return;
       }
@@ -14817,9 +15329,9 @@
                   { label: t('choice.stay_here'), onPick: () => { closeAdvDialogue(false); } }
                 ]
               }
-            }));
+            }), null, { discovery: getDiscoverySpec('mana_crystal') });
           } else {
-            openAdvDialogue(dSeq('obj.mana_crystal.pickup', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
+            openAdvDialogue(dSeq('obj.mana_crystal.pickup', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }), null, { discovery: getDiscoverySpec('mana_crystal') });
           }
         }
         return;
@@ -14830,9 +15342,9 @@
         if (!advState.gotMushroomGold) {
           advState.gotMushroomGold = true;
           gainAdvGold(15, 'glow_mushrooms');
-          openAdvDialogue(dSeq('obj.glow_mushrooms.pickup', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
+          openAdvDialogue(dSeq('obj.glow_mushrooms.pickup', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }), null, { discovery: getDiscoverySpec('glow_mushrooms', 'gold') });
         } else {
-          openAdvDialogue(dSeq('obj.glow_mushrooms.empty', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }));
+          openAdvDialogue(dSeq('obj.glow_mushrooms.empty', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }), null, { discovery: getDiscoverySpec('glow_mushrooms', 'item') });
         }
         return;
       }
@@ -14861,9 +15373,9 @@
                   { label: t('choice.stay_here'), onPick: () => { closeAdvDialogue(false); } }
                 ]
               }
-            }));
+            }), null, { discovery: getDiscoverySpec('mana_spring') });
           } else {
-            openAdvDialogue(dSeq('obj.mana_spring.pickup', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
+            openAdvDialogue(dSeq('obj.mana_spring.pickup', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }), null, { discovery: getDiscoverySpec('mana_spring') });
           }
         }
         return;
@@ -14874,7 +15386,7 @@
           advState.collectedDeepGold = true;
           gainAdvGold(50, 'deep_gold');
           showCatEmote('bulb');
-          openAdvDialogue(dSeq('obj.deep_gold.pickup', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
+          openAdvDialogue(dSeq('obj.deep_gold.pickup', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }), null, { discovery: getDiscoverySpec('deep_gold') });
         }
         return;
       }
@@ -14890,7 +15402,7 @@
         openAdvDialogue(dSeq('obj.deep_watcher', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'shock' }), () => {
           advState.seenDeepWatcher = true;
           renderAdventureUI();
-        });
+        }, { discovery: getDiscoverySpec('deep_watcher') });
         return;
       }
 
@@ -14899,7 +15411,7 @@
           advState.collectedNorthGold = true;
           gainAdvGold(30, 'north_gold');
           showCatEmote('bulb');
-          openAdvDialogue(dSeq('obj.north_gold.pickup', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
+          openAdvDialogue(dSeq('obj.north_gold.pickup', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }), null, { discovery: getDiscoverySpec('north_gold') });
         }
         return;
       }
@@ -14909,7 +15421,7 @@
         openAdvDialogue(dSeq('obj.north_note', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }), () => {
           advState.inspectedNorthNote = true;
           renderAdventureUI();
-        });
+        }, { discovery: getDiscoverySpec('north_note') });
         return;
       }
 
@@ -15017,7 +15529,7 @@
         openAdvDialogue(dSeq('obj.feather', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }), () => {
           advState.inspectedFeather = true;
           renderAdventureUI();
-        });
+        }, { discovery: getDiscoverySpec('feather') });
         return;
       }
 
@@ -15095,7 +15607,7 @@
         openAdvDialogue(dSeq('obj.footprints', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }), () => {
           advState.inspectedFootprints = true;
           renderAdventureUI();
-        });
+        }, { discovery: getDiscoverySpec('footprints') });
         return;
       }
 
@@ -15108,14 +15620,14 @@
               advState.inspectedStaff = true;
               sfxStoryMagicChime();
               renderAdventureUI();
-            });
+            }, { discovery: getDiscoverySpec('broken_staff') });
           } else {
             showCatEmote('bulb');
-            openAdvDialogue(dSeq('obj.staff.need_star', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }));
+            openAdvDialogue(dSeq('obj.staff.need_star', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }), null, { discovery: getDiscoverySpec('broken_staff') });
           }
         } else {
           showCatEmote('bulb');
-          openAdvDialogue(dSeq('obj.staff.done', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }));
+          openAdvDialogue(dSeq('obj.staff.done', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }), null, { discovery: getDiscoverySpec('broken_staff') });
         }
         return;
       }
@@ -15531,14 +16043,10 @@
             el.className = 'adv-obj-marker bubble-icon';
           }
         };
-        setBubbleMarker('advMarkerDeepWatcher', !advState.seenDeepWatcher, 'excl');
-        setBubbleMarker('advMarkerNorthNote', !advState.inspectedNorthNote, 'excl');
         setBubbleMarker('advMarkerManaCrystal', !advState.gotManaCrystal, 'star');
         setBubbleMarker('advMarkerManaSpring', !advState.gotManaSpring, 'star');
-        setBubbleMarker('advMarkerBarrierManual', advState.inspectedWizard && !advState.inspectedBarrierManual, 'excl');
-        setBubbleMarker('advMarkerSleepVial', advState.inspectedWizard && !advState.inspectedSleepVial, 'excl');
-        setBubbleMarker('advMarkerThiefMemo', roadOpen && !advState.inspectedThiefMemo, 'excl');
       }
+      updateAdvGlints();
 
       // 동행 팔로워 표시 (숲/마을 공통)
       const followerEl = document.getElementById('advFollowerActor');
@@ -15981,7 +16489,7 @@
           if (isAdvModalOpen() || advState.isTransitioning) return;
           ensureAudio();
           syncBgmState();
-          if (e.target.closest('#btnAdvNotebook')) return;
+          if (e.target.closest('#btnAdvNotebook, #btnAdvSniff')) return;
           const offBtn = e.target.closest('#advOffscreenBubble');
           if (offBtn) {
             const objKey = offBtn.dataset.targetObj;
@@ -16024,9 +16532,21 @@
         });
       }
 
-      // 방향키 / WASD 이동도 함께 지원 (모험 화면 전용)
+      // 방향키 / WASD 이동 + Space/E 킁킁 후각 탐색 단축키 (모험 화면 전용)
+      const sniffBtnInit = document.getElementById('btnAdvSniff');
+      if (sniffBtnInit) sniffBtnInit.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerCatSniffScan();
+      });
       window.addEventListener('keydown', (e) => {
         if (advState.activeScreen !== 'adventure' || advState.forceTouchPouch) return;
+        if (e.key === ' ' || e.key === 'e' || e.key === 'E') {
+          if (!isAdvModalOpen()) {
+            e.preventDefault();
+            triggerCatSniffScan();
+          }
+          return;
+        }
         if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd', 'W', 'A', 'S', 'D'].includes(e.key)) {
           advState.keysDown[e.key] = true;
           ensureAdvLoopRunning();
@@ -16267,26 +16787,22 @@
       bgmStep = 0;
       initAdvDomCache();
       const spriteInjectMap = {
-        advSpritePatrol:        ADV_SPRITES.patrolSlime,
-        advSpriteTrailPatrol:   ADV_SPRITES.trailPatrol,
-        advSpriteDeepElite:     ADV_SPRITES.deepElite,
-        advSpriteDeepWatcher:   ADV_SPRITES.deepWatcher,
-        advSpriteDeepGold:      ADV_SPRITES.goldPile,
-        advSpriteNorthGold:     ADV_SPRITES.goldCoin,
-        advSpriteNorthNote:     ADV_SPRITES.northNote,
-        advSpriteNorthShrine:   ADV_SPRITES.northShrine,
-        advSpriteBarrierManual: ADV_SPRITES.barrierManual,
-        advSpriteSleepVial:     ADV_SPRITES.sleepVial,
-        advSpriteSnackBox:      ADV_SPRITES.snackBox,
-        advSpriteThiefMemo:     ADV_SPRITES.thiefMemo,
-        advSpriteHerbBush:      ADV_SPRITES.herbBush,
-        advSpriteManaCrystal:   ADV_SPRITES.manaCrystal,
-        advSpriteGlowMushrooms: ADV_SPRITES.glowMushrooms,
-        advSpriteManaSpring:    ADV_SPRITES.manaSpring,
+        advSpritePatrol:      ADV_SPRITES.patrolSlime,
+        advSpriteTrailPatrol: ADV_SPRITES.trailPatrol,
+        advSpriteDeepElite:   ADV_SPRITES.deepElite,
+        advSpriteNorthShrine: ADV_SPRITES.northShrine,
+        advSpriteManaCrystal: ADV_SPRITES.manaCrystal,
+        advSpriteManaSpring:  ADV_SPRITES.manaSpring,
       };
       Object.keys(spriteInjectMap).forEach((elId) => {
         const el = document.getElementById(elId);
         if (el && spriteInjectMap[elId]) el.innerHTML = spriteInjectMap[elId];
+      });
+      const sniffIconEl = document.getElementById('advSniffIcon');
+      if (sniffIconEl) sniffIconEl.innerHTML = ADV_SNIFF_ICON_SVG;
+      document.querySelectorAll('.adv-glint-visual[data-glint-theme]').forEach((el) => {
+        const theme = el.getAttribute('data-glint-theme');
+        if (ADV_GLINT_SVGS[theme]) el.innerHTML = ADV_GLINT_SVGS[theme];
       });
       const pBoxInit = document.getElementById('advPortraitBox');
       if (pBoxInit && !pBoxInit.innerHTML.trim()) {
@@ -16547,6 +17063,8 @@
         getAdvBubbleIcon('quest', 'star', d);
       });
       prebakeObjectSprites(ADV_SPRITES);
+      ADV_SNIFF_ICON_SVG = rasterizeStaticPixelSvgString(ADV_SNIFF_ICON_SVG);
+      prebakeObjectSprites(ADV_GLINT_SVGS);
       prebakeStaticDomPixelSvgs();
       prebakePixelVfxSheets();
     }
