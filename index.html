@@ -2536,6 +2536,9 @@
     #advChoiceRow button {
       touch-action: manipulation;
     }
+    #advTapNextHint.invisible {
+      visibility: hidden;
+    }
     /* 프롤로그 도트 CG 컷씬 오버레이 */
     #advPrologueOverlay {
       position: absolute;
@@ -15775,17 +15778,29 @@
       }
       if (closeBtn) closeBtn.classList.toggle('hidden', !dOpts.showCloseBtn);
 
+      const hasChoices = !!(line.choices && line.choices.length > 0);
       if (cRow) {
         cRow.innerHTML = '';
         cRow.classList.add('hidden');
       }
-      if (tapHint) tapHint.classList.add('hidden');
+      if (tapHint) {
+        if (hasChoices) {
+          tapHint.classList.add('hidden');
+          tapHint.classList.remove('invisible');
+        } else {
+          tapHint.classList.remove('hidden');
+          tapHint.classList.add('invisible');
+        }
+      }
 
       const revealControls = () => {
-        if (line.choices && line.choices.length > 0 && cRow) {
+        if (hasChoices && cRow) {
           cRow.innerHTML = '';
           cRow.classList.remove('hidden');
-          if (tapHint) tapHint.classList.add('hidden');
+          if (tapHint) {
+            tapHint.classList.add('hidden');
+            tapHint.classList.remove('invisible');
+          }
           line.choices.forEach((ch) => {
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -15814,7 +15829,7 @@
             cRow.innerHTML = '';
             cRow.classList.add('hidden');
           }
-          if (tapHint) tapHint.classList.remove('hidden');
+          if (tapHint) tapHint.classList.remove('hidden', 'invisible');
         }
       };
 
