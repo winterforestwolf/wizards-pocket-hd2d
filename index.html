@@ -1623,47 +1623,75 @@
     #advTileOverheadCanvas {
       z-index: 16;
     }
-    #advHdLightLayer {
-      position: absolute;
-      inset: 0;
-      z-index: 18;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .adv-hd-grade {
-      position: absolute;
-      inset: 0;
+    /* 모닥불 3프레임 도트 불꽃 + 2px 불씨 상승 애니메이션 */
+    .adv-campfire-wrap {
+      position: relative;
+      width: 40px;
+      height: 40px;
       pointer-events: none;
     }
-    .adv-hd-glow {
+    .adv-campfire-wrap .adv-cf-frame {
       position: absolute;
+      left: 0;
+      top: 0;
+      width: 40px;
+      height: 40px;
+      image-rendering: pixelated;
       pointer-events: none;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      mix-blend-mode: screen;
+      opacity: 0;
     }
-    @keyframes hdCampfireFlicker {
-      0%, 100% { opacity: 0.72; transform: translate(-50%, -50%) scale(1); }
-      35% { opacity: 0.90; transform: translate(-50%, -50%) scale(1.06); }
-      68% { opacity: 0.64; transform: translate(-50%, -50%) scale(0.95); }
+    .adv-campfire-wrap .adv-cf-frame.f1 {
+      animation: advCfFrame1 0.48s steps(1, end) infinite;
     }
-    @keyframes hdManaPulse {
-      0%, 100% { opacity: 0.48; transform: translate(-50%, -50%) scale(0.96); }
-      50% { opacity: 0.80; transform: translate(-50%, -50%) scale(1.08); }
+    .adv-campfire-wrap .adv-cf-frame.f2 {
+      animation: advCfFrame2 0.48s steps(1, end) infinite;
     }
-    .adv-hd-glow.flicker {
-      animation: hdCampfireFlicker 2.1s ease-in-out infinite;
+    .adv-campfire-wrap .adv-cf-frame.f3 {
+      animation: advCfFrame3 0.48s steps(1, end) infinite;
     }
-    .adv-hd-glow.pulse {
-      animation: hdManaPulse 3.4s ease-in-out infinite;
+    @keyframes advCfFrame1 {
+      0%, 33.3% { opacity: 1; }
+      33.4%, 100% { opacity: 0; }
     }
-    .adv-hd-sunbeam {
+    @keyframes advCfFrame2 {
+      0%, 33.3% { opacity: 0; }
+      33.4%, 66.6% { opacity: 1; }
+      66.7%, 100% { opacity: 0; }
+    }
+    @keyframes advCfFrame3 {
+      0%, 66.6% { opacity: 0; }
+      66.7%, 100% { opacity: 1; }
+    }
+    .adv-cf-ember {
       position: absolute;
+      width: 2px;
+      height: 2px;
       pointer-events: none;
-      mix-blend-mode: screen;
-      transform: rotate(-22deg);
-      border-radius: 999px;
-      opacity: 0.24;
+      opacity: 0;
+    }
+    .adv-cf-ember.e1 {
+      left: 16px;
+      top: 10px;
+      background: #fef08a;
+      animation: advCfEmber1 1.05s steps(6, end) infinite;
+    }
+    .adv-cf-ember.e2 {
+      left: 22px;
+      top: 12px;
+      background: #fb923c;
+      animation: advCfEmber2 1.25s steps(6, end) 0.45s infinite;
+    }
+    @keyframes advCfEmber1 {
+      0%   { transform: translate(0, 0); opacity: 0; }
+      15%  { transform: translate(-2px, -4px); opacity: 1; }
+      65%  { transform: translate(-4px, -14px); opacity: 0.9; }
+      100% { transform: translate(-6px, -22px); opacity: 0; }
+    }
+    @keyframes advCfEmber2 {
+      0%   { transform: translate(0, 0); opacity: 0; }
+      15%  { transform: translate(2px, -4px); opacity: 1; }
+      65%  { transform: translate(4px, -12px); opacity: 0.85; }
+      100% { transform: translate(6px, -20px); opacity: 0; }
     }
     #advForceScrim {
       position: absolute;
@@ -1906,6 +1934,7 @@
     .adv-obj.adv-obj-tap-pop > .adv-gold-pickup,
     .adv-obj.adv-obj-tap-pop > .adv-roam-sprite,
     .adv-obj.adv-obj-tap-pop > .adv-sprite-slot,
+    .adv-obj.adv-obj-tap-pop > .adv-campfire-wrap,
     .adv-obj.adv-obj-tap-pop > #advWizardSprite,
     #advFollowerActor.adv-obj-tap-pop > #advFollowerSpriteWrap {
       transform-origin: 50% 80%;
@@ -3384,7 +3413,6 @@
         <div id="advWorld">
           <canvas id="advTileGroundCanvas" class="adv-tile-canvas"></canvas>
           <canvas id="advTileOverheadCanvas" class="adv-tile-canvas"></canvas>
-          <div id="advHdLightLayer" aria-hidden="true"></div>
           <div id="advForceScrim" class="hidden" aria-hidden="true"></div>
           <!-- 반딧불이 마력 입자 (통합 마나숲 월드 전용) -->
           <span class="adv-firefly" data-adv-map="forest" style="left:420px;top:2855px;animation-delay:0s;"></span>
@@ -3406,7 +3434,7 @@
           <div class="adv-obj" data-adv-map="forest" data-adv-obj="tent" role="button" aria-label="야영 텐트" style="left:444px;top:2763px;">
             <span class="adv-obj-marker bubble-icon hidden" id="advMarkerTent"></span>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 48" width="60" height="48" shape-rendering="crispEdges"><rect x="28" y="0" width="4" height="2" fill="#140c1c"/><rect x="26" y="2" width="2" height="2" fill="#140c1c"/><rect x="28" y="2" width="4" height="2" fill="#facc15"/><rect x="32" y="2" width="2" height="2" fill="#140c1c"/><rect x="24" y="4" width="2" height="2" fill="#140c1c"/><rect x="26" y="4" width="8" height="2" fill="#3b82f6"/><rect x="34" y="4" width="4" height="2" fill="#140c1c"/><rect x="22" y="6" width="2" height="2" fill="#140c1c"/><rect x="24" y="6" width="4" height="2" fill="#3b82f6"/><rect x="28" y="6" width="2" height="2" fill="#2563eb"/><rect x="30" y="6" width="8" height="2" fill="#3b82f6"/><rect x="38" y="6" width="2" height="2" fill="#140c1c"/><rect x="20" y="8" width="2" height="2" fill="#140c1c"/><rect x="22" y="8" width="4" height="2" fill="#3b82f6"/><rect x="26" y="8" width="2" height="2" fill="#2563eb"/><rect x="28" y="8" width="8" height="2" fill="#3b82f6"/><rect x="36" y="8" width="2" height="2" fill="#2563eb"/><rect x="38" y="8" width="2" height="2" fill="#3b82f6"/><rect x="40" y="8" width="2" height="2" fill="#140c1c"/><rect x="18" y="10" width="2" height="2" fill="#140c1c"/><rect x="20" y="10" width="4" height="2" fill="#3b82f6"/><rect x="24" y="10" width="2" height="2" fill="#2563eb"/><rect x="26" y="10" width="12" height="2" fill="#3b82f6"/><rect x="38" y="10" width="2" height="2" fill="#2563eb"/><rect x="40" y="10" width="2" height="2" fill="#3b82f6"/><rect x="42" y="10" width="2" height="2" fill="#140c1c"/><rect x="16" y="12" width="2" height="2" fill="#140c1c"/><rect x="18" y="12" width="4" height="2" fill="#3b82f6"/><rect x="22" y="12" width="2" height="2" fill="#2563eb"/><rect x="24" y="12" width="4" height="2" fill="#3b82f6"/><rect x="28" y="12" width="4" height="2" fill="#facc15"/><rect x="32" y="12" width="8" height="2" fill="#3b82f6"/><rect x="40" y="12" width="2" height="2" fill="#2563eb"/><rect x="42" y="12" width="2" height="2" fill="#3b82f6"/><rect x="44" y="12" width="2" height="2" fill="#140c1c"/><rect x="14" y="14" width="2" height="2" fill="#140c1c"/><rect x="16" y="14" width="4" height="2" fill="#3b82f6"/><rect x="20" y="14" width="2" height="2" fill="#2563eb"/><rect x="22" y="14" width="4" height="2" fill="#3b82f6"/><rect x="26" y="14" width="8" height="2" fill="#facc15"/><rect x="34" y="14" width="8" height="2" fill="#3b82f6"/><rect x="42" y="14" width="2" height="2" fill="#2563eb"/><rect x="44" y="14" width="2" height="2" fill="#3b82f6"/><rect x="46" y="14" width="2" height="2" fill="#140c1c"/><rect x="12" y="16" width="2" height="2" fill="#140c1c"/><rect x="14" y="16" width="4" height="2" fill="#3b82f6"/><rect x="18" y="16" width="2" height="2" fill="#2563eb"/><rect x="20" y="16" width="8" height="2" fill="#3b82f6"/><rect x="28" y="16" width="4" height="2" fill="#facc15"/><rect x="32" y="16" width="12" height="2" fill="#3b82f6"/><rect x="44" y="16" width="2" height="2" fill="#2563eb"/><rect x="46" y="16" width="2" height="2" fill="#3b82f6"/><rect x="48" y="16" width="2" height="2" fill="#140c1c"/><rect x="10" y="18" width="2" height="2" fill="#140c1c"/><rect x="12" y="18" width="4" height="2" fill="#3b82f6"/><rect x="16" y="18" width="2" height="2" fill="#2563eb"/><rect x="18" y="18" width="28" height="2" fill="#3b82f6"/><rect x="46" y="18" width="2" height="2" fill="#2563eb"/><rect x="48" y="18" width="2" height="2" fill="#3b82f6"/><rect x="50" y="18" width="2" height="2" fill="#140c1c"/><rect x="8" y="20" width="2" height="2" fill="#140c1c"/><rect x="10" y="20" width="4" height="2" fill="#3b82f6"/><rect x="14" y="20" width="2" height="2" fill="#2563eb"/><rect x="16" y="20" width="10" height="2" fill="#3b82f6"/><rect x="26" y="20" width="4" height="2" fill="#140c1c"/><rect x="30" y="20" width="18" height="2" fill="#3b82f6"/><rect x="48" y="20" width="2" height="2" fill="#2563eb"/><rect x="50" y="20" width="2" height="2" fill="#3b82f6"/><rect x="52" y="20" width="2" height="2" fill="#140c1c"/><rect x="6" y="22" width="2" height="2" fill="#140c1c"/><rect x="8" y="22" width="4" height="2" fill="#3b82f6"/><rect x="12" y="22" width="2" height="2" fill="#2563eb"/><rect x="14" y="22" width="10" height="2" fill="#3b82f6"/><rect x="24" y="22" width="2" height="2" fill="#140c1c"/><rect x="26" y="22" width="4" height="2" fill="#0f172a"/><rect x="30" y="22" width="2" height="2" fill="#140c1c"/><rect x="32" y="22" width="18" height="2" fill="#3b82f6"/><rect x="50" y="22" width="2" height="2" fill="#2563eb"/><rect x="52" y="22" width="2" height="2" fill="#3b82f6"/><rect x="54" y="22" width="2" height="2" fill="#140c1c"/><rect x="4" y="24" width="2" height="2" fill="#140c1c"/><rect x="6" y="24" width="4" height="2" fill="#3b82f6"/><rect x="10" y="24" width="2" height="2" fill="#2563eb"/><rect x="12" y="24" width="10" height="2" fill="#3b82f6"/><rect x="22" y="24" width="2" height="2" fill="#140c1c"/><rect x="24" y="24" width="8" height="2" fill="#0f172a"/><rect x="32" y="24" width="2" height="2" fill="#140c1c"/><rect x="34" y="24" width="18" height="2" fill="#3b82f6"/><rect x="52" y="24" width="2" height="2" fill="#2563eb"/><rect x="54" y="24" width="2" height="2" fill="#3b82f6"/><rect x="56" y="24" width="2" height="2" fill="#140c1c"/><rect x="2" y="26" width="2" height="2" fill="#140c1c"/><rect x="4" y="26" width="4" height="2" fill="#3b82f6"/><rect x="8" y="26" width="2" height="2" fill="#2563eb"/><rect x="10" y="26" width="10" height="2" fill="#3b82f6"/><rect x="20" y="26" width="2" height="2" fill="#140c1c"/><rect x="22" y="26" width="12" height="2" fill="#0f172a"/><rect x="34" y="26" width="2" height="2" fill="#140c1c"/><rect x="36" y="26" width="18" height="2" fill="#3b82f6"/><rect x="54" y="26" width="2" height="2" fill="#2563eb"/><rect x="56" y="26" width="2" height="2" fill="#3b82f6"/><rect x="58" y="26" width="2" height="2" fill="#140c1c"/><rect x="2" y="28" width="2" height="2" fill="#140c1c"/><rect x="4" y="28" width="2" height="2" fill="#3b82f6"/><rect x="6" y="28" width="2" height="2" fill="#2563eb"/><rect x="8" y="28" width="10" height="2" fill="#3b82f6"/><rect x="18" y="28" width="2" height="2" fill="#140c1c"/><rect x="20" y="28" width="6" height="2" fill="#0f172a"/><rect x="26" y="28" width="4" height="2" fill="#fef08a"/><rect x="30" y="28" width="6" height="2" fill="#0f172a"/><rect x="36" y="28" width="2" height="2" fill="#140c1c"/><rect x="38" y="28" width="16" height="2" fill="#3b82f6"/><rect x="54" y="28" width="2" height="2" fill="#2563eb"/><rect x="56" y="28" width="2" height="2" fill="#3b82f6"/><rect x="58" y="28" width="2" height="2" fill="#140c1c"/><rect x="2" y="30" width="2" height="2" fill="#140c1c"/><rect x="4" y="30" width="14" height="2" fill="#3b82f6"/><rect x="18" y="30" width="2" height="2" fill="#140c1c"/><rect x="20" y="30" width="4" height="2" fill="#0f172a"/><rect x="24" y="30" width="8" height="2" fill="#fef08a"/><rect x="32" y="30" width="4" height="2" fill="#0f172a"/><rect x="36" y="30" width="2" height="2" fill="#140c1c"/><rect x="38" y="30" width="20" height="2" fill="#3b82f6"/><rect x="58" y="30" width="2" height="2" fill="#140c1c"/><rect x="2" y="32" width="2" height="2" fill="#140c1c"/><rect x="4" y="32" width="14" height="2" fill="#3b82f6"/><rect x="18" y="32" width="2" height="2" fill="#140c1c"/><rect x="20" y="32" width="6" height="2" fill="#0f172a"/><rect x="26" y="32" width="4" height="2" fill="#fef08a"/><rect x="30" y="32" width="6" height="2" fill="#0f172a"/><rect x="36" y="32" width="2" height="2" fill="#140c1c"/><rect x="38" y="32" width="20" height="2" fill="#3b82f6"/><rect x="58" y="32" width="2" height="2" fill="#140c1c"/><rect x="2" y="34" width="2" height="2" fill="#140c1c"/><rect x="4" y="34" width="14" height="2" fill="#3b82f6"/><rect x="18" y="34" width="2" height="2" fill="#140c1c"/><rect x="20" y="34" width="16" height="2" fill="#0f172a"/><rect x="36" y="34" width="2" height="2" fill="#140c1c"/><rect x="38" y="34" width="20" height="2" fill="#3b82f6"/><rect x="58" y="34" width="2" height="2" fill="#140c1c"/><rect x="2" y="36" width="2" height="2" fill="#140c1c"/><rect x="4" y="36" width="14" height="2" fill="#3b82f6"/><rect x="18" y="36" width="2" height="2" fill="#140c1c"/><rect x="20" y="36" width="16" height="2" fill="#0f172a"/><rect x="36" y="36" width="2" height="2" fill="#140c1c"/><rect x="38" y="36" width="20" height="2" fill="#3b82f6"/><rect x="58" y="36" width="2" height="2" fill="#140c1c"/><rect x="2" y="38" width="2" height="2" fill="#140c1c"/><rect x="4" y="38" width="4" height="2" fill="#3b82f6"/><rect x="8" y="38" width="4" height="2" fill="#1d4ed8"/><rect x="12" y="38" width="6" height="2" fill="#3b82f6"/><rect x="18" y="38" width="2" height="2" fill="#140c1c"/><rect x="20" y="38" width="16" height="2" fill="#0f172a"/><rect x="36" y="38" width="2" height="2" fill="#140c1c"/><rect x="38" y="38" width="6" height="2" fill="#3b82f6"/><rect x="44" y="38" width="4" height="2" fill="#1d4ed8"/><rect x="48" y="38" width="10" height="2" fill="#3b82f6"/><rect x="58" y="38" width="2" height="2" fill="#140c1c"/><rect x="2" y="40" width="2" height="2" fill="#140c1c"/><rect x="4" y="40" width="2" height="2" fill="#3b82f6"/><rect x="6" y="40" width="8" height="2" fill="#1d4ed8"/><rect x="14" y="40" width="4" height="2" fill="#3b82f6"/><rect x="18" y="40" width="2" height="2" fill="#140c1c"/><rect x="20" y="40" width="16" height="2" fill="#0f172a"/><rect x="36" y="40" width="2" height="2" fill="#140c1c"/><rect x="38" y="40" width="4" height="2" fill="#3b82f6"/><rect x="42" y="40" width="8" height="2" fill="#1d4ed8"/><rect x="50" y="40" width="8" height="2" fill="#3b82f6"/><rect x="58" y="40" width="2" height="2" fill="#140c1c"/><rect x="2" y="42" width="18" height="2" fill="#140c1c"/><rect x="20" y="42" width="16" height="2" fill="#0f172a"/><rect x="36" y="42" width="24" height="2" fill="#140c1c"/></svg>
-            <div class="adv-obj-shadow"></div>
+            <div class="adv-obj-shadow" style="width:56px;height:9px;bottom:2px;background:rgba(14,10,18,0.36);"></div>
           </div>
 
           <div class="adv-obj" data-adv-map="forest" data-adv-obj="wizard" role="button" aria-label="쓰러진 반려인간" style="left:630px;top:2793px;">
@@ -3416,8 +3444,8 @@
           </div>
 
           <div class="adv-obj" data-adv-map="forest" data-adv-obj="campfire" role="button" aria-label="모닥불" style="left:536px;top:2913px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" shape-rendering="crispEdges"><rect x="18" y="0" width="4" height="2" fill="#1c1008"/><rect x="16" y="2" width="2" height="2" fill="#1c1008"/><rect x="18" y="2" width="4" height="2" fill="#fef08a"/><rect x="22" y="2" width="2" height="2" fill="#1c1008"/><rect x="14" y="4" width="2" height="2" fill="#1c1008"/><rect x="16" y="4" width="2" height="2" fill="#fef08a"/><rect x="18" y="4" width="4" height="2" fill="#fb923c"/><rect x="22" y="4" width="2" height="2" fill="#fef08a"/><rect x="24" y="4" width="2" height="2" fill="#1c1008"/><rect x="12" y="6" width="2" height="2" fill="#1c1008"/><rect x="14" y="6" width="2" height="2" fill="#fef08a"/><rect x="16" y="6" width="2" height="2" fill="#fb923c"/><rect x="18" y="6" width="4" height="2" fill="#fef08a"/><rect x="22" y="6" width="2" height="2" fill="#fb923c"/><rect x="24" y="6" width="2" height="2" fill="#fef08a"/><rect x="26" y="6" width="2" height="2" fill="#1c1008"/><rect x="10" y="8" width="2" height="2" fill="#1c1008"/><rect x="12" y="8" width="2" height="2" fill="#ef4444"/><rect x="14" y="8" width="4" height="2" fill="#fb923c"/><rect x="18" y="8" width="4" height="2" fill="#fef08a"/><rect x="22" y="8" width="4" height="2" fill="#fb923c"/><rect x="26" y="8" width="2" height="2" fill="#ef4444"/><rect x="28" y="8" width="2" height="2" fill="#1c1008"/><rect x="10" y="10" width="2" height="2" fill="#1c1008"/><rect x="12" y="10" width="2" height="2" fill="#ef4444"/><rect x="14" y="10" width="2" height="2" fill="#fb923c"/><rect x="16" y="10" width="8" height="2" fill="#fef08a"/><rect x="24" y="10" width="2" height="2" fill="#fb923c"/><rect x="26" y="10" width="2" height="2" fill="#ef4444"/><rect x="28" y="10" width="2" height="2" fill="#1c1008"/><rect x="8" y="12" width="2" height="2" fill="#1c1008"/><rect x="10" y="12" width="4" height="2" fill="#ef4444"/><rect x="14" y="12" width="2" height="2" fill="#fb923c"/><rect x="16" y="12" width="8" height="2" fill="#fef08a"/><rect x="24" y="12" width="2" height="2" fill="#fb923c"/><rect x="26" y="12" width="4" height="2" fill="#ef4444"/><rect x="30" y="12" width="2" height="2" fill="#1c1008"/><rect x="8" y="14" width="2" height="2" fill="#1c1008"/><rect x="10" y="14" width="4" height="2" fill="#ef4444"/><rect x="14" y="14" width="4" height="2" fill="#fb923c"/><rect x="18" y="14" width="4" height="2" fill="#fef08a"/><rect x="22" y="14" width="4" height="2" fill="#fb923c"/><rect x="26" y="14" width="4" height="2" fill="#ef4444"/><rect x="30" y="14" width="2" height="2" fill="#1c1008"/><rect x="10" y="16" width="2" height="2" fill="#1c1008"/><rect x="12" y="16" width="4" height="2" fill="#ef4444"/><rect x="16" y="16" width="8" height="2" fill="#fb923c"/><rect x="24" y="16" width="4" height="2" fill="#ef4444"/><rect x="28" y="16" width="2" height="2" fill="#1c1008"/><rect x="8" y="18" width="4" height="2" fill="#1c1008"/><rect x="12" y="18" width="4" height="2" fill="#92400e"/><rect x="16" y="18" width="2" height="2" fill="#1c1008"/><rect x="18" y="18" width="4" height="2" fill="#ef4444"/><rect x="22" y="18" width="2" height="2" fill="#1c1008"/><rect x="24" y="18" width="4" height="2" fill="#92400e"/><rect x="28" y="18" width="4" height="2" fill="#1c1008"/><rect x="6" y="20" width="2" height="2" fill="#1c1008"/><rect x="8" y="20" width="4" height="2" fill="#92400e"/><rect x="12" y="20" width="4" height="2" fill="#78350f"/><rect x="16" y="20" width="8" height="2" fill="#92400e"/><rect x="24" y="20" width="4" height="2" fill="#78350f"/><rect x="28" y="20" width="4" height="2" fill="#92400e"/><rect x="32" y="20" width="2" height="2" fill="#1c1008"/><rect x="4" y="22" width="2" height="2" fill="#1c1008"/><rect x="6" y="22" width="4" height="2" fill="#94a3b8"/><rect x="10" y="22" width="4" height="2" fill="#1c1008"/><rect x="14" y="22" width="12" height="2" fill="#92400e"/><rect x="26" y="22" width="4" height="2" fill="#1c1008"/><rect x="30" y="22" width="4" height="2" fill="#94a3b8"/><rect x="34" y="22" width="2" height="2" fill="#1c1008"/><rect x="2" y="24" width="2" height="2" fill="#1c1008"/><rect x="4" y="24" width="4" height="2" fill="#94a3b8"/><rect x="8" y="24" width="4" height="2" fill="#475569"/><rect x="12" y="24" width="2" height="2" fill="#94a3b8"/><rect x="14" y="24" width="12" height="2" fill="#1c1008"/><rect x="26" y="24" width="2" height="2" fill="#475569"/><rect x="28" y="24" width="4" height="2" fill="#94a3b8"/><rect x="32" y="24" width="4" height="2" fill="#475569"/><rect x="2" y="26" width="2" height="2" fill="#1c1008"/><rect x="4" y="26" width="2" height="2" fill="#94a3b8"/><rect x="6" y="26" width="4" height="2" fill="#475569"/><rect x="10" y="26" width="4" height="2" fill="#94a3b8"/><rect x="14" y="26" width="2" height="2" fill="#1c1008"/><rect x="16" y="26" width="8" height="2" fill="#92400e"/><rect x="24" y="26" width="2" height="2" fill="#1c1008"/><rect x="26" y="26" width="4" height="2" fill="#94a3b8"/><rect x="30" y="26" width="4" height="2" fill="#475569"/><rect x="34" y="26" width="2" height="2" fill="#94a3b8"/><rect x="36" y="26" width="2" height="2" fill="#1c1008"/><rect x="4" y="28" width="4" height="2" fill="#1c1008"/><rect x="8" y="28" width="4" height="2" fill="#94a3b8"/><rect x="12" y="28" width="2" height="2" fill="#1c1008"/><rect x="14" y="28" width="4" height="2" fill="#92400e"/><rect x="18" y="28" width="4" height="2" fill="#78350f"/><rect x="22" y="28" width="4" height="2" fill="#92400e"/><rect x="26" y="28" width="2" height="2" fill="#1c1008"/><rect x="28" y="28" width="4" height="2" fill="#94a3b8"/><rect x="32" y="28" width="4" height="2" fill="#1c1008"/><rect x="6" y="30" width="8" height="2" fill="#1c1008"/><rect x="14" y="30" width="12" height="2" fill="#94a3b8"/><rect x="26" y="30" width="8" height="2" fill="#1c1008"/><rect x="8" y="32" width="2" height="2" fill="#1c1008"/><rect x="10" y="32" width="4" height="2" fill="#94a3b8"/><rect x="14" y="32" width="4" height="2" fill="#475569"/><rect x="18" y="32" width="4" height="2" fill="#94a3b8"/><rect x="22" y="32" width="4" height="2" fill="#475569"/><rect x="26" y="32" width="4" height="2" fill="#94a3b8"/><rect x="30" y="32" width="2" height="2" fill="#1c1008"/><rect x="10" y="34" width="20" height="2" fill="#1c1008"/></svg>
-            <div class="adv-obj-shadow"></div>
+            <div class="adv-campfire-wrap" id="advCampfireSprite"></div>
+            <div class="adv-obj-shadow" style="width:34px;height:8px;bottom:2px;background:rgba(14,10,18,0.36);"></div>
           </div>
 
           <div class="adv-obj hidden" data-adv-map="forest" data-adv-obj="pouch" role="button" aria-label="마법사의 주머니" style="left:602px;top:2833px;">
@@ -12499,35 +12527,35 @@
     const ADV_FOREST_MAX_X = 682;
     const ADV_FOREST_MAX_Y = 3125;
 
-    // 시맨틱 타일 인덱스 맵 (Overworld.png 40x36 검증 완료 · 교체 시 src & 인덱스만 변경)
+    // 시맨틱 타일 인덱스 맵 (Overworld.png 40x36 픽셀 알파·엣지 실측 검증 완료 · 교체 시 src & 인덱스만 변경)
     const TILESET_DEF = {
       src: './assets/tileset-overworld.png',
       tileSize: 16,
       cols: 40,
       rows: 36,
       tiles: {
+        // 순수 불투명 잔디 변주 (0/256 투명 · 갈색 잡티 없음)
         GRASS:       [0, 0],
         GRASS_DARK:  [5, 9],
-        GRASS_ALT1:  [6, 9],
-        GRASS_ALT2:  [7, 9],
-        GRASS_ALT3:  [8, 9],
-        FLOWER_W1:   [0, 11],
-        FLOWER_W2:   [1, 11],
-        FLOWER_W3:   [2, 11],
-        FLOWER_W4:   [3, 11],
-        FLOWER_Y1:   [37, 2],
+        GRASS_TUFT1: [7, 9],
+        GRASS_TUFT2: [8, 9],
+        // 투명 배경 데코 오버레이 (반드시 map.deco 에만 배치!)
+        FLOWER_WHITE:[3, 11],
         FLOWER_Y2:   [38, 2],
-        PEBBLE_1:    [1, 12],
-        PEBBLE_2:    [2, 12],
-        // 흙길 9-slice
+        MUSHROOM_S:  [1, 12],
+        SPROUT:      [0, 12],
+        // 흙길(Grass-over-Dirt 오토타일셋: 내부=[1,30], 경계는 잔디 칸에 얹음)
+        DIRT_C:      [1, 30],
+        DIRT_FLOWER: [1, 34],
+        DIRT_PEBBLE: [1, 35],
         DIRT_TL:     [0, 29], DIRT_T: [1, 29], DIRT_TR: [2, 29],
-        DIRT_L:      [0, 30], DIRT_C: [1, 30], DIRT_R:  [2, 30],
+        DIRT_L:      [0, 30],                  DIRT_R:  [2, 30],
         DIRT_BL:     [0, 31], DIRT_B: [1, 31], DIRT_BR: [2, 31],
-        DIRT_FLOWER: [1, 34], DIRT_PEBBLE: [1, 35],
-        // 햇빛 드는 야영지 흙터/모래 9-slice
-        SAND_TL:     [0, 3], SAND_T: [1, 3], SAND_TR: [2, 3],
-        SAND_L:      [0, 4], SAND_C: [1, 4], SAND_R:  [2, 4],
-        SAND_BL:     [0, 5], SAND_B: [1, 5], SAND_BR: [2, 5],
+        // 오토타일 내측 코너 (잔디 칸의 두 변이 흙길과 맞닿는 교차로·야영지 입구)
+        DIRT_IC_NW:  [0, 32], // N + W 흙길
+        DIRT_IC_NE:  [1, 32], // N + E 흙길
+        DIRT_IC_SW:  [0, 33], // S + W 흙길
+        DIRT_IC_SE:  [1, 33], // S + E 흙길
         // 돌길 / 광장
         COBBLE_L:    [8, 22], COBBLE_R: [9, 22],
         COBBLE_M:    [8, 23], COBBLE_M2:[9, 23],
@@ -12535,25 +12563,16 @@
         PLAZA_L:     [22, 1], PLAZA_C:  [23, 1], PLAZA_R:  [24, 1],
         PLAZA_BL:    [22, 2], PLAZA_B:  [23, 2], PLAZA_BR: [24, 2],
         STONE_TILE:  [16, 12],
-        STONE_SLAB:  [15, 12],
         // 2x2 나무 (상단 2칸 overhead, 하단 2칸 solid)
         TREE_TL:     [5, 16], TREE_TR: [6, 16],
         TREE_BL:     [5, 17], TREE_BR: [6, 17],
-        // 수풀 / 생울타리
+        // 수풀 / 검증된 프롭 (물자국 바위·던전문 그루터기·대각선 계단 제외)
         BUSH_1:      [2, 14], BUSH_L: [0, 16], BUSH_R: [1, 16],
-        HEDGE_TL:    [1, 13], HEDGE_T: [2, 13], HEDGE_TR: [3, 13],
-        HEDGE_L:     [1, 14], HEDGE_R: [3, 14],
-        HEDGE_BL:    [1, 15], HEDGE_B: [2, 15], HEDGE_BR: [3, 15],
-        // 프롭 (통나무, 그루터기, 바위, 울타리, 유적)
         LOG_L:       [3, 5],  LOG_M: [4, 5],  LOG_R: [5, 5],
-        STUMP_TL:    [31, 4], STUMP_TR: [32, 4],
-        STUMP_BL:    [31, 5], STUMP_BR: [32, 5],
+        STUMP_TOP_L: [31, 4], STUMP_TOP_R: [32, 4],
         STUMP_S1:    [6, 5],  STUMP_S2: [7, 5],
         ROCK_L:      [4, 2],  ROCK_R: [5, 2],
-        BOULDER_L:   [11, 7], BOULDER_R: [12, 7],
         FENCE_H:     [3, 17], FENCE_H2: [2, 17],
-        FENCE_V:     [0, 18],
-        RUIN_1:      [37, 3], RUIN_2: [38, 3],
         POTTED:      [32, 1],
         // 3x3 연못
         POND_TL:     [2, 6], POND_T: [3, 6], POND_TR: [4, 6],
@@ -12574,11 +12593,92 @@
       },
       // 타일셋 로드 전/실패 시 안전한 색블록 폴백
       fallbackColors: {
-        GRASS: '#3a7a34', GRASS_DARK: '#2f6a2b', GRASS_ALT1: '#357330', GRASS_ALT2: '#3f8238', GRASS_ALT3: '#326e2d',
-        DIRT: '#b48752', SAND: '#c8a36a', COBBLE: '#7f8791', PLAZA: '#9aa3ad', POND: '#2e88b8',
-        TREE: '#1f5124', HEDGE: '#245d2a', PROP: '#6d503a', STAMP: '#5a4e68',
+        GRASS: '#3a7a34', GRASS_DARK: '#2f6a2b', GRASS_TUFT1: '#357330', GRASS_TUFT2: '#3f8238',
+        DIRT: '#b48752', COBBLE: '#7f8791', PLAZA: '#9aa3ad', POND: '#2e88b8',
+        TREE: '#1f5124', BUSH: '#245d2a', PROP: '#6d503a', STAMP: '#5a4e68',
       },
     };
+
+    // 모닥불 3프레임 도트 불꽃 (1 dot = 2px, 20x20 -> 40x40px)
+    const ADV_CAMPFIRE_PALETTE = {
+      O: '#1c1008',
+      W: '#fef9c3',
+      Y: '#fef08a',
+      F: '#fb923c',
+      R: '#ef4444',
+      B: '#92400e',
+      D: '#78350f',
+      S: '#94a3b8',
+      G: '#475569',
+    };
+    let ADV_CAMPFIRE_FRAMES = [
+      pxGridToSvg([
+        '.........OO.........',
+        '........OYYO........',
+        '.......OYYFYO.......',
+        '......OYYWFYFO......',
+        '...Y.OFRYWYFFRO.....',
+        '.....OFRYWWYFRRO....',
+        '....ORFFYWWYFFRRO...',
+        '....ORFFYWWYFFRRO...',
+        '.....ORFFYYFFRRO....',
+        '....OOBOORROOBOO....',
+        '...OBBDORFFRODBBO...',
+        '..OSOOOBBBBBBOOOSO..',
+        '.OSGSOOBBBBBBOOSGSO.',
+        '.OSGSOOBBDDBBOOSGSO.',
+        '..OSSGOOBBBBOOGSSO..',
+        '...OOOSSGGGGSSOOO...',
+        '....OOGSGSSGSGOO....',
+        '.....OOOOOOOOOO.....',
+        '....................',
+        '....................',
+      ], ADV_CAMPFIRE_PALETTE, { dot: 2, explicitWH: true }),
+      pxGridToSvg([
+        '....................',
+        '..........OO........',
+        '.........OYYO..Y....',
+        '........OFYFYO..F...',
+        '......OORFYWYFO.....',
+        '.....ORFFYWYFFRO....',
+        '....ORFFYWWYYFRRO...',
+        '....ORFFYWWYFFRRO...',
+        '.....ORFFYYFFRRO....',
+        '....OOBOORROOBOO....',
+        '...OBBDORFFRODBBO...',
+        '..OSOOOBBBBBBOOOSO..',
+        '.OSGSOOBBBBBBOOSGSO.',
+        '.OSGSOOBBDDBBOOSGSO.',
+        '..OSSGOOBBBBOOGSSO..',
+        '...OOOSSGGGGSSOOO...',
+        '....OOGSGSSGSGOO....',
+        '.....OOOOOOOOOO.....',
+        '....................',
+        '....................',
+      ], ADV_CAMPFIRE_PALETTE, { dot: 2, explicitWH: true }),
+      pxGridToSvg([
+        '.......OO...........',
+        '......OYYO..OO......',
+        '......OYFYOOYYO.....',
+        '.....OFRYYFFYFO.....',
+        '.....ORFYWWYFFRO.F..',
+        '....ORFFYWWYFFRO.Y..',
+        '....ORFFYWWYFFRRO...',
+        '....ORFFYWWYFFRRO...',
+        '.....ORFFYYFFRRO....',
+        '....OOBOORROOBOO....',
+        '...OBBDORFFRODBBO...',
+        '..OSOOOBBBBBBOOOSO..',
+        '.OSGSOOBBBBBBOOSGSO.',
+        '.OSGSOOBBDDBBOOSGSO.',
+        '..OSSGOOBBBBOOGSSO..',
+        '...OOOSSGGGGSSOOO...',
+        '....OOGSGSSGSGOO....',
+        '.....OOOOOOOOOO.....',
+        '....................',
+        '....................',
+      ], ADV_CAMPFIRE_PALETTE, { dot: 2, explicitWH: true }),
+    ];
 
     function createAdvRng(seed) {
       let s = seed >>> 0;
@@ -12596,7 +12696,63 @@
       return { cols, rows, ground, deco, overhead, solid };
     }
 
-    function stampNineSlice(map, x0, y0, x1, y1, prefix, markSolid = false) {
+    function markMaskRect(mask, x0, y0, x1, y1) {
+      const rows = mask.length;
+      const cols = mask[0].length;
+      for (let r = y0; r <= y1; r++) {
+        if (r < 0 || r >= rows) continue;
+        for (let c = x0; c <= x1; c++) {
+          if (c < 0 || c >= cols) continue;
+          mask[r][c] = 1;
+        }
+      }
+    }
+
+    function isMaskRectClear(mask, x0, y0, x1, y1) {
+      const rows = mask.length;
+      const cols = mask[0].length;
+      for (let r = y0; r <= y1; r++) {
+        if (r < 0 || r >= rows) return false;
+        for (let c = x0; c <= x1; c++) {
+          if (c < 0 || c >= cols) return false;
+          if (mask[r][c]) return false;
+        }
+      }
+      return true;
+    }
+
+    // Overworld.png 전용 Grass-over-Dirt 8방향 오토타일러 (교차로·야영지 입구 틈새 제로)
+    function applyDirtAutoTile(map, dirtMask, rng) {
+      const { rows, cols, ground } = map;
+      const isD = (r, c) => (r >= 0 && r < rows && c >= 0 && c < cols && dirtMask[r][c] === 1);
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          if (dirtMask[r][c] === 1) {
+            const v = rng();
+            if (v < 0.025) ground[r][c] = 'DIRT_FLOWER';
+            else if (v < 0.055) ground[r][c] = 'DIRT_PEBBLE';
+            else ground[r][c] = 'DIRT_C';
+            continue;
+          }
+          const n = isD(r - 1, c), s = isD(r + 1, c), w = isD(r, c - 1), e = isD(r, c + 1);
+          const nw = isD(r - 1, c - 1), ne = isD(r - 1, c + 1), sw = isD(r + 1, c - 1), se = isD(r + 1, c + 1);
+          if (n && w) ground[r][c] = 'DIRT_IC_NW';
+          else if (n && e) ground[r][c] = 'DIRT_IC_NE';
+          else if (s && w) ground[r][c] = 'DIRT_IC_SW';
+          else if (s && e) ground[r][c] = 'DIRT_IC_SE';
+          else if (n) ground[r][c] = 'DIRT_B';
+          else if (s) ground[r][c] = 'DIRT_T';
+          else if (w) ground[r][c] = 'DIRT_R';
+          else if (e) ground[r][c] = 'DIRT_L';
+          else if (nw) ground[r][c] = 'DIRT_BR';
+          else if (ne) ground[r][c] = 'DIRT_BL';
+          else if (sw) ground[r][c] = 'DIRT_TR';
+          else if (se) ground[r][c] = 'DIRT_TL';
+        }
+      }
+    }
+
+    function stampNineSlice(map, x0, y0, x1, y1, prefix, markSolid = false, reserved = null) {
       const { cols, rows, ground, solid } = map;
       for (let r = y0; r <= y1; r++) {
         if (r < 0 || r >= rows) continue;
@@ -12614,12 +12770,21 @@
           else if (isR) key = `${prefix}_R`;
           ground[r][c] = key;
           if (markSolid) solid[r][c] = 1;
+          if (reserved) reserved[r][c] = 1;
         }
       }
     }
 
-    function placeTree2x2(map, c, r, solidTrunk = true) {
-      if (c < 0 || r < 0 || c + 1 >= map.cols || r + 1 >= map.rows) return;
+    function canPlaceTree2x2(map, c, r, reserved) {
+      if (c < 0 || r < 0 || c + 1 >= map.cols || r + 1 >= map.rows) return false;
+      if (reserved && !isMaskRectClear(reserved, c, r, c + 1, r + 1)) return false;
+      if (map.deco[r + 1][c] || map.deco[r + 1][c + 1]) return false;
+      if (map.overhead[r][c] || map.overhead[r][c + 1]) return false;
+      return true;
+    }
+
+    function placeTree2x2(map, c, r, solidTrunk = true, reserved = null) {
+      if (!canPlaceTree2x2(map, c, r, reserved)) return false;
       map.overhead[r][c] = 'TREE_TL';
       map.overhead[r][c + 1] = 'TREE_TR';
       map.deco[r + 1][c] = 'TREE_BL';
@@ -12628,9 +12793,10 @@
         map.solid[r + 1][c] = 1;
         map.solid[r + 1][c + 1] = 1;
       }
+      return true;
     }
 
-    function placeProp(map, c, r, keys, isSolid = true) {
+    function placeProp(map, c, r, keys, isSolid = true, reserved = null) {
       for (let dr = 0; dr < keys.length; dr++) {
         for (let dc = 0; dc < keys[dr].length; dc++) {
           const rr = r + dr, cc = c + dc;
@@ -12639,11 +12805,12 @@
           if (!k) continue;
           map.deco[rr][cc] = k;
           if (isSolid) map.solid[rr][cc] = 1;
+          if (reserved) reserved[rr][cc] = 1;
         }
       }
     }
 
-    function placeStamp(map, stampKey, destC, destR, solidBottom = true) {
+    function placeStamp(map, stampKey, destC, destR, solidBottom = true, reserved = null) {
       const def = TILESET_DEF.stamps[stampKey];
       if (!def) return;
       const [sc, sr, w, h, ohRows] = def;
@@ -12658,6 +12825,7 @@
             map.deco[rr][cc] = tileRef;
             if (solidBottom) map.solid[rr][cc] = 1;
           }
+          if (reserved) reserved[rr][cc] = 1;
         }
       }
     }
@@ -12677,110 +12845,109 @@
     function buildForestTileData() {
       const map = createEmptyTileMap(ADV_FOREST_COLS, ADV_FOREST_ROWS);
       const rng = createAdvRng(20261229);
+      const dirtMask = Array.from({ length: map.rows }, () => Array(map.cols).fill(0));
+      const reserved = Array.from({ length: map.rows }, () => Array(map.cols).fill(0));
 
-      // 1) 베이스 풀 + 자연스러운 꽃/조약돌 변주
+      // 1) 순수 불투명 잔디 베이스 변주 (갈색 잡티/투명 배경 타일 제외)
       for (let r = 0; r < map.rows; r++) {
         for (let c = 0; c < map.cols; c++) {
           const v = rng();
-          if (v < 0.08) map.ground[r][c] = 'GRASS_DARK';
-          else if (v < 0.14) map.ground[r][c] = 'GRASS_ALT1';
-          else if (v < 0.20) map.ground[r][c] = 'GRASS_ALT2';
-          else if (v < 0.24) map.ground[r][c] = 'GRASS_ALT3';
-          else if (v < 0.265) map.ground[r][c] = ['FLOWER_W1', 'FLOWER_W2', 'FLOWER_W3', 'FLOWER_W4'][Math.floor(rng() * 4)];
-          else if (v < 0.278) map.ground[r][c] = rng() < 0.5 ? 'FLOWER_Y1' : 'FLOWER_Y2';
-          else if (v < 0.292) map.ground[r][c] = rng() < 0.5 ? 'PEBBLE_1' : 'PEBBLE_2';
+          if (v < 0.09) map.ground[r][c] = 'GRASS_DARK';
+          else if (v < 0.17) map.ground[r][c] = 'GRASS_TUFT1';
+          else if (v < 0.25) map.ground[r][c] = 'GRASS_TUFT2';
+          else map.ground[r][c] = 'GRASS';
         }
       }
 
-      // 2) 북쪽 관문(y=0..840) · 깊은 숲 교차로(y=840..1600) · 남쪽 숲길(y=1600..2405) · 야영지(y=2405..3328)
-      stampNineSlice(map, 14, 0, 19, 28, 'DIRT');
-      stampNineSlice(map, 14, 28, 19, 50, 'DIRT');
-      stampNineSlice(map, 4, 36, 29, 40, 'DIRT');      // 깊은 숲 동-서 교차로
-      stampNineSlice(map, 14, 50, 19, 82, 'DIRT');
-      stampNineSlice(map, 11, 83, 22, 96, 'SAND');     // 야영지 햇빛 드는 공터
+      // 2) 단일 dirtMask로 북쪽길 · 깊은숲 교차로 · 남쪽길 · 야영지 흙터 통합 (물결 모래 제거!)
+      markMaskRect(dirtMask, 14, 0, 19, 83);      // 남북 메인 숲길
+      markMaskRect(dirtMask, 4, 36, 29, 40);      // 깊은 숲 동-서 교차로 (매끄러운 십자 교차!)
+      markMaskRect(dirtMask, 11, 83, 22, 96);     // 야영지 햇빛 드는 흙터 공터
+      applyDirtAutoTile(map, dirtMask, rng);
 
-      for (let r = 2; r < 82; r += 3) {
-        const c = 15 + Math.floor(rng() * 4);
-        if (rng() < 0.45) map.ground[r][c] = rng() < 0.5 ? 'DIRT_FLOWER' : 'DIRT_PEBBLE';
-      }
-      for (let c = 6; c <= 27; c += 3) {
-        const r = 37 + Math.floor(rng() * 3);
-        if (rng() < 0.45) map.ground[r][c] = rng() < 0.5 ? 'DIRT_FLOWER' : 'DIRT_PEBBLE';
+      for (let r = 0; r < map.rows; r++) {
+        for (let c = 0; c < map.cols; c++) {
+          if (dirtMask[r][c]) reserved[r][c] = 1;
+        }
       }
 
-      // 3) 북쪽 초승달 마을 관문 코블스톤 & 이끼 유적 석판
-      stampNineSlice(map, 15, 0, 18, 4, 'PLAZA');
-      map.ground[2][16] = 'COBBLE_M'; map.ground[2][17] = 'COBBLE_M2';
-      map.ground[3][16] = 'COBBLE_L'; map.ground[3][17] = 'COBBLE_R';
+      // 3) 북쪽 초승달 마을 관문 석조 광장 (깔끔한 PLAZA 타일로 통일)
+      stampNineSlice(map, 15, 0, 18, 4, 'PLAZA', false, reserved);
       map.deco[9][14] = 'STONE_TILE';
-      map.deco[10][14] = 'STONE_SLAB';
-      map.deco[38][16] = 'STONE_TILE';
-      map.deco[38][17] = 'STONE_SLAB';
-      map.deco[37][15] = 'STONE_SLAB';
 
-      // 4) 연못 (깊은 숲 북서쪽 + 북쪽 샘물 옆)
-      stampNineSlice(map, 8, 30, 10, 32, 'POND', true);
-      stampNineSlice(map, 20, 3, 22, 5, 'POND', true);
+      // 4) 연못 (깊은 숲 북서쪽 + 북쪽 샘물 옆) — 1칸 여유 예약하여 나무 겹침 0!
+      stampNineSlice(map, 8, 30, 10, 32, 'POND', true, reserved);
+      markMaskRect(reserved, 7, 29, 11, 33);
+      stampNineSlice(map, 20, 3, 22, 5, 'POND', true, reserved);
+      markMaskRect(reserved, 19, 2, 23, 6);
 
-      // 5) 외곽 울창한 숲 벽 (회랑 양측 + 남쪽 야영지 하단 막힘)
+      // 5) 검증된 감성 자연 프롭 (물자국 바위·던전문 그루터기·대각선 계단 제거)
+      placeProp(map, 12, 7, [['ROCK_L', 'ROCK_R']], true, reserved);
+      placeProp(map, 21, 14, [['BUSH_L', 'BUSH_R']], true, reserved);
+      placeProp(map, 12, 18, [['BUSH_L', 'BUSH_R']], true, reserved);
+      placeProp(map, 21, 22, [['STUMP_TOP_L', 'STUMP_TOP_R']], true, reserved);
+      placeProp(map, 11, 26, [['LOG_L', 'LOG_M', 'LOG_R']], true, reserved);
+      placeProp(map, 5, 34, [['ROCK_L', 'ROCK_R']], true, reserved);
+      placeProp(map, 25, 34, [['STUMP_TOP_L', 'STUMP_TOP_R']], true, reserved);
+      placeProp(map, 27, 42, [['ROCK_L', 'ROCK_R']], true, reserved);
+      placeProp(map, 6, 42, [['STUMP_S1', 'STUMP_S2']], false, reserved);
+      placeProp(map, 12, 63, [['BUSH_1']], false, reserved);
+      placeProp(map, 21, 67, [['LOG_L', 'LOG_M']], true, reserved);
+      placeProp(map, 11, 72, [['ROCK_L', 'ROCK_R']], true, reserved);
+      placeProp(map, 21, 76, [['STUMP_S1']], false, reserved);
+      placeProp(map, 12, 84, [['FENCE_H2', 'FENCE_H']], false, reserved);
+      placeProp(map, 20, 84, [['FENCE_H2', 'FENCE_H']], false, reserved);
+      placeProp(map, 20, 93, [['BUSH_L', 'BUSH_R']], false, reserved);
+      placeProp(map, 12, 95, [['STUMP_S1']], false, reserved);
+
+      // 6) 외곽 울창한 숲 벽 (reserved 마스크 검사로 흙길/연못/프롭 위 침범 100% 방지!)
       for (let r = 0; r < map.rows; r += 2) {
         const inCrossroads = r >= 33 && r <= 43;
         if (inCrossroads) {
-          placeTree2x2(map, 0, r);
-          placeTree2x2(map, 2, r);
-          placeTree2x2(map, 30, r);
-          placeTree2x2(map, 32, r);
+          placeTree2x2(map, 0, r, true, reserved);
+          placeTree2x2(map, 2, r, true, reserved);
+          placeTree2x2(map, 30, r, true, reserved);
+          placeTree2x2(map, 32, r, true, reserved);
         } else {
           for (let c = 0; c <= 10; c += 2) {
             if (r >= 82 && r <= 96 && c >= 10) continue;
-            placeTree2x2(map, c, r);
+            placeTree2x2(map, c, r, true, reserved);
           }
           for (let c = 22; c <= 32; c += 2) {
             if (r >= 82 && r <= 96 && c <= 22) continue;
-            placeTree2x2(map, c, r);
+            placeTree2x2(map, c, r, true, reserved);
           }
         }
       }
-      // 야영지 남쪽 끝 막힌 숲 벽 (아래로 내려가는 길 제거)
       for (let c = 8; c <= 24; c += 2) {
-        placeTree2x2(map, c, 98);
-        placeTree2x2(map, c, 100);
-        placeTree2x2(map, c, 102);
+        placeTree2x2(map, c, 98, true, reserved);
+        placeTree2x2(map, c, 100, true, reserved);
+        placeTree2x2(map, c, 102, true, reserved);
       }
-      // 깊은 숲 교차로 상/하 경계 나무
       for (let c = 4; c <= 12; c += 2) {
-        if (c === 8 || c === 10) continue;
-        placeTree2x2(map, c, 32);
-        placeTree2x2(map, c, 42);
+        placeTree2x2(map, c, 32, true, reserved);
+        placeTree2x2(map, c, 42, true, reserved);
       }
       for (let c = 20; c <= 28; c += 2) {
-        placeTree2x2(map, c, 32);
-        placeTree2x2(map, c, 42);
+        placeTree2x2(map, c, 32, true, reserved);
+        placeTree2x2(map, c, 42, true, reserved);
       }
 
-      // 6) 광점·오브젝트 주변 감성 자연 프롭 (통나무, 바위, 그루터기, 수풀, 울타리)
-      placeProp(map, 12, 6, [['ROCK_L', 'ROCK_R']], true);
-      placeProp(map, 20, 14, [['BOULDER_L', 'BOULDER_R']], true);
-      placeProp(map, 12, 18, [['BUSH_L', 'BUSH_R']], true);
-      placeProp(map, 20, 22, [['STUMP_TL', 'STUMP_TR'], ['STUMP_BL', 'STUMP_BR']], true);
-      placeProp(map, 12, 26, [['LOG_L', 'LOG_M', 'LOG_R']], true);
-      placeProp(map, 5, 34, [['BOULDER_L', 'BOULDER_R']], true);
-      placeProp(map, 25, 34, [['STUMP_TL', 'STUMP_TR'], ['STUMP_BL', 'STUMP_BR']], true);
-      placeProp(map, 27, 41, [['ROCK_L', 'ROCK_R']], true);
-      placeProp(map, 6, 41, [['STUMP_S1', 'STUMP_S2']], false);
-      map.deco[36][26] = 'RUIN_1'; map.deco[36][27] = 'RUIN_2';
-      placeProp(map, 12, 63, [['BUSH_1']], false);
-      placeProp(map, 20, 67, [['LOG_L', 'LOG_M']], true);
-      placeProp(map, 12, 72, [['ROCK_L', 'ROCK_R']], true);
-      placeProp(map, 20, 76, [['STUMP_S1']], false);
-      map.deco[84][12] = 'FENCE_H2'; map.deco[84][13] = 'FENCE_H';
-      map.deco[84][20] = 'FENCE_H2'; map.deco[84][21] = 'FENCE_H';
-      placeProp(map, 21, 93, [['BUSH_L', 'BUSH_R']], false);
-      placeProp(map, 12, 95, [['STUMP_S1']], false);
+      // 7) 투명 배경 꽃/버섯/새싹 데코 오버레이 (순수 잔디 && 빈 칸에만 배치!)
+      for (let r = 0; r < map.rows; r++) {
+        for (let c = 0; c < map.cols; c++) {
+          if (reserved[r][c] || map.deco[r][c] || map.overhead[r][c]) continue;
+          if (!map.ground[r][c].startsWith('GRASS')) continue;
+          const v = rng();
+          if (v < 0.025) map.deco[r][c] = 'FLOWER_WHITE';
+          else if (v < 0.042) map.deco[r][c] = 'FLOWER_Y2';
+          else if (v < 0.056) map.deco[r][c] = 'MUSHROOM_S';
+          else if (v < 0.068) map.deco[r][c] = 'SPROUT';
+        }
+      }
 
-      // 7) 주요 보행 회랑 및 모든 숲 오브젝트(26개) 주변 walkable 안전 보장
-      for (let r = 3; r <= 27; r++) for (let c = 14; c <= 19; c++) map.solid[r][c] = 0;
-      for (let r = 27; r <= 49; r++) for (let c = 14; c <= 19; c++) map.solid[r][c] = 0;
+      // 8) 주요 보행 회랑 및 모든 숲 오브젝트(26개) 주변 walkable 안전 보장
+      for (let r = 3; r <= 49; r++) for (let c = 14; c <= 19; c++) map.solid[r][c] = 0;
       for (let r = 37; r <= 40; r++) for (let c = 5; c <= 28; c++) map.solid[r][c] = 0;
       for (let r = 49; r <= 97; r++) for (let c = 13; c <= 20; c++) map.solid[r][c] = 0;
       Object.keys(ADV_OBJ_POS).forEach((k) => {
@@ -12797,62 +12964,78 @@
     function buildVillageTileData() {
       const map = createEmptyTileMap(ADV_VILLAGE_COLS, ADV_VILLAGE_ROWS);
       const rng = createAdvRng(771229);
+      const reserved = Array.from({ length: map.rows }, () => Array(map.cols).fill(0));
 
-      // 1) 마을 잔디 + 꽃
+      // 1) 순수 불투명 잔디 베이스
       for (let r = 0; r < map.rows; r++) {
         for (let c = 0; c < map.cols; c++) {
           const v = rng();
-          if (v < 0.08) map.ground[r][c] = 'GRASS_DARK';
-          else if (v < 0.14) map.ground[r][c] = 'GRASS_ALT1';
-          else if (v < 0.18) map.ground[r][c] = ['FLOWER_W1', 'FLOWER_W2', 'FLOWER_Y1'][Math.floor(rng() * 3)];
-          else if (v < 0.21) map.ground[r][c] = 'PEBBLE_1';
+          if (v < 0.09) map.ground[r][c] = 'GRASS_DARK';
+          else if (v < 0.17) map.ground[r][c] = 'GRASS_TUFT1';
+          else if (v < 0.24) map.ground[r][c] = 'GRASS_TUFT2';
+          else map.ground[r][c] = 'GRASS';
         }
       }
 
-      // 2) 중앙 석조 광장 & 남-북 직통 코블스톤 대로 (x=320 / cols 8..11 완전 개방)
-      stampNineSlice(map, 3, 9, 16, 20, 'PLAZA');
+      // 2) 중앙 석조 광장 & 남-북 직통 깔끔한 석조 대로 (x=320 / cols 8..11 완전 개방)
+      stampNineSlice(map, 3, 9, 16, 20, 'PLAZA', false, reserved);
       for (let r = 6; r < map.rows; r++) {
-        map.ground[r][8] = 'COBBLE_L';
-        map.ground[r][9] = 'COBBLE_M';
-        map.ground[r][10] = 'COBBLE_M2';
-        map.ground[r][11] = 'COBBLE_R';
+        const inPlaza = r >= 9 && r <= 20;
+        map.ground[r][8] = inPlaza ? 'PLAZA_C' : 'PLAZA_L';
+        map.ground[r][9] = 'PLAZA_C';
+        map.ground[r][10] = 'PLAZA_C';
+        map.ground[r][11] = inPlaza ? 'PLAZA_C' : 'PLAZA_R';
+        markMaskRect(reserved, 8, r, 11, r);
       }
       for (let c = 4; c <= 15; c++) {
-        map.ground[12][c] = (c % 2 === 0) ? 'COBBLE_M' : 'COBBLE_M2';
-        map.ground[13][c] = (c % 2 === 0) ? 'COBBLE_M2' : 'COBBLE_M';
+        map.ground[12][c] = 'PLAZA_C';
+        map.ground[13][c] = 'PLAZA_C';
       }
 
-      // 3) 북쪽 성문 관문(사냥터 배경, x=320 정중앙 cols 8..11) + 양옆 코티지 & 길드 배너
-      placeStamp(map, 'guildGate', 8, 2, true);
-      placeStamp(map, 'cottageA', 2, 1, true);
-      placeStamp(map, 'cottageB', 13, 1, true);
-      placeStamp(map, 'blueBanner', 13, 7, false);
+      // 3) 북쪽 성문 관문(사냥터 배경, x=320 정중앙 cols 8..11) + 양옆 앞면 코티지 & 길드 배너
+      placeStamp(map, 'guildGate', 8, 2, true, reserved);
+      placeStamp(map, 'cottageA', 2, 1, true, reserved);
+      placeStamp(map, 'cottageA', 13, 1, true, reserved);
+      placeStamp(map, 'blueBanner', 13, 7, false, reserved);
 
       // 4) 동쪽 광장 분수대 (중앙 대로 x=320을 막지 않도록 cols 13..15 배치)
-      placeStamp(map, 'fountain', 13, 14, true);
-      placeStamp(map, 'bench', 13, 18, true);
+      placeStamp(map, 'fountain', 13, 14, true, reserved);
+      placeStamp(map, 'bench', 13, 18, true, reserved);
 
       // 5) 남서쪽 시장 좌판 & 과일/나무 상자
-      placeStamp(map, 'marketStall', 2, 20, true);
-      placeStamp(map, 'produce', 3, 26, true);
-      placeStamp(map, 'crates', 15, 22, true);
+      placeStamp(map, 'marketStall', 2, 20, true, reserved);
+      placeStamp(map, 'produce', 3, 26, true, reserved);
+      placeStamp(map, 'crates', 15, 22, true, reserved);
 
-      // 6) 마을 외곽 숲 프레임 + 남쪽 입구 울타리
+      // 6) 마을 외곽 숲 프레임 + 남쪽 입구 울타리 (연결된 2칸 페어 + 화분)
       for (let r = 0; r < map.rows; r += 2) {
         if (r >= 2 && r <= 5) continue;
-        placeTree2x2(map, 0, r);
-        placeTree2x2(map, 18, r);
+        placeTree2x2(map, 0, r, true, reserved);
+        placeTree2x2(map, 18, r, true, reserved);
       }
-      for (let c = 2; c <= 6; c++) map.deco[27][c] = 'FENCE_H2';
-      for (let c = 13; c <= 17; c++) map.deco[27][c] = 'FENCE_H';
-      placeTree2x2(map, 13, 23);
-      placeTree2x2(map, 15, 25);
-      map.deco[11][7] = 'POTTED';
-      map.deco[11][12] = 'POTTED';
-      map.deco[24][7] = 'POTTED';
-      map.deco[24][12] = 'POTTED';
+      placeProp(map, 2, 28, [['FENCE_H2', 'FENCE_H']], true, reserved);
+      placeProp(map, 5, 28, [['FENCE_H2', 'FENCE_H']], true, reserved);
+      placeProp(map, 13, 28, [['FENCE_H2', 'FENCE_H']], true, reserved);
+      placeProp(map, 16, 28, [['FENCE_H2', 'FENCE_H']], true, reserved);
+      placeTree2x2(map, 13, 23, true, reserved);
+      placeTree2x2(map, 15, 25, true, reserved);
+      placeProp(map, 7, 11, [['POTTED']], false, reserved);
+      placeProp(map, 12, 11, [['POTTED']], false, reserved);
+      placeProp(map, 7, 24, [['POTTED']], false, reserved);
+      placeProp(map, 12, 24, [['POTTED']], false, reserved);
 
-      // 7) 마을 오브젝트 5개 & 남쪽 스폰(320,815) 및 중앙 대로 walkable 보장
+      // 7) 순수 잔디 위 꽃 데코 오버레이
+      for (let r = 0; r < map.rows; r++) {
+        for (let c = 0; c < map.cols; c++) {
+          if (reserved[r][c] || map.deco[r][c] || map.overhead[r][c]) continue;
+          if (!map.ground[r][c].startsWith('GRASS')) continue;
+          const v = rng();
+          if (v < 0.03) map.deco[r][c] = 'FLOWER_WHITE';
+          else if (v < 0.05) map.deco[r][c] = 'FLOWER_Y2';
+        }
+      }
+
+      // 8) 마을 오브젝트 5개 & 남쪽 스폰(320,815) 및 중앙 대로 walkable 보장
       for (let r = 6; r < map.rows; r++) {
         for (let c = 8; c <= 11; c++) map.solid[r][c] = 0;
       }
@@ -12911,44 +13094,16 @@
       let color = fb.GRASS;
       if (keyStr) {
         if (keyStr.startsWith('DIRT')) color = fb.DIRT;
-        else if (keyStr.startsWith('SAND')) color = fb.SAND;
         else if (keyStr.startsWith('COBBLE')) color = fb.COBBLE;
         else if (keyStr.startsWith('PLAZA') || keyStr.startsWith('STONE')) color = fb.PLAZA;
         else if (keyStr.startsWith('POND')) color = fb.POND;
         else if (keyStr.startsWith('TREE')) color = fb.TREE;
-        else if (keyStr.startsWith('HEDGE') || keyStr.startsWith('BUSH')) color = fb.HEDGE;
+        else if (keyStr.startsWith('BUSH')) color = fb.BUSH;
         else if (fb[keyStr]) color = fb[keyStr];
         else color = fb.PROP;
       }
       ctx.fillStyle = color;
       ctx.fillRect(dx, dy, ts, ts);
-    }
-
-    function renderAdvHdLights(mapKey) {
-      const layer = document.getElementById('advHdLightLayer');
-      if (!layer) return;
-      if (mapKey === 'village') {
-        layer.innerHTML = [
-          `<div class="adv-hd-grade" style="background:linear-gradient(180deg,rgba(255,214,140,0.10) 0%,rgba(28,18,52,0.08) 65%,rgba(20,16,38,0.16) 100%);"></div>`,
-          `<div class="adv-hd-glow pulse" style="left:464px;top:496px;width:190px;height:190px;background:radial-gradient(circle,rgba(125,211,252,0.34) 0%,rgba(56,189,248,0.0) 70%);"></div>`,
-          `<div class="adv-hd-glow flicker" style="left:205px;top:350px;width:210px;height:210px;background:radial-gradient(circle,rgba(251,191,36,0.30) 0%,rgba(245,158,11,0.0) 72%);"></div>`,
-          `<div class="adv-hd-glow flicker" style="left:435px;top:355px;width:210px;height:210px;background:radial-gradient(circle,rgba(253,224,71,0.28) 0%,rgba(234,179,8,0.0) 72%);"></div>`,
-          `<div class="adv-hd-glow pulse" style="left:320px;top:175px;width:250px;height:210px;background:radial-gradient(circle,rgba(254,240,138,0.26) 0%,rgba(250,204,21,0.0) 72%);"></div>`,
-        ].join('');
-        return;
-      }
-      layer.innerHTML = [
-        `<div class="adv-hd-grade" style="top:840px;bottom:auto;height:760px;background:linear-gradient(180deg,rgba(42,20,76,0.0) 0%,rgba(42,20,76,0.24) 22%,rgba(24,14,48,0.28) 78%,rgba(42,20,76,0.0) 100%);"></div>`,
-        `<div class="adv-hd-grade" style="left:660px;top:840px;right:0;bottom:auto;height:760px;background:radial-gradient(ellipse at right center,rgba(14,8,34,0.44) 0%,rgba(14,8,34,0.0) 75%);"></div>`,
-        `<div class="adv-hd-sunbeam" style="left:360px;top:2560px;width:120px;height:420px;background:linear-gradient(180deg,rgba(254,240,138,0.42),rgba(254,240,138,0));"></div>`,
-        `<div class="adv-hd-sunbeam" style="left:540px;top:2690px;width:96px;height:360px;background:linear-gradient(180deg,rgba(254,243,199,0.34),rgba(254,243,199,0));"></div>`,
-        `<div class="adv-hd-sunbeam" style="left:430px;top:160px;width:110px;height:380px;background:linear-gradient(180deg,rgba(254,240,138,0.30),rgba(254,240,138,0));"></div>`,
-        `<div class="adv-hd-glow flicker" style="left:536px;top:2905px;width:270px;height:230px;background:radial-gradient(circle,rgba(251,146,60,0.48) 0%,rgba(234,88,12,0.18) 42%,rgba(234,88,12,0) 72%);"></div>`,
-        `<div class="adv-hd-glow pulse" style="left:262px;top:1205px;width:210px;height:210px;background:radial-gradient(circle,rgba(103,232,249,0.44) 0%,rgba(168,85,247,0.16) 46%,rgba(103,232,249,0) 72%);"></div>`,
-        `<div class="adv-hd-glow pulse" style="left:622px;top:235px;width:190px;height:190px;background:radial-gradient(circle,rgba(103,232,249,0.38) 0%,rgba(56,189,248,0) 72%);"></div>`,
-        `<div class="adv-hd-glow pulse" style="left:892px;top:1236px;width:200px;height:200px;background:radial-gradient(circle,rgba(192,132,252,0.34) 0%,rgba(88,28,135,0) 72%);"></div>`,
-        `<div class="adv-hd-glow pulse" style="left:540px;top:108px;width:220px;height:180px;background:radial-gradient(circle,rgba(254,240,138,0.36) 0%,rgba(250,204,21,0) 72%);"></div>`,
-      ].join('');
     }
 
     function renderAdvTilemap(mapKey) {
@@ -12989,11 +13144,16 @@
       gCtx.clearRect(0, 0, nativeW, nativeH);
       oCtx.clearRect(0, 0, nativeW, nativeH);
 
+      // 불투명 GRASS[0,0] 전 칸 선채움 → 투명 타일 밑 검은 구멍 100% 원천 차단!
       for (let r = 0; r < data.rows; r++) {
         const dy = r * ts;
         for (let c = 0; c < data.cols; c++) {
           const dx = c * ts;
-          drawTileEntry(gCtx, data.ground[r][c], dx, dy, data.ground[r][c]);
+          drawTileEntry(gCtx, 'GRASS', dx, dy, 'GRASS');
+          const gKey = data.ground[r][c];
+          if (gKey && gKey !== 'GRASS') {
+            drawTileEntry(gCtx, gKey, dx, dy, gKey);
+          }
           const deco = data.deco[r][c];
           if (deco) {
             drawTileEntry(gCtx, deco, dx, dy, 'PROP');
@@ -13005,7 +13165,6 @@
         }
       }
 
-      renderAdvHdLights(k);
       advLastRenderedMap = advTilesetReady ? k : null;
     }
 
@@ -17398,6 +17557,13 @@
       });
       const sniffIconEl = document.getElementById('advSniffIcon');
       if (sniffIconEl) sniffIconEl.innerHTML = ADV_SNIFF_ICON_SVG;
+      const campfireEl = document.getElementById('advCampfireSprite');
+      if (campfireEl && ADV_CAMPFIRE_FRAMES && ADV_CAMPFIRE_FRAMES.length === 3) {
+        campfireEl.innerHTML =
+          ADV_CAMPFIRE_FRAMES.map((svg, i) => `<div class="adv-cf-frame f${i + 1}">${svg}</div>`).join('') +
+          '<span class="adv-cf-ember e1" aria-hidden="true"></span>' +
+          '<span class="adv-cf-ember e2" aria-hidden="true"></span>';
+      }
       document.querySelectorAll('.adv-glint-visual[data-glint-theme]').forEach((el) => {
         const theme = el.getAttribute('data-glint-theme');
         if (ADV_GLINT_SVGS[theme]) el.innerHTML = ADV_GLINT_SVGS[theme];
@@ -17663,6 +17829,7 @@
         getAdvBubbleIcon('quest', 'star', d);
       });
       prebakeObjectSprites(ADV_SPRITES);
+      ADV_CAMPFIRE_FRAMES = ADV_CAMPFIRE_FRAMES.map(s => rasterizeStaticPixelSvgString(s));
       ADV_SNIFF_ICON_SVG = rasterizeStaticPixelSvgString(ADV_SNIFF_ICON_SVG);
       prebakeObjectSprites(ADV_GLINT_SVGS);
       prebakeStaticDomPixelSvgs();
