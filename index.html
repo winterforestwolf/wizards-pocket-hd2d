@@ -2300,6 +2300,107 @@
       45% { transform: translate(-50%, -50%) translate(var(--mx), var(--my)) scale(1.2); opacity: 1; }
       100% { transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(0.35); opacity: 0; }
     }
+    /* 네크로맨시 소생 스크롤 투척 & 흑마법 부활 연출 */
+    .adv-scroll-proj {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      z-index: 30;
+      filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.92));
+      animation: necroScrollThrow 0.34s cubic-bezier(0.22, 0.72, 0.42, 1) forwards;
+    }
+    @keyframes necroScrollThrow {
+      0% { transform: translate(-50%, -50%) translate(var(--sx), var(--sy)) rotate(0deg) scale(0.88); opacity: 1; }
+      50% { transform: translate(-50%, -50%) translate(var(--mx), var(--my)) rotate(260deg) scale(1.18); opacity: 1; }
+      100% { transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) rotate(540deg) scale(0.95); opacity: 0.95; }
+    }
+    .adv-necro-ring {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      pointer-events: none;
+      z-index: 26;
+      opacity: 0;
+    }
+    .adv-necro-ring.purple {
+      border: 4px solid #a855f7;
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.95);
+      animation: necroRingExpand 0.52s ease-out forwards;
+    }
+    .adv-necro-ring.mint {
+      border: 3px solid #34d399;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.9);
+      animation: necroRingExpand 0.58s ease-out 0.08s forwards;
+    }
+    @keyframes necroRingExpand {
+      0% { transform: translate(-50%, -50%) scale(0.55); opacity: 0.98; }
+      100% { transform: translate(-50%, -50%) scale(3.15); opacity: 0; }
+    }
+    .adv-necro-flash {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 249, 195, 0.96) 0%, rgba(168, 85, 247, 0.82) 34%, rgba(52, 211, 153, 0.5) 58%, rgba(20, 12, 28, 0) 76%);
+      transform: translate(-50%, -50%) scale(0.35);
+      pointer-events: none;
+      z-index: 27;
+      animation: necroFlashBurst 0.44s ease-out forwards;
+    }
+    @keyframes necroFlashBurst {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.35); }
+      28% { opacity: 1; transform: translate(-50%, -50%) scale(1.16); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.52); }
+    }
+    .adv-necro-puff {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      border: 2px solid #140c1c;
+      pointer-events: none;
+      z-index: 25;
+      animation: necroPuffRise 0.72s ease-out forwards;
+    }
+    @keyframes necroPuffRise {
+      0% { transform: translate(-50%, -50%) translate(var(--px), var(--py)) scale(0.6); opacity: 0.95; }
+      45% { transform: translate(-50%, -50%) translate(calc(var(--px) * 1.25), calc(var(--py) - 10px)) scale(1.38); opacity: 0.9; }
+      100% { transform: translate(-50%, -50%) translate(calc(var(--px) * 1.45), calc(var(--py) - 32px)) scale(0.45); opacity: 0; }
+    }
+    .adv-necro-particle {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      width: 6px;
+      height: 6px;
+      pointer-events: none;
+      z-index: 28;
+      animation: necroParticleBurst 0.78s ease-out forwards;
+    }
+    @keyframes necroParticleBurst {
+      0% { transform: translate(-50%, -50%) translate(0, 0) scale(1.2); opacity: 1; }
+      100% { transform: translate(-50%, -50%) translate(var(--nx), var(--ny)) scale(0.28); opacity: 0; }
+    }
+    @keyframes wizardRevivePop {
+      0% { transform: scale(0.6) translateY(10px); filter: brightness(2.4) drop-shadow(0 0 10px #a855f7); }
+      52% { transform: scale(1.16) translateY(-8px); filter: brightness(1.35) drop-shadow(0 0 8px #34d399); }
+      100% { transform: scale(1) translateY(0); filter: brightness(1); }
+    }
+    #advWizardSprite.wizard-revive-pop {
+      transform-origin: 50% 90%;
+      animation: wizardRevivePop 0.48s cubic-bezier(0.2, 0.9, 0.3, 1.15) forwards;
+    }
     .adv-choice-btn {
       width: 100%;
       padding: 9px 11px;
@@ -5755,6 +5856,7 @@
       ui_click:          { src: './assets/audio/sfx/sfx_ui_click.mp3',          vol: 0.92 },
       ui_page_turn:      { src: './assets/audio/sfx/sfx_ui_page_turn.mp3',      vol: 0.90 },
       adv_interact:      { src: './assets/audio/sfx/sfx_adv_interact.mp3',      vol: 0.88 },
+      adv_inspect:       { src: './assets/audio/sfx/sfx_adv_inspect.mp3',       vol: 0.90 },
       barrier_break:     { src: './assets/audio/sfx/sfx_barrier_break.mp3',     vol: 1.12 },
       story_magic_chime: { src: './assets/audio/sfx/sfx_story_magic_chime.mp3', vol: 1.05 },
       map_transition:    { src: './assets/audio/sfx/sfx_map_transition.mp3',    vol: 0.95 },
@@ -5889,6 +5991,10 @@
 
     function sfxAdvInteract() {
       playExternalSfx('adv_interact', () => playGlassStrike(1820, 0.11, 0));
+    }
+
+    function sfxAdvInspect() {
+      playExternalSfx('adv_inspect', () => playGlassStrike(1820, 0.11, 0));
     }
 
     function sfxBarrierBreak() {
@@ -12847,6 +12953,139 @@
       }, 1160);
     }
 
+    function playWizardNecroReviveCutscene(onDone) {
+      const world = document.getElementById('advWorld');
+      const stageEl = document.getElementById('advMapStage');
+      const wizObj = document.querySelector('[data-adv-obj="wizard"]');
+      const actor = advDom.actor || document.getElementById('advCatActor');
+      const catWrap = document.getElementById('advCatSpriteWrap');
+
+      advState.isTransitioning = true;
+      advState.walking = false;
+      advState.pendingObj = null;
+      hideCatEmote();
+
+      const wizPos = ADV_OBJ_POS.wizard || { x: 308, y: 1248 };
+      const sx = Math.round(advState.catX + 10);
+      const sy = Math.round(advState.catY - 16);
+      const tx = Math.round(wizPos.x);
+      const ty = Math.round(wizPos.y - 4);
+      const mx = Math.round((sx + tx) * 0.5);
+      const my = Math.round(Math.min(sy, ty) - 48);
+
+      if (actor) {
+        actor.classList.remove('walking');
+        if (tx < advState.catX - 2) actor.classList.add('facing-left');
+        else if (tx > advState.catX + 2) actor.classList.remove('facing-left');
+      }
+      if (catWrap) {
+        catWrap.classList.remove('cat-nudging');
+        void catWrap.offsetWidth;
+        catWrap.classList.add('cat-nudging');
+      }
+
+      // 1) 투척과 동시에 전용 부활 SFX 재생!
+      sfxNecroRevive();
+
+      const tempEls = [];
+      // 2) 빛나는 네크로맨시 스크롤 투사체 포물선 비행 (0 -> 320ms)
+      let projEl = null;
+      if (world) {
+        projEl = document.createElement('div');
+        projEl.className = 'adv-scroll-proj';
+        projEl.style.setProperty('--sx', `${sx}px`);
+        projEl.style.setProperty('--sy', `${sy}px`);
+        projEl.style.setProperty('--mx', `${mx}px`);
+        projEl.style.setProperty('--my', `${my}px`);
+        projEl.style.setProperty('--tx', `${tx}px`);
+        projEl.style.setProperty('--ty', `${ty}px`);
+        projEl.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges"><rect x="2" y="1" width="8" height="2" fill="#1e1038"/><rect x="1" y="3" width="2" height="6" fill="#1e1038"/><rect x="9" y="3" width="2" height="6" fill="#1e1038"/><rect x="3" y="3" width="6" height="6" fill="#fef3c7"/><rect x="4" y="4" width="4" height="1" fill="#a855f7"/><rect x="4" y="6" width="4" height="1" fill="#6b21a8"/><rect x="2" y="9" width="8" height="2" fill="#1e1038"/><rect x="5" y="5" width="2" height="2" fill="#34d399"/></svg>`;
+        world.appendChild(projEl);
+        tempEls.push(projEl);
+      }
+
+      // 3) 320ms: 마법사 위치 "펑!" 흑마법 폭발 + 화면 흔들림 + 연기/불꽃
+      setTimeout(() => {
+        if (projEl && projEl.parentNode) projEl.remove();
+
+        if (stageEl) {
+          stageEl.classList.remove('adv-stage-shake');
+          void stageEl.offsetWidth;
+          stageEl.classList.add('adv-stage-shake');
+          setTimeout(() => stageEl.classList.remove('adv-stage-shake'), 380);
+        }
+
+        if (wizObj) {
+          ['purple', 'mint'].forEach((cls) => {
+            const ring = document.createElement('span');
+            ring.className = `adv-necro-ring ${cls}`;
+            wizObj.appendChild(ring);
+            tempEls.push(ring);
+            setTimeout(() => ring.remove(), 660);
+          });
+
+          const flash = document.createElement('span');
+          flash.className = 'adv-necro-flash';
+          wizObj.appendChild(flash);
+          tempEls.push(flash);
+          setTimeout(() => flash.remove(), 480);
+
+          const puffColors = ['#581c87', '#3b0764', '#6b21a8', '#1e1b4b'];
+          const puffOffsets = [
+            { x: -16, y: -2 },
+            { x: 16, y: -4 },
+            { x: -8, y: 10 },
+            { x: 10, y: 8 },
+          ];
+          puffOffsets.forEach((po, idx) => {
+            const puff = document.createElement('span');
+            puff.className = 'adv-necro-puff';
+            puff.style.background = puffColors[idx % puffColors.length];
+            puff.style.setProperty('--px', `${po.x}px`);
+            puff.style.setProperty('--py', `${po.y}px`);
+            wizObj.appendChild(puff);
+            tempEls.push(puff);
+            setTimeout(() => puff.remove(), 760);
+          });
+
+          const pColors = ['#9333ea', '#6b21a8', '#a855f7', '#34d399', '#140c1c', '#fef08a'];
+          const pCount = 18;
+          for (let i = 0; i < pCount; i++) {
+            const ang = (Math.PI * 2 * i) / pCount + ((i % 2 === 0 ? 1 : -1) * 0.09);
+            const dist = 28 + (i % 4) * 10;
+            const pt = document.createElement('span');
+            pt.className = 'adv-necro-particle';
+            pt.style.background = pColors[i % pColors.length];
+            pt.style.setProperty('--nx', `${Math.round(Math.cos(ang) * dist)}px`);
+            pt.style.setProperty('--ny', `${Math.round(Math.sin(ang) * dist)}px`);
+            wizObj.appendChild(pt);
+            tempEls.push(pt);
+            setTimeout(() => pt.remove(), 820);
+          }
+        }
+      }, 320);
+
+      // 4) 560ms: 흑마법 연기 정점에서 좀비 외형으로 교체 + 튀어오르는 팝 애니메이션
+      setTimeout(() => {
+        advState.wizardResurrected = true;
+        renderAdventureUI();
+        const wizSprite = advDom.wizSprite || document.getElementById('advWizardSprite');
+        if (wizSprite) {
+          wizSprite.classList.remove('wizard-revive-pop');
+          void wizSprite.offsetWidth;
+          wizSprite.classList.add('wizard-revive-pop');
+          setTimeout(() => wizSprite.classList.remove('wizard-revive-pop'), 520);
+        }
+      }, 560);
+
+      // 5) 1380ms: 정리 및 대화 재개 콜백
+      setTimeout(() => {
+        tempEls.forEach((el) => { if (el && el.parentNode) el.remove(); });
+        advState.isTransitioning = false;
+        if (typeof onDone === 'function') onDone();
+      }, 1380);
+    }
+
     function getAdvWorldW() {
       if (advState.currentMap === 'village') return ADV_VILLAGE_W;
       if (advState.currentMap === 'forest_deep') return ADV_FOREST_DEEP_W;
@@ -13604,7 +13843,7 @@
 
     function triggerAdvObjectEvent(objKey) {
       ensureAudio();
-      sfxAdvInteract();
+      sfxAdvInspect();
 
       if (objKey === 'pouch') {
         if (!advState.hasPouch) {
@@ -13983,11 +14222,22 @@
         } else if (!advState.wizardResurrected) {
           if (advState.stars >= 1) {
             showCatEmote('bulb');
-            openAdvDialogue(dSeq('obj.tent.scroll', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }), () => {
+            const scrollLines = dSeq('obj.tent.scroll', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' });
+            let splitIdx = scrollLines.findIndex((l) => l && l.mood === 'zombie');
+            if (splitIdx <= 0) splitIdx = Math.min(3, scrollLines.length);
+            const beforeThrow = scrollLines.slice(0, splitIdx);
+            const afterRevive = scrollLines.slice(splitIdx);
+            openAdvDialogue(beforeThrow, () => {
               advState.stars -= 1;
-              advState.wizardResurrected = true;
-              sfxNecroRevive();
               renderAdventureUI();
+              playWizardNecroReviveCutscene(() => {
+                if (afterRevive.length > 0) {
+                  showCatEmote('dots');
+                  openAdvDialogue(afterRevive, () => renderAdventureUI());
+                } else {
+                  renderAdventureUI();
+                }
+              });
             });
           } else {
             showCatEmote('bulb');
@@ -14569,6 +14819,9 @@
               return;
             }
             const pos = ADV_OBJ_POS[key] || { x: 214, y: 1368 };
+            if (Math.hypot(pos.x - advState.catX, pos.y - advState.catY) > 16) {
+              sfxAdvInteract();
+            }
             walkCatToWorld(pos.x, pos.y, key);
             return;
           }
