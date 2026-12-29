@@ -1816,6 +1816,45 @@
     .adv-obj:hover {
       filter: brightness(1.12);
     }
+    .adv-roam-sprite {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease;
+    }
+    .adv-roam-sprite.facing-left {
+      transform: scaleX(-1);
+    }
+    .adv-roam-sprite.roam-walking {
+      animation: monsterRoamBob 0.36s steps(2) infinite;
+    }
+    .adv-roam-sprite.facing-left.roam-walking {
+      animation: monsterRoamBobLeft 0.36s steps(2) infinite;
+    }
+    @keyframes monsterRoamBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes monsterRoamBobLeft {
+      0%, 100% { transform: scaleX(-1) translateY(0); }
+      50% { transform: scaleX(-1) translateY(-3px); }
+    }
+    @keyframes advObjTapPop {
+      0% { transform: scale(1); }
+      42% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+    .adv-obj.adv-obj-tap-pop > svg,
+    .adv-obj.adv-obj-tap-pop > img,
+    .adv-obj.adv-obj-tap-pop > .adv-pouch-wrap,
+    .adv-obj.adv-obj-tap-pop > .adv-gold-pickup,
+    .adv-obj.adv-obj-tap-pop > .adv-roam-sprite,
+    .adv-obj.adv-obj-tap-pop > .adv-sprite-slot,
+    .adv-obj.adv-obj-tap-pop > #advWizardSprite,
+    #advFollowerActor.adv-obj-tap-pop > #advFollowerSpriteWrap {
+      transform-origin: 50% 80%;
+      animation: advObjTapPop 0.24s cubic-bezier(0.22, 0.9, 0.34, 1.2);
+    }
     .adv-obj-shadow {
       position: absolute;
       bottom: -3px;
@@ -3036,7 +3075,7 @@
           </div>
 
           <div class="adv-obj" data-adv-map="forest" data-adv-obj="patrol" role="button" aria-label="피에 이끌린 마물" style="left:204px;top:785px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 32" width="40" height="32" shape-rendering="crispEdges"><rect x="12" y="0" width="16" height="2" fill="#1c0912"/><rect x="8" y="2" width="4" height="2" fill="#1c0912"/><rect x="12" y="2" width="16" height="2" fill="#e11d48"/><rect x="28" y="2" width="4" height="2" fill="#1c0912"/><rect x="6" y="4" width="2" height="2" fill="#1c0912"/><rect x="8" y="4" width="4" height="2" fill="#e11d48"/><rect x="12" y="4" width="12" height="2" fill="#fda4af"/><rect x="24" y="4" width="8" height="2" fill="#e11d48"/><rect x="32" y="4" width="2" height="2" fill="#1c0912"/><rect x="4" y="6" width="2" height="2" fill="#1c0912"/><rect x="6" y="6" width="4" height="2" fill="#e11d48"/><rect x="10" y="6" width="4" height="2" fill="#fda4af"/><rect x="14" y="6" width="20" height="2" fill="#e11d48"/><rect x="34" y="6" width="2" height="2" fill="#1c0912"/><rect x="4" y="8" width="2" height="2" fill="#1c0912"/><rect x="6" y="8" width="28" height="2" fill="#e11d48"/><rect x="34" y="8" width="2" height="2" fill="#1c0912"/><rect x="2" y="10" width="2" height="2" fill="#1c0912"/><rect x="4" y="10" width="6" height="2" fill="#e11d48"/><rect x="10" y="10" width="2" height="2" fill="#1c0912"/><rect x="12" y="10" width="4" height="2" fill="#0f172a"/><rect x="16" y="10" width="2" height="2" fill="#1c0912"/><rect x="18" y="10" width="8" height="2" fill="#e11d48"/><rect x="26" y="10" width="2" height="2" fill="#1c0912"/><rect x="28" y="10" width="4" height="2" fill="#0f172a"/><rect x="32" y="10" width="2" height="2" fill="#1c0912"/><rect x="34" y="10" width="2" height="2" fill="#e11d48"/><rect x="36" y="10" width="2" height="2" fill="#1c0912"/><rect x="2" y="12" width="2" height="2" fill="#1c0912"/><rect x="4" y="12" width="6" height="2" fill="#e11d48"/><rect x="10" y="12" width="2" height="2" fill="#1c0912"/><rect x="12" y="12" width="2" height="2" fill="#ffffff"/><rect x="14" y="12" width="2" height="2" fill="#0f172a"/><rect x="16" y="12" width="8" height="2" fill="#1c0912"/><rect x="24" y="12" width="2" height="2" fill="#e11d48"/><rect x="26" y="12" width="2" height="2" fill="#1c0912"/><rect x="28" y="12" width="2" height="2" fill="#ffffff"/><rect x="30" y="12" width="2" height="2" fill="#0f172a"/><rect x="32" y="12" width="2" height="2" fill="#1c0912"/><rect x="34" y="12" width="2" height="2" fill="#e11d48"/><rect x="36" y="12" width="2" height="2" fill="#1c0912"/><rect x="2" y="14" width="2" height="2" fill="#1c0912"/><rect x="4" y="14" width="8" height="2" fill="#e11d48"/><rect x="12" y="14" width="4" height="2" fill="#1c0912"/><rect x="16" y="14" width="12" height="2" fill="#e11d48"/><rect x="28" y="14" width="2" height="2" fill="#1c0912"/><rect x="30" y="14" width="4" height="2" fill="#e11d48"/><rect x="34" y="14" width="2" height="2" fill="#1c0912"/><rect x="2" y="16" width="2" height="2" fill="#1c0912"/><rect x="4" y="16" width="12" height="2" fill="#e11d48"/><rect x="16" y="16" width="8" height="2" fill="#1c0912"/><rect x="24" y="16" width="12" height="2" fill="#e11d48"/><rect x="36" y="16" width="2" height="2" fill="#1c0912"/><rect x="2" y="18" width="2" height="2" fill="#1c0912"/><rect x="4" y="18" width="32" height="2" fill="#e11d48"/><rect x="36" y="18" width="2" height="2" fill="#1c0912"/><rect x="2" y="20" width="2" height="2" fill="#1c0912"/><rect x="4" y="20" width="4" height="2" fill="#e11d48"/><rect x="8" y="20" width="4" height="2" fill="#9f1239"/><rect x="12" y="20" width="16" height="2" fill="#e11d48"/><rect x="28" y="20" width="4" height="2" fill="#9f1239"/><rect x="32" y="20" width="4" height="2" fill="#e11d48"/><rect x="36" y="20" width="2" height="2" fill="#1c0912"/><rect x="4" y="22" width="2" height="2" fill="#1c0912"/><rect x="6" y="22" width="4" height="2" fill="#e11d48"/><rect x="10" y="22" width="20" height="2" fill="#9f1239"/><rect x="30" y="22" width="4" height="2" fill="#e11d48"/><rect x="34" y="22" width="2" height="2" fill="#1c0912"/><rect x="4" y="24" width="4" height="2" fill="#1c0912"/><rect x="8" y="24" width="4" height="2" fill="#e11d48"/><rect x="12" y="24" width="16" height="2" fill="#9f1239"/><rect x="28" y="24" width="4" height="2" fill="#e11d48"/><rect x="32" y="24" width="4" height="2" fill="#1c0912"/><rect x="8" y="26" width="24" height="2" fill="#1c0912"/></svg>
+            <div class="adv-roam-sprite" id="advSpritePatrol"></div>
             <div class="adv-obj-shadow"></div>
           </div>
 
@@ -3092,9 +3131,9 @@
             <div class="adv-obj-shadow"></div>
           </div>
 
-          <!-- 마나숲 깊은 곳으로 이어지는 북쪽 출구 (지팡이 감식 후 또는 자유 이동) -->
+          <!-- 마나숲 깊은 곳으로 이어지는 북쪽 출구 (동행 합류 후 개방) -->
           <div class="adv-obj" data-adv-map="forest" data-adv-obj="deep_forest_gate" style="left:218px;top:122px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24" width="28" height="24" shape-rendering="crispEdges"><rect x="10" y="0" width="8" height="2" fill="#1e1b4b"/><rect x="6" y="2" width="16" height="2" fill="#38bdf8"/><rect x="4" y="4" width="4" height="2" fill="#1e1b4b"/><rect x="8" y="4" width="12" height="2" fill="#a5f3fc"/><rect x="20" y="4" width="4" height="2" fill="#1e1b4b"/><rect x="2" y="6" width="2" height="2" fill="#1e1b4b"/><rect x="4" y="6" width="6" height="2" fill="#38bdf8"/><rect x="10" y="6" width="8" height="2" fill="#fef08a"/><rect x="18" y="6" width="6" height="2" fill="#38bdf8"/><rect x="24" y="6" width="2" height="2" fill="#1e1b4b"/><rect x="6" y="8" width="16" height="2" fill="#38bdf8"/><rect x="10" y="10" width="8" height="10" fill="#38bdf8"/><rect x="8" y="10" width="2" height="10" fill="#1e1b4b"/><rect x="18" y="10" width="2" height="10" fill="#1e1b4b"/><rect x="8" y="20" width="12" height="2" fill="#1e1b4b"/></svg>
+            <div class="adv-sprite-slot" id="advSpriteDeepGate"></div>
             <div class="adv-obj-shadow" style="width:24px;"></div>
             <span class="adv-obj-badge forest"><span data-i18n="label.deep_forest_gate">마나숲 깊은 곳</span></span>
           </div>
@@ -3106,64 +3145,60 @@
           <span class="adv-firefly" data-adv-map="forest_deep" style="left:870px;top:360px;animation-delay:1.5s;"></span>
 
           <div class="adv-obj hidden" data-adv-map="forest_deep" data-adv-obj="deep_to_south_gate" style="left:545px;top:706px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24" width="28" height="24" shape-rendering="crispEdges"><rect x="8" y="2" width="12" height="2" fill="#1e1b4b"/><rect x="8" y="4" width="2" height="10" fill="#1e1b4b"/><rect x="10" y="4" width="8" height="10" fill="#4ade80"/><rect x="18" y="4" width="2" height="10" fill="#1e1b4b"/><rect x="2" y="14" width="24" height="2" fill="#1e1b4b"/><rect x="4" y="16" width="20" height="2" fill="#4ade80"/><rect x="8" y="18" width="12" height="2" fill="#86efac"/><rect x="10" y="20" width="8" height="2" fill="#1e1b4b"/></svg>
+            <div class="adv-sprite-slot" id="advSpriteDeepToSouth"></div>
             <span class="adv-obj-badge forest"><span data-i18n="label.deep_to_south_gate">마나숲 남쪽 길</span></span>
           </div>
 
           <div class="adv-obj hidden" data-adv-map="forest_deep" data-adv-obj="trail_patrol" role="button" aria-label="속성 마물" style="left:545px;top:392px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 32" width="40" height="32" shape-rendering="crispEdges"><rect x="12" y="0" width="16" height="2" fill="#1c0912"/><rect x="8" y="2" width="4" height="2" fill="#1c0912"/><rect x="12" y="2" width="16" height="2" fill="#e11d48"/><rect x="28" y="2" width="4" height="2" fill="#1c0912"/><rect x="6" y="4" width="2" height="2" fill="#1c0912"/><rect x="8" y="4" width="4" height="2" fill="#e11d48"/><rect x="12" y="4" width="12" height="2" fill="#fda4af"/><rect x="24" y="4" width="8" height="2" fill="#e11d48"/><rect x="32" y="4" width="2" height="2" fill="#1c0912"/><rect x="4" y="6" width="2" height="2" fill="#1c0912"/><rect x="6" y="6" width="4" height="2" fill="#e11d48"/><rect x="10" y="6" width="4" height="2" fill="#fda4af"/><rect x="14" y="6" width="20" height="2" fill="#e11d48"/><rect x="34" y="6" width="2" height="2" fill="#1c0912"/><rect x="4" y="8" width="2" height="2" fill="#1c0912"/><rect x="6" y="8" width="28" height="2" fill="#e11d48"/><rect x="34" y="8" width="2" height="2" fill="#1c0912"/><rect x="2" y="10" width="2" height="2" fill="#1c0912"/><rect x="4" y="10" width="6" height="2" fill="#e11d48"/><rect x="10" y="10" width="2" height="2" fill="#1c0912"/><rect x="12" y="10" width="4" height="2" fill="#0f172a"/><rect x="16" y="10" width="2" height="2" fill="#1c0912"/><rect x="18" y="10" width="8" height="2" fill="#e11d48"/><rect x="26" y="10" width="2" height="2" fill="#1c0912"/><rect x="28" y="10" width="4" height="2" fill="#0f172a"/><rect x="32" y="10" width="2" height="2" fill="#1c0912"/><rect x="34" y="10" width="2" height="2" fill="#e11d48"/><rect x="36" y="10" width="2" height="2" fill="#1c0912"/><rect x="2" y="12" width="2" height="2" fill="#1c0912"/><rect x="4" y="12" width="6" height="2" fill="#e11d48"/><rect x="10" y="12" width="2" height="2" fill="#1c0912"/><rect x="12" y="12" width="2" height="2" fill="#ffffff"/><rect x="14" y="12" width="2" height="2" fill="#0f172a"/><rect x="16" y="12" width="8" height="2" fill="#1c0912"/><rect x="24" y="12" width="2" height="2" fill="#e11d48"/><rect x="26" y="12" width="2" height="2" fill="#1c0912"/><rect x="28" y="12" width="2" height="2" fill="#ffffff"/><rect x="30" y="12" width="2" height="2" fill="#0f172a"/><rect x="32" y="12" width="2" height="2" fill="#1c0912"/><rect x="34" y="12" width="2" height="2" fill="#e11d48"/><rect x="36" y="12" width="2" height="2" fill="#1c0912"/><rect x="2" y="14" width="2" height="2" fill="#1c0912"/><rect x="4" y="14" width="8" height="2" fill="#e11d48"/><rect x="12" y="14" width="4" height="2" fill="#1c0912"/><rect x="16" y="14" width="12" height="2" fill="#e11d48"/><rect x="28" y="14" width="2" height="2" fill="#1c0912"/><rect x="30" y="14" width="4" height="2" fill="#e11d48"/><rect x="34" y="14" width="2" height="2" fill="#1c0912"/><rect x="2" y="16" width="2" height="2" fill="#1c0912"/><rect x="4" y="16" width="12" height="2" fill="#e11d48"/><rect x="16" y="16" width="8" height="2" fill="#1c0912"/><rect x="24" y="16" width="12" height="2" fill="#e11d48"/><rect x="36" y="16" width="2" height="2" fill="#1c0912"/><rect x="2" y="18" width="2" height="2" fill="#1c0912"/><rect x="4" y="18" width="32" height="2" fill="#e11d48"/><rect x="36" y="18" width="2" height="2" fill="#1c0912"/><rect x="2" y="20" width="2" height="2" fill="#1c0912"/><rect x="4" y="20" width="4" height="2" fill="#e11d48"/><rect x="8" y="20" width="4" height="2" fill="#9f1239"/><rect x="12" y="20" width="16" height="2" fill="#e11d48"/><rect x="28" y="20" width="4" height="2" fill="#9f1239"/><rect x="32" y="20" width="4" height="2" fill="#e11d48"/><rect x="36" y="20" width="2" height="2" fill="#1c0912"/><rect x="4" y="22" width="2" height="2" fill="#1c0912"/><rect x="6" y="22" width="4" height="2" fill="#e11d48"/><rect x="10" y="22" width="20" height="2" fill="#9f1239"/><rect x="30" y="22" width="4" height="2" fill="#e11d48"/><rect x="34" y="22" width="2" height="2" fill="#1c0912"/><rect x="4" y="24" width="4" height="2" fill="#1c0912"/><rect x="8" y="24" width="4" height="2" fill="#e11d48"/><rect x="12" y="24" width="16" height="2" fill="#9f1239"/><rect x="28" y="24" width="4" height="2" fill="#e11d48"/><rect x="32" y="24" width="4" height="2" fill="#1c0912"/><rect x="8" y="26" width="24" height="2" fill="#1c0912"/></svg>
+            <div class="adv-roam-sprite" id="advSpriteTrailPatrol"></div>
             <div class="adv-obj-shadow"></div>
           </div>
 
           <div class="adv-obj hidden" data-adv-map="forest_deep" data-adv-obj="deep_to_north_gate" style="left:545px;top:68px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24" width="28" height="24" shape-rendering="crispEdges"><rect x="10" y="0" width="8" height="2" fill="#1e1b4b"/><rect x="6" y="2" width="16" height="2" fill="#fde047"/><rect x="4" y="4" width="4" height="2" fill="#1e1b4b"/><rect x="8" y="4" width="12" height="2" fill="#fef9c3"/><rect x="20" y="4" width="4" height="2" fill="#1e1b4b"/><rect x="2" y="6" width="2" height="2" fill="#1e1b4b"/><rect x="4" y="6" width="20" height="2" fill="#fde047"/><rect x="24" y="6" width="2" height="2" fill="#1e1b4b"/><rect x="10" y="10" width="8" height="10" fill="#fde047"/><rect x="8" y="10" width="2" height="10" fill="#1e1b4b"/><rect x="18" y="10" width="2" height="10" fill="#1e1b4b"/><rect x="8" y="20" width="12" height="2" fill="#1e1b4b"/></svg>
+            <div class="adv-sprite-slot" id="advSpriteDeepToNorth"></div>
             <span class="adv-obj-badge forest"><span data-i18n="label.deep_to_north_gate">마나숲 북쪽 길</span></span>
           </div>
 
           <div class="adv-obj hidden" data-adv-map="forest_deep" data-adv-obj="deep_elite" role="button" aria-label="강력한 심연 마물" style="left:265px;top:392px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 36" width="44" height="36" shape-rendering="crispEdges"><rect x="10" y="0" width="4" height="4" fill="#14091e"/><rect x="30" y="0" width="4" height="4" fill="#14091e"/><rect x="14" y="2" width="16" height="2" fill="#14091e"/><rect x="8" y="4" width="4" height="4" fill="#6b21a8"/><rect x="12" y="4" width="20" height="2" fill="#9333ea"/><rect x="32" y="4" width="4" height="4" fill="#6b21a8"/><rect x="6" y="6" width="32" height="2" fill="#7e22ce"/><rect x="4" y="8" width="36" height="4" fill="#581c87"/><rect x="2" y="12" width="40" height="8" fill="#4c1d95"/><rect x="10" y="12" width="6" height="4" fill="#14091e"/><rect x="12" y="12" width="2" height="2" fill="#fde047"/><rect x="28" y="12" width="6" height="4" fill="#14091e"/><rect x="30" y="12" width="2" height="2" fill="#fde047"/><rect x="16" y="18" width="12" height="2" fill="#e879f9"/><rect x="4" y="20" width="36" height="6" fill="#3b0764"/><rect x="8" y="26" width="28" height="4" fill="#2e1065"/><rect x="12" y="30" width="6" height="4" fill="#14091e"/><rect x="26" y="30" width="6" height="4" fill="#14091e"/></svg>
+            <div class="adv-roam-sprite" id="advSpriteDeepElite"></div>
             <div class="adv-obj-shadow" style="width:36px;"></div>
           </div>
 
           <div class="adv-obj hidden" data-adv-map="forest_deep" data-adv-obj="deep_gold" role="button" aria-label="금화 주머니" style="left:178px;top:392px;">
-            <div class="adv-gold-pickup">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges"><rect x="6" y="4" width="12" height="2" fill="#451a03"/><rect x="4" y="6" width="2" height="10" fill="#451a03"/><rect x="18" y="6" width="2" height="10" fill="#451a03"/><rect x="6" y="6" width="12" height="10" fill="#facc15"/><rect x="8" y="6" width="6" height="2" fill="#fef9c3"/><rect x="8" y="8" width="2" height="6" fill="#fef08a"/><rect x="10" y="8" width="4" height="6" fill="#eab308"/><rect x="14" y="10" width="4" height="6" fill="#d97706"/><rect x="6" y="16" width="12" height="2" fill="#451a03"/><rect x="14" y="2" width="2" height="2" fill="#fef9c3"/><rect x="2" y="14" width="2" height="2" fill="#fef08a"/><rect x="16" y="12" width="6" height="2" fill="#451a03"/><rect x="14" y="14" width="8" height="4" fill="#eab308"/><rect x="14" y="18" width="8" height="2" fill="#451a03"/></svg>
-            </div>
+            <div class="adv-gold-pickup adv-sprite-slot" id="advSpriteDeepGold"></div>
             <div class="adv-obj-shadow" style="width:20px;"></div>
           </div>
 
           <div class="adv-obj hidden" data-adv-map="forest_deep" data-adv-obj="deep_watcher" role="button" aria-label="수상한 덤불" style="left:855px;top:392px;">
             <span class="adv-obj-marker bubble-icon" id="advMarkerDeepWatcher"></span>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 28" width="36" height="28" shape-rendering="crispEdges"><rect x="10" y="4" width="16" height="2" fill="#1e1038"/><rect x="6" y="6" width="24" height="2" fill="#312e81"/><rect x="4" y="8" width="28" height="6" fill="#1e1b4b"/><rect x="10" y="10" width="4" height="2" fill="#e879f9"/><rect x="22" y="10" width="4" height="2" fill="#e879f9"/><rect x="12" y="10" width="2" height="2" fill="#fef08a"/><rect x="24" y="10" width="2" height="2" fill="#fef08a"/><rect x="2" y="14" width="32" height="6" fill="#17153b"/><rect x="6" y="20" width="24" height="4" fill="#0f0a1e"/></svg>
+            <div class="adv-sprite-slot" id="advSpriteDeepWatcher"></div>
             <div class="adv-obj-shadow" style="width:28px;"></div>
           </div>
 
           <!-- ===== [북쪽 숲길 맵] 436x884 햇살 마을 진입로 ===== -->
           <div class="adv-obj hidden" data-adv-map="forest_north" data-adv-obj="north_to_deep_gate" style="left:208px;top:830px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24" width="28" height="24" shape-rendering="crispEdges"><rect x="8" y="2" width="12" height="2" fill="#1e1b4b"/><rect x="8" y="4" width="2" height="10" fill="#1e1b4b"/><rect x="10" y="4" width="8" height="10" fill="#c084fc"/><rect x="18" y="4" width="2" height="10" fill="#1e1b4b"/><rect x="2" y="14" width="24" height="2" fill="#1e1b4b"/><rect x="4" y="16" width="20" height="2" fill="#c084fc"/><rect x="8" y="18" width="12" height="2" fill="#e9d5ff"/><rect x="10" y="20" width="8" height="2" fill="#1e1b4b"/></svg>
+            <div class="adv-sprite-slot" id="advSpriteNorthToDeep"></div>
             <span class="adv-obj-badge forest"><span data-i18n="label.north_to_deep_gate">마나숲 깊은 곳</span></span>
           </div>
 
           <div class="adv-obj hidden" data-adv-map="forest_north" data-adv-obj="north_gold" role="button" aria-label="금화" style="left:314px;top:583px;">
-            <div class="adv-gold-pickup">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges"><rect x="6" y="4" width="12" height="2" fill="#451a03"/><rect x="4" y="6" width="2" height="10" fill="#451a03"/><rect x="18" y="6" width="2" height="10" fill="#451a03"/><rect x="6" y="6" width="12" height="10" fill="#facc15"/><rect x="8" y="6" width="6" height="2" fill="#fef9c3"/><rect x="8" y="8" width="2" height="6" fill="#fef08a"/><rect x="10" y="8" width="4" height="6" fill="#eab308"/><rect x="14" y="10" width="4" height="6" fill="#d97706"/><rect x="6" y="16" width="12" height="2" fill="#451a03"/><rect x="14" y="2" width="2" height="2" fill="#fef9c3"/><rect x="2" y="14" width="2" height="2" fill="#fef08a"/></svg>
-            </div>
+            <div class="adv-gold-pickup adv-sprite-slot" id="advSpriteNorthGold"></div>
             <div class="adv-obj-shadow" style="width:18px;"></div>
           </div>
 
           <div class="adv-obj hidden" data-adv-map="forest_north" data-adv-obj="north_note" role="button" aria-label="버려진 쪽지" style="left:228px;top:520px;">
             <span class="adv-obj-marker bubble-icon" id="advMarkerNorthNote"></span>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges"><rect x="4" y="2" width="16" height="2" fill="#291a10"/><rect x="4" y="4" width="2" height="16" fill="#291a10"/><rect x="18" y="4" width="2" height="16" fill="#291a10"/><rect x="6" y="4" width="12" height="16" fill="#fef3c7"/><rect x="8" y="8" width="8" height="2" fill="#92400e"/><rect x="8" y="12" width="6" height="2" fill="#92400e"/><rect x="14" y="14" width="2" height="2" fill="#9333ea"/><rect x="4" y="20" width="16" height="2" fill="#291a10"/></svg>
+            <div class="adv-sprite-slot" id="advSpriteNorthNote"></div>
             <div class="adv-obj-shadow" style="width:18px;"></div>
           </div>
 
           <div class="adv-obj hidden" data-adv-map="forest_north" data-adv-obj="north_shrine" role="button" aria-label="이끼 낀 경계석" style="left:142px;top:336px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 32" width="28" height="32" shape-rendering="crispEdges"><rect x="8" y="2" width="12" height="2" fill="#1e293b"/><rect x="6" y="4" width="16" height="4" fill="#64748b"/><rect x="4" y="8" width="20" height="16" fill="#475569"/><rect x="8" y="6" width="10" height="4" fill="#4d7c0f"/><rect x="12" y="12" width="4" height="6" fill="#a5f3fc"/><rect x="10" y="14" width="8" height="2" fill="#38bdf8"/><rect x="6" y="24" width="16" height="4" fill="#334155"/><rect x="4" y="28" width="20" height="2" fill="#0f172a"/></svg>
+            <div class="adv-sprite-slot" id="advSpriteNorthShrine"></div>
             <div class="adv-obj-shadow" style="width:22px;"></div>
           </div>
 
           <div class="adv-obj hidden" data-adv-map="forest_north" data-adv-obj="north_patrol" role="button" aria-label="마을 길목 파수 마물" style="left:216px;top:265px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 32" width="40" height="32" shape-rendering="crispEdges"><rect x="12" y="0" width="16" height="2" fill="#1c0912"/><rect x="8" y="2" width="24" height="2" fill="#ea580c"/><rect x="6" y="4" width="28" height="4" fill="#f97316"/><rect x="4" y="8" width="32" height="10" fill="#c2410c"/><rect x="10" y="10" width="6" height="4" fill="#0f172a"/><rect x="12" y="12" width="2" height="2" fill="#fef08a"/><rect x="24" y="10" width="6" height="4" fill="#0f172a"/><rect x="26" y="12" width="2" height="2" fill="#fef08a"/><rect x="4" y="18" width="32" height="6" fill="#9a3412"/><rect x="8" y="24" width="24" height="4" fill="#1c0912"/></svg>
+            <div class="adv-roam-sprite" id="advSpriteNorthPatrol"></div>
             <div class="adv-obj-shadow"></div>
           </div>
 
@@ -5897,6 +5932,8 @@
       map_transition:    { src: './assets/audio/sfx/sfx_map_transition.mp3',    vol: 0.95 },
       necro_revive:      { src: './assets/audio/sfx/sfx_necro_revive.mp3',      vol: 1.02 },
       dialogue_blip:     { src: './assets/audio/sfx/sfx_dialogue_blip.mp3',     vol: 0.86 },
+      emote_cat:         { src: './assets/audio/sfx/sfx_emote_cat.mp3',         vol: 0.92 },
+      emote_cat_threat:  { src: './assets/audio/sfx/sfx_emote_cat_threat.mp3',  vol: 0.96 },
     };
     const externalSfxRawBytes = {};
     const externalSfxFetchPromises = {};
@@ -6030,6 +6067,14 @@
 
     function sfxAdvInspect() {
       playExternalSfx('adv_inspect', () => playGlassStrike(1820, 0.11, 0));
+    }
+
+    function sfxCatEmote(category = 'bulb') {
+      if (category === 'sword') {
+        playExternalSfx('emote_cat_threat', null);
+      } else {
+        playExternalSfx('emote_cat', null);
+      }
     }
 
     function sfxBarrierBreak() {
@@ -12504,7 +12549,186 @@
           '__KKKKKKKKKKKKKKKKKKKK____',
           '__________________________'
         ], { _: '#1d1734', A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', d: '#059669', E: '#1e1b4b', F: '#e0f2fe', g: '#34d399', G: '#ea580c', h: '#334155', H: '#1e293b', I: '#ffffff', J: '#d1fae5', j: '#86efac', K: '#1e1038', L: '#fef08a', M: '#f43f5e', N: '#4c1d95', O: '#3b1d12', P: '#fda4af', Q: '#6b21a8', q: '#271f47', R: '#fb7185', S: '#c2410c', T: '#fb923c', U: '#38bdf8', u: '#0284c7', V: '#8b5cf6', W: '#fff7ed', X: '#4338ca', x: '#312e81', Y: '#fde047', z: '#362d5d' }, { dot: 2, explicitWH: true }),
-      }
+      },
+      // Strict 1 dot = 2px overworld monsters & props (v33)
+      patrolSlime: pxGridToSvg([
+        '......OOOOOOOO......',
+        '....OORRRRRRRROO....',
+        '...ORRSSSSSRRRRRO...',
+        '..ORRSSRRRRRRRRRRO..',
+        '..ORRRRRRRRRRRRRRO..',
+        '.ORRRRORRRRORRRRRO..',
+        '.ORRRWGRRRWGRRRRRO..',
+        '.ORRRGGORRRGGORRRO..',
+        '.ORRRRRRRRRRRRRRRO..',
+        '.ORRRRRRRRRRRRRRRO..',
+        '.ORRDDRRRRRRRDDDRO..',
+        '..ORRRRRRRRRRRRRO...',
+        '..ODDRRRRRRRRRDDO...',
+        '...ODDDDDDDDDDDO....',
+        '....OOOOOOOOOOO.....',
+        '....................'
+      ], { O: '#1c0912', R: '#e11d48', S: '#fda4af', D: '#9f1239', G: '#0f172a', W: '#ffffff' }, { dot: 2, explicitWH: true }),
+      trailPatrol: pxGridToSvg([
+        '.........OO.........',
+        '........OLLO........',
+        '.......OCLLCO.......',
+        '......OCCWWCCO......',
+        '....O.OCCCCCCO.O....',
+        '...OMOOCCEECCOOFO...',
+        '..OMMOCEWGGEWCOFFO..',
+        '..OMMOCCGGGGCCOFFO..',
+        '..OOMOCCHHHHCCOMOO..',
+        '...OCCCCYLLYCCCCO...',
+        '....OCCCDYYDCCCO....',
+        '.....OCCDDDDCCO.....',
+        '......OCCDDCCO......',
+        '.....OODCOOCDOO.....',
+        '......OO....OO......',
+        '....................'
+      ], { O: '#0f172a', C: '#06b6d4', D: '#0e7490', L: '#a5f3fc', W: '#ffffff', E: '#1e1b4b', G: '#fef08a', H: '#083344', Y: '#fb7185', M: '#c084fc', F: '#34d399' }, { dot: 2, explicitWH: true }),
+      deepElite: pxGridToSvg([
+        '....OO..........OO....',
+        '...OHHO........OHHO...',
+        '...OHPOOOOOOOOOOPHO...',
+        '..OHPOVVBBBBBBVVOPHO..',
+        '..OOOBVVMLLLLMVVBOOO..',
+        '...OBVVBBBBBBBBVVBO...',
+        '..OBBVBBBBBBBBBBVBBO..',
+        '.OBBVOOBBBOOBBBOOBBBO.',
+        '.OBBVOEGOBOOEGOBOBBBO.',
+        '.OBBVOEWOOBOOEWOOBBBO.',
+        '.OBBBBOOBBVVBBOBOBBBO.',
+        '.OBBBWBBMOOOOOMBBWBBO.',
+        '.OBBBNBBWMMMMMMWBNBBB.',
+        '..OBBNBBBBBBBBBBNNBO..',
+        '..ONNNNBBVVVVBBNNNNO..',
+        '...ONNNONN..NNONNNO...',
+        '....OOONNO..ONNOOO....',
+        '.....OOOO....OOOO.....'
+      ], { O: '#14091e', H: '#e2e8f0', P: '#94a3b8', V: '#a855f7', B: '#581c87', N: '#3b0764', L: '#e879f9', M: '#f43f5e', E: '#14091e', G: '#fde047', W: '#ffffff' }, { dot: 2, explicitWH: true }),
+      northPatrol: pxGridToSvg([
+        '........O..O........',
+        '.......OYOOYO.......',
+        '......OYYOOYYO......',
+        '....OOOYAAAYYYOOO...',
+        '...OAAYYAAAAAYYAAO..',
+        '..OAARRRAAAAARRRAAO.',
+        '..OARRRRRRRRRRRRRAO.',
+        '.OARRROGRRRROGRRRRAO',
+        '.OARRROWOORROWORRRAO',
+        '.OARRRROOORROORRRRAO',
+        '.OARRRWOOOOOOWRRRRAO',
+        '.OADRRWWDDDDWWRRDRAO',
+        '..OADRRRRRRRRRRDDAO.',
+        '..OADDDDRRRRDDDDDAO.',
+        '...OODDDDOODDDDOO...',
+        '.....OOOO..OOOO.....'
+      ], { O: '#1c0912', Y: '#fef08a', A: '#fb923c', R: '#ea580c', D: '#9a3412', G: '#facc15', W: '#ffffff' }, { dot: 2, explicitWH: true }),
+      deepWatcher: pxGridToSvg([
+        '.....OOOOOOO......',
+        '...OOBBBBBBBBO....',
+        '..OBBDDDDDDDDBBO..',
+        '.OBBDDBBBBBBDDBBO.',
+        '.OBBDOOOBBBOODBBO.',
+        'OBBBOGLOOBOGLOBBBO',
+        'OBBBOOWOOBOOWOBBBO',
+        'OBBBBOOOBBBOOBBBBO',
+        'OBBBBDDDDDDDDBBBBO',
+        '.OBNNDDDDDDDDNNBO.',
+        '.ONNNNNBBBBNNNNNO.',
+        '..ONNNNNNNNNNNNO..',
+        '...OOOOOOOOOOOO...',
+        '..................'
+      ], { O: '#0b0816', B: '#312e81', D: '#1e1b4b', N: '#17153b', G: '#e879f9', L: '#fef08a', W: '#ffffff' }, { dot: 2, explicitWH: true }),
+      goldPile: pxGridToSvg([
+        '..........OO..',
+        '....OOOOOOWO..',
+        '...OYYYYYYOO..',
+        '..OYWYYYYGGAO.',
+        '..OYYGYYGGADO.',
+        '..OYYGGGGADDO.',
+        '..OAGGGGGDDO..',
+        '.OOYYYYYYOOD..',
+        'OYWYYGYYGGAD..',
+        'OYGGGGGGGDDO..',
+        '.OADDDDDDDO...',
+        '..OOOOOOOO....'
+      ], { O: '#2b1408', W: '#ffffff', Y: '#fef08a', G: '#facc15', A: '#f59e0b', D: '#b45309' }, { dot: 2, explicitWH: true }),
+      goldCoin: pxGridToSvg([
+        '...OOOOOO...',
+        '..OYYYYYYO..',
+        '.OYWWYYGGAO.',
+        'OYWYYGGYGGAO',
+        'OYYGYYGGYGDO',
+        'OYYGYGYYGGDO',
+        'OYYGYYGGYGDO',
+        'OYGYYGGYGGDO',
+        'OYGGGGGGGDDO',
+        '.OAGGGGGDDO.',
+        '..OADDDDDO..',
+        '...OOOOOO...'
+      ], { O: '#2b1408', W: '#ffffff', Y: '#fef08a', G: '#facc15', A: '#f59e0b', D: '#b45309' }, { dot: 2, explicitWH: true }),
+      northNote: pxGridToSvg([
+        '..OOOOOOOO..',
+        '.OPPPPPPPPO.',
+        '.OPWWPPPPPO.',
+        '.OPBPPBBPPO.',
+        '.OPPPPPPPPO.',
+        '.OPBBBBPPPO.',
+        '.OPPPPOOPPO.',
+        '.OPPPOMVMPO.',
+        '.OPPPPOOPPO.',
+        '.OPDDDDDDPO.',
+        '..OOOOOOOO..',
+        '............'
+      ], { O: '#291a10', P: '#fef3c7', W: '#ffffff', B: '#92400e', D: '#fde68a', M: '#9333ea', V: '#c084fc' }, { dot: 2, explicitWH: true }),
+      northShrine: pxGridToSvg([
+        '....OOOOOO....',
+        '...OGGGGGGO...',
+        '..OGSSMMSSGO..',
+        '..OSSMMMMSSO..',
+        '.OSSSSSSSSDDO.',
+        '.OSSSDCCDDSDO.',
+        '.OSSDCWWCDDSO.',
+        '.OSSDCLLCDDSO.',
+        '.OSSDCCCCDDSO.',
+        '.OSSSSCCDDSDO.',
+        '.OSSDSSSSDSDO.',
+        '.ODDDSSSDDDDO.',
+        '..ODDDDDDDDO..',
+        '..ODBBBBBBDO..',
+        '...OOOOOOOO...',
+        '..............'
+      ], { O: '#0f172a', G: '#4d7c0f', M: '#84cc16', S: '#94a3b8', D: '#475569', B: '#334155', C: '#38bdf8', L: '#a5f3fc', W: '#ffffff' }, { dot: 2, explicitWH: true }),
+      gateArrowUp: pxGridToSvg([
+        '......OO......',
+        '.....OLLO.....',
+        '....OLWWLO....',
+        '...OLCCCCLO...',
+        '..OLCCCCCCLO..',
+        '.OLCCYYYYCCLO.',
+        '.OOOCCLLCCOOO.',
+        '....OCLLCO....',
+        '....OCCCCO....',
+        '....OCDDCO....',
+        '....OOOOOO....',
+        '..............'
+      ], { O: '#1e1b4b', L: '#a5f3fc', W: '#ffffff', C: '#38bdf8', D: '#0284c7', Y: '#fef08a' }, { dot: 2, explicitWH: true }),
+      gateArrowDown: pxGridToSvg([
+        '....OOOOOO....',
+        '....OCCCCO....',
+        '....OCLLCO....',
+        '....OCLLCO....',
+        '.OOOCCLLCCOOO.',
+        '.OLCCCCCCCCLO.',
+        '..OLCCCCCCLO..',
+        '...OLCDDCCO...',
+        '....OLDDCO....',
+        '.....ODDO.....',
+        '......OO......',
+        '..............'
+      ], { O: '#1e1b4b', L: '#bbf7d0', C: '#4ade80', D: '#16a34a' }, { dot: 2, explicitWH: true }),
     };
 
     function getCatPortraitHtml(mood) {
@@ -12852,19 +13076,35 @@
       }, 360);
     }
 
+    let catNudgeClearTimer = null;
+    function clearCatAndWizardNudge() {
+      if (catNudgeClearTimer) {
+        clearTimeout(catNudgeClearTimer);
+        catNudgeClearTimer = null;
+      }
+      const catWrap = document.getElementById('advCatSpriteWrap');
+      const wizEl = document.getElementById('advWizardSprite');
+      if (catWrap) catWrap.classList.remove('cat-nudging');
+      if (wizEl) wizEl.classList.remove('wizard-nudged');
+    }
+
     function playCatNudgeAnim() {
+      clearCatAndWizardNudge();
       const catWrap = document.getElementById('advCatSpriteWrap');
       const wizEl = document.getElementById('advWizardSprite');
       if (catWrap) {
-        catWrap.classList.remove('cat-nudging');
         void catWrap.offsetWidth;
         catWrap.classList.add('cat-nudging');
       }
       if (wizEl) {
-        wizEl.classList.remove('wizard-nudged');
         void wizEl.offsetWidth;
         wizEl.classList.add('wizard-nudged');
       }
+      catNudgeClearTimer = setTimeout(() => {
+        catNudgeClearTimer = null;
+        if (catWrap) catWrap.classList.remove('cat-nudging');
+        if (wizEl) wizEl.classList.remove('wizard-nudged');
+      }, 520);
     }
 
     function playPouchDropAnim() {
@@ -13020,11 +13260,7 @@
         if (tx < advState.catX - 2) actor.classList.add('facing-left');
         else if (tx > advState.catX + 2) actor.classList.remove('facing-left');
       }
-      if (catWrap) {
-        catWrap.classList.remove('cat-nudging');
-        void catWrap.offsetWidth;
-        catWrap.classList.add('cat-nudging');
-      }
+      clearCatAndWizardNudge();
 
       // 1) 투척과 동시에 전용 부활 SFX 재생!
       sfxNecroRevive();
@@ -13208,6 +13444,9 @@
     function transitionToMap(targetMap, spawnX, spawnY, onArrived = null) {
       if (advState.isTransitioning) return;
       hideCatEmote();
+      clearCatAndWizardNudge();
+      advState.activeEncounterObj = null;
+      advState.proximityDismissedObj = null;
       advState.isTransitioning = true;
       advState.walking = false;
       advState.pendingObj = null;
@@ -13675,6 +13914,10 @@
       clearTimeout(catEmoteTimer);
       catEmoteTimer = null;
 
+      if (!(opts && opts.silent) && typeof sfxCatEmote === 'function') {
+        sfxCatEmote(iconKey);
+      }
+
       if (worldEmote) {
         worldEmote.innerHTML = getCatEmoteBubbleHtml(iconKey);
       }
@@ -13814,17 +14057,43 @@
       const overlay = document.getElementById('advDialogueOverlay');
       if (overlay) overlay.classList.add('hidden');
       hideCatEmote();
+      clearCatAndWizardNudge();
+      const prevEnc = advState.activeEncounterObj;
+      advState.activeEncounterObj = null;
+      if (!runCallback && prevEnc) {
+        advState.proximityDismissedObj = prevEnc;
+        advState.monsterProximityCooldownUntil = performance.now() + 1800;
+        const mPos = ADV_OBJ_POS[prevEnc];
+        if (mPos) {
+          const dx = advState.catX - mPos.x;
+          const dy = advState.catY - mPos.y;
+          const dist = Math.hypot(dx, dy);
+          const ux = dist > 2 ? dx / dist : 0;
+          const uy = dist > 2 ? dy / dist : 1;
+          const pushed = clampWalkTarget(advState.catX + ux * 16, advState.catY + uy * 16);
+          advState.catX = pushed.x;
+          advState.catY = pushed.y;
+          advState.targetX = pushed.x;
+          advState.targetY = pushed.y;
+          updateAdvCamera();
+        }
+      }
       const cb = advState.onDialogueDone;
       advState.onDialogueDone = null;
       advState.dialogueQueue = [];
       advState.dialogueOpts = null;
       if (runCallback && typeof cb === 'function') cb();
       renderAdventureUI();
+      if (typeof ensureAdvLoopRunning === 'function' && hasActiveRoamingMonstersOnCurrentMap()) {
+        ensureAdvLoopRunning();
+      }
       if (typeof updateDevQuickSkipUi === 'function') updateDevQuickSkipUi();
     }
 
     function switchToBattleFromAdventure(stageNum = null, source = 'story', monsterTitle = null) {
       hideCatEmote();
+      clearCatAndWizardNudge();
+      advState.activeEncounterObj = null;
       closeSettingsDropdown();
       closeAdvSettingsDropdown();
       stopAdventureBgm();
@@ -13857,7 +14126,7 @@
       updateAdvCamera();
       setBgmDucking(false);
       setBgmTrack(getAdventureMapBgmMode());
-      if (advState.walking || Object.keys(advState.keysDown).length > 0) {
+      if (advState.walking || Object.keys(advState.keysDown).length > 0 || hasActiveRoamingMonstersOnCurrentMap()) {
         ensureAdvLoopRunning();
       }
       if (typeof updateDevQuickSkipUi === 'function') updateDevQuickSkipUi();
@@ -13889,7 +14158,16 @@
 
     function triggerAdvObjectEvent(objKey) {
       ensureAudio();
-      sfxAdvInspect();
+      if (ADV_OBJ_POS[objKey] && ADV_OBJ_POS[objKey].map === advState.currentMap) {
+        const actor = advDom.actor || document.getElementById('advCatActor');
+        if (actor) {
+          if (ADV_OBJ_POS[objKey].x < advState.catX - 2) actor.classList.add('facing-left');
+          else if (ADV_OBJ_POS[objKey].x > advState.catX + 2) actor.classList.remove('facing-left');
+        }
+      }
+      if (ADV_MONSTER_ROAM[objKey]) {
+        advState.activeEncounterObj = objKey;
+      }
 
       if (objKey === 'pouch') {
         if (!advState.hasPouch) {
@@ -14433,6 +14711,119 @@
       return { x: cx, y: cy, hitBlocker };
     }
 
+    const ADV_MONSTER_ROAM = {
+      patrol:       { map: 'forest',       homeX: 204, homeY: 785, x: 204, y: 785, tx: 204, ty: 785, rx: 34, ry: 12, speed: 28, pauseUntil: 0, facingLeft: false },
+      trail_patrol: { map: 'forest_deep',  homeX: 545, homeY: 392, x: 545, y: 392, tx: 545, ty: 392, rx: 36, ry: 18, speed: 30, pauseUntil: 0, facingLeft: false },
+      deep_elite:   { map: 'forest_deep',  homeX: 265, homeY: 392, x: 265, y: 392, tx: 265, ty: 392, rx: 26, ry: 16, speed: 26, pauseUntil: 0, facingLeft: false },
+      north_patrol: { map: 'forest_north', homeX: 216, homeY: 265, x: 216, y: 265, tx: 216, ty: 265, rx: 32, ry: 14, speed: 28, pauseUntil: 0, facingLeft: false },
+    };
+
+    function isRoamingMonsterAlive(key) {
+      if (key === 'patrol') return !isNorthRoadOpen();
+      if (key === 'trail_patrol') return !isDeepForestOpen();
+      if (key === 'deep_elite') return !advState.clearedStages[5];
+      if (key === 'north_patrol') return !isVillageGateOpen();
+      return false;
+    }
+
+    function hasActiveRoamingMonstersOnCurrentMap() {
+      for (const key of Object.keys(ADV_MONSTER_ROAM)) {
+        const m = ADV_MONSTER_ROAM[key];
+        if (m.map === advState.currentMap && isRoamingMonsterAlive(key)) return true;
+      }
+      return false;
+    }
+
+    function playAdvObjTapPop(el) {
+      if (!el) return;
+      el.classList.remove('adv-obj-tap-pop');
+      void el.offsetWidth;
+      el.classList.add('adv-obj-tap-pop');
+      clearTimeout(el._tapPopTimer);
+      el._tapPopTimer = setTimeout(() => el.classList.remove('adv-obj-tap-pop'), 260);
+    }
+
+    function getApproachPointForObj(objKey) {
+      const pos = ADV_OBJ_POS[objKey] || { x: advState.catX, y: advState.catY };
+      let pad = 28;
+      if (['tent', 'wizard', 'village_shop', 'village_guild', 'village_board', 'village_hunting'].includes(objKey)) pad = 36;
+      else if (['ambush', 'patrol', 'trail_patrol', 'deep_elite', 'north_patrol'].includes(objKey)) pad = 40;
+      else if (['deep_forest_gate', 'deep_to_south_gate', 'deep_to_north_gate', 'north_to_deep_gate', 'village_gate', 'forest_return_gate'].includes(objKey)) pad = 24;
+
+      const dx = advState.catX - pos.x;
+      const dy = advState.catY - pos.y;
+      const d = Math.hypot(dx, dy);
+      if (d >= pad * 0.65 && d <= pad + 10) {
+        return { x: advState.catX, y: advState.catY };
+      }
+      let ux = -0.35;
+      let uy = 0.94;
+      if (d >= 6) {
+        ux = dx / d;
+        uy = dy / d;
+      }
+      return { x: pos.x + ux * pad, y: pos.y + uy * pad };
+    }
+
+    function updateRoamingMonsters(dt, ts) {
+      if (advState.forceTouchPouch) return;
+      for (const key of Object.keys(ADV_MONSTER_ROAM)) {
+        const m = ADV_MONSTER_ROAM[key];
+        if (m.map !== advState.currentMap || !isRoamingMonsterAlive(key)) continue;
+        const objEl = document.querySelector(`[data-adv-obj="${key}"]`);
+        const spriteEl = objEl ? objEl.querySelector('.adv-roam-sprite') : null;
+        const dx = m.tx - m.x;
+        const dy = m.ty - m.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist <= 2) {
+          if (spriteEl) spriteEl.classList.remove('roam-walking');
+          if (!m.pauseUntil) {
+            m.pauseUntil = ts + 800 + Math.random() * 1100;
+          } else if (ts >= m.pauseUntil) {
+            m.pauseUntil = 0;
+            m.tx = m.homeX + (Math.random() * 2 - 1) * m.rx;
+            m.ty = m.homeY + (Math.random() * 2 - 1) * m.ry;
+          }
+        } else {
+          const step = Math.min(dist, m.speed * dt);
+          m.x += (dx / dist) * step;
+          m.y += (dy / dist) * step;
+          m.facingLeft = dx < -1 ? true : (dx > 1 ? false : m.facingLeft);
+          if (spriteEl) {
+            spriteEl.classList.toggle('facing-left', m.facingLeft);
+            spriteEl.classList.add('roam-walking');
+          }
+        }
+        ADV_OBJ_POS[key] = { map: m.map, x: Math.round(m.x), y: Math.round(m.y) };
+        if (objEl) {
+          objEl.style.transform = `translate3d(${Math.round(m.x - m.homeX)}px, ${Math.round(m.y - m.homeY)}px, 0) translate(-50%, -82%)`;
+        }
+      }
+    }
+
+    function checkMonsterProximityEncounter(ts) {
+      if (advState.forceTouchPouch || isAdvModalOpen() || advState.isTransitioning) return false;
+      for (const key of Object.keys(ADV_MONSTER_ROAM)) {
+        const m = ADV_MONSTER_ROAM[key];
+        if (m.map !== advState.currentMap || !isRoamingMonsterAlive(key)) continue;
+        const dist = Math.hypot(advState.catX - m.x, advState.catY - m.y);
+        if (advState.proximityDismissedObj === key) {
+          if (dist > 74) advState.proximityDismissedObj = null;
+          continue;
+        }
+        if (dist <= 54 && ts >= (advState.monsterProximityCooldownUntil || 0)) {
+          advState.walking = false;
+          advState.pendingObj = null;
+          const actor = advDom.actor || document.getElementById('advCatActor');
+          if (actor) actor.classList.remove('walking');
+          advState.activeEncounterObj = key;
+          triggerAdvObjectEvent(key);
+          return true;
+        }
+      }
+      return false;
+    }
+
     function walkCatToWorld(wx, wy, pendingObj = null) {
       if (isAdvModalOpen() || advState.isTransitioning) return;
       const clamped = clampWalkTarget(wx, wy);
@@ -14491,6 +14882,11 @@
 
       const actor = advDom.actor || document.getElementById('advCatActor');
       let keepRunning = false;
+
+      if (hasActiveRoamingMonstersOnCurrentMap() && !advState.forceTouchPouch) {
+        updateRoamingMonsters(dt, ts);
+        keepRunning = true;
+      }
 
       if (kx !== 0 || ky !== 0) {
         keepRunning = true;
@@ -14552,6 +14948,12 @@
             if (follower) setAdvActorPos(follower, advState.followerX, advState.followerY, '-88%');
           }
         }
+      }
+
+      if (checkMonsterProximityEncounter(ts)) {
+        advLoopRunning = false;
+        lastAdvFrameTs = 0;
+        return;
       }
 
       if (keepRunning) {
@@ -14805,9 +15207,10 @@
               } else {
                 const pos = ADV_OBJ_POS[task.obj] || { map: 'forest', x: 214, y: 1368 };
                 if (pos.map !== advState.currentMap) {
-                  transitionToMap(pos.map, pos.x, pos.y);
+                  transitionToMap(pos.map, pos.x, Math.min(getAdvWorldH() - 60, pos.y + 28));
                 } else {
-                  walkCatToWorld(pos.x, pos.y, task.obj);
+                  const ap = getApproachPointForObj(task.obj);
+                  walkCatToWorld(ap.x, ap.y, task.obj);
                 }
               }
             });
@@ -14832,6 +15235,9 @@
       if (asi) asi.innerHTML = soundEnabled ? SPEAKER_ON_SVG : SPEAKER_OFF_SVG;
       const stg = document.getElementById('advMapStage');
       if (stg) updateOffscreenEventBubble(stg.clientWidth || 436, stg.clientHeight || 620);
+      if (typeof hasActiveRoamingMonstersOnCurrentMap === 'function' && hasActiveRoamingMonstersOnCurrentMap() && !advState.forceTouchPouch) {
+        ensureAdvLoopRunning();
+      }
       if (typeof updateDevQuickSkipUi === 'function') updateDevQuickSkipUi();
     }
 
@@ -15032,28 +15438,30 @@
             const objKey = offBtn.dataset.targetObj;
             if (objKey && ADV_OBJ_POS[objKey] && ADV_OBJ_POS[objKey].map === advState.currentMap) {
               sfxAdvInteract();
-              walkCatToWorld(ADV_OBJ_POS[objKey].x, ADV_OBJ_POS[objKey].y, objKey);
+              const ap = getApproachPointForObj(objKey);
+              walkCatToWorld(ap.x, ap.y, objKey);
             }
             return;
           }
           const objEl = e.target.closest('[data-adv-obj]');
           if (advState.forceTouchPouch) {
             if (objEl && objEl.getAttribute('data-adv-obj') === 'pouch') {
+              sfxAdvInspect();
+              playAdvObjTapPop(objEl);
               triggerAdvObjectEvent('pouch');
             }
             return;
           }
           if (objEl) {
             const key = objEl.getAttribute('data-adv-obj');
+            sfxAdvInspect();
+            playAdvObjTapPop(objEl);
             if (key === 'follower_wizard') {
               triggerAdvObjectEvent('follower_wizard');
               return;
             }
-            const pos = ADV_OBJ_POS[key] || { x: 214, y: 1368 };
-            if (Math.hypot(pos.x - advState.catX, pos.y - advState.catY) > 16) {
-              sfxAdvInteract();
-            }
-            walkCatToWorld(pos.x, pos.y, key);
+            const ap = getApproachPointForObj(key);
+            walkCatToWorld(ap.x, ap.y, key);
             return;
           }
           const rect = stage.getBoundingClientRect();
@@ -15306,12 +15714,34 @@
       bgmTrackMode = 'adventure';
       bgmStep = 0;
       initAdvDomCache();
+      const spriteInjectMap = {
+        advSpritePatrol:      ADV_SPRITES.patrolSlime,
+        advSpriteTrailPatrol: ADV_SPRITES.trailPatrol,
+        advSpriteDeepElite:   ADV_SPRITES.deepElite,
+        advSpriteNorthPatrol: ADV_SPRITES.northPatrol,
+        advSpriteDeepWatcher: ADV_SPRITES.deepWatcher,
+        advSpriteDeepGold:    ADV_SPRITES.goldPile,
+        advSpriteNorthGold:   ADV_SPRITES.goldCoin,
+        advSpriteNorthNote:   ADV_SPRITES.northNote,
+        advSpriteNorthShrine: ADV_SPRITES.northShrine,
+        advSpriteDeepGate:    ADV_SPRITES.gateArrowUp,
+        advSpriteDeepToNorth: ADV_SPRITES.gateArrowUp,
+        advSpriteDeepToSouth: ADV_SPRITES.gateArrowDown,
+        advSpriteNorthToDeep: ADV_SPRITES.gateArrowDown,
+      };
+      Object.keys(spriteInjectMap).forEach((elId) => {
+        const el = document.getElementById(elId);
+        if (el && spriteInjectMap[elId]) el.innerHTML = spriteInjectMap[elId];
+      });
       const pBoxInit = document.getElementById('advPortraitBox');
       if (pBoxInit && !pBoxInit.innerHTML.trim()) {
         pBoxInit.innerHTML = getCatPortraitHtml('normal');
       }
       renderAdventureUI();
       updateAdvCamera();
+      if (hasActiveRoamingMonstersOnCurrentMap() && !advState.forceTouchPouch) {
+        ensureAdvLoopRunning();
+      }
 
       if (!opts.deferPrologue && !advState.prologueSeen) {
         advState.prologueSeen = true;
