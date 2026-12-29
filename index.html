@@ -15,6 +15,8 @@
   <link rel="preload" as="image" href="./assets/prologue-1.png" />
   <link rel="preload" as="image" href="./assets/prologue-2.png" />
   <link rel="preload" as="image" href="./assets/map-forest.jpg" />
+  <link rel="preload" as="image" href="./assets/map-forest-deep.jpg" />
+  <link rel="preload" as="image" href="./assets/map-forest-north.jpg" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1481,12 +1483,19 @@
       image-rendering: pixelated;
       flex-shrink: 0;
     }
-    .adv-star-pill {
+    .adv-currency-group {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
+    }
+    .adv-star-pill,
+    .adv-gold-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       height: 32px;
-      padding: 0 10px;
+      padding: 0 9px;
       background: #130f22;
       border: 2px solid #c9a658;
       box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.45), 0 2px 0 rgba(8, 6, 18, 0.5);
@@ -1495,6 +1504,44 @@
       font-weight: 400;
       font-family: 'NeoDunggeunmo', monospace;
       font-variant-numeric: tabular-nums;
+    }
+    .adv-gold-pill {
+      border-color: #d97706;
+      color: #fde68a;
+    }
+    .adv-gold-svg {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      vertical-align: -3px;
+      image-rendering: pixelated;
+      flex-shrink: 0;
+    }
+    @keyframes goldCoinFloat {
+      0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.55)); }
+      50% { transform: translateY(-3px); filter: drop-shadow(0 0 8px rgba(254, 240, 138, 0.85)); }
+    }
+    .adv-gold-pickup {
+      animation: goldCoinFloat 1.5s ease-in-out infinite;
+    }
+    .adv-gold-float-text {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translate(-50%, -12px);
+      font-family: 'NeoDunggeunmo', monospace;
+      font-size: 13px;
+      color: #fef08a;
+      text-shadow: -1px -1px 0 #1e1038, 1px -1px 0 #1e1038, -1px 1px 0 #1e1038, 1px 1px 0 #1e1038, 0 2px 6px rgba(0, 0, 0, 0.8);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 36;
+      animation: goldFloatUp 1.05s ease-out forwards;
+    }
+    @keyframes goldFloatUp {
+      0% { opacity: 0; transform: translate(-50%, -4px) scale(0.9); }
+      18% { opacity: 1; transform: translate(-50%, -18px) scale(1.08); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(1); }
     }
     /* 뷰포트 (카메라 창) */
     #advMapStage {
@@ -1520,7 +1567,7 @@
       opacity: 1;
       pointer-events: auto;
     }
-    /* 스크롤되는 대형 픽셀 오버월드 (숲 436x1768 세로 스크롤 전용 · 기준화면비 세로 2배 / 마을 640x960) */
+    /* 스크롤되는 대형 픽셀 오버월드 (남쪽 숲 436x1768 / 깊은 숲 1080x760 / 북쪽 길 436x884 / 마을 640x960) */
     #advWorld {
       position: absolute;
       left: 0;
@@ -1533,6 +1580,110 @@
       image-rendering: auto;
       transform-origin: 0 0;
       will-change: transform;
+    }
+    #advWorld.map-forest-deep {
+      width: 1080px;
+      height: 760px;
+      background-image: url("./assets/map-forest-deep.jpg");
+      background-size: 1080px 760px;
+    }
+    #advWorld.map-forest-north {
+      width: 436px;
+      height: 884px;
+      background-image: url("./assets/map-forest-north.jpg");
+      background-size: 436px 884px;
+    }
+    #advForceScrim {
+      position: absolute;
+      inset: 0;
+      z-index: 22;
+      background: rgba(8, 6, 18, 0.46);
+      pointer-events: auto;
+      transition: opacity 0.25s ease;
+    }
+    #advForceScrim.hidden {
+      display: none !important;
+    }
+    #advWatcherVignette {
+      position: absolute;
+      inset: 0;
+      z-index: 26;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at center, rgba(16, 6, 28, 0.08) 28%, rgba(30, 8, 52, 0.72) 78%, rgba(7, 2, 16, 0.92) 100%);
+    }
+    #advWatcherVignette.pulse {
+      animation: watcherVignettePulse 1.6s ease-in-out;
+    }
+    @keyframes watcherVignettePulse {
+      0% { opacity: 0; }
+      25% { opacity: 0.92; }
+      55% { opacity: 0.6; }
+      75% { opacity: 0.88; }
+      100% { opacity: 0; }
+    }
+    @keyframes advStageShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-4px, 3px); }
+      40% { transform: translate(4px, -2px); }
+      60% { transform: translate(-3px, -3px); }
+      80% { transform: translate(3px, 2px); }
+    }
+    #advMapStage.adv-stage-shake {
+      animation: advStageShake 0.34s ease-out;
+    }
+    @keyframes catNudge {
+      0%, 100% { margin-left: 0; }
+      35% { margin-left: 14px; margin-top: -2px; }
+      60% { margin-left: 2px; }
+      80% { margin-left: 10px; }
+    }
+    #advCatSpriteWrap.cat-nudging {
+      animation: catNudge 0.48s ease-in-out;
+    }
+    @keyframes wizardNudged {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(4px) rotate(2deg); }
+      50% { transform: translateX(-2px) rotate(-1deg); }
+      75% { transform: translateX(3px); }
+    }
+    #advWizardSprite.wizard-nudged {
+      animation: wizardNudged 0.44s ease-in-out;
+    }
+    @keyframes pouchArcDrop {
+      0% { transform: translate(28px, -40px) scale(0.55); opacity: 0; }
+      38% { transform: translate(12px, -58px) scale(1.06); opacity: 1; }
+      72% { transform: translate(0px, 2px) scale(0.96); opacity: 1; }
+      86% { transform: translate(-2px, -7px) scale(1.03); opacity: 1; }
+      100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+    }
+    .adv-obj.pouch-dropping .adv-pouch-wrap {
+      animation: pouchArcDrop 0.62s cubic-bezier(0.22, 0.9, 0.32, 1) forwards;
+    }
+    .adv-obj.force-focus-pouch {
+      z-index: 25 !important;
+      filter: drop-shadow(0 0 12px rgba(103, 232, 249, 0.9));
+    }
+    .pouch-focus-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 58px;
+      height: 58px;
+      transform: translate(-50%, -50%);
+      border: 3px solid #fef08a;
+      box-shadow: 0 0 0 2px rgba(103, 232, 249, 0.8), 0 0 14px rgba(254, 240, 138, 0.78);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+      animation: pouchFocusPulse 1.05s ease-in-out infinite;
+    }
+    .pouch-focus-ring.hidden {
+      display: none !important;
+    }
+    @keyframes pouchFocusPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.95; }
+      50% { transform: translate(-50%, -50%) scale(1.16); opacity: 0.45; }
     }
     #advWorld.map-village {
       width: 640px;
@@ -2064,12 +2215,90 @@
       width: 4px;
       height: 4px;
       pointer-events: none;
-      z-index: 5;
-      animation: pouchBarrierShard 0.58s ease-out forwards;
+      z-index: 7;
+      animation: pouchBarrierShard 0.72s ease-out forwards;
     }
     @keyframes pouchBarrierShard {
-      0% { transform: translate(-50%, -50%) translate(0, 0) scale(1.2); opacity: 1; }
-      100% { transform: translate(-50%, -50%) translate(var(--sx), var(--sy)) scale(0.3); opacity: 0; }
+      0% { transform: translate(-50%, -50%) translate(0, 0) scale(1.25); opacity: 1; }
+      100% { transform: translate(-50%, -50%) translate(var(--sx), var(--sy)) scale(0.28); opacity: 0; }
+    }
+    .adv-barrier-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0.6);
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0;
+    }
+    .adv-barrier-ring.cyan {
+      border: 3px solid #67e8f9;
+      box-shadow: 0 0 12px rgba(103, 232, 249, 0.9);
+      animation: barrierRingExpand 0.42s ease-out forwards;
+    }
+    .adv-barrier-ring.gold {
+      border: 3px solid #fef08a;
+      box-shadow: 0 0 14px rgba(254, 240, 138, 0.9);
+      animation: barrierRingExpand 0.48s ease-out 0.08s forwards;
+    }
+    @keyframes barrierRingExpand {
+      0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(2.7); opacity: 0; }
+    }
+    .adv-barrier-cracks {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 52px;
+      height: 52px;
+      transform: translate(-50%, -52%);
+      pointer-events: none;
+      z-index: 6;
+      filter: drop-shadow(0 0 6px #e0f2fe);
+      animation: barrierCrackFlash 0.3s ease-out forwards;
+    }
+    @keyframes barrierCrackFlash {
+      0% { opacity: 0; transform: translate(-50%, -52%) scale(0.95); }
+      35% { opacity: 1; transform: translate(-50%, -52%) scale(1.12); }
+      100% { opacity: 0.2; transform: translate(-50%, -52%) scale(1.24); }
+    }
+    .adv-barrier-flash {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(165, 243, 252, 0.72) 42%, rgba(192, 132, 252, 0) 74%);
+      transform: translate(-50%, -52%) scale(0.4);
+      pointer-events: none;
+      z-index: 8;
+      animation: barrierRadialFlash 0.36s ease-out forwards;
+    }
+    @keyframes barrierRadialFlash {
+      0% { opacity: 0; transform: translate(-50%, -52%) scale(0.35); }
+      30% { opacity: 1; transform: translate(-50%, -52%) scale(1.1); }
+      100% { opacity: 0; transform: translate(-50%, -52%) scale(1.55); }
+    }
+    .adv-barrier-mote {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 8;
+      box-shadow: 0 0 8px rgba(254, 240, 138, 0.85);
+      animation: barrierMoteAbsorb 0.62s cubic-bezier(0.32, 0, 0.24, 1) forwards;
+    }
+    @keyframes barrierMoteAbsorb {
+      0% { transform: translate(-50%, -50%) translate(var(--ox), var(--oy)) scale(1.1); opacity: 0.95; }
+      45% { transform: translate(-50%, -50%) translate(var(--mx), var(--my)) scale(1.2); opacity: 1; }
+      100% { transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(0.35); opacity: 0; }
     }
     .adv-choice-btn {
       width: 100%;
@@ -2606,9 +2835,15 @@
     <section id="adventureView" class="flex flex-col">
       <!-- 상단 바: 단서 별(★) + 현재 구역 이름 + 설정 드롭다운 -->
       <div class="adv-header">
-        <div class="adv-star-pill" title="전투에서 획득한 별">
-          <span id="advStarIcon" class="inline-flex items-center"></span>
-          <span id="advStarCount">0</span>
+        <div class="adv-currency-group">
+          <div class="adv-star-pill" title="전투에서 획득한 별">
+            <span id="advStarIcon" class="inline-flex items-center"></span>
+            <span id="advStarCount">0</span>
+          </div>
+          <div class="adv-gold-pill" title="보유 금화">
+            <span id="advGoldIcon" class="inline-flex items-center"></span>
+            <span id="advGoldCount">0</span>
+          </div>
         </div>
         <h2 id="advMapTitle" class="flex-1 text-center font-rpg text-[14px] font-black text-[#fff8dc] truncate">마나숲 야영지</h2>
         <div class="relative shrink-0">
@@ -2648,6 +2883,7 @@
       <!-- 카메라 중앙 추적 스크롤 오버월드 뷰포트 -->
       <div id="advMapStage">
         <div id="advMapTransition"></div>
+        <div id="advWatcherVignette" aria-hidden="true"></div>
         <button id="btnAdvNotebook" type="button" aria-label="사건 수첩" title="사건 수첩">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="28" height="28" shape-rendering="crispEdges" class="adv-notebook-icon"><rect x="4" y="0" width="20" height="2" fill="#181020"/><rect x="2" y="2" width="2" height="2" fill="#181020"/><rect x="4" y="2" width="4" height="2" fill="#78350f"/><rect x="8" y="2" width="16" height="2" fill="#b45309"/><rect x="24" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="4" width="4" height="2" fill="#78350f"/><rect x="8" y="4" width="4" height="2" fill="#d97706"/><rect x="12" y="4" width="4" height="2" fill="#ef4444"/><rect x="16" y="4" width="8" height="2" fill="#d97706"/><rect x="24" y="4" width="2" height="2" fill="#181020"/><rect x="2" y="6" width="2" height="2" fill="#181020"/><rect x="4" y="6" width="4" height="2" fill="#78350f"/><rect x="8" y="6" width="4" height="2" fill="#b45309"/><rect x="12" y="6" width="4" height="2" fill="#fef08a"/><rect x="16" y="6" width="8" height="2" fill="#b45309"/><rect x="24" y="6" width="2" height="2" fill="#181020"/><rect x="2" y="8" width="2" height="2" fill="#181020"/><rect x="4" y="8" width="4" height="2" fill="#78350f"/><rect x="8" y="8" width="2" height="2" fill="#b45309"/><rect x="10" y="8" width="8" height="2" fill="#facc15"/><rect x="18" y="8" width="6" height="2" fill="#b45309"/><rect x="24" y="8" width="2" height="2" fill="#181020"/><rect x="2" y="10" width="2" height="2" fill="#181020"/><rect x="4" y="10" width="4" height="2" fill="#78350f"/><rect x="8" y="10" width="4" height="2" fill="#b45309"/><rect x="12" y="10" width="4" height="2" fill="#ef4444"/><rect x="16" y="10" width="8" height="2" fill="#b45309"/><rect x="24" y="10" width="2" height="2" fill="#181020"/><rect x="2" y="12" width="2" height="2" fill="#181020"/><rect x="4" y="12" width="4" height="2" fill="#78350f"/><rect x="8" y="12" width="16" height="2" fill="#92400e"/><rect x="24" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="14" width="2" height="2" fill="#181020"/><rect x="4" y="14" width="4" height="2" fill="#78350f"/><rect x="8" y="14" width="4" height="2" fill="#b45309"/><rect x="12" y="14" width="4" height="2" fill="#fde047"/><rect x="16" y="14" width="8" height="2" fill="#b45309"/><rect x="24" y="14" width="2" height="2" fill="#181020"/><rect x="2" y="16" width="2" height="2" fill="#181020"/><rect x="4" y="16" width="4" height="2" fill="#78350f"/><rect x="8" y="16" width="16" height="2" fill="#92400e"/><rect x="24" y="16" width="2" height="2" fill="#181020"/><rect x="2" y="18" width="2" height="2" fill="#181020"/><rect x="4" y="18" width="20" height="2" fill="#78350f"/><rect x="24" y="18" width="2" height="2" fill="#181020"/><rect x="2" y="20" width="24" height="2" fill="#181020"/><rect x="2" y="22" width="2" height="2" fill="#181020"/><rect x="4" y="22" width="12" height="2" fill="#fef3c7"/><rect x="16" y="22" width="4" height="2" fill="#ef4444"/><rect x="20" y="22" width="4" height="2" fill="#e2d6b5"/><rect x="24" y="22" width="2" height="2" fill="#181020"/><rect x="4" y="24" width="12" height="2" fill="#181020"/><rect x="16" y="24" width="4" height="2" fill="#ef4444"/><rect x="20" y="24" width="4" height="2" fill="#181020"/><rect x="16" y="26" width="4" height="2" fill="#181020"/></svg>
           <span id="advNotebookBadge">2</span>
@@ -2656,6 +2892,7 @@
         <button id="advOffscreenBubble" type="button" class="hidden dir-top" aria-label="메인 이벤트"><span id="advOffscreenIcon"></span></button>
 
         <div id="advWorld">
+          <div id="advForceScrim" class="hidden" aria-hidden="true"></div>
           <!-- 반딧불이 마력 입자 (숲 월드 전용) -->
           <span class="adv-firefly" data-adv-map="forest" style="left:98px;top:1310px;animation-delay:0s;"></span>
           <span class="adv-firefly" data-adv-map="forest" style="left:342px;top:1330px;animation-delay:1.3s;"></span>
@@ -2690,15 +2927,16 @@
             <div class="adv-obj-shadow"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="pouch" role="button" aria-label="마법사의 주머니" style="left:304px;top:1468px;">
+          <div class="adv-obj hidden" data-adv-map="forest" data-adv-obj="pouch" role="button" aria-label="마법사의 주머니" style="left:280px;top:1288px;">
+            <span id="advPouchFocusRing" class="pouch-focus-ring hidden" aria-hidden="true"></span>
             <span class="adv-obj-marker bubble-icon" id="advMarkerPouch"></span>
             <div class="adv-pouch-wrap">
               <div id="advPouchBarrier" class="adv-pouch-barrier" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" shape-rendering="crispEdges"><rect x="16" y="2" width="16" height="2" fill="#67e8f9"/><rect x="12" y="4" width="4" height="2" fill="#67e8f9"/><rect x="16" y="4" width="6" height="2" fill="#a5f3fc"/><rect x="22" y="4" width="4" height="2" fill="#c084fc" opacity="0.72"/><rect x="26" y="4" width="6" height="2" fill="#a5f3fc"/><rect x="32" y="4" width="4" height="2" fill="#67e8f9"/><rect x="6" y="6" width="2" height="2" fill="#fef08a" opacity="0.95"/><rect x="8" y="6" width="4" height="2" fill="#67e8f9"/><rect x="12" y="6" width="4" height="2" fill="#a5f3fc"/><rect x="16" y="6" width="16" height="2" fill="#38bdf8" opacity="0.18"/><rect x="32" y="6" width="4" height="2" fill="#a5f3fc"/><rect x="36" y="6" width="4" height="2" fill="#67e8f9"/><rect x="40" y="6" width="2" height="2" fill="#fef08a" opacity="0.95"/><rect x="6" y="8" width="4" height="2" fill="#67e8f9"/><rect x="10" y="8" width="2" height="2" fill="#a5f3fc"/><rect x="12" y="8" width="4" height="2" fill="#ffffff" opacity="0.88"/><rect x="16" y="8" width="20" height="2" fill="#38bdf8" opacity="0.18"/><rect x="36" y="8" width="2" height="2" fill="#a5f3fc"/><rect x="38" y="8" width="4" height="2" fill="#67e8f9"/><rect x="6" y="10" width="2" height="2" fill="#67e8f9"/><rect x="8" y="10" width="2" height="2" fill="#a5f3fc"/><rect x="10" y="10" width="2" height="2" fill="#ffffff" opacity="0.88"/><rect x="12" y="10" width="26" height="2" fill="#38bdf8" opacity="0.18"/><rect x="38" y="10" width="2" height="2" fill="#a5f3fc"/><rect x="40" y="10" width="2" height="2" fill="#67e8f9"/><rect x="4" y="12" width="2" height="2" fill="#67e8f9"/><rect x="6" y="12" width="2" height="2" fill="#a5f3fc"/><rect x="8" y="12" width="2" height="2" fill="#ffffff" opacity="0.88"/><rect x="10" y="12" width="30" height="2" fill="#38bdf8" opacity="0.18"/><rect x="40" y="12" width="2" height="2" fill="#a5f3fc"/><rect x="42" y="12" width="2" height="2" fill="#67e8f9"/><rect x="4" y="14" width="2" height="2" fill="#67e8f9"/><rect x="6" y="14" width="2" height="2" fill="#a5f3fc"/><rect x="8" y="14" width="2" height="2" fill="#ffffff" opacity="0.88"/><rect x="10" y="14" width="4" height="2" fill="#38bdf8" opacity="0.18"/><rect x="14" y="14" width="2" height="2" fill="#c084fc" opacity="0.72"/><rect x="16" y="14" width="16" height="2" fill="#38bdf8" opacity="0.18"/><rect x="32" y="14" width="2" height="2" fill="#c084fc" opacity="0.72"/><rect x="34" y="14" width="6" height="2" fill="#38bdf8" opacity="0.18"/><rect x="40" y="14" width="2" height="2" fill="#a5f3fc"/><rect x="42" y="14" width="2" height="2" fill="#67e8f9"/><rect x="2" y="16" width="2" height="2" fill="#67e8f9"/><rect x="4" y="16" width="2" height="2" fill="#a5f3fc"/><rect x="6" y="16" width="36" height="2" fill="#38bdf8" opacity="0.18"/><rect x="42" y="16" width="2" height="2" fill="#a5f3fc"/><rect x="44" y="16" width="2" height="2" fill="#67e8f9"/><rect x="2" y="18" width="2" height="2" fill="#67e8f9"/><rect x="4" y="18" width="2" height="2" fill="#a5f3fc"/><rect x="6" y="18" width="36" height="2" fill="#38bdf8" opacity="0.18"/><rect x="42" y="18" width="2" height="2" fill="#a5f3fc"/><rect x="44" y="18" width="2" height="2" fill="#67e8f9"/><rect x="2" y="20" width="2" height="2" fill="#67e8f9"/><rect x="4" y="20" width="2" height="2" fill="#a5f3fc"/><rect x="6" y="20" width="36" height="2" fill="#38bdf8" opacity="0.18"/><rect x="42" y="20" width="2" height="2" fill="#a5f3fc"/><rect x="44" y="20" width="2" height="2" fill="#67e8f9"/><rect x="2" y="22" width="2" height="2" fill="#67e8f9"/><rect x="4" y="22" width="2" height="2" fill="#c084fc" opacity="0.72"/><rect x="6" y="22" width="36" height="2" fill="#38bdf8" opacity="0.18"/><rect x="42" y="22" width="2" height="2" fill="#c084fc" opacity="0.72"/><rect x="44" y="22" width="2" height="2" fill="#67e8f9"/><rect x="2" y="24" width="2" height="2" fill="#67e8f9"/><rect x="4" y="24" width="2" height="2" fill="#c084fc" opacity="0.72"/><rect x="6" y="24" width="36" height="2" fill="#38bdf8" opacity="0.18"/><rect x="42" y="24" width="2" height="2" fill="#c084fc" opacity="0.72"/><rect x="44" y="24" width="2" height="2" fill="#67e8f9"/><rect x="2" y="26" width="2" height="2" fill="#67e8f9"/><rect x="4" y="26" width="2" height="2" fill="#a5f3fc"/><rect x="6" y="26" width="36" height="2" fill="#38bdf8" opacity="0.18"/><rect x="42" y="26" width="2" height="2" fill="#a5f3fc"/><rect x="44" y="26" width="2" height="2" fill="#67e8f9"/><rect x="2" y="28" width="2" height="2" fill="#67e8f9"/><rect x="4" y="28" width="2" height="2" fill="#a5f3fc"/><rect x="6" y="28" width="36" height="2" fill="#38bdf8" opacity="0.18"/><rect x="42" y="28" width="2" height="2" fill="#a5f3fc"/><rect x="44" y="28" width="2" height="2" fill="#67e8f9"/><rect x="2" y="30" width="2" height="2" fill="#67e8f9"/><rect x="4" y="30" width="2" height="2" fill="#a5f3fc"/><rect x="6" y="30" width="36" height="2" fill="#38bdf8" opacity="0.18"/><rect x="42" y="30" width="2" height="2" fill="#a5f3fc"/><rect x="44" y="30" width="2" height="2" fill="#67e8f9"/><rect x="4" y="32" width="2" height="2" fill="#67e8f9"/><rect x="6" y="32" width="2" height="2" fill="#a5f3fc"/><rect x="8" y="32" width="6" height="2" fill="#38bdf8" opacity="0.18"/><rect x="14" y="32" width="2" height="2" fill="#c084fc" opacity="0.72"/><rect x="16" y="32" width="16" height="2" fill="#38bdf8" opacity="0.18"/><rect x="32" y="32" width="2" height="2" fill="#c084fc" opacity="0.72"/><rect x="34" y="32" width="6" height="2" fill="#38bdf8" opacity="0.18"/><rect x="40" y="32" width="2" height="2" fill="#a5f3fc"/><rect x="42" y="32" width="2" height="2" fill="#67e8f9"/><rect x="4" y="34" width="2" height="2" fill="#67e8f9"/><rect x="6" y="34" width="2" height="2" fill="#a5f3fc"/><rect x="8" y="34" width="32" height="2" fill="#38bdf8" opacity="0.18"/><rect x="40" y="34" width="2" height="2" fill="#a5f3fc"/><rect x="42" y="34" width="2" height="2" fill="#67e8f9"/><rect x="6" y="36" width="2" height="2" fill="#67e8f9"/><rect x="8" y="36" width="2" height="2" fill="#a5f3fc"/><rect x="10" y="36" width="28" height="2" fill="#38bdf8" opacity="0.18"/><rect x="38" y="36" width="2" height="2" fill="#a5f3fc"/><rect x="40" y="36" width="2" height="2" fill="#67e8f9"/><rect x="6" y="38" width="4" height="2" fill="#67e8f9"/><rect x="10" y="38" width="2" height="2" fill="#a5f3fc"/><rect x="12" y="38" width="24" height="2" fill="#38bdf8" opacity="0.18"/><rect x="36" y="38" width="2" height="2" fill="#a5f3fc"/><rect x="38" y="38" width="4" height="2" fill="#67e8f9"/><rect x="6" y="40" width="2" height="2" fill="#fef08a" opacity="0.95"/><rect x="8" y="40" width="4" height="2" fill="#67e8f9"/><rect x="12" y="40" width="4" height="2" fill="#a5f3fc"/><rect x="16" y="40" width="16" height="2" fill="#38bdf8" opacity="0.18"/><rect x="32" y="40" width="4" height="2" fill="#a5f3fc"/><rect x="36" y="40" width="4" height="2" fill="#67e8f9"/><rect x="40" y="40" width="2" height="2" fill="#fef08a" opacity="0.95"/><rect x="12" y="42" width="4" height="2" fill="#67e8f9"/><rect x="16" y="42" width="6" height="2" fill="#a5f3fc"/><rect x="22" y="42" width="4" height="2" fill="#c084fc" opacity="0.72"/><rect x="26" y="42" width="6" height="2" fill="#a5f3fc"/><rect x="32" y="42" width="4" height="2" fill="#67e8f9"/><rect x="16" y="44" width="16" height="2" fill="#67e8f9"/></svg>
               </div>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges"><rect x="10" y="0" width="12" height="2" fill="#140c1c"/><rect x="8" y="2" width="2" height="2" fill="#140c1c"/><rect x="10" y="2" width="12" height="2" fill="#8b5cf6"/><rect x="22" y="2" width="2" height="2" fill="#140c1c"/><rect x="10" y="4" width="2" height="2" fill="#140c1c"/><rect x="12" y="4" width="8" height="2" fill="#eab308"/><rect x="20" y="4" width="4" height="2" fill="#140c1c"/><rect x="8" y="6" width="2" height="2" fill="#140c1c"/><rect x="10" y="6" width="14" height="2" fill="#8b5cf6"/><rect x="24" y="6" width="2" height="2" fill="#140c1c"/><rect x="6" y="8" width="2" height="2" fill="#140c1c"/><rect x="8" y="8" width="6" height="2" fill="#8b5cf6"/><rect x="14" y="8" width="2" height="2" fill="#eab308"/><rect x="16" y="8" width="2" height="2" fill="#fef08a"/><rect x="18" y="8" width="2" height="2" fill="#eab308"/><rect x="20" y="8" width="6" height="2" fill="#8b5cf6"/><rect x="26" y="8" width="2" height="2" fill="#140c1c"/><rect x="4" y="10" width="2" height="2" fill="#140c1c"/><rect x="6" y="10" width="6" height="2" fill="#8b5cf6"/><rect x="12" y="10" width="2" height="2" fill="#eab308"/><rect x="14" y="10" width="6" height="2" fill="#fef08a"/><rect x="20" y="10" width="2" height="2" fill="#eab308"/><rect x="22" y="10" width="6" height="2" fill="#8b5cf6"/><rect x="28" y="10" width="2" height="2" fill="#140c1c"/><rect x="4" y="12" width="2" height="2" fill="#140c1c"/><rect x="6" y="12" width="8" height="2" fill="#8b5cf6"/><rect x="14" y="12" width="2" height="2" fill="#eab308"/><rect x="16" y="12" width="2" height="2" fill="#fef08a"/><rect x="18" y="12" width="2" height="2" fill="#eab308"/><rect x="20" y="12" width="8" height="2" fill="#8b5cf6"/><rect x="28" y="12" width="2" height="2" fill="#140c1c"/><rect x="4" y="14" width="2" height="2" fill="#140c1c"/><rect x="6" y="14" width="22" height="2" fill="#8b5cf6"/><rect x="28" y="14" width="2" height="2" fill="#140c1c"/><rect x="6" y="16" width="2" height="2" fill="#140c1c"/><rect x="8" y="16" width="4" height="2" fill="#8b5cf6"/><rect x="12" y="16" width="4" height="2" fill="#5b21b6"/><rect x="16" y="16" width="4" height="2" fill="#8b5cf6"/><rect x="20" y="16" width="4" height="2" fill="#5b21b6"/><rect x="24" y="16" width="2" height="2" fill="#8b5cf6"/><rect x="26" y="16" width="2" height="2" fill="#140c1c"/><rect x="8" y="18" width="18" height="2" fill="#140c1c"/><rect x="4" y="20" width="4" height="2" fill="#140c1c"/><rect x="8" y="20" width="18" height="2" fill="#92400e"/><rect x="26" y="20" width="4" height="2" fill="#140c1c"/><rect x="2" y="22" width="2" height="2" fill="#140c1c"/><rect x="4" y="22" width="4" height="2" fill="#92400e"/><rect x="8" y="22" width="4" height="2" fill="#78350f"/><rect x="12" y="22" width="10" height="2" fill="#92400e"/><rect x="22" y="22" width="4" height="2" fill="#78350f"/><rect x="26" y="22" width="4" height="2" fill="#92400e"/><rect x="30" y="22" width="2" height="2" fill="#140c1c"/><rect x="2" y="24" width="2" height="2" fill="#140c1c"/><rect x="4" y="24" width="4" height="2" fill="#92400e"/><rect x="8" y="24" width="4" height="2" fill="#78350f"/><rect x="12" y="24" width="10" height="2" fill="#92400e"/><rect x="22" y="24" width="4" height="2" fill="#78350f"/><rect x="26" y="24" width="4" height="2" fill="#92400e"/><rect x="30" y="24" width="2" height="2" fill="#140c1c"/><rect x="2" y="26" width="2" height="2" fill="#140c1c"/><rect x="4" y="26" width="4" height="2" fill="#92400e"/><rect x="8" y="26" width="18" height="2" fill="#78350f"/><rect x="26" y="26" width="4" height="2" fill="#92400e"/><rect x="30" y="26" width="2" height="2" fill="#140c1c"/><rect x="4" y="28" width="26" height="2" fill="#140c1c"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges"><rect x="10" y="2" width="12" height="2" fill="#140c1c"/><rect x="8" y="4" width="2" height="2" fill="#140c1c"/><rect x="10" y="4" width="12" height="2" fill="#8b5cf6"/><rect x="22" y="4" width="2" height="2" fill="#140c1c"/><rect x="10" y="6" width="2" height="2" fill="#140c1c"/><rect x="12" y="6" width="8" height="2" fill="#eab308"/><rect x="20" y="6" width="4" height="2" fill="#140c1c"/><rect x="8" y="8" width="2" height="2" fill="#140c1c"/><rect x="10" y="8" width="14" height="2" fill="#8b5cf6"/><rect x="24" y="8" width="2" height="2" fill="#140c1c"/><rect x="6" y="10" width="2" height="2" fill="#140c1c"/><rect x="8" y="10" width="6" height="2" fill="#8b5cf6"/><rect x="14" y="10" width="2" height="2" fill="#eab308"/><rect x="16" y="10" width="2" height="2" fill="#fef08a"/><rect x="18" y="10" width="2" height="2" fill="#eab308"/><rect x="20" y="10" width="6" height="2" fill="#8b5cf6"/><rect x="26" y="10" width="2" height="2" fill="#140c1c"/><rect x="4" y="12" width="2" height="2" fill="#140c1c"/><rect x="6" y="12" width="6" height="2" fill="#8b5cf6"/><rect x="12" y="12" width="2" height="2" fill="#eab308"/><rect x="14" y="12" width="6" height="2" fill="#fef08a"/><rect x="20" y="12" width="2" height="2" fill="#eab308"/><rect x="22" y="12" width="6" height="2" fill="#8b5cf6"/><rect x="28" y="12" width="2" height="2" fill="#140c1c"/><rect x="4" y="14" width="2" height="2" fill="#140c1c"/><rect x="6" y="14" width="8" height="2" fill="#8b5cf6"/><rect x="14" y="14" width="2" height="2" fill="#eab308"/><rect x="16" y="14" width="2" height="2" fill="#fef08a"/><rect x="18" y="14" width="2" height="2" fill="#eab308"/><rect x="20" y="14" width="8" height="2" fill="#8b5cf6"/><rect x="28" y="14" width="2" height="2" fill="#140c1c"/><rect x="4" y="16" width="2" height="2" fill="#140c1c"/><rect x="6" y="16" width="22" height="2" fill="#8b5cf6"/><rect x="28" y="16" width="2" height="2" fill="#140c1c"/><rect x="6" y="18" width="2" height="2" fill="#140c1c"/><rect x="8" y="18" width="4" height="2" fill="#8b5cf6"/><rect x="12" y="18" width="4" height="2" fill="#5b21b6"/><rect x="16" y="18" width="4" height="2" fill="#8b5cf6"/><rect x="20" y="18" width="4" height="2" fill="#5b21b6"/><rect x="24" y="18" width="2" height="2" fill="#8b5cf6"/><rect x="26" y="18" width="2" height="2" fill="#140c1c"/><rect x="8" y="20" width="18" height="2" fill="#140c1c"/></svg>
             </div>
-            <div class="adv-obj-shadow"></div>
+            <div class="adv-obj-shadow" style="width:24px;"></div>
           </div>
 
           <div class="adv-obj" data-adv-map="forest" data-adv-obj="feather" role="button" aria-label="수상한 깃털" style="left:126px;top:1482px;">
@@ -2724,13 +2962,83 @@
             <div class="adv-obj-shadow"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="trail_patrol" role="button" aria-label="깊은 숲 마물" style="left:222px;top:206px;">
+          <!-- 마나숲 깊은 곳으로 이어지는 북쪽 출구 (지팡이 감식 후 또는 자유 이동) -->
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="deep_forest_gate" style="left:218px;top:122px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24" width="28" height="24" shape-rendering="crispEdges"><rect x="10" y="0" width="8" height="2" fill="#1e1b4b"/><rect x="6" y="2" width="16" height="2" fill="#38bdf8"/><rect x="4" y="4" width="4" height="2" fill="#1e1b4b"/><rect x="8" y="4" width="12" height="2" fill="#a5f3fc"/><rect x="20" y="4" width="4" height="2" fill="#1e1b4b"/><rect x="2" y="6" width="2" height="2" fill="#1e1b4b"/><rect x="4" y="6" width="6" height="2" fill="#38bdf8"/><rect x="10" y="6" width="8" height="2" fill="#fef08a"/><rect x="18" y="6" width="6" height="2" fill="#38bdf8"/><rect x="24" y="6" width="2" height="2" fill="#1e1b4b"/><rect x="6" y="8" width="16" height="2" fill="#38bdf8"/><rect x="10" y="10" width="8" height="10" fill="#38bdf8"/><rect x="8" y="10" width="2" height="10" fill="#1e1b4b"/><rect x="18" y="10" width="2" height="10" fill="#1e1b4b"/><rect x="8" y="20" width="12" height="2" fill="#1e1b4b"/></svg>
+            <div class="adv-obj-shadow" style="width:24px;"></div>
+            <span class="adv-obj-badge forest"><span data-i18n="label.deep_forest_gate">마나숲 깊은 곳</span></span>
+          </div>
+
+          <!-- ===== [깊은 숲 맵] 1080x760 3갈래 신비로운 교차로 ===== -->
+          <span class="adv-firefly" data-adv-map="forest_deep" style="left:460px;top:330px;animation-delay:0.2s;"></span>
+          <span class="adv-firefly" data-adv-map="forest_deep" style="left:640px;top:430px;animation-delay:1.1s;"></span>
+          <span class="adv-firefly" data-adv-map="forest_deep" style="left:240px;top:365px;animation-delay:0.7s;"></span>
+          <span class="adv-firefly" data-adv-map="forest_deep" style="left:870px;top:360px;animation-delay:1.5s;"></span>
+
+          <div class="adv-obj hidden" data-adv-map="forest_deep" data-adv-obj="deep_to_south_gate" style="left:545px;top:706px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24" width="28" height="24" shape-rendering="crispEdges"><rect x="8" y="2" width="12" height="2" fill="#1e1b4b"/><rect x="8" y="4" width="2" height="10" fill="#1e1b4b"/><rect x="10" y="4" width="8" height="10" fill="#4ade80"/><rect x="18" y="4" width="2" height="10" fill="#1e1b4b"/><rect x="2" y="14" width="24" height="2" fill="#1e1b4b"/><rect x="4" y="16" width="20" height="2" fill="#4ade80"/><rect x="8" y="18" width="12" height="2" fill="#86efac"/><rect x="10" y="20" width="8" height="2" fill="#1e1b4b"/></svg>
+            <span class="adv-obj-badge forest"><span data-i18n="label.deep_to_south_gate">마나숲 남쪽 길</span></span>
+          </div>
+
+          <div class="adv-obj hidden" data-adv-map="forest_deep" data-adv-obj="trail_patrol" role="button" aria-label="속성 마물" style="left:545px;top:392px;">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 32" width="40" height="32" shape-rendering="crispEdges"><rect x="12" y="0" width="16" height="2" fill="#1c0912"/><rect x="8" y="2" width="4" height="2" fill="#1c0912"/><rect x="12" y="2" width="16" height="2" fill="#e11d48"/><rect x="28" y="2" width="4" height="2" fill="#1c0912"/><rect x="6" y="4" width="2" height="2" fill="#1c0912"/><rect x="8" y="4" width="4" height="2" fill="#e11d48"/><rect x="12" y="4" width="12" height="2" fill="#fda4af"/><rect x="24" y="4" width="8" height="2" fill="#e11d48"/><rect x="32" y="4" width="2" height="2" fill="#1c0912"/><rect x="4" y="6" width="2" height="2" fill="#1c0912"/><rect x="6" y="6" width="4" height="2" fill="#e11d48"/><rect x="10" y="6" width="4" height="2" fill="#fda4af"/><rect x="14" y="6" width="20" height="2" fill="#e11d48"/><rect x="34" y="6" width="2" height="2" fill="#1c0912"/><rect x="4" y="8" width="2" height="2" fill="#1c0912"/><rect x="6" y="8" width="28" height="2" fill="#e11d48"/><rect x="34" y="8" width="2" height="2" fill="#1c0912"/><rect x="2" y="10" width="2" height="2" fill="#1c0912"/><rect x="4" y="10" width="6" height="2" fill="#e11d48"/><rect x="10" y="10" width="2" height="2" fill="#1c0912"/><rect x="12" y="10" width="4" height="2" fill="#0f172a"/><rect x="16" y="10" width="2" height="2" fill="#1c0912"/><rect x="18" y="10" width="8" height="2" fill="#e11d48"/><rect x="26" y="10" width="2" height="2" fill="#1c0912"/><rect x="28" y="10" width="4" height="2" fill="#0f172a"/><rect x="32" y="10" width="2" height="2" fill="#1c0912"/><rect x="34" y="10" width="2" height="2" fill="#e11d48"/><rect x="36" y="10" width="2" height="2" fill="#1c0912"/><rect x="2" y="12" width="2" height="2" fill="#1c0912"/><rect x="4" y="12" width="6" height="2" fill="#e11d48"/><rect x="10" y="12" width="2" height="2" fill="#1c0912"/><rect x="12" y="12" width="2" height="2" fill="#ffffff"/><rect x="14" y="12" width="2" height="2" fill="#0f172a"/><rect x="16" y="12" width="8" height="2" fill="#1c0912"/><rect x="24" y="12" width="2" height="2" fill="#e11d48"/><rect x="26" y="12" width="2" height="2" fill="#1c0912"/><rect x="28" y="12" width="2" height="2" fill="#ffffff"/><rect x="30" y="12" width="2" height="2" fill="#0f172a"/><rect x="32" y="12" width="2" height="2" fill="#1c0912"/><rect x="34" y="12" width="2" height="2" fill="#e11d48"/><rect x="36" y="12" width="2" height="2" fill="#1c0912"/><rect x="2" y="14" width="2" height="2" fill="#1c0912"/><rect x="4" y="14" width="8" height="2" fill="#e11d48"/><rect x="12" y="14" width="4" height="2" fill="#1c0912"/><rect x="16" y="14" width="12" height="2" fill="#e11d48"/><rect x="28" y="14" width="2" height="2" fill="#1c0912"/><rect x="30" y="14" width="4" height="2" fill="#e11d48"/><rect x="34" y="14" width="2" height="2" fill="#1c0912"/><rect x="2" y="16" width="2" height="2" fill="#1c0912"/><rect x="4" y="16" width="12" height="2" fill="#e11d48"/><rect x="16" y="16" width="8" height="2" fill="#1c0912"/><rect x="24" y="16" width="12" height="2" fill="#e11d48"/><rect x="36" y="16" width="2" height="2" fill="#1c0912"/><rect x="2" y="18" width="2" height="2" fill="#1c0912"/><rect x="4" y="18" width="32" height="2" fill="#e11d48"/><rect x="36" y="18" width="2" height="2" fill="#1c0912"/><rect x="2" y="20" width="2" height="2" fill="#1c0912"/><rect x="4" y="20" width="4" height="2" fill="#e11d48"/><rect x="8" y="20" width="4" height="2" fill="#9f1239"/><rect x="12" y="20" width="16" height="2" fill="#e11d48"/><rect x="28" y="20" width="4" height="2" fill="#9f1239"/><rect x="32" y="20" width="4" height="2" fill="#e11d48"/><rect x="36" y="20" width="2" height="2" fill="#1c0912"/><rect x="4" y="22" width="2" height="2" fill="#1c0912"/><rect x="6" y="22" width="4" height="2" fill="#e11d48"/><rect x="10" y="22" width="20" height="2" fill="#9f1239"/><rect x="30" y="22" width="4" height="2" fill="#e11d48"/><rect x="34" y="22" width="2" height="2" fill="#1c0912"/><rect x="4" y="24" width="4" height="2" fill="#1c0912"/><rect x="8" y="24" width="4" height="2" fill="#e11d48"/><rect x="12" y="24" width="16" height="2" fill="#9f1239"/><rect x="28" y="24" width="4" height="2" fill="#e11d48"/><rect x="32" y="24" width="4" height="2" fill="#1c0912"/><rect x="8" y="26" width="24" height="2" fill="#1c0912"/></svg>
             <div class="adv-obj-shadow"></div>
           </div>
 
-          <!-- 초승달 마을로 이어지는 북쪽 관문 (좀비 반려인간 동행 후 개방) -->
-          <div class="adv-obj hidden" data-adv-map="forest" data-adv-obj="village_gate" style="left:218px;top:122px;">
+          <div class="adv-obj hidden" data-adv-map="forest_deep" data-adv-obj="deep_to_north_gate" style="left:545px;top:68px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24" width="28" height="24" shape-rendering="crispEdges"><rect x="10" y="0" width="8" height="2" fill="#1e1b4b"/><rect x="6" y="2" width="16" height="2" fill="#fde047"/><rect x="4" y="4" width="4" height="2" fill="#1e1b4b"/><rect x="8" y="4" width="12" height="2" fill="#fef9c3"/><rect x="20" y="4" width="4" height="2" fill="#1e1b4b"/><rect x="2" y="6" width="2" height="2" fill="#1e1b4b"/><rect x="4" y="6" width="20" height="2" fill="#fde047"/><rect x="24" y="6" width="2" height="2" fill="#1e1b4b"/><rect x="10" y="10" width="8" height="10" fill="#fde047"/><rect x="8" y="10" width="2" height="10" fill="#1e1b4b"/><rect x="18" y="10" width="2" height="10" fill="#1e1b4b"/><rect x="8" y="20" width="12" height="2" fill="#1e1b4b"/></svg>
+            <span class="adv-obj-badge forest"><span data-i18n="label.deep_to_north_gate">마나숲 북쪽 길</span></span>
+          </div>
+
+          <div class="adv-obj hidden" data-adv-map="forest_deep" data-adv-obj="deep_elite" role="button" aria-label="강력한 심연 마물" style="left:265px;top:392px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 36" width="44" height="36" shape-rendering="crispEdges"><rect x="10" y="0" width="4" height="4" fill="#14091e"/><rect x="30" y="0" width="4" height="4" fill="#14091e"/><rect x="14" y="2" width="16" height="2" fill="#14091e"/><rect x="8" y="4" width="4" height="4" fill="#6b21a8"/><rect x="12" y="4" width="20" height="2" fill="#9333ea"/><rect x="32" y="4" width="4" height="4" fill="#6b21a8"/><rect x="6" y="6" width="32" height="2" fill="#7e22ce"/><rect x="4" y="8" width="36" height="4" fill="#581c87"/><rect x="2" y="12" width="40" height="8" fill="#4c1d95"/><rect x="10" y="12" width="6" height="4" fill="#14091e"/><rect x="12" y="12" width="2" height="2" fill="#fde047"/><rect x="28" y="12" width="6" height="4" fill="#14091e"/><rect x="30" y="12" width="2" height="2" fill="#fde047"/><rect x="16" y="18" width="12" height="2" fill="#e879f9"/><rect x="4" y="20" width="36" height="6" fill="#3b0764"/><rect x="8" y="26" width="28" height="4" fill="#2e1065"/><rect x="12" y="30" width="6" height="4" fill="#14091e"/><rect x="26" y="30" width="6" height="4" fill="#14091e"/></svg>
+            <div class="adv-obj-shadow" style="width:36px;"></div>
+          </div>
+
+          <div class="adv-obj hidden" data-adv-map="forest_deep" data-adv-obj="deep_gold" role="button" aria-label="금화 주머니" style="left:178px;top:392px;">
+            <div class="adv-gold-pickup">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges"><rect x="6" y="4" width="12" height="2" fill="#451a03"/><rect x="4" y="6" width="2" height="10" fill="#451a03"/><rect x="18" y="6" width="2" height="10" fill="#451a03"/><rect x="6" y="6" width="12" height="10" fill="#facc15"/><rect x="8" y="6" width="6" height="2" fill="#fef9c3"/><rect x="8" y="8" width="2" height="6" fill="#fef08a"/><rect x="10" y="8" width="4" height="6" fill="#eab308"/><rect x="14" y="10" width="4" height="6" fill="#d97706"/><rect x="6" y="16" width="12" height="2" fill="#451a03"/><rect x="14" y="2" width="2" height="2" fill="#fef9c3"/><rect x="2" y="14" width="2" height="2" fill="#fef08a"/><rect x="16" y="12" width="6" height="2" fill="#451a03"/><rect x="14" y="14" width="8" height="4" fill="#eab308"/><rect x="14" y="18" width="8" height="2" fill="#451a03"/></svg>
+            </div>
+            <div class="adv-obj-shadow" style="width:20px;"></div>
+          </div>
+
+          <div class="adv-obj hidden" data-adv-map="forest_deep" data-adv-obj="deep_watcher" role="button" aria-label="수상한 덤불" style="left:855px;top:392px;">
+            <span class="adv-obj-marker bubble-icon" id="advMarkerDeepWatcher"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 28" width="36" height="28" shape-rendering="crispEdges"><rect x="10" y="4" width="16" height="2" fill="#1e1038"/><rect x="6" y="6" width="24" height="2" fill="#312e81"/><rect x="4" y="8" width="28" height="6" fill="#1e1b4b"/><rect x="10" y="10" width="4" height="2" fill="#e879f9"/><rect x="22" y="10" width="4" height="2" fill="#e879f9"/><rect x="12" y="10" width="2" height="2" fill="#fef08a"/><rect x="24" y="10" width="2" height="2" fill="#fef08a"/><rect x="2" y="14" width="32" height="6" fill="#17153b"/><rect x="6" y="20" width="24" height="4" fill="#0f0a1e"/></svg>
+            <div class="adv-obj-shadow" style="width:28px;"></div>
+          </div>
+
+          <!-- ===== [북쪽 숲길 맵] 436x884 햇살 마을 진입로 ===== -->
+          <div class="adv-obj hidden" data-adv-map="forest_north" data-adv-obj="north_to_deep_gate" style="left:208px;top:830px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24" width="28" height="24" shape-rendering="crispEdges"><rect x="8" y="2" width="12" height="2" fill="#1e1b4b"/><rect x="8" y="4" width="2" height="10" fill="#1e1b4b"/><rect x="10" y="4" width="8" height="10" fill="#c084fc"/><rect x="18" y="4" width="2" height="10" fill="#1e1b4b"/><rect x="2" y="14" width="24" height="2" fill="#1e1b4b"/><rect x="4" y="16" width="20" height="2" fill="#c084fc"/><rect x="8" y="18" width="12" height="2" fill="#e9d5ff"/><rect x="10" y="20" width="8" height="2" fill="#1e1b4b"/></svg>
+            <span class="adv-obj-badge forest"><span data-i18n="label.north_to_deep_gate">마나숲 깊은 곳</span></span>
+          </div>
+
+          <div class="adv-obj hidden" data-adv-map="forest_north" data-adv-obj="north_gold" role="button" aria-label="금화" style="left:314px;top:583px;">
+            <div class="adv-gold-pickup">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges"><rect x="6" y="4" width="12" height="2" fill="#451a03"/><rect x="4" y="6" width="2" height="10" fill="#451a03"/><rect x="18" y="6" width="2" height="10" fill="#451a03"/><rect x="6" y="6" width="12" height="10" fill="#facc15"/><rect x="8" y="6" width="6" height="2" fill="#fef9c3"/><rect x="8" y="8" width="2" height="6" fill="#fef08a"/><rect x="10" y="8" width="4" height="6" fill="#eab308"/><rect x="14" y="10" width="4" height="6" fill="#d97706"/><rect x="6" y="16" width="12" height="2" fill="#451a03"/><rect x="14" y="2" width="2" height="2" fill="#fef9c3"/><rect x="2" y="14" width="2" height="2" fill="#fef08a"/></svg>
+            </div>
+            <div class="adv-obj-shadow" style="width:18px;"></div>
+          </div>
+
+          <div class="adv-obj hidden" data-adv-map="forest_north" data-adv-obj="north_note" role="button" aria-label="버려진 쪽지" style="left:228px;top:520px;">
+            <span class="adv-obj-marker bubble-icon" id="advMarkerNorthNote"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges"><rect x="4" y="2" width="16" height="2" fill="#291a10"/><rect x="4" y="4" width="2" height="16" fill="#291a10"/><rect x="18" y="4" width="2" height="16" fill="#291a10"/><rect x="6" y="4" width="12" height="16" fill="#fef3c7"/><rect x="8" y="8" width="8" height="2" fill="#92400e"/><rect x="8" y="12" width="6" height="2" fill="#92400e"/><rect x="14" y="14" width="2" height="2" fill="#9333ea"/><rect x="4" y="20" width="16" height="2" fill="#291a10"/></svg>
+            <div class="adv-obj-shadow" style="width:18px;"></div>
+          </div>
+
+          <div class="adv-obj hidden" data-adv-map="forest_north" data-adv-obj="north_shrine" role="button" aria-label="이끼 낀 경계석" style="left:142px;top:336px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 32" width="28" height="32" shape-rendering="crispEdges"><rect x="8" y="2" width="12" height="2" fill="#1e293b"/><rect x="6" y="4" width="16" height="4" fill="#64748b"/><rect x="4" y="8" width="20" height="16" fill="#475569"/><rect x="8" y="6" width="10" height="4" fill="#4d7c0f"/><rect x="12" y="12" width="4" height="6" fill="#a5f3fc"/><rect x="10" y="14" width="8" height="2" fill="#38bdf8"/><rect x="6" y="24" width="16" height="4" fill="#334155"/><rect x="4" y="28" width="20" height="2" fill="#0f172a"/></svg>
+            <div class="adv-obj-shadow" style="width:22px;"></div>
+          </div>
+
+          <div class="adv-obj hidden" data-adv-map="forest_north" data-adv-obj="north_patrol" role="button" aria-label="마을 길목 파수 마물" style="left:216px;top:265px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 32" width="40" height="32" shape-rendering="crispEdges"><rect x="12" y="0" width="16" height="2" fill="#1c0912"/><rect x="8" y="2" width="24" height="2" fill="#ea580c"/><rect x="6" y="4" width="28" height="4" fill="#f97316"/><rect x="4" y="8" width="32" height="10" fill="#c2410c"/><rect x="10" y="10" width="6" height="4" fill="#0f172a"/><rect x="12" y="12" width="2" height="2" fill="#fef08a"/><rect x="24" y="10" width="6" height="4" fill="#0f172a"/><rect x="26" y="12" width="2" height="2" fill="#fef08a"/><rect x="4" y="18" width="32" height="6" fill="#9a3412"/><rect x="8" y="24" width="24" height="4" fill="#1c0912"/></svg>
+            <div class="adv-obj-shadow"></div>
+          </div>
+
+          <!-- 초승달 마을로 이어지는 북쪽 관문 (Stage 6 파수 마물 처치 후 개방) -->
+          <div class="adv-obj hidden" data-adv-map="forest_north" data-adv-obj="village_gate" style="left:218px;top:108px;">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 28" width="44" height="28" shape-rendering="crispEdges"><rect x="16" y="0" width="12" height="2" fill="#1a1526"/><rect x="12" y="2" width="4" height="2" fill="#1a1526"/><rect x="16" y="2" width="12" height="2" fill="#eab308"/><rect x="28" y="2" width="4" height="2" fill="#1a1526"/><rect x="10" y="4" width="2" height="2" fill="#1a1526"/><rect x="12" y="4" width="4" height="2" fill="#eab308"/><rect x="16" y="4" width="12" height="2" fill="#fef08a"/><rect x="28" y="4" width="4" height="2" fill="#eab308"/><rect x="32" y="4" width="2" height="2" fill="#1a1526"/><rect x="8" y="6" width="2" height="2" fill="#1a1526"/><rect x="10" y="6" width="2" height="2" fill="#eab308"/><rect x="12" y="6" width="4" height="2" fill="#fef08a"/><rect x="16" y="6" width="12" height="2" fill="#ffffff"/><rect x="28" y="6" width="4" height="2" fill="#fef08a"/><rect x="32" y="6" width="2" height="2" fill="#eab308"/><rect x="34" y="6" width="2" height="2" fill="#1a1526"/><rect x="8" y="8" width="2" height="2" fill="#1a1526"/><rect x="10" y="8" width="2" height="2" fill="#eab308"/><rect x="12" y="8" width="4" height="2" fill="#fef08a"/><rect x="16" y="8" width="2" height="2" fill="#ffffff"/><rect x="18" y="8" width="8" height="2" fill="#fef08a"/><rect x="26" y="8" width="2" height="2" fill="#ffffff"/><rect x="28" y="8" width="4" height="2" fill="#fef08a"/><rect x="32" y="8" width="2" height="2" fill="#eab308"/><rect x="34" y="8" width="2" height="2" fill="#1a1526"/><rect x="10" y="10" width="2" height="2" fill="#1a1526"/><rect x="12" y="10" width="4" height="2" fill="#eab308"/><rect x="16" y="10" width="12" height="2" fill="#fef08a"/><rect x="28" y="10" width="4" height="2" fill="#eab308"/><rect x="32" y="10" width="2" height="2" fill="#1a1526"/><rect x="12" y="12" width="4" height="2" fill="#1a1526"/><rect x="16" y="12" width="12" height="2" fill="#cbd5e1"/><rect x="28" y="12" width="4" height="2" fill="#1a1526"/><rect x="10" y="14" width="2" height="2" fill="#1a1526"/><rect x="12" y="14" width="4" height="2" fill="#cbd5e1"/><rect x="16" y="14" width="4" height="2" fill="#64748b"/><rect x="20" y="14" width="4" height="2" fill="#cbd5e1"/><rect x="24" y="14" width="4" height="2" fill="#64748b"/><rect x="28" y="14" width="4" height="2" fill="#cbd5e1"/><rect x="32" y="14" width="2" height="2" fill="#1a1526"/><rect x="8" y="16" width="2" height="2" fill="#1a1526"/><rect x="10" y="16" width="4" height="2" fill="#cbd5e1"/><rect x="14" y="16" width="4" height="2" fill="#64748b"/><rect x="18" y="16" width="8" height="2" fill="#cbd5e1"/><rect x="26" y="16" width="4" height="2" fill="#64748b"/><rect x="30" y="16" width="4" height="2" fill="#cbd5e1"/><rect x="34" y="16" width="2" height="2" fill="#1a1526"/><rect x="6" y="18" width="4" height="2" fill="#1a1526"/><rect x="10" y="18" width="4" height="2" fill="#cbd5e1"/><rect x="14" y="18" width="16" height="2" fill="#64748b"/><rect x="30" y="18" width="4" height="2" fill="#cbd5e1"/><rect x="34" y="18" width="4" height="2" fill="#1a1526"/><rect x="4" y="20" width="2" height="2" fill="#1a1526"/><rect x="6" y="20" width="4" height="2" fill="#eab308"/><rect x="10" y="20" width="4" height="2" fill="#cbd5e1"/><rect x="14" y="20" width="4" height="2" fill="#64748b"/><rect x="18" y="20" width="8" height="2" fill="#cbd5e1"/><rect x="26" y="20" width="4" height="2" fill="#64748b"/><rect x="30" y="20" width="4" height="2" fill="#cbd5e1"/><rect x="34" y="20" width="4" height="2" fill="#eab308"/><rect x="38" y="20" width="2" height="2" fill="#1a1526"/><rect x="4" y="22" width="2" height="2" fill="#1a1526"/><rect x="6" y="22" width="8" height="2" fill="#eab308"/><rect x="14" y="22" width="16" height="2" fill="#cbd5e1"/><rect x="30" y="22" width="8" height="2" fill="#eab308"/><rect x="38" y="22" width="2" height="2" fill="#1a1526"/><rect x="6" y="24" width="32" height="2" fill="#1a1526"/></svg>
             <div class="adv-obj-shadow"></div>
             <span class="adv-obj-badge village"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="6" y="0" width="4" height="2" fill="#140c1c"/><rect x="4" y="2" width="2" height="2" fill="#140c1c"/><rect x="6" y="2" width="4" height="2" fill="#6366f1"/><rect x="10" y="2" width="2" height="2" fill="#140c1c"/><rect x="2" y="4" width="2" height="2" fill="#140c1c"/><rect x="4" y="4" width="8" height="2" fill="#6366f1"/><rect x="12" y="4" width="2" height="2" fill="#140c1c"/><rect x="0" y="6" width="2" height="2" fill="#140c1c"/><rect x="2" y="6" width="12" height="2" fill="#6366f1"/><rect x="14" y="6" width="2" height="2" fill="#140c1c"/><rect x="2" y="8" width="2" height="2" fill="#140c1c"/><rect x="4" y="8" width="8" height="2" fill="#fef3c7"/><rect x="12" y="8" width="2" height="2" fill="#140c1c"/><rect x="2" y="10" width="2" height="2" fill="#140c1c"/><rect x="4" y="10" width="2" height="2" fill="#fef3c7"/><rect x="6" y="10" width="4" height="2" fill="#fde047"/><rect x="10" y="10" width="2" height="2" fill="#fef3c7"/><rect x="12" y="10" width="2" height="2" fill="#140c1c"/><rect x="2" y="12" width="2" height="2" fill="#140c1c"/><rect x="4" y="12" width="2" height="2" fill="#fef3c7"/><rect x="6" y="12" width="4" height="2" fill="#78350f"/><rect x="10" y="12" width="2" height="2" fill="#fef3c7"/><rect x="12" y="12" width="2" height="2" fill="#140c1c"/><rect x="2" y="14" width="12" height="2" fill="#140c1c"/></svg> <span data-i18n="label.village_gate">초승달 마을</span></span>
@@ -2954,6 +3262,8 @@
       "story.zombie_join.3": "\"황혼의 까마귀 결사단\" 놈들이 봉인 열쇠 조각을 노리고 습격했어. 몸이 아직 좀비라 먼저 북쪽 끝 [초승달 마을]로 가자!",
       "story.zombie_join.4": "좋아! 내 뒤를 졸졸 따라와, 좀비 집사! 마을 입구까지 함께 걸어가자.",
       "story.village_open.1": "속성 마물들도 거뜬하네! 이제 바로 앞 [초승달 마을]로 들어가자!",
+      "story.deep_open.1": "좋아, 속성 마물들을 뚫었어! 이제 북쪽 [마나숲 북쪽 길]로 나갈 수 있어!",
+      "story.north_open.1": "드디어 마지막 파수 마물까지 처치했어! 바로 앞 [초승달 마을]로 들어가자!",
       "story.village_arrival.1": "우와, 드디어 [초승달 마을]에 도착했어! 숲속만 걷다가 사람 사는 냄새를 맡으니 좀 살 것 같네.",
       "story.village_arrival.2": "으어어... 다행히 마을 경비병이 내 안색을 보고 그냥 야근 많이 한 마법사인 줄 알고 통과시켜 줬어...",
       "story.village_arrival.3": "광장 양옆에 [달빛 잡화점(상점)]이랑 [모험가 길드], 그리고 [서브퀘스트 표지판]이 보이고, 북쪽 계단 위로는 [사냥터]로 이어지나 봐.",
@@ -3013,6 +3323,26 @@
       "obj.village_hunting.ask": "북쪽 아치 계단 너머로 마물 기운이 가득해! 사냥터로 들어가 볼까?",
       "obj.village_hunting.choice_enter": "Lv. {lv} 사냥터 입장하기",
       "obj.forest_return.ask": "남쪽 길로 나가면 다시 [마나숲]으로 돌아갈 수 있어. 숲으로 돌아갈까?",
+      "obj.deep_forest_gate.ask": "이 앞은 안개가 짙은 [마나숲 깊은 곳]이야. 반려인간과 함께 진입할까?",
+      "obj.deep_forest_gate.choice_enter": "마나숲 깊은 곳으로 들어가기",
+      "obj.deep_forest_gate.choice_stay": "남쪽 길을 조금 더 살펴보기",
+      "obj.deep_to_south_gate.ask": "남쪽 길로 되돌아가면 [마나숲 남쪽 길]과 야영지가 나와.",
+      "obj.deep_to_south_gate.choice_enter": "마나숲 남쪽 길로 돌아가기",
+      "obj.deep_to_north_gate.ask": "북쪽 출구 너머는 햇살이 드는 [마나숲 북쪽 길]이야. 이동할까?",
+      "obj.deep_to_north_gate.choice_enter": "마나숲 북쪽 길로 이동하기",
+      "obj.deep_elite.battle": "서쪽 덤불에서 엄청난 마력을 두른 심연 마물이 버티고 있어! 뒤쪽에 반짝이는 금화도 보이는데... 도전해볼까?",
+      "obj.deep_elite.choice1": "강력한 심연 마물 처치하기",
+      "obj.deep_gold.pickup": "반짝이는 금화 50G를 주웠다! 마을 상점이 열리면 츄르부터 사자!",
+      "obj.deep_watcher.1": "……잠깐. 동쪽 보라빛 숲 그림자 사이에서… 누가 계속 우릴 지켜보고 있는 기분이 들어.",
+      "obj.deep_watcher.2": "으어어… 목덜미가 서늘해… 아무도 없는데 시선만 느껴져… 얼른 다른 길로 가자…",
+      "obj.north_to_deep_gate.ask": "남쪽으로 돌아가면 안개 낀 [마나숲 깊은 곳] 교차로가 나와.",
+      "obj.north_to_deep_gate.choice_enter": "마나숲 깊은 곳으로 돌아가기",
+      "obj.north_gold.pickup": "길가 풀숲에 떨어진 금화 30G를 발견했다!",
+      "obj.north_note.1": "누군가 떨어뜨린 쪽지야. \"—봉인 열쇠 조각은 마법사가 지녔던 보라색 주머니에… 결계를 열 수 없는 한 그 고양이 곁에서 기다릴 수밖에.\"",
+      "obj.north_note.2": "…잠깐, 내 얘기잖아?! 황혼의 까마귀 결사단 녀석들, 아직도 주머니를 노리고 있었어!",
+      "obj.north_shrine.1": "이끼 낀 고대 경계석이야. [← 깊은 마나숲 / ↑ 초승달 마을]이라고 희미하게 새겨져 있어.",
+      "obj.north_patrol.battle": "마을 등불 바로 앞을 파수 마물이 막고 있어! 저 녀석만 치우면 곧 [초승달 마을]이야!",
+      "obj.north_patrol.choice1": "마을 길목 파수 마물 처치하기",
       "obj.forest_return.choice_forest": "마나숲 북쪽 길로 돌아가기",
       "obj.forest_return.choice_stay": "{map}{ro} 돌아가기",
       "notebook.title": "고양이의 사건 수첩",
@@ -3045,12 +3375,24 @@
       "task.clear_stage_3.title": "[야영지] 폭주한 좀비 반려인간 진정시키기",
       "task.clear_stage_3.desc": "마법봉 가로·세로 공격으로 정신을 차리게 하자!",
       "task.clear_stage_3.lock": "소생 스크롤 필요",
-      "task.clear_stage_4.title": "[마을 입구] 속성 마물 물리치기",
-      "task.clear_stage_4.desc": "약점 원소 보석으로 마을 입구 길목을 열자!",
+      "task.clear_stage_4.title": "[깊은 숲] 속성 마물 물리치기",
+      "task.clear_stage_4.desc": "약점 원소 보석으로 북쪽 출구를 열자!",
       "task.clear_stage_4.lock": "반려인간 동행 필요",
+      "task.enter_deep_forest.title": "[남쪽 길 끝] 마나숲 깊은 곳으로 이동",
+      "task.enter_deep_forest.desc": "동행한 좀비 반려인간과 안개 낀 교차로로 진입하자",
+      "task.enter_deep_forest.lock": "반려인간 동행 필요",
+      "task.deep_watcher_event.title": "[깊은 숲·동쪽] 수상한 시선 조사하기",
+      "task.deep_watcher_event.desc": "보라빛 안개 숲에서 느껴지는 기운을 확인하자",
+      "task.deep_watcher_event.lock": "깊은 숲 진입 필요",
+      "task.deep_elite_battle.title": "[깊은 숲·서쪽] 강력한 마물 도전 (선택)",
+      "task.deep_elite_battle.desc": "강력한 심연 마물을 처치하고 뒤쪽 금화 50G를 챙기자!",
+      "task.deep_elite_battle.lock": "깊은 숲 진입 필요",
+      "task.clear_stage_6.title": "[북쪽 숲길] 파수 마물 물리치기",
+      "task.clear_stage_6.desc": "초승달 마을 바로 앞 길목을 열고 별 1개 획득!",
+      "task.clear_stage_6.lock": "깊은 숲 돌파 필요",
       "task.go_to_village.title": "[북쪽 끝] 반려인간과 함께 초승달 마을로 가기",
-      "task.go_to_village.desc": "동행한 좀비 반려인간과 북쪽 숲길 너머 마을로 이동하자",
-      "task.go_to_village.lock": "마을 입구 개방 필요",
+      "task.go_to_village.desc": "등불이 반짝이는 북쪽 입구로 들어가 마을을 둘러보자",
+      "task.go_to_village.lock": "파수 마물 처치 필요",
       "offscreen.default": "! 메인 이벤트",
       "offscreen.claim_pouch": "! 마법사의 주머니",
       "offscreen.clear_stage_1": "야영지 습격 마물",
@@ -3060,11 +3402,18 @@
       "offscreen.inspect_staff": "! 부러진 지팡이",
       "offscreen.zombie_scroll": "! 야영 텐트 (소생)",
       "offscreen.clear_stage_3": "폭주한 좀비 마법사",
-      "offscreen.clear_stage_4": "마을 입구 속성 마물",
+      "offscreen.clear_stage_4": "속성 마물",
+      "offscreen.enter_deep_forest": "▲ 마나숲 깊은 곳",
+      "offscreen.deep_watcher_event": "! 동쪽 숲의 기운",
+      "offscreen.deep_elite_battle": "서쪽 심연 마물",
+      "offscreen.clear_stage_6": "마을 길목 파수 마물",
       "offscreen.go_to_village": "▲ 초승달 마을로",
       "map.campsite": "마나숲 야영지",
-      "map.north_trail": "북쪽 마나숲 길",
+      "map.north_trail": "마나숲 남쪽 길",
+      "map.forest_deep": "마나숲 깊은 곳",
+      "map.forest_north": "마나숲 북쪽 길",
       "map.village": "초승달 마을",
+      "toast.gold_gain": "+{n}G 획득!",
       "toast.wizard_joined": "좀비 반려인간이 동행합니다!",
       "toast.sheet_synced": "시트 텍스트 {n}건 반영 완료!",
       "toast.sheet_fallback": "시트 공개 설정 필요 (기본 텍스트 유지)",
@@ -3079,7 +3428,18 @@
       "label.footprints": "수상한 발자국",
       "label.broken_staff": "부러진 지팡이",
       "label.signpost": "숲길 이정표",
-      "label.trail_patrol": "깊은 숲 마물",
+      "label.trail_patrol": "깊은 숲 속성 마물",
+      "label.deep_forest_gate": "마나숲 깊은 곳",
+      "label.deep_to_south_gate": "마나숲 남쪽 길",
+      "label.deep_to_north_gate": "마나숲 북쪽 길",
+      "label.deep_elite": "강력한 심연 마물",
+      "label.deep_gold": "금화 주머니",
+      "label.deep_watcher": "수상한 덤불",
+      "label.north_to_deep_gate": "마나숲 깊은 곳",
+      "label.north_gold": "금화",
+      "label.north_note": "버려진 쪽지",
+      "label.north_shrine": "이끼 낀 경계석",
+      "label.north_patrol": "마을 길목 파수 마물",
       "label.village_gate": "초승달 마을",
       "label.village_hunting": "사냥터",
       "label.village_shop": "달빛 잡화점",
@@ -3140,11 +3500,12 @@
       "stage.monster.1": "야영지 습격 마물",
       "stage.monster.2": "피에 이끌린 마물",
       "stage.monster.3": "폭주한 좀비 마법사",
-      "stage.monster.4": "마을 입구 속성 마물",
-      "stage.monster.5": "안개 숲 정령 무리",
-      "stage.monster.6": "폭풍의 마력 정령",
-      "stage.monster.7": "속성 수호 마물",
-      "stage.monster.8": "심연의 원소 군주",
+      "stage.monster.4": "깊은 숲 속성 마물",
+      "stage.monster.5": "강력한 심연 마물",
+      "stage.monster.6": "마을 길목 파수 마물",
+      "stage.monster.7": "안개 숲 정령 무리",
+      "stage.monster.8": "폭풍의 마력 정령",
+      "stage.monster.9": "심연의 원소 군주",
       "stage.monster.endless.1": "별빛 유적 골렘",
       "stage.monster.endless.2": "수정 동굴 마수",
       "stage.monster.endless.3": "고대 마탑 수호자",
@@ -3167,10 +3528,11 @@
       "stage.sub.2": "북쪽 길목 마물 4마리",
       "stage.sub.3": "★ 보스전 · 폭주한 좀비 마법사",
       "stage.sub.4": "속성 마물 2마리 (불·물 약점)",
-      "stage.sub.5": "무속성 + 속성 몬스터 혼합",
-      "stage.sub.6": "⏱ 60초 타임어택 · 혼합 웨이브",
-      "stage.sub.7": "속성 잠금 몬스터 5마리",
-      "stage.sub.8": "★ 보스전 · 1P 화염 → 2P 빙결",
+      "stage.sub.5": "강력한 심연 마물 무리 (혼합 4마리)",
+      "stage.sub.6": "마을 길목 파수 마물 (혼합 4마리)",
+      "stage.sub.7": "⏱ 60초 타임어택 · 혼합 웨이브",
+      "stage.sub.8": "속성 잠금 몬스터 5마리",
+      "stage.sub.9": "★ 보스전 · 1P 화염 → 2P 빙결",
       "stage.sub.boss_endless": "★ 대보스전 · 화염 → 빙결 → 번개",
       "stage.sub.endless_time": "⏱ 타임어택 · 속성 웨이브",
       "stage.sub.endless_moves": "속성 잠금 웨이브",
@@ -3243,6 +3605,8 @@
       "story.zombie_join.3": { speaker: "좀비 반려인간", mood: "zombie" },
       "story.zombie_join.4": { speaker: "마법사냥이", mood: "smug" },
       "story.village_open.1": { speaker: "마법사냥이", mood: "smug" },
+      "story.deep_open.1": { speaker: "마법사냥이", mood: "smug" },
+      "story.north_open.1": { speaker: "마법사냥이", mood: "smug" },
       "story.village_arrival.1": { speaker: "마법사냥이", mood: "smug" },
       "story.village_arrival.2": { speaker: "좀비 반려인간", mood: "zombie" },
       "story.village_arrival.3": { speaker: "마법사냥이", mood: "normal" },
@@ -3295,6 +3659,19 @@
       "obj.village_board.2": { speaker: "마법사냥이", mood: "smug" },
       "obj.village_hunting.ask": { speaker: "마법사냥이", mood: "smug" },
       "obj.forest_return.ask": { speaker: "마법사냥이", mood: "normal" },
+      "obj.deep_forest_gate.ask": { speaker: "마법사냥이", mood: "normal" },
+      "obj.deep_to_south_gate.ask": { speaker: "마법사냥이", mood: "normal" },
+      "obj.deep_to_north_gate.ask": { speaker: "마법사냥이", mood: "smug" },
+      "obj.deep_elite.battle": { speaker: "마법사냥이", mood: "smug" },
+      "obj.deep_gold.pickup": { speaker: "마법사냥이", mood: "smug" },
+      "obj.deep_watcher.1": { speaker: "마법사냥이", mood: "shock" },
+      "obj.deep_watcher.2": { speaker: "좀비 반려인간", mood: "zombie" },
+      "obj.north_to_deep_gate.ask": { speaker: "마법사냥이", mood: "normal" },
+      "obj.north_gold.pickup": { speaker: "마법사냥이", mood: "smug" },
+      "obj.north_note.1": { speaker: "마법사냥이", mood: "normal" },
+      "obj.north_note.2": { speaker: "마법사냥이", mood: "shock" },
+      "obj.north_shrine.1": { speaker: "마법사냥이", mood: "normal" },
+      "obj.north_patrol.battle": { speaker: "마법사냥이", mood: "smug" },
       "notebook.need_star_msg": { speaker: "마법사냥이", mood: "normal" }
     };
 
@@ -3444,7 +3821,7 @@
         for (let i = 0; i < 6; i++) STAGE_MAP_NAMES[i] = t('stage.map.' + (i + 1));
       }
       if (typeof STAGE_MONSTER_NAMES !== 'undefined') {
-        for (let i = 0; i < 8; i++) STAGE_MONSTER_NAMES[i] = t('stage.monster.' + (i + 1));
+        for (let i = 0; i < 9; i++) STAGE_MONSTER_NAMES[i] = t('stage.monster.' + (i + 1));
       }
       // Fixed-board tutorials
       if (typeof TUTORIAL_SCRIPTS !== 'undefined') {
@@ -3492,7 +3869,9 @@
             if (prog) prog.textContent = `${advState.prologueIdx + 1} / ${scenes.length}`;
             const pBox = document.getElementById('prologuePortraitBox');
             if (pBox && typeof ADV_SPRITES !== 'undefined') {
-              pBox.innerHTML = ADV_SPRITES.portraits[scene.mood || 'normal'] || ADV_SPRITES.portraits.normal;
+              pBox.innerHTML = (typeof getCatPortraitHtml === 'function')
+                ? getCatPortraitHtml(scene.mood || 'normal')
+                : ((ADV_SPRITES.portraitsPlain && ADV_SPRITES.portraitsPlain[scene.mood || 'normal']) || ADV_SPRITES.portraits.zombie);
             }
           }
         }
@@ -3943,12 +4322,13 @@
         { activeSlots: 2, totalEnemies: 4, rule: 'moves', moves: 16, timeSec: 0, basePips: 3, pool: 'neutral', gridSize: 6, subtitle: t('stage.sub.2') },
         { activeSlots: 1, totalEnemies: 1, rule: 'moves', moves: 18, timeSec: 0, basePips: 10, pool: 'zombie_boss', gridSize: 7, subtitle: t('stage.sub.3') },
         { activeSlots: 2, totalEnemies: 2, rule: 'moves', moves: 16, timeSec: 0, basePips: 3, pool: 'tutorial_elemental', fixedKinds: ['thorn', 'cinder'], gridSize: 7, subtitle: t('stage.sub.4') },
-        { activeSlots: 3, totalEnemies: 4, rule: 'moves', moves: 18, timeSec: 0, basePips: 3, pool: 'mixed', subtitle: t('stage.sub.5') },
-        { activeSlots: 3, totalEnemies: 4, rule: 'time', moves: 0, timeSec: 60, basePips: 3, pool: 'mixed', subtitle: t('stage.sub.6') },
-        { activeSlots: 3, totalEnemies: 5, rule: 'moves', moves: 22, timeSec: 0, basePips: 3, pool: 'elemental', subtitle: t('stage.sub.7') },
+        { activeSlots: 3, totalEnemies: 4, rule: 'moves', moves: 18, timeSec: 0, basePips: 3, pool: 'mixed', gridSize: 7, subtitle: t('stage.sub.5') },
+        { activeSlots: 3, totalEnemies: 4, rule: 'moves', moves: 18, timeSec: 0, basePips: 3, pool: 'mixed', gridSize: 7, subtitle: t('stage.sub.6') },
+        { activeSlots: 3, totalEnemies: 4, rule: 'time', moves: 0, timeSec: 60, basePips: 3, pool: 'mixed', subtitle: t('stage.sub.7') },
+        { activeSlots: 3, totalEnemies: 5, rule: 'moves', moves: 22, timeSec: 0, basePips: 3, pool: 'elemental', subtitle: t('stage.sub.8') },
         {
           activeSlots: 1, totalEnemies: 1, rule: 'moves', moves: 20, timeSec: 0, basePips: 3, pool: 'boss',
-          subtitle: t('stage.sub.8'),
+          subtitle: t('stage.sub.9'),
           bossPhases: [
             { label: t('boss.phase.1p_ruby'), weakness: 'ruby', pips: 3 },
             { label: t('boss.phase.2p_sapphire'), weakness: 'sapphire', pips: 3 }
@@ -3985,7 +4365,7 @@
         rule: isTimeStage ? 'time' : 'moves',
         moves: isTimeStage ? 0 : 22 + Math.min(10, extra * 2),
         timeSec: isTimeStage ? Math.max(50, 65 - Math.floor(extra / 3) * 3) : 0,
-        basePips: stageNum >= 9 ? 4 : 3,
+        basePips: stageNum >= 10 ? 4 : 3,
         pool: 'elemental',
         subtitle: isTimeStage ? t('stage.sub.endless_time') : t('stage.sub.endless_moves')
       };
@@ -4553,6 +4933,10 @@
       112: ['B5', 2], 114: ['A5', 1], 115: ['G5', 1], 116: ['F#5', 2], 118: ['D#5', 2],
       120: ['E5', 4], 124: ['B4', 2], 126: ['D#5', 2]
     };
+
+    function isForestMapKey(mapKey) {
+      return mapKey === 'forest' || mapKey === 'forest_deep' || mapKey === 'forest_north';
+    }
 
     function getAdventureMapBgmMode() {
       return (typeof advState !== 'undefined' && advState.currentMap === 'village') ? 'village' : 'adventure';
@@ -5736,7 +6120,7 @@
 
     function shouldPlayForestAmbient() {
       if (!soundEnabled || document.hidden) return false;
-      if (typeof advState === 'undefined' || advState.activeScreen !== 'adventure' || advState.currentMap !== 'forest') return false;
+      if (typeof advState === 'undefined' || advState.activeScreen !== 'adventure' || !isForestMapKey(advState.currentMap)) return false;
       const proOverlay = document.getElementById('advPrologueOverlay');
       if (proOverlay && !proOverlay.classList.contains('hidden')) return false;
       return true;
@@ -10379,10 +10763,11 @@
       '야영지 습격 마물',
       '피에 이끌린 마물',
       '폭주한 좀비 마법사',
-      '마을 입구 속성 마물',
+      '깊은 숲 속성 마물',
+      '강력한 심연 마물',
+      '마을 길목 파수 마물',
       '안개 숲 정령 무리',
       '폭풍의 마력 정령',
-      '속성 수호 마물',
       '심연의 원소 군주'
     ];
 
@@ -10601,9 +10986,12 @@
       advState.stars += pawReward;
       advState.clearedStages[clearedNum] = true;
       const isHunting = (advState.battleSource === 'hunting');
-      if (isHunting) advState.huntingLevel = (advState.huntingLevel || 1) + 1;
-      const nextStage = clearedNum + 1;
-      state.stage = nextStage;
+      if (isHunting) {
+        advState.huntingLevel = (advState.huntingLevel || 1) + 1;
+        advState.huntingStage = (advState.huntingStage || 7) + 1;
+      }
+      const nextStage = isHunting ? advState.huntingStage : (clearedNum + 1);
+      state.stage = isHunting ? advState.huntingStage : Math.max(state.stage, clearedNum + 1);
       renderAdventureUI();
       showModal({
         badgeHtml: '',
@@ -11339,18 +11727,45 @@
 
 
     // =========================================================================
-    // 10. 포켓몬·스타듀밸리 식 카메라 중앙 추적 스크롤 오버월드 + 초승달 마을
+    // 10. 4-Zone HD-2D 스크롤 오버월드 (야영지/남쪽 길 -> 깊은 숲 -> 북쪽 길 -> 초승달 마을)
     // =========================================================================
     const ADV_FOREST_W = 436;
     const ADV_FOREST_H = 1768;
+    const ADV_FOREST_DEEP_W = 1080;
+    const ADV_FOREST_DEEP_H = 760;
+    const ADV_FOREST_NORTH_W = 436;
+    const ADV_FOREST_NORTH_H = 884;
     const ADV_VILLAGE_W = 640;
     const ADV_VILLAGE_H = 960;
-    const ADV_NORTH_BORDER_Y = 860; // forest: y < 860 -> 북쪽 마나숲 길, y >= 860 -> 마나숲 야영지 (기준화면비 세로 2배)
-    const ADV_BLOCK_PATROL_Y = 825; // 1단계 마물 차단선 (야영지 초기 화면 노출 방지)
-    const ADV_BLOCK_TRAIL_Y = 236;  // 2단계 깊은 숲 마물 차단선 (동행 합류 시 자동 개방)
+    const ADV_NORTH_BORDER_Y = 860; // forest: y < 860 -> 마나숲 남쪽 길, y >= 860 -> 마나숲 야영지
+    const ADV_BLOCK_PATROL_Y = 825; // 2단계 마물 차단선 (야영지 초기 화면 노출 방지)
+    const ADV_BLOCK_TRAIL_Y = 365;  // forest_deep: Stage 4 속성 마물 북쪽 출구 차단선
+    const ADV_NORTH_BLOCK_PATROL_Y = 292; // forest_north: Stage 6 파수 마물 차단선
     const ADV_FOREST_MIN_X = 76;
     const ADV_FOREST_MAX_X = 360;
     const ADV_FOREST_MAX_Y = 1580;  // 남쪽 숲 벽 상단 경계
+
+    let ADV_GOLD_ICON_SVG = pxGridToSvg([
+      '...OOOOOO...',
+      '..OYYYYYYO..',
+      '.OYWWYYGGAO.',
+      'OYWYYGGYGGAO',
+      'OYYGYYGGYGDO',
+      'OYYGYGYYGGDO',
+      'OYYGYYGGYGDO',
+      'OYGYYGGYGGDO',
+      'OYGGGGGGGDDO',
+      '.OAGGGGGDDO.',
+      '..OADDDDDO..',
+      '...OOOOOO...',
+    ], {
+      O: '#2b1408',
+      W: '#ffffff',
+      Y: '#fef08a',
+      G: '#facc15',
+      A: '#f59e0b',
+      D: '#b45309',
+    }, { dot: 2, cls: 'adv-gold-svg', explicitWH: true });
 
     let ADV_PAW_ICON_SVG = pxGridToSvg([
       '.....OO.....',
@@ -11613,25 +12028,25 @@
           '......................'
         ], { A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', E: '#1e1b4b', G: '#ea580c', I: '#ffffff', K: '#1e1038', L: '#fef08a', N: '#4c1d95', O: '#3b1d12', P: '#fda4af', R: '#fb7185', S: '#c2410c', T: '#fb923c', V: '#8b5cf6', W: '#fff7ed', Y: '#facc15' }, { dot: 2, explicitWH: true }),
       catWizard: pxGridToSvg([
-          '.........KKKK.........',
-          '........KVVBBK........',
-          '.......KVVLBBBK..K....',
-          '......KVVBBBBBBKKK....',
-          '.....KKYYYYYYYYYKK....',
-          '...KKKBBBBBBBBBBBKKK..',
-          '...OTPOBBBBBBBBBBOPTO.',
-          '..OTRGOOSSSSSSSSOGTRO.',
+          '......................',
+          '....OO..........OO....',
+          '...OTGO........OGTO...',
+          '...OTPO.OOOOOO.OPTO...',
+          '...OTROOSSSSSSOOCTO...',
+          '..OTGSGGSGSGSGSGGSTO..',
           '..OTTTTTTTTTTTTTTTTO..',
           '..OTTTCCCCCCCCCCCTTO..',
           '..OTTCIECCCCCCIECTTO..',
           '..OTTCEACCCCCCEACTTO..',
           '..OTCPCCWWPPWWCCPCTO..',
           '...OCCCWWWWWWWWCCCO...',
-          '....KKKYYYYYYYYKKK.OO.',
-          '....KBBBNYLYYNBBBKOGTO',
-          '....KBBBBWWWWBBBBKOSTO',
-          '.....KNNBWWWWBNNKOGTO.',
-          '.....OTTTOTTOOTTTOOO..',
+          '....OOOWYWWWWYWOOO.OO.',
+          '....OTTWYKKKKYWTTTOGTO',
+          '....OTTWKVYYVKWTTTOSTO',
+          '....OGTWKBLLBKWTTTOGTO',
+          '.....OTWKBBBBKWTTOCTO.',
+          '.....OGTWKKKKWTTOOOO..',
+          '.....OTTTOTTOOTTTO....',
           '.....OWWWO..OWWWOO....',
           '......OOO....OOO......',
           '......................'
@@ -11686,7 +12101,7 @@
           '......OPPPO.OPPPO......',
           '.......OOO...OOO.......'
         ], { A: '#eab308', B: '#6d28d9', C: '#312e81', D: '#059669', G: '#34d399', H: '#1e293b', I: '#4338ca', K: '#450a0a', L: '#fef08a', M: '#d1fae5', N: '#4c1d95', O: '#0f172a', P: '#475569', R: '#6366f1', S: '#86efac', T: '#334155', U: '#6b21a8', V: '#8b5cf6', W: '#f1f5f9', Y: '#facc15' }, { dot: 2, explicitWH: true }),
-      portraits: {
+      portraitsPlain: {
         normal: pxGridToSvg([
           'qqqqqqqqqqqqqqqqqqqqqqqqqq',
           'qqqqOOqqqqqqqqqqqqqqOOqqqq',
@@ -11707,12 +12122,12 @@
           '__OCCCWWWWOWOOWOWWWWCCCO__',
           '___OOCCCWWWWWWWWWWWWCCOO__',
           '____OOCCCWWWWWWWWWWCCOO___',
-          '_____KKKYYYYYYYYYYKKK_____',
-          '____KVVBBBBYYYYBBBBNNK____',
-          '___KVVBBBBBYLLYBBBBBNNK___',
-          '___KVVBBBBBYYYYBBBBBNNK___',
-          '___KVVBBBBBBBBBBBBBBNNK___',
-          '___KKKKKKKKKKKKKKKKKKKK___',
+          '_____OOOWWWWWWWWOOO_______',
+          '____OTTTWWWWWWWWTTTO______',
+          '___OGTTTWWWWWWWWTTTGO_____',
+          '___OTTTTWWWWWWWWTTTTO_____',
+          '___OGTTTWWWWWWWWTTTGO_____',
+          '___OOOOOOOOOOOOOOOOOO_____',
           '__________________________'
         ], { _: '#1d1734', A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', d: '#059669', E: '#1e1b4b', F: '#e0f2fe', g: '#34d399', G: '#ea580c', h: '#334155', H: '#1e293b', I: '#ffffff', J: '#d1fae5', j: '#86efac', K: '#1e1038', L: '#fef08a', M: '#f43f5e', N: '#4c1d95', O: '#3b1d12', P: '#fda4af', Q: '#6b21a8', q: '#271f47', R: '#fb7185', S: '#c2410c', T: '#fb923c', U: '#38bdf8', u: '#0284c7', V: '#8b5cf6', W: '#fff7ed', X: '#4338ca', x: '#312e81', Y: '#fde047', z: '#362d5d' }, { dot: 2, explicitWH: true }),
         angry: pxGridToSvg([
@@ -11735,12 +12150,12 @@
           '__OCCCWWWWOOMMMMOOWWCCCO__',
           '___OOCCCWWWOOOOOWWWCCCOO__',
           '____OOCCCWWWWWWWWWWCCOO___',
-          '_____KKKYYYYYYYYYYKKK_____',
-          '____KVVBBBBYYYYBBBBNNK____',
-          '___KVVBBBBBYLLYBBBBBNNK___',
-          '___KVVBBBBBYYYYBBBBBNNK___',
-          '___KVVBBBBBBBBBBBBBBNNK___',
-          '___KKKKKKKKKKKKKKKKKKKK___',
+          '_____OOOWWWWWWWWOOO_______',
+          '____OTTTWWWWWWWWTTTO______',
+          '___OGTTTWWWWWWWWTTTGO_____',
+          '___OTTTTWWWWWWWWTTTTO_____',
+          '___OGTTTWWWWWWWWTTTGO_____',
+          '___OOOOOOOOOOOOOOOOOO_____',
           '__________________________'
         ], { _: '#1d1734', A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', d: '#059669', E: '#1e1b4b', F: '#e0f2fe', g: '#34d399', G: '#ea580c', h: '#334155', H: '#1e293b', I: '#ffffff', J: '#d1fae5', j: '#86efac', K: '#1e1038', L: '#fef08a', M: '#f43f5e', N: '#4c1d95', O: '#3b1d12', P: '#fda4af', Q: '#6b21a8', q: '#271f47', R: '#fb7185', S: '#c2410c', T: '#fb923c', U: '#38bdf8', u: '#0284c7', V: '#8b5cf6', W: '#fff7ed', X: '#4338ca', x: '#312e81', Y: '#fde047', z: '#362d5d' }, { dot: 2, explicitWH: true }),
         smug: pxGridToSvg([
@@ -11762,12 +12177,12 @@
           '__OCCCWWWWWOOWOWWWWWCCCO__',
           '___OOCCCWWWWWWWWWWWWCCOO__',
           '____OOCCCWWWWWWWWWWCCOO___',
-          '_____KKKYYYYYYYYYYKKK_____',
-          '____KVVBBBBYYYYBBBBNNK____',
-          '___KVVBBBBBYLLYBBBBBNNK___',
-          '___KVVBBBBBYYYYBBBBBNNK___',
-          '___KVVBBBBBBBBBBBBBBNNK___',
-          '___KKKKKKKKKKKKKKKKKKKK___',
+          '_____OOOWWWWWWWWOOO_______',
+          '____OTTTWWWWWWWWTTTO______',
+          '___OGTTTWWWWWWWWTTTGO_____',
+          '___OTTTTWWWWWWWWTTTTO_____',
+          '___OGTTTWWWWWWWWTTTGO_____',
+          '___OOOOOOOOOOOOOOOOOO_____',
           '__________________________',
           '__________________________'
         ], { _: '#1d1734', A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', d: '#059669', E: '#1e1b4b', F: '#e0f2fe', g: '#34d399', G: '#ea580c', h: '#334155', H: '#1e293b', I: '#ffffff', J: '#d1fae5', j: '#86efac', K: '#1e1038', L: '#fef08a', M: '#f43f5e', N: '#4c1d95', O: '#3b1d12', P: '#fda4af', Q: '#6b21a8', q: '#271f47', R: '#fb7185', S: '#c2410c', T: '#fb923c', U: '#38bdf8', u: '#0284c7', V: '#8b5cf6', W: '#fff7ed', X: '#4338ca', x: '#312e81', Y: '#fde047', z: '#362d5d' }, { dot: 2, explicitWH: true }),
@@ -11791,14 +12206,130 @@
           '__OCCCWWWWOOMMOWWWWWCCCO__',
           '___OOCCCWWWOOOOWWWWCCCOO__',
           '____OOCCCWWWWWWWWWWCCOO___',
-          '_____KKKYYYYYYYYYYKKK_____',
-          '____KVVBBBBYYYYBBBBNNK____',
-          '___KVVBBBBBYLLYBBBBBNNK___',
-          '___KVVBBBBBYYYYBBBBBNNK___',
-          '___KVVBBBBBBBBBBBBBBNNK___',
-          '___KKKKKKKKKKKKKKKKKKKK___',
+          '_____OOOWWWWWWWWOOO_______',
+          '____OTTTWWWWWWWWTTTO______',
+          '___OGTTTWWWWWWWWTTTGO_____',
+          '___OTTTTWWWWWWWWTTTTO_____',
+          '___OGTTTWWWWWWWWTTTGO_____',
+          '___OOOOOOOOOOOOOOOOOO_____',
           '__________________________'
         ], { _: '#1d1734', A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', d: '#059669', E: '#1e1b4b', F: '#e0f2fe', g: '#34d399', G: '#ea580c', h: '#334155', H: '#1e293b', I: '#ffffff', J: '#d1fae5', j: '#86efac', K: '#1e1038', L: '#fef08a', M: '#f43f5e', N: '#4c1d95', O: '#3b1d12', P: '#fda4af', Q: '#6b21a8', q: '#271f47', R: '#fb7185', S: '#c2410c', T: '#fb923c', U: '#38bdf8', u: '#0284c7', V: '#8b5cf6', W: '#fff7ed', X: '#4338ca', x: '#312e81', Y: '#fde047', z: '#362d5d' }, { dot: 2, explicitWH: true }),
+      },
+      portraitsPouch: {
+        normal: pxGridToSvg([
+          'qqqqqqqqqqqqqqqqqqqqqqqqqq',
+          'qqqqOOqqqqqqqqqqqqqqOOqqqq',
+          'qqqOTGOqqqqqqqqqqqqOGTOqqq',
+          'qqqOTPOqqqOOOOOOqqqOPTOqqq',
+          'qqqOTRGOOGSSSSSSGOOGRTOqqq',
+          'qqOTGRGGTGSSGTSGGTGGRGTOqq',
+          'qqOTTTTTTTSSGTSSTTTTTTTOqq',
+          'qqOTTTTTTTCCCCCCTTTTTTTOqq',
+          'qqOTTTCCCCCCCCCCCCCCTTTOqq',
+          'qqOTTCCEEEECCCCEEEECCCTOqq',
+          'qqOTTCCEIIECCCCEIIECCCTOqq',
+          'qqOTTCCEIAECCCCEIAECCCTOqq',
+          'qqOTTCCEYYECCCCEYYECCCTOqq',
+          'qqOTCCPPCCCWRRWCCCPPCCCT_q',
+          '_OCCCCPPCCCWWWWCCCPPCCCCO_',
+          '__OCCCWWWWOOWWOOWWWWCCCO__',
+          '__OCCCWWWWOWOOWOWWWWCCCO__',
+          '___OOCCCWWWWWWWWWWWWCCOO__',
+          '____OOCCCWWWWWWWWWWCCOO___',
+          '_____OOYYWWWWWWYYOO_______',
+          '____OTTTYKYYYYKYTTTO______',
+          '___OGTTWKVBBBBVKWTTGO_____',
+          '___OTTTWKVYLLYVKWTTTO_____',
+          '___OGTTWKNBBBBNNWTTGO_____',
+          '___OOOOOOKKKKKKOOOOOO_____',
+          '__________________________'
+        ], { _: '#1d1734', A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', d: '#059669', E: '#1e1b4b', F: '#e0f2fe', g: '#34d399', G: '#ea580c', h: '#334155', H: '#1e293b', I: '#ffffff', J: '#d1fae5', j: '#86efac', K: '#1e1038', L: '#fef08a', M: '#f43f5e', N: '#4c1d95', O: '#3b1d12', P: '#fda4af', Q: '#6b21a8', q: '#271f47', R: '#fb7185', S: '#c2410c', T: '#fb923c', U: '#38bdf8', u: '#0284c7', V: '#8b5cf6', W: '#fff7ed', X: '#4338ca', x: '#312e81', Y: '#fde047', z: '#362d5d' }, { dot: 2, explicitWH: true }),
+        angry: pxGridToSvg([
+          'qqqqqqqqqqqqqqqqqqqqqMqMqq',
+          'qqOOqqqqqqqqqqqqqqqqMMqMMq',
+          'qOTGOqqqqqOOOOOOqqqqqMqMqq',
+          'qOTPOOOOGGSSSSSSGGOOOOPTOq',
+          'qOTRGGGGTGSSGTSGGTGGRGRTOq',
+          'qqOTTTTTTTSSGTSSTTTTTTTOqq',
+          'qqOTTTTTTTCCCCCCTTTTTTTOqq',
+          'qqOTTTTOOCCCCCCCOCOOOTTOqq',
+          'qqOTTCCCOOOCCCCOOOCCCTTOqq',
+          'qqOTTCCEIEECCCCEIEECCTTOqq',
+          'qqOTTCCEYYECCCCEYYECCTTOqq',
+          'qqOTTCCEAAECCCCEAAECCTTOqq',
+          'qqOTCCPPCCCWRRWCCCPPCCCT_q',
+          '_OCCCCPPCCCWWWWCCCPPCCCCO_',
+          '__OCCCWWWWOOMMMMOOWWCCCO__',
+          '__OCCCWWWOIMMMMIOOWWCCCO__',
+          '__OCCCWWWWOOMMMMOOWWCCCO__',
+          '___OOCCCWWWOOOOOWWWCCCOO__',
+          '____OOCCCWWWWWWWWWWCCOO___',
+          '_____OOYYWWWWWWYYOO_______',
+          '____OTTTYKYYYYKYTTTO______',
+          '___OGTTWKVBBBBVKWTTGO_____',
+          '___OTTTWKVYLLYVKWTTTO_____',
+          '___OGTTWKNBBBBNNWTTGO_____',
+          '___OOOOOOKKKKKKOOOOOO_____',
+          '__________________________'
+        ], { _: '#1d1734', A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', d: '#059669', E: '#1e1b4b', F: '#e0f2fe', g: '#34d399', G: '#ea580c', h: '#334155', H: '#1e293b', I: '#ffffff', J: '#d1fae5', j: '#86efac', K: '#1e1038', L: '#fef08a', M: '#f43f5e', N: '#4c1d95', O: '#3b1d12', P: '#fda4af', Q: '#6b21a8', q: '#271f47', R: '#fb7185', S: '#c2410c', T: '#fb923c', U: '#38bdf8', u: '#0284c7', V: '#8b5cf6', W: '#fff7ed', X: '#4338ca', x: '#312e81', Y: '#fde047', z: '#362d5d' }, { dot: 2, explicitWH: true }),
+        smug: pxGridToSvg([
+          'qqqqqqqqqqqqqqqqqqqqqqqqqq',
+          'qqqqOOqqqqqqqqqqqqqqOOqqqq',
+          'qqqOTGOqqqqqqqqqqqqOGTOqqq',
+          'qqqOTPOqqqOOOOOOqqqOPTOqqq',
+          'qqqOTRGOOGSSSSSSGOOGRTOqqq',
+          'qqOTGRGGTGSSGTSGGTGGRGTOqq',
+          'qqOTTTTTTTSSGTSSTTTTTTTOqq',
+          'qqOTTTTTTTCCCCCCTTTTTTTOqq',
+          'qqOTTTCCCCCCCCCCCCCCTTTOqq',
+          'qqOTTCCCOOOCCCCOOOCCCTTOqq',
+          'qqOTTCCOEEOCCCCOEEOCCTTOqq',
+          'qqOTTCCCCCCCCCCCCCCCCTTOqq',
+          'qqOTCCPPCCCWRRWCCCPPCCCTY_',
+          '_OCCCCPPCCCWWWWCCCPPCCYIY_',
+          '__OCCCWWWWOWOOWOWWWWCCCY__',
+          '__OCCCWWWWWOOWOWWWWWCCCO__',
+          '___OOCCCWWWWWWWWWWWWCCOO__',
+          '____OOCCCWWWWWWWWWWCCOO___',
+          '_____OOYYWWWWWWYYOO_______',
+          '____OTTTYKYYYYKYTTTO______',
+          '___OGTTWKVBBBBVKWTTGO_____',
+          '___OTTTWKVYLLYVKWTTTO_____',
+          '___OGTTWKNBBBBNNWTTGO_____',
+          '___OOOOOOKKKKKKOOOOOO_____',
+          '__________________________',
+          '__________________________'
+        ], { _: '#1d1734', A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', d: '#059669', E: '#1e1b4b', F: '#e0f2fe', g: '#34d399', G: '#ea580c', h: '#334155', H: '#1e293b', I: '#ffffff', J: '#d1fae5', j: '#86efac', K: '#1e1038', L: '#fef08a', M: '#f43f5e', N: '#4c1d95', O: '#3b1d12', P: '#fda4af', Q: '#6b21a8', q: '#271f47', R: '#fb7185', S: '#c2410c', T: '#fb923c', U: '#38bdf8', u: '#0284c7', V: '#8b5cf6', W: '#fff7ed', X: '#4338ca', x: '#312e81', Y: '#fde047', z: '#362d5d' }, { dot: 2, explicitWH: true }),
+        shock: pxGridToSvg([
+          'qqqqOOqqqqqqqqqqqqqqOOqqqq',
+          'qqqOTGOqqqqqqqqqqqqOGTOqqq',
+          'qqqOTPOqqqOOOOOOqqqOPTOqqq',
+          'qqqOTRGOOGSSSSSSGOOGRTOqqq',
+          'qqOTGRGGuUGSuUGSuUGGRGTOqq',
+          'qqOTTTTTuUTTuUTTuUTTTTTOqq',
+          'qqOTTTTTUUTTUUTTUUTTTFTOqq',
+          'qqOTTTCCCCCCCCCCCCCCFUTOqq',
+          'qqOTTCCIIIIICCCIIIIIFUTOqq',
+          'qqOTTCCIEEIICCCIEEIICUTOqq',
+          'qqOTTCCIEEIICCCIEEIICTTOqq',
+          'qqOTTCCIIIIICCCIIIIICTTOqq',
+          'qqOTCCCCCCCWRRWCCCCCCCCT_q',
+          '_OCCCCCCCCCWWWWCCCCCCCCCO_',
+          '__OCCCWWWWWOOOOWWWWWCCCO__',
+          '__OCCCWWWWOOMMOWWWWWCCCO__',
+          '__OCCCWWWWOOMMOWWWWWCCCO__',
+          '___OOCCCWWWOOOOWWWWCCCOO__',
+          '____OOCCCWWWWWWWWWWCCOO___',
+          '_____OOYYWWWWWWYYOO_______',
+          '____OTTTYKYYYYKYTTTO______',
+          '___OGTTWKVBBBBVKWTTGO_____',
+          '___OTTTWKVYLLYVKWTTTO_____',
+          '___OGTTWKNBBBBNNWTTGO_____',
+          '___OOOOOOKKKKKKOOOOOO_____',
+          '__________________________'
+        ], { _: '#1d1734', A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', d: '#059669', E: '#1e1b4b', F: '#e0f2fe', g: '#34d399', G: '#ea580c', h: '#334155', H: '#1e293b', I: '#ffffff', J: '#d1fae5', j: '#86efac', K: '#1e1038', L: '#fef08a', M: '#f43f5e', N: '#4c1d95', O: '#3b1d12', P: '#fda4af', Q: '#6b21a8', q: '#271f47', R: '#fb7185', S: '#c2410c', T: '#fb923c', U: '#38bdf8', u: '#0284c7', V: '#8b5cf6', W: '#fff7ed', X: '#4338ca', x: '#312e81', Y: '#fde047', z: '#362d5d' }, { dot: 2, explicitWH: true }),
+      },
+      portraits: {
         zombie: pxGridToSvg([
           'qqqqqqqqqqOOOOqqqqqqqqqqqq',
           'qqqqqqqqOVVBBBOqqqqqqqqqqq',
@@ -11830,15 +12361,45 @@
       }
     };
 
+    function getCatPortraitHtml(mood) {
+      const m = mood || 'normal';
+      if (m === 'zombie') return ADV_SPRITES.portraits.zombie;
+      const set = (typeof advState !== 'undefined' && advState.hasPouch)
+        ? ADV_SPRITES.portraitsPouch
+        : ADV_SPRITES.portraitsPlain;
+      return (set && set[m]) || (set && set.normal) || ADV_SPRITES.portraits.zombie;
+    }
+
+    function gainAdvGold(amount, objKey = null) {
+      advState.gold = (advState.gold || 0) + amount;
+      sfxStoryMagicChime();
+      const world = document.getElementById('advWorld');
+      if (world && objKey && ADV_OBJ_POS[objKey]) {
+        const pos = ADV_OBJ_POS[objKey];
+        const ft = document.createElement('div');
+        ft.className = 'adv-gold-float-text';
+        ft.style.left = `${pos.x}px`;
+        ft.style.top = `${pos.y - 16}px`;
+        ft.textContent = `+${amount}G`;
+        world.appendChild(ft);
+        setTimeout(() => ft.remove(), 1100);
+      }
+      renderAdventureUI();
+    }
+
     const advState = {
       activeScreen: 'adventure', // 'adventure' | 'battle'
       battleSource: 'story',     // 'story' | 'hunting'
       activeBattleMonster: '',
       huntingLevel: 1,
-      currentMap: 'forest',      // 'forest' | 'village'
-      currentZone: 'campsite',   // 'campsite' | 'north_trail' | 'village'
+      huntingStage: 7,
+      currentMap: 'forest',      // 'forest' | 'forest_deep' | 'forest_north' | 'village'
+      currentZone: 'campsite',   // 'campsite' | 'north_trail' | 'forest_deep' | 'forest_north' | 'village'
       stars: 0,
+      gold: 0,
       clearedStages: {},
+      pouchDropped: false,
+      forceTouchPouch: false,
       hasPouch: false,
       pouchBarrierBroken: false,
       inspectedWizard: false,
@@ -11847,6 +12408,12 @@
       inspectedStaff: false,
       wizardResurrected: false,
       wizardJoined: false,
+      visitedDeepForest: false,
+      seenDeepWatcher: false,
+      collectedDeepGold: false,
+      visitedNorthRoad: false,
+      collectedNorthGold: false,
+      inspectedNorthNote: false,
       visitedVillage: false,
       prologueSeen: false,
       prologueIdx: 0,
@@ -11869,25 +12436,38 @@
     };
 
     const ADV_OBJ_POS = {
-      // Forest objects (436x1768 seamless 2-screen vertical-scroll map)
-      ambush:             { map: 'forest',  x: 214, y: 1264 },
-      patrol:             { map: 'forest',  x: 204, y: 785 },
-      tent:               { map: 'forest',  x: 122, y: 1218 },
-      wizard:             { map: 'forest',  x: 308, y: 1248 },
-      campfire:           { map: 'forest',  x: 214, y: 1368 },
-      pouch:              { map: 'forest',  x: 304, y: 1468 },
-      feather:            { map: 'forest',  x: 126, y: 1482 },
-      footprints:         { map: 'forest',  x: 200, y: 540 },
-      broken_staff:       { map: 'forest',  x: 162, y: 356 },
-      signpost:           { map: 'forest',  x: 300, y: 428 },
-      trail_patrol:       { map: 'forest',  x: 222, y: 206 },
-      village_gate:       { map: 'forest',  x: 218, y: 122 },
+      // Forest objects (436x1768 seamless 2-screen vertical-scroll map: 야영지 + 마나숲 남쪽 길)
+      ambush:             { map: 'forest',       x: 214, y: 1264 },
+      patrol:             { map: 'forest',       x: 204, y: 785 },
+      tent:               { map: 'forest',       x: 122, y: 1218 },
+      wizard:             { map: 'forest',       x: 308, y: 1248 },
+      campfire:           { map: 'forest',       x: 214, y: 1368 },
+      pouch:              { map: 'forest',       x: 280, y: 1288 },
+      feather:            { map: 'forest',       x: 126, y: 1482 },
+      footprints:         { map: 'forest',       x: 200, y: 540 },
+      broken_staff:       { map: 'forest',       x: 162, y: 356 },
+      signpost:           { map: 'forest',       x: 300, y: 428 },
+      deep_forest_gate:   { map: 'forest',       x: 218, y: 122 },
+      // Deep Forest Crossroads (1080x760 3갈래 교차로)
+      deep_to_south_gate: { map: 'forest_deep',  x: 545, y: 706 },
+      trail_patrol:       { map: 'forest_deep',  x: 545, y: 392 },
+      deep_to_north_gate: { map: 'forest_deep',  x: 545, y: 68 },
+      deep_elite:         { map: 'forest_deep',  x: 265, y: 392 },
+      deep_gold:          { map: 'forest_deep',  x: 178, y: 392 },
+      deep_watcher:       { map: 'forest_deep',  x: 855, y: 392 },
+      // North Forest Road (436x884 햇살 마을 진입로)
+      north_to_deep_gate: { map: 'forest_north', x: 208, y: 830 },
+      north_gold:         { map: 'forest_north', x: 314, y: 583 },
+      north_note:         { map: 'forest_north', x: 228, y: 520 },
+      north_shrine:       { map: 'forest_north', x: 142, y: 336 },
+      north_patrol:       { map: 'forest_north', x: 216, y: 265 },
+      village_gate:       { map: 'forest_north', x: 218, y: 108 },
       // Village objects (초승달 마을 거점)
-      village_hunting:    { map: 'village', x: 320, y: 275 },
-      village_shop:       { map: 'village', x: 235, y: 385 },
-      village_guild:      { map: 'village', x: 405, y: 395 },
-      village_board:      { map: 'village', x: 210, y: 585 },
-      forest_return_gate: { map: 'village', x: 320, y: 860 },
+      village_hunting:    { map: 'village',      x: 320, y: 275 },
+      village_shop:       { map: 'village',      x: 235, y: 385 },
+      village_guild:      { map: 'village',      x: 405, y: 395 },
+      village_board:      { map: 'village',      x: 210, y: 585 },
+      forest_return_gate: { map: 'village',      x: 320, y: 860 },
     };
 
     function getPrologueScenes() {
@@ -12063,7 +12643,7 @@
         img.classList.add('fade-in');
       }
       const pBox = document.getElementById('prologuePortraitBox');
-      if (pBox) pBox.innerHTML = ADV_SPRITES.portraits[scene.mood || 'normal'] || ADV_SPRITES.portraits.normal;
+      if (pBox) pBox.innerHTML = getCatPortraitHtml(scene.mood || 'normal');
       const sName = document.getElementById('prologueSpeakerName');
       if (sName) sName.textContent = scene.speaker || t('speaker.cat');
       const prog = document.getElementById('prologueProgress');
@@ -12124,57 +12704,173 @@
       }, 360);
     }
 
+    function playCatNudgeAnim() {
+      const catWrap = document.getElementById('advCatSpriteWrap');
+      const wizEl = document.getElementById('advWizardSprite');
+      if (catWrap) {
+        catWrap.classList.remove('cat-nudging');
+        void catWrap.offsetWidth;
+        catWrap.classList.add('cat-nudging');
+      }
+      if (wizEl) {
+        wizEl.classList.remove('wizard-nudged');
+        void wizEl.offsetWidth;
+        wizEl.classList.add('wizard-nudged');
+      }
+    }
+
+    function playPouchDropAnim() {
+      advState.pouchDropped = true;
+      const pouchEl = document.querySelector('[data-adv-obj="pouch"]');
+      if (pouchEl) {
+        pouchEl.classList.remove('hidden', 'pouch-dropping');
+        void pouchEl.offsetWidth;
+        pouchEl.classList.add('pouch-dropping');
+        setTimeout(() => pouchEl.classList.remove('pouch-dropping'), 680);
+      }
+      sfxGlassPick();
+    }
+
     function startCampsiteForcedEvent() {
       advState.catX = 258;
       advState.catY = 1264;
       advState.targetX = 258;
       advState.targetY = 1264;
+      advState.pouchDropped = false;
+      advState.forceTouchPouch = false;
       const actor = advDom.actor || document.getElementById('advCatActor');
       if (actor) actor.classList.remove('facing-left', 'walking');
       renderAdventureUI();
       updateAdvCamera();
       showCatEmote('dots');
-      openAdvDialogue(getCampsiteForcedLines(), () => {
+      const lines = getCampsiteForcedLines();
+      if (lines[0]) lines[0].onShow = () => playCatNudgeAnim();
+      if (lines[1]) lines[1].onShow = () => playCatNudgeAnim();
+      if (lines[2]) lines[2].onShow = () => playPouchDropAnim();
+      openAdvDialogue(lines, () => {
+        if (!advState.pouchDropped) advState.pouchDropped = true;
+        advState.forceTouchPouch = true;
         showZoneToast(t('map.campsite'));
         renderAdventureUI();
         updateAdvCamera();
       }, { hideSkip: true, hideProgress: true });
     }
 
-    function spawnPouchBarrierShards() {
+    function playEnhancedPouchBarrierBreak(onDone) {
       const wrap = document.querySelector('[data-adv-obj="pouch"] .adv-pouch-wrap');
-      if (!wrap) return;
-      const colors = ['#a5f3fc', '#67e8f9', '#c084fc', '#fef08a'];
-      const count = 8;
-      for (let i = 0; i < count; i++) {
-        const ang = (Math.PI * 2 * i) / count + (i % 2 === 0 ? 0.12 : -0.12);
-        const dist = 24 + (i % 3) * 5;
-        const shard = document.createElement('span');
-        shard.className = 'adv-barrier-shard';
-        shard.style.background = colors[i % colors.length];
-        shard.style.setProperty('--sx', `${Math.round(Math.cos(ang) * dist)}px`);
-        shard.style.setProperty('--sy', `${Math.round(Math.sin(ang) * dist)}px`);
-        wrap.appendChild(shard);
-        setTimeout(() => shard.remove(), 600);
+      const stageEl = document.getElementById('advMapStage');
+      const barrierEl = document.getElementById('advPouchBarrier');
+      if (!wrap) {
+        if (typeof onDone === 'function') onDone();
+        return;
       }
+
+      // Stage 1 (0~320ms): expanding cyan & gold energy rings
+      ['cyan', 'gold'].forEach((cls) => {
+        const ring = document.createElement('span');
+        ring.className = `adv-barrier-ring ${cls}`;
+        wrap.appendChild(ring);
+        setTimeout(() => ring.remove(), 600);
+      });
+
+      // Stage 2 (320ms): pixel cracks + radial flash + stage shake + barrier break SFX
+      setTimeout(() => {
+        const cracks = document.createElement('div');
+        cracks.className = 'adv-barrier-cracks';
+        cracks.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26" width="52" height="52" shape-rendering="crispEdges"><rect x="12" y="2" width="2" height="6" fill="#ffffff"/><rect x="10" y="6" width="2" height="4" fill="#a5f3fc"/><rect x="14" y="8" width="4" height="2" fill="#e0f2fe"/><rect x="16" y="10" width="6" height="2" fill="#ffffff"/><rect x="10" y="12" width="4" height="2" fill="#fef08a"/><rect x="4" y="12" width="6" height="2" fill="#a5f3fc"/><rect x="12" y="14" width="2" height="6" fill="#ffffff"/><rect x="8" y="18" width="4" height="2" fill="#c084fc"/><rect x="14" y="18" width="6" height="2" fill="#a5f3fc"/></svg>`;
+        wrap.appendChild(cracks);
+        setTimeout(() => cracks.remove(), 340);
+
+        const flash = document.createElement('span');
+        flash.className = 'adv-barrier-flash';
+        wrap.appendChild(flash);
+        setTimeout(() => flash.remove(), 400);
+
+        if (barrierEl) {
+          barrierEl.classList.remove('hidden');
+          barrierEl.classList.add('breaking');
+        }
+        if (stageEl) {
+          stageEl.classList.remove('adv-stage-shake');
+          void stageEl.offsetWidth;
+          stageEl.classList.add('adv-stage-shake');
+          setTimeout(() => stageEl.classList.remove('adv-stage-shake'), 380);
+        }
+        sfxBarrierBreak();
+      }, 320);
+
+      // Stage 3 (560ms): 22 pixel shards burst + 6 golden-violet absorption motes toward cat
+      setTimeout(() => {
+        if (barrierEl) {
+          barrierEl.classList.remove('breaking');
+          barrierEl.classList.add('hidden');
+        }
+        const colors = ['#a5f3fc', '#67e8f9', '#c084fc', '#fef08a', '#ffffff'];
+        const shardCount = 22;
+        for (let i = 0; i < shardCount; i++) {
+          const ang = (Math.PI * 2 * i) / shardCount + ((i % 2 === 0 ? 1 : -1) * 0.08);
+          const dist = 28 + (i % 4) * 9;
+          const shard = document.createElement('span');
+          shard.className = 'adv-barrier-shard';
+          shard.style.background = colors[i % colors.length];
+          shard.style.setProperty('--sx', `${Math.round(Math.cos(ang) * dist)}px`);
+          shard.style.setProperty('--sy', `${Math.round(Math.sin(ang) * dist)}px`);
+          wrap.appendChild(shard);
+          setTimeout(() => shard.remove(), 760);
+        }
+
+        const pPos = ADV_OBJ_POS.pouch || { x: 280, y: 1288 };
+        const tx = Math.round(advState.catX - pPos.x);
+        const ty = Math.round((advState.catY - 12) - pPos.y);
+        for (let i = 0; i < 6; i++) {
+          const ang = (Math.PI * 2 * i) / 6;
+          const ox = Math.round(Math.cos(ang) * 14);
+          const oy = Math.round(Math.sin(ang) * 14);
+          const mx = Math.round((ox + tx) * 0.45 + Math.cos(ang + 1.2) * 18);
+          const my = Math.round((oy + ty) * 0.45 - 16);
+          const mote = document.createElement('span');
+          mote.className = 'adv-barrier-mote';
+          mote.style.background = i % 2 === 0 ? '#fef08a' : '#c084fc';
+          mote.style.setProperty('--ox', `${ox}px`);
+          mote.style.setProperty('--oy', `${oy}px`);
+          mote.style.setProperty('--mx', `${mx}px`);
+          mote.style.setProperty('--my', `${my}px`);
+          mote.style.setProperty('--tx', `${tx}px`);
+          mote.style.setProperty('--ty', `${ty}px`);
+          wrap.appendChild(mote);
+          setTimeout(() => mote.remove(), 660);
+        }
+      }, 540);
+
+      setTimeout(() => {
+        if (typeof onDone === 'function') onDone();
+      }, 1160);
     }
 
     function getAdvWorldW() {
-      return advState.currentMap === 'village' ? ADV_VILLAGE_W : ADV_FOREST_W;
+      if (advState.currentMap === 'village') return ADV_VILLAGE_W;
+      if (advState.currentMap === 'forest_deep') return ADV_FOREST_DEEP_W;
+      if (advState.currentMap === 'forest_north') return ADV_FOREST_NORTH_W;
+      return ADV_FOREST_W;
     }
 
     function getAdvWorldH() {
-      return advState.currentMap === 'village' ? ADV_VILLAGE_H : ADV_FOREST_H;
+      if (advState.currentMap === 'village') return ADV_VILLAGE_H;
+      if (advState.currentMap === 'forest_deep') return ADV_FOREST_DEEP_H;
+      if (advState.currentMap === 'forest_north') return ADV_FOREST_NORTH_H;
+      return ADV_FOREST_H;
     }
 
     function getAdvWorldScale() {
-      if (advState.currentMap === 'village') return 1;
+      if (advState.currentMap === 'village' || advState.currentMap === 'forest_deep') return 1;
       const viewW = advViewW || 436;
       return viewW / ADV_FOREST_W;
     }
 
     function getCurrentMapLabel() {
       if (advState.currentMap === 'village') return t('map.village');
+      if (advState.currentMap === 'forest_deep') return t('map.forest_deep');
+      if (advState.currentMap === 'forest_north') return t('map.forest_north');
       return advState.currentZone === 'north_trail' ? t('map.north_trail') : t('map.campsite');
     }
 
@@ -12184,6 +12880,10 @@
 
     function isDeepForestOpen() {
       return !!advState.clearedStages[4];
+    }
+
+    function isVillageGateOpen() {
+      return !!advState.clearedStages[6];
     }
 
     function triggerPouchAmbushSequence() {
@@ -12237,10 +12937,12 @@
 
       const curtain = document.getElementById('advMapTransition');
       if (curtain) curtain.classList.add('active');
-      if (targetMap !== advState.currentMap) {
+      const prevIsForest = isForestMapKey(advState.currentMap);
+      const nextIsForest = isForestMapKey(targetMap);
+      if (prevIsForest !== nextIsForest) {
         fadeOutExternalBgm(220);
-        if (advState.currentMap === 'forest') fadeOutExternalAmbient(220);
-        if (targetMap === 'forest') preloadExternalAmbientBytes('forest');
+        if (prevIsForest) fadeOutExternalAmbient(220);
+        if (nextIsForest) preloadExternalAmbientBytes('forest');
       }
       sfxMapTransition();
 
@@ -12252,13 +12954,26 @@
         advState.targetY = spawnY;
         // 동행 중인 좀비 반려인간을 고양이 바로 뒤쪽에 배치
         advState.followerX = spawnX;
-        advState.followerY = targetMap === 'village' ? Math.min(ADV_VILLAGE_H - 60, spawnY + 42) : Math.max(115, spawnY - 38);
+        const maxH = getAdvWorldH();
+        advState.followerY = targetMap === 'village'
+          ? Math.min(ADV_VILLAGE_H - 60, spawnY + 42)
+          : Math.min(maxH - 40, Math.max(85, spawnY + 38));
 
         const world = document.getElementById('advWorld');
-        if (world) world.classList.toggle('map-village', targetMap === 'village');
+        if (world) {
+          world.classList.toggle('map-village', targetMap === 'village');
+          world.classList.toggle('map-forest-deep', targetMap === 'forest_deep');
+          world.classList.toggle('map-forest-north', targetMap === 'forest_north');
+        }
 
         if (targetMap === 'village') {
           advState.currentZone = 'village';
+        } else if (targetMap === 'forest_deep') {
+          advState.currentZone = 'forest_deep';
+          advState.visitedDeepForest = true;
+        } else if (targetMap === 'forest_north') {
+          advState.currentZone = 'forest_north';
+          advState.visitedNorthRoad = true;
         } else {
           advState.currentZone = spawnY < ADV_NORTH_BORDER_Y ? 'north_trail' : 'campsite';
         }
@@ -12267,6 +12982,8 @@
         updateAdvCamera();
         setBgmTrack(getAdventureMapBgmMode());
         if (targetMap === 'village') showZoneToast(t('map.village'));
+        else if (targetMap === 'forest_deep') showZoneToast(t('map.forest_deep'));
+        else if (targetMap === 'forest_north') showZoneToast(t('map.forest_north'));
 
         setTimeout(() => {
           if (curtain) curtain.classList.remove('active');
@@ -12343,10 +13060,10 @@
       const visibleW = viewW / scale;
       const visibleH = viewH / scale;
 
-      // 숲 맵은 가로폭 자동 맞춤(가로 스크롤 0), 세로만 추적! 마을 맵은 기존 가로+세로 추적 유지
+      // 야영지/북쪽 길은 세로 스크롤 전용, 깊은 숲/마을은 가로+세로 스크롤
       let cx = 0;
       let cy = advState.catY - visibleH / 2;
-      if (advState.currentMap === 'village') {
+      if (advState.currentMap === 'village' || advState.currentMap === 'forest_deep') {
         cx = advState.catX - visibleW / 2;
         cx = Math.max(0, Math.min(Math.max(0, worldW - visibleW), cx));
       }
@@ -12390,7 +13107,11 @@
         inspect_staff: t('offscreen.inspect_staff'),
         zombie_scroll: t('offscreen.zombie_scroll'),
         clear_stage_3: t('offscreen.clear_stage_3'),
+        enter_deep_forest: t('offscreen.enter_deep_forest'),
         clear_stage_4: t('offscreen.clear_stage_4'),
+        deep_watcher_event: t('offscreen.deep_watcher_event'),
+        deep_elite_battle: t('offscreen.deep_elite_battle'),
+        clear_stage_6: t('offscreen.clear_stage_6'),
         go_to_village: t('offscreen.go_to_village'),
       };
       return {
@@ -12476,6 +13197,8 @@
       const cleared2 = isNorthRoadOpen();
       const cleared3 = !!advState.clearedStages[3] || !!advState.wizardJoined;
       const cleared4 = isDeepForestOpen();
+      const cleared5 = !!advState.clearedStages[5];
+      const cleared6 = isVillageGateOpen();
       return [
         {
           id: 'claim_pouch',
@@ -12559,6 +13282,15 @@
           lockedReason: advState.wizardResurrected ? null : t('task.clear_stage_3.lock'),
         },
         {
+          id: 'enter_deep_forest',
+          title: t('task.enter_deep_forest.title'),
+          desc: t('task.enter_deep_forest.desc'),
+          obj: 'deep_forest_gate',
+          cost: 0,
+          done: advState.visitedDeepForest,
+          lockedReason: advState.wizardJoined ? null : t('task.enter_deep_forest.lock'),
+        },
+        {
           id: 'clear_stage_4',
           title: t('task.clear_stage_4.title'),
           desc: t('task.clear_stage_4.desc'),
@@ -12571,13 +13303,46 @@
           lockedReason: advState.wizardJoined ? null : t('task.clear_stage_4.lock'),
         },
         {
+          id: 'deep_watcher_event',
+          title: t('task.deep_watcher_event.title'),
+          desc: t('task.deep_watcher_event.desc'),
+          obj: 'deep_watcher',
+          cost: 0,
+          done: advState.seenDeepWatcher,
+          lockedReason: advState.visitedDeepForest ? null : t('task.deep_watcher_event.lock'),
+        },
+        {
+          id: 'deep_elite_battle',
+          title: t('task.deep_elite_battle.title'),
+          desc: t('task.deep_elite_battle.desc'),
+          obj: 'deep_elite',
+          cost: 0,
+          isBattleTask: true,
+          battleStage: 5,
+          battleTitle: getStageMonsterName(5),
+          done: cleared5,
+          lockedReason: advState.visitedDeepForest ? null : t('task.deep_elite_battle.lock'),
+        },
+        {
+          id: 'clear_stage_6',
+          title: t('task.clear_stage_6.title'),
+          desc: t('task.clear_stage_6.desc'),
+          obj: 'north_patrol',
+          cost: 0,
+          isBattleTask: true,
+          battleStage: 6,
+          battleTitle: getStageMonsterName(6),
+          done: cleared6,
+          lockedReason: cleared4 ? null : t('task.clear_stage_6.lock'),
+        },
+        {
           id: 'go_to_village',
           title: t('task.go_to_village.title'),
           desc: t('task.go_to_village.desc'),
           obj: 'village_gate',
           cost: 0,
           done: advState.visitedVillage,
-          lockedReason: cleared4 ? null : t('task.go_to_village.lock'),
+          lockedReason: cleared6 ? null : t('task.go_to_village.lock'),
         }
       ];
     }
@@ -12699,7 +13464,10 @@
       const cRow = document.getElementById('advChoiceRow');
       const tapHint = document.getElementById('advTapNextHint');
 
-      if (pBox) pBox.innerHTML = ADV_SPRITES.portraits[line.mood || 'normal'] || ADV_SPRITES.portraits.normal;
+      if (pBox) pBox.innerHTML = getCatPortraitHtml(line.mood || 'normal');
+      if (typeof line.onShow === 'function') {
+        try { line.onShow(); } catch (_) {}
+      }
       if (sName) sName.textContent = line.speaker || t('speaker.cat');
       if (skipWrap) skipWrap.classList.toggle('hidden', !!dOpts.hideSkip);
       if (dProg) {
@@ -12819,10 +13587,14 @@
           renderAdventureUI();
           updateAdvCamera();
         });
-      } else if (advState.currentMap === 'forest' && isDeepForestOpen() && !advState._notifiedVillageOpen) {
-        advState._notifiedVillageOpen = true;
+      } else if (advState.currentMap === 'forest_north' && isVillageGateOpen() && !advState._notifiedNorthOpen) {
+        advState._notifiedNorthOpen = true;
         showCatEmote('bulb');
-        openAdvDialogue(dSeq('story.village_open', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
+        openAdvDialogue(dSeq('story.north_open', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
+      } else if (advState.currentMap === 'forest_deep' && isDeepForestOpen() && !advState._notifiedDeepOpen) {
+        advState._notifiedDeepOpen = true;
+        showCatEmote('bulb');
+        openAdvDialogue(dSeq('story.deep_open', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
       } else if (advState.currentMap === 'forest' && isNorthRoadOpen() && !advState._notifiedRoadOpen) {
         advState._notifiedRoadOpen = true;
         showCatEmote('bulb');
@@ -12846,29 +13618,21 @@
             });
           };
           if (!advState.pouchBarrierBroken) {
+            advState.forceTouchPouch = false;
             advState.isTransitioning = true;
             advState.walking = false;
             advState.pendingObj = null;
             const actor = advDom.actor || document.getElementById('advCatActor');
             if (actor) actor.classList.remove('walking');
-            const barrierEl = document.getElementById('advPouchBarrier');
-            if (barrierEl) {
-              barrierEl.classList.remove('hidden');
-              barrierEl.classList.add('breaking');
-            }
-            spawnPouchBarrierShards();
-            sfxBarrierBreak();
+            renderAdventureUI();
             showCatEmote('bulb');
-            setTimeout(() => {
+            playEnhancedPouchBarrierBreak(() => {
               advState.pouchBarrierBroken = true;
-              if (barrierEl) {
-                barrierEl.classList.remove('breaking');
-                barrierEl.classList.add('hidden');
-              }
               advState.isTransitioning = false;
               openPouchDialogue();
-            }, 640);
+            });
           } else {
+            advState.forceTouchPouch = false;
             openPouchDialogue();
           }
         }
@@ -12938,6 +13702,184 @@
         return;
       }
 
+      if (objKey === 'deep_forest_gate') {
+        showCatEmote('bulb');
+        openAdvDialogue(dSeq('obj.deep_forest_gate.ask', {
+          fallbackSpeaker: t('speaker.cat'),
+          fallbackMood: 'normal',
+          keepFallbackIfEmpty: true,
+          lastLineExtra: {
+            choices: [
+              {
+                label: t('obj.deep_forest_gate.choice_enter'),
+                primary: true,
+                onPick: () => {
+                  closeAdvDialogue(false);
+                  transitionToMap('forest_deep', 545, 650);
+                }
+              },
+              { label: t('obj.deep_forest_gate.choice_stay'), onPick: () => { closeAdvDialogue(false); } }
+            ]
+          }
+        }));
+        return;
+      }
+
+      if (objKey === 'deep_to_south_gate') {
+        showCatEmote('bulb');
+        openAdvDialogue(dSeq('obj.deep_to_south_gate.ask', {
+          fallbackSpeaker: t('speaker.cat'),
+          fallbackMood: 'normal',
+          keepFallbackIfEmpty: true,
+          lastLineExtra: {
+            choices: [
+              {
+                label: t('obj.deep_to_south_gate.choice_enter'),
+                onPick: () => {
+                  closeAdvDialogue(false);
+                  transitionToMap('forest', 218, 192);
+                }
+              },
+              { label: t('obj.village_gate.choice_stay'), onPick: () => { closeAdvDialogue(false); } }
+            ]
+          }
+        }));
+        return;
+      }
+
+      if (objKey === 'deep_to_north_gate') {
+        if (!isDeepForestOpen()) {
+          triggerAdvObjectEvent('trail_patrol');
+          return;
+        }
+        showCatEmote('bulb');
+        openAdvDialogue(dSeq('obj.deep_to_north_gate.ask', {
+          fallbackSpeaker: t('speaker.cat'),
+          fallbackMood: 'smug',
+          keepFallbackIfEmpty: true,
+          lastLineExtra: {
+            choices: [
+              {
+                label: t('obj.deep_to_north_gate.choice_enter'),
+                primary: true,
+                onPick: () => {
+                  closeAdvDialogue(false);
+                  transitionToMap('forest_north', 210, 765);
+                }
+              },
+              { label: t('obj.village_gate.choice_stay'), onPick: () => { closeAdvDialogue(false); } }
+            ]
+          }
+        }));
+        return;
+      }
+
+      if (objKey === 'deep_elite') {
+        if (!advState.clearedStages[5]) {
+          showCatEmote('sword');
+          openAdvDialogue(dSeq('obj.deep_elite.battle', {
+            fallbackSpeaker: t('speaker.cat'),
+            fallbackMood: 'smug',
+            keepFallbackIfEmpty: true,
+            lastLineExtra: {
+              choices: [
+                { label: t('obj.deep_elite.choice1'), primary: true, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(5, 'story', getStageMonsterName(5)); } }
+              ]
+            }
+          }), null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
+        }
+        return;
+      }
+
+      if (objKey === 'deep_gold') {
+        if (!advState.collectedDeepGold) {
+          advState.collectedDeepGold = true;
+          gainAdvGold(50, 'deep_gold');
+          showCatEmote('bulb');
+          openAdvDialogue(dSeq('obj.deep_gold.pickup', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
+        }
+        return;
+      }
+
+      if (objKey === 'deep_watcher') {
+        const vig = document.getElementById('advWatcherVignette');
+        if (vig) {
+          vig.classList.remove('pulse');
+          void vig.offsetWidth;
+          vig.classList.add('pulse');
+        }
+        showCatEmote('dots');
+        openAdvDialogue(dSeq('obj.deep_watcher', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'shock' }), () => {
+          advState.seenDeepWatcher = true;
+          renderAdventureUI();
+        });
+        return;
+      }
+
+      if (objKey === 'north_to_deep_gate') {
+        showCatEmote('bulb');
+        openAdvDialogue(dSeq('obj.north_to_deep_gate.ask', {
+          fallbackSpeaker: t('speaker.cat'),
+          fallbackMood: 'normal',
+          keepFallbackIfEmpty: true,
+          lastLineExtra: {
+            choices: [
+              {
+                label: t('obj.north_to_deep_gate.choice_enter'),
+                onPick: () => {
+                  closeAdvDialogue(false);
+                  transitionToMap('forest_deep', 545, 130);
+                }
+              },
+              { label: t('obj.village_gate.choice_stay'), onPick: () => { closeAdvDialogue(false); } }
+            ]
+          }
+        }));
+        return;
+      }
+
+      if (objKey === 'north_gold') {
+        if (!advState.collectedNorthGold) {
+          advState.collectedNorthGold = true;
+          gainAdvGold(30, 'north_gold');
+          showCatEmote('bulb');
+          openAdvDialogue(dSeq('obj.north_gold.pickup', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
+        }
+        return;
+      }
+
+      if (objKey === 'north_note') {
+        showCatEmote('bulb');
+        openAdvDialogue(dSeq('obj.north_note', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }), () => {
+          advState.inspectedNorthNote = true;
+          renderAdventureUI();
+        });
+        return;
+      }
+
+      if (objKey === 'north_shrine') {
+        showCatEmote('bulb');
+        openAdvDialogue(dSeq('obj.north_shrine', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }));
+        return;
+      }
+
+      if (objKey === 'north_patrol') {
+        if (!isVillageGateOpen()) {
+          showCatEmote('sword');
+          openAdvDialogue(dSeq('obj.north_patrol.battle', {
+            fallbackSpeaker: t('speaker.cat'),
+            fallbackMood: 'smug',
+            keepFallbackIfEmpty: true,
+            lastLineExtra: {
+              choices: [
+                { label: t('obj.north_patrol.choice1'), primary: true, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(6, 'story', getStageMonsterName(6)); } }
+              ]
+            }
+          }), null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
+        }
+        return;
+      }
+
       if (objKey === 'village_gate') {
         showCatEmote('bulb');
         openAdvDialogue(dSeq('obj.village_gate.ask', {
@@ -12973,7 +13915,7 @@
                 label: t('obj.forest_return.choice_forest'),
                 onPick: () => {
                   closeAdvDialogue(false);
-                  transitionToMap('forest', 222, 195);
+                  transitionToMap('forest_north', 218, 195);
                 }
               },
               { label: t('obj.forest_return.choice_stay', { map: stayMap, ro: josaRo(stayMap) }), onPick: () => { closeAdvDialogue(false); } }
@@ -13005,7 +13947,7 @@
       if (objKey === 'village_hunting') {
         showCatEmote('sword');
         const huntLv = advState.huntingLevel || 1;
-        const nextSt = Math.max(5, state.stage || 5);
+        const nextSt = Math.max(7, advState.huntingStage || 7);
         openAdvDialogue(dSeq('obj.village_hunting.ask', {
           fallbackSpeaker: t('speaker.cat'),
           fallbackMood: 'smug',
@@ -13144,17 +14086,53 @@
         return { x: cx, y: cy, hitBlocker: null };
       }
 
+      if (advState.currentMap === 'forest_deep') {
+        const vMinX = 445, vMaxX = 645, vMinY = 62, vMaxY = 716;
+        const hMinX = 148, hMaxX = 935, hMinY = 335, hMaxY = 460;
+        let cx = wx, cy = wy, hitBlocker = null;
+        const inV = (wx >= vMinX && wx <= vMaxX && wy >= vMinY && wy <= vMaxY);
+        const inH = (wx >= hMinX && wx <= hMaxX && wy >= hMinY && wy <= hMaxY);
+        if (!inV && !inH) {
+          const vpx = Math.max(vMinX, Math.min(vMaxX, wx));
+          const vpy = Math.max(vMinY, Math.min(vMaxY, wy));
+          const hpx = Math.max(hMinX, Math.min(hMaxX, wx));
+          const hpy = Math.max(hMinY, Math.min(hMaxY, wy));
+          const dv = (wx - vpx) * (wx - vpx) + (wy - vpy) * (wy - vpy);
+          const dh = (wx - hpx) * (wx - hpx) + (wy - hpy) * (wy - hpy);
+          if (dv <= dh) { cx = vpx; cy = vpy; } else { cx = hpx; cy = hpy; }
+        }
+        // Stage 4 미클리어 시 중앙 교차로 북쪽 출구만 차단 (동/서 갈래 자유 탐험!)
+        if (!isDeepForestOpen() && cy < ADV_BLOCK_TRAIL_Y && cx >= vMinX && cx <= vMaxX) {
+          cy = ADV_BLOCK_TRAIL_Y;
+          hitBlocker = 'trail_block';
+        }
+        // Stage 5 미클리어 시 서쪽 금화 접근 차단
+        if (!advState.clearedStages[5] && cx < 250 && cy >= hMinY && cy <= hMaxY) {
+          cx = 250;
+          hitBlocker = 'elite_block';
+        }
+        return { x: cx, y: cy, hitBlocker };
+      }
+
+      if (advState.currentMap === 'forest_north') {
+        let cx = Math.max(106, Math.min(342, wx));
+        let cy = Math.max(96, Math.min(842, wy));
+        let hitBlocker = null;
+        if (!isVillageGateOpen() && cy < ADV_NORTH_BLOCK_PATROL_Y) {
+          cy = ADV_NORTH_BLOCK_PATROL_Y;
+          hitBlocker = 'north_block';
+        }
+        return { x: cx, y: cy, hitBlocker };
+      }
+
       let cx = Math.max(ADV_FOREST_MIN_X, Math.min(ADV_FOREST_MAX_X, wx));
       let cy = Math.max(110, Math.min(ADV_FOREST_MAX_Y, wy));
       let hitBlocker = null;
 
-      // 포켓몬식 길막 차단: 1단계 미클리어 시 마물 앞까지만 이동 가능!
+      // 포켓몬식 길막 차단: 2단계 미클리어 시 마물 앞까지만 이동 가능!
       if (!isNorthRoadOpen() && cy < ADV_BLOCK_PATROL_Y) {
         cy = ADV_BLOCK_PATROL_Y;
         hitBlocker = 'patrol_block';
-      } else if (!isDeepForestOpen() && cy < ADV_BLOCK_TRAIL_Y) {
-        cy = ADV_BLOCK_TRAIL_Y;
-        hitBlocker = 'trail_block';
       }
       return { x: cx, y: cy, hitBlocker };
     }
@@ -13239,6 +14217,8 @@
           advState.blockToastLock = ts;
           if (clamped.hitBlocker === 'patrol_block') triggerAdvObjectEvent('patrol');
           else if (clamped.hitBlocker === 'trail_block') triggerAdvObjectEvent('trail_patrol');
+          else if (clamped.hitBlocker === 'elite_block') triggerAdvObjectEvent('deep_elite');
+          else if (clamped.hitBlocker === 'north_block') triggerAdvObjectEvent('north_patrol');
         }
       } else if (advState.walking) {
         const dx = advState.targetX - advState.catX;
@@ -13255,6 +14235,8 @@
           advState.pendingObj = null;
           if (obj === 'patrol_block') triggerAdvObjectEvent('patrol');
           else if (obj === 'trail_block') triggerAdvObjectEvent('trail_patrol');
+          else if (obj === 'elite_block') triggerAdvObjectEvent('deep_elite');
+          else if (obj === 'north_block') triggerAdvObjectEvent('north_patrol');
           else if (obj) triggerAdvObjectEvent(obj);
         } else {
           keepRunning = true;
@@ -13298,15 +14280,23 @@
     function renderAdventureUI() {
       const starEl = document.getElementById('advStarCount');
       if (starEl) starEl.textContent = String(advState.stars);
+      const goldEl = document.getElementById('advGoldCount');
+      if (goldEl) goldEl.textContent = String(advState.gold || 0);
 
       const titleEl = document.getElementById('advMapTitle');
       if (titleEl) {
         if (advState.currentMap === 'village') titleEl.textContent = t('map.village');
+        else if (advState.currentMap === 'forest_deep') titleEl.textContent = t('map.forest_deep');
+        else if (advState.currentMap === 'forest_north') titleEl.textContent = t('map.forest_north');
         else titleEl.textContent = advState.currentZone === 'north_trail' ? t('map.north_trail') : t('map.campsite');
       }
 
       const world = document.getElementById('advWorld');
-      if (world) world.classList.toggle('map-village', advState.currentMap === 'village');
+      if (world) {
+        world.classList.toggle('map-village', advState.currentMap === 'village');
+        world.classList.toggle('map-forest-deep', advState.currentMap === 'forest_deep');
+        world.classList.toggle('map-forest-north', advState.currentMap === 'forest_north');
+      }
 
       // 현재 맵에 속한 오브젝트만 기본 표시, 다른 맵 오브젝트는 숨김
       document.querySelectorAll('[data-adv-map]').forEach((el) => {
@@ -13316,11 +14306,21 @@
 
       const roadOpen = isNorthRoadOpen();
       const deepOpen = isDeepForestOpen();
+      const villageOpen = isVillageGateOpen();
+      const showForceScrim = !!(advState.forceTouchPouch && !advState.hasPouch && advState.currentMap === 'forest');
+      const scrimEl = document.getElementById('advForceScrim');
+      if (scrimEl) scrimEl.classList.toggle('hidden', !showForceScrim);
+      const pouchRingEl = document.getElementById('advPouchFocusRing');
+      if (pouchRingEl) pouchRingEl.classList.toggle('hidden', !showForceScrim);
 
-      // 숲 맵 조건부 오브젝트 표시/숨김
+      // 남쪽 숲/야영지 조건부 오브젝트 표시/숨김
       if (advState.currentMap === 'forest') {
         const pouchEl = document.querySelector('[data-adv-obj="pouch"]');
-        if (pouchEl) pouchEl.classList.toggle('hidden', advState.hasPouch);
+        if (pouchEl) {
+          const showPouch = advState.pouchDropped && !advState.hasPouch;
+          pouchEl.classList.toggle('hidden', !showPouch);
+          pouchEl.classList.toggle('force-focus-pouch', showForceScrim && showPouch);
+        }
         const barrierEl = document.getElementById('advPouchBarrier');
         if (barrierEl && !barrierEl.classList.contains('breaking')) {
           barrierEl.classList.toggle('hidden', advState.pouchBarrierBroken || advState.hasPouch);
@@ -13336,12 +14336,50 @@
         }
         const patrolEl = document.querySelector('[data-adv-obj="patrol"]');
         if (patrolEl) patrolEl.classList.toggle('hidden', roadOpen);
-        const trailPatrolEl = document.querySelector('[data-adv-obj="trail_patrol"]');
-        if (trailPatrolEl) trailPatrolEl.classList.toggle('hidden', deepOpen);
         const wizardEl = document.querySelector('[data-adv-obj="wizard"]');
         if (wizardEl) wizardEl.classList.toggle('hidden', advState.wizardJoined);
-        const gateEl = document.querySelector('[data-adv-obj="village_gate"]');
-        if (gateEl) gateEl.classList.toggle('hidden', !deepOpen);
+        const deepGateEl = document.querySelector('[data-adv-obj="deep_forest_gate"]');
+        if (deepGateEl) deepGateEl.classList.toggle('hidden', !advState.wizardJoined);
+      }
+
+      // 깊은 숲 교차로 조건부 오브젝트
+      if (advState.currentMap === 'forest_deep') {
+        const trailPatrolEl = document.querySelector('[data-adv-obj="trail_patrol"]');
+        if (trailPatrolEl) trailPatrolEl.classList.toggle('hidden', deepOpen);
+        const northGateEl = document.querySelector('[data-adv-obj="deep_to_north_gate"]');
+        if (northGateEl) northGateEl.classList.toggle('hidden', !deepOpen);
+        const eliteEl = document.querySelector('[data-adv-obj="deep_elite"]');
+        if (eliteEl) eliteEl.classList.toggle('hidden', !!advState.clearedStages[5]);
+        const dGoldEl = document.querySelector('[data-adv-obj="deep_gold"]');
+        if (dGoldEl) dGoldEl.classList.toggle('hidden', !!advState.collectedDeepGold);
+        const mWatch = document.getElementById('advMarkerDeepWatcher');
+        if (mWatch) {
+          if (advState.seenDeepWatcher) {
+            mWatch.className = 'adv-obj-marker bubble-icon hidden';
+          } else {
+            mWatch.innerHTML = getAdvBubbleIcon('quest', 'excl', 'bottom');
+            mWatch.className = 'adv-obj-marker bubble-icon';
+          }
+        }
+      }
+
+      // 북쪽 숲길 조건부 오브젝트
+      if (advState.currentMap === 'forest_north') {
+        const nGoldEl = document.querySelector('[data-adv-obj="north_gold"]');
+        if (nGoldEl) nGoldEl.classList.toggle('hidden', !!advState.collectedNorthGold);
+        const nPatrolEl = document.querySelector('[data-adv-obj="north_patrol"]');
+        if (nPatrolEl) nPatrolEl.classList.toggle('hidden', villageOpen);
+        const vGateEl = document.querySelector('[data-adv-obj="village_gate"]');
+        if (vGateEl) vGateEl.classList.toggle('hidden', !villageOpen);
+        const mNote = document.getElementById('advMarkerNorthNote');
+        if (mNote) {
+          if (advState.inspectedNorthNote) {
+            mNote.className = 'adv-obj-marker bubble-icon hidden';
+          } else {
+            mNote.innerHTML = getAdvBubbleIcon('quest', 'excl', 'bottom');
+            mNote.className = 'adv-obj-marker bubble-icon';
+          }
+        }
       }
 
       // 동행 팔로워 표시 (숲/마을 공통)
@@ -13518,6 +14556,12 @@
             return;
           }
           const objEl = e.target.closest('[data-adv-obj]');
+          if (advState.forceTouchPouch) {
+            if (objEl && objEl.getAttribute('data-adv-obj') === 'pouch') {
+              triggerAdvObjectEvent('pouch');
+            }
+            return;
+          }
           if (objEl) {
             const key = objEl.getAttribute('data-adv-obj');
             if (key === 'follower_wizard') {
@@ -13540,7 +14584,7 @@
 
       // 방향키 / WASD 이동도 함께 지원 (모험 화면 전용)
       window.addEventListener('keydown', (e) => {
-        if (advState.activeScreen !== 'adventure') return;
+        if (advState.activeScreen !== 'adventure' || advState.forceTouchPouch) return;
         if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd', 'W', 'A', 'S', 'D'].includes(e.key)) {
           advState.keysDown[e.key] = true;
           ensureAdvLoopRunning();
@@ -13741,6 +14785,8 @@
       if (jumpVillageBtn) jumpVillageBtn.addEventListener('click', () => {
         closeAdvSettingsDropdown();
         ensureAudio();
+        advState.pouchDropped = true;
+        advState.forceTouchPouch = false;
         advState.hasPouch = true;
         advState.pouchBarrierBroken = true;
         advState.inspectedWizard = true;
@@ -13748,11 +14794,16 @@
         advState.clearedStages[2] = true;
         advState.clearedStages[3] = true;
         advState.clearedStages[4] = true;
-        state.stage = Math.max(5, state.stage || 5);
+        advState.clearedStages[5] = true;
+        advState.clearedStages[6] = true;
+        state.stage = Math.max(7, state.stage || 7);
+        advState.huntingStage = Math.max(7, advState.huntingStage || 7);
         advState.inspectedFootprints = true;
         advState.inspectedStaff = true;
         advState.wizardResurrected = true;
         advState.wizardJoined = true;
+        advState.visitedDeepForest = true;
+        advState.visitedNorthRoad = true;
         transitionToMap('village', 320, 815, () => triggerVillageArrivalIfNeeded());
       });
 
@@ -13761,7 +14812,7 @@
       initAdvDomCache();
       const pBoxInit = document.getElementById('advPortraitBox');
       if (pBoxInit && !pBoxInit.innerHTML.trim()) {
-        pBoxInit.innerHTML = ADV_SPRITES.portraits.normal;
+        pBoxInit.innerHTML = getCatPortraitHtml('normal');
       }
       renderAdventureUI();
       updateAdvCamera();
@@ -13994,6 +15045,9 @@
       if (advStarIconEl) advStarIconEl.innerHTML = ADV_PAW_ICON_SVG;
       const advTestStarIconEl = document.getElementById('advTestStarIcon');
       if (advTestStarIconEl) advTestStarIconEl.innerHTML = ADV_PAW_ICON_SVG;
+      ADV_GOLD_ICON_SVG = rasterizeStaticPixelSvgString(ADV_GOLD_ICON_SVG);
+      const advGoldIconEl = document.getElementById('advGoldIcon');
+      if (advGoldIconEl) advGoldIconEl.innerHTML = ADV_GOLD_ICON_SVG;
       HUD_RING_ICON_SVG = rasterizeStaticPixelSvgString(HUD_RING_ICON_SVG);
       HUD_CLOCK_ICON_SVG = rasterizeStaticPixelSvgString(HUD_CLOCK_ICON_SVG);
       HUD_MONSTER_ICON_SVG = rasterizeStaticPixelSvgString(HUD_MONSTER_ICON_SVG);
