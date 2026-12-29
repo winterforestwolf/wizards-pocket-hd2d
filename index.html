@@ -1763,6 +1763,13 @@
       filter: drop-shadow(0 2px 0 rgba(10, 8, 22, 0.72));
       transition: opacity 0.15s ease;
     }
+    #advOffscreenBubble::before {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      background: transparent;
+      pointer-events: auto;
+    }
     #advOffscreenBubble.hidden {
       display: none !important;
     }
@@ -1809,6 +1816,13 @@
       cursor: pointer;
       z-index: 8;
       transition: filter 0.14s ease;
+    }
+    .adv-obj::before {
+      content: '';
+      position: absolute;
+      inset: -16px -18px -14px -18px;
+      background: transparent;
+      pointer-events: auto;
     }
     .adv-obj.hidden {
       display: none !important;
@@ -1880,7 +1894,8 @@
       box-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
       animation: advMarkerBob 1.15s ease-in-out infinite;
       white-space: nowrap;
-      pointer-events: none;
+      pointer-events: auto;
+      cursor: pointer;
     }
     .adv-obj-marker.battle {
       background: #fb7185;
@@ -1946,7 +1961,8 @@
       border: 2px solid #140a24;
       box-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
       white-space: nowrap;
-      pointer-events: none;
+      pointer-events: auto;
+      cursor: pointer;
     }
     .adv-obj-badge.village {
       background: #38bdf8;
@@ -1990,6 +2006,13 @@
       z-index: 11;
       cursor: pointer;
       will-change: transform;
+    }
+    #advFollowerActor::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      background: transparent;
+      pointer-events: auto;
     }
     #advFollowerActor.hidden {
       display: none !important;
@@ -3360,7 +3383,7 @@
 
     <!-- 테스트 전용 원터치 스킵 버튼 (프롤로그/대화/퀘스트/전투/튜토리얼 상황별 자동 동작) -->
     <button id="btnDevQuickSkip" type="button" class="dev-quick-skip-btn" aria-label="테스트 스킵" title="테스트용: 현재 프롤로그/대화/퀘스트/전투/튜토리얼 즉시 스킵">
-      <span>⏭</span><span id="devQuickSkipLabel">스킵</span>
+      <span>⏭</span><span id="devQuickSkipLabel" data-i18n="dev.skip.default">스킵</span>
     </button>
 
   </div>
@@ -3475,8 +3498,8 @@
       "obj.signpost.1": "이끼 낀 나무 이정표에 [↑ 북쪽 초승달 마을 · 깊은 마나숲 방면]이라고 적혀 있어.",
       "obj.signpost.2": "난 그냥 내 반려인간 복수하러 나온 건데 어쩐지 세계 멸망 급 음모에 휘말리는 기분이 드는데...",
       "obj.trail_patrol.need_wizard": "저 앞을 이상한 기운의 마물들이 막고 있어! 먼저 반려인간을 되살리고 정신부터 차리게 하자!",
-      "obj.trail_patrol.battle": "마을 입구 앞을 이상한 빛을 두른 마물들이 막고 있어! 어쩐지 아까 마물들이랑 기운이 다른데?",
-      "obj.trail_patrol.choice1": "마을 입구 속성 마물 처치하기",
+      "obj.trail_patrol.battle": "깊은 숲 갈림길을 이상한 빛을 두른 마물들이 막고 있어! 어쩐지 아까 마물들이랑 기운이 다른데?",
+      "obj.trail_patrol.choice1": "깊은 숲 속성 마물 처치하기",
       "obj.village_gate.ask": "저기 따뜻한 등불이 반짝이는 곳이 [초승달 마을] 입구야! 반려인간과 함께 마을로 들어갈까?",
       "obj.village_gate.choice_enter": "초승달 마을로 들어가기",
       "obj.village_gate.choice_stay": "숲길을 조금 더 둘러보기",
@@ -3523,7 +3546,7 @@
       "notebook.cta_move_cost": "{cost} 이동",
       "notebook.need_star_msg": "별이 {cost}개 필요해! 전투로 마물을 물리치고 별을 모아오자.",
       "task.claim_pouch.title": "결계가 쳐진 마법사의 주머니 조사하기",
-      "task.claim_pouch.desc": "야영지 그루터기 위의 주머니에 손을 대보자",
+      "task.claim_pouch.desc": "반려인간 옆에 떨어진 주머니에 손을 대보자",
       "task.clear_stage_1.title": "야영지를 습격한 마물 물리치기",
       "task.clear_stage_1.desc": "주머니 마법으로 첫 전투 승리 + 별 1개!",
       "task.clear_stage_1.lock": "먼저 주머니 챙기기",
@@ -3533,10 +3556,10 @@
       "task.clear_stage_2.title": "피에 이끌린 마물 물리치고 북쪽 길 열기",
       "task.clear_stage_2.desc": "강화보석과 플라스크로 길목을 열고 별 1개 획득!",
       "task.clear_stage_2.lock": "첫 습격 격퇴 필요",
-      "task.inspect_footprints.title": "[북쪽 숲길] 수상한 진흙 발자국 조사",
+      "task.inspect_footprints.title": "[남쪽 숲길] 수상한 진흙 발자국 조사",
       "task.inspect_footprints.desc": "북쪽으로 걸어가 범인의 도주 흔적을 확인하자",
       "task.inspect_footprints.lock": "북쪽 길 개방 필요",
-      "task.inspect_staff.title": "[북쪽 숲길] 부러진 흑마법 지팡이 감식",
+      "task.inspect_staff.title": "[남쪽 숲길] 부러진 흑마법 지팡이 감식",
       "task.inspect_staff.desc": "길가에 버려진 결사단 지팡이 파편의 마력을 분석하자",
       "task.inspect_staff.lock": "북쪽 길 개방 필요",
       "task.zombie_scroll.title": "[야영지] 유통기한 임박 소생 스크롤 시도",
@@ -3754,7 +3777,32 @@
       "test.dir_ccw": "반시계 회전",
       "dev.add_star": "스토리 테스트 (+별 1)",
       "dev.jump_village": "테스트: 마을 바로가기",
-      "dev.reload_sheet": "시트 텍스트 새로고침"
+      "dev.reload_sheet": "시트 텍스트 새로고침",
+      "ui.prologue_bgm_on": "♪ ON",
+      "ui.prologue_bgm_off": "♪ OFF",
+      "ui.prologue_bgm_unlock": "♪ 소리 켜기",
+      "dev.skip.default": "스킵",
+      "dev.skip.prologue": "프롤로그",
+      "dev.skip.intro": "인트로",
+      "dev.skip.return": "복귀",
+      "dev.skip.battle_tut": "전투스킵",
+      "dev.skip.battle_win": "전투승리",
+      "dev.skip.dialogue": "대화",
+      "dev.skip.quest": "퀘스트",
+      "dev.skip.toast.pouch": "⏭ 주머니 획득 스킵",
+      "dev.skip.toast.stage1": "⏭ 1단계 전투 스킵 (+별 1)",
+      "dev.skip.toast.wizard": "⏭ 반려인간 조사 스킵",
+      "dev.skip.toast.stage2": "⏭ 2단계 전투 스킵 · 남쪽 길 개방 (+별 1)",
+      "dev.skip.toast.footprints": "⏭ 발자국 조사 스킵",
+      "dev.skip.toast.staff": "⏭ 지팡이 감식 스킵",
+      "dev.skip.toast.scroll": "⏭ 소생 스크롤 스킵",
+      "dev.skip.toast.stage3": "⏭ 좀비 보스전 스킵 · 반려인간 합류 (+별 1)",
+      "dev.skip.toast.deep_enter": "⏭ 마나숲 깊은 곳 이동",
+      "dev.skip.toast.stage4": "⏭ 4단계 속성전 스킵 · 북쪽 출구 개방 (+별 1)",
+      "dev.skip.toast.north_enter": "⏭ 마나숲 북쪽 길 이동",
+      "dev.skip.toast.stage6": "⏭ 6단계 파수전 스킵 · 마을 입구 개방 (+별 1)",
+      "dev.skip.toast.village_enter": "⏭ 초승달 마을 이동 완료",
+      "dev.skip.toast.all_done": "모든 메인 이벤트 완료!"
     };
 
     const GAME_TEXT_META = {
@@ -4058,6 +4106,8 @@
       }
 
       if (typeof renderAdventureUI === 'function') renderAdventureUI();
+      if (typeof updateDevQuickSkipUi === 'function') updateDevQuickSkipUi();
+      if (typeof updatePrologueBgmUi === 'function') updatePrologueBgmUi();
       if (typeof state !== 'undefined' && state.mode === 'puzzle') {
         if (typeof renderHUD === 'function') renderHUD();
         if (typeof renderMonsters === 'function') renderMonsters();
@@ -4737,15 +4787,15 @@
       const label = document.getElementById('prologueBgmLabel');
       if (!btn || !label) return;
       if (!bgmEnabled) {
-        label.textContent = '♪ OFF';
+        label.textContent = t('ui.prologue_bgm_off');
         btn.style.color = '#94a3b8';
         btn.classList.remove('animate-pulse');
       } else if (externalBgmBlocked) {
-        label.textContent = '♪ 소리 켜기';
+        label.textContent = t('ui.prologue_bgm_unlock');
         btn.style.color = '#fde047';
         btn.classList.add('animate-pulse');
       } else {
-        label.textContent = '♪ ON';
+        label.textContent = t('ui.prologue_bgm_on');
         btn.style.color = '#fde047';
         btn.classList.remove('animate-pulse');
       }
@@ -15261,15 +15311,15 @@
       btn.classList.toggle('dev-skip-hidden', !!menuOpen);
 
       if (pro && !pro.classList.contains('hidden')) {
-        lbl.textContent = '프롤로그';
+        lbl.textContent = t('dev.skip.prologue');
       } else if (advState.activeScreen === 'battle') {
-        if (banner && !banner.classList.contains('hidden')) lbl.textContent = '인트로';
-        else if (modal && !modal.classList.contains('hidden')) lbl.textContent = '복귀';
-        else if (typeof isTutorialActive === 'function' && isTutorialActive()) lbl.textContent = '전투스킵';
-        else lbl.textContent = '전투승리';
+        if (banner && !banner.classList.contains('hidden')) lbl.textContent = t('dev.skip.intro');
+        else if (modal && !modal.classList.contains('hidden')) lbl.textContent = t('dev.skip.return');
+        else if (typeof isTutorialActive === 'function' && isTutorialActive()) lbl.textContent = t('dev.skip.battle_tut');
+        else lbl.textContent = t('dev.skip.battle_win');
       } else {
-        if (dlg && !dlg.classList.contains('hidden')) lbl.textContent = '대화';
-        else lbl.textContent = '퀘스트';
+        if (dlg && !dlg.classList.contains('hidden')) lbl.textContent = t('dev.skip.dialogue');
+        else lbl.textContent = t('dev.skip.quest');
       }
     }
 
@@ -15299,38 +15349,38 @@
         ADV_OBJ_POS.ambush = { map: 'forest', x: 214, y: 1264 };
         renderAdventureUI();
         updateAdvCamera();
-        showZoneToast('⏭ 주머니 획득 스킵');
+        showZoneToast(t('dev.skip.toast.pouch'));
       } else if (!advState.clearedStages[1]) {
         advState.clearedStages[1] = true;
         advState.stars += 1;
         state.stage = Math.max(state.stage, 2);
         renderAdventureUI();
-        showZoneToast('⏭ 1단계 전투 스킵 (+별 1)');
+        showZoneToast(t('dev.skip.toast.stage1'));
       } else if (!advState.inspectedWizard) {
         advState.inspectedWizard = true;
         renderAdventureUI();
-        showZoneToast('⏭ 반려인간 조사 스킵');
+        showZoneToast(t('dev.skip.toast.wizard'));
       } else if (!advState.clearedStages[2]) {
         advState.clearedStages[2] = true;
         advState._notifiedRoadOpen = true;
         advState.stars += 1;
         state.stage = Math.max(state.stage, 3);
         renderAdventureUI();
-        showZoneToast('⏭ 2단계 전투 스킵 · 남쪽 길 개방 (+별 1)');
+        showZoneToast(t('dev.skip.toast.stage2'));
       } else if (!advState.inspectedFootprints) {
         advState.inspectedFootprints = true;
         renderAdventureUI();
-        showZoneToast('⏭ 발자국 조사 스킵');
+        showZoneToast(t('dev.skip.toast.footprints'));
       } else if (!advState.inspectedStaff) {
         if (advState.stars >= 1) advState.stars -= 1;
         advState.inspectedStaff = true;
         renderAdventureUI();
-        showZoneToast('⏭ 지팡이 감식 스킵');
+        showZoneToast(t('dev.skip.toast.staff'));
       } else if (!advState.wizardResurrected) {
         if (advState.stars >= 1) advState.stars -= 1;
         advState.wizardResurrected = true;
         renderAdventureUI();
-        showZoneToast('⏭ 소생 스크롤 스킵');
+        showZoneToast(t('dev.skip.toast.scroll'));
       } else if (!advState.wizardJoined) {
         advState.clearedStages[3] = true;
         advState.wizardJoined = true;
@@ -15340,41 +15390,41 @@
         advState.followerY = Math.min(getAdvWorldH() - 40, advState.catY + 36);
         renderAdventureUI();
         updateAdvCamera();
-        showZoneToast('⏭ 좀비 보스전 스킵 · 반려인간 합류 (+별 1)');
+        showZoneToast(t('dev.skip.toast.stage3'));
       } else if (!advState.visitedDeepForest) {
-        transitionToMap('forest_deep', 545, 650, () => showZoneToast('⏭ 마나숲 깊은 곳 이동'));
+        transitionToMap('forest_deep', 545, 650, () => showZoneToast(t('dev.skip.toast.deep_enter')));
       } else if (!advState.clearedStages[4]) {
         advState.clearedStages[4] = true;
         advState._notifiedDeepOpen = true;
         advState.stars += 1;
         state.stage = Math.max(state.stage, 5);
         if (advState.currentMap !== 'forest_deep') {
-          transitionToMap('forest_deep', 545, 392, () => showZoneToast('⏭ 4단계 속성전 스킵 · 북쪽 출구 개방 (+별 1)'));
+          transitionToMap('forest_deep', 545, 392, () => showZoneToast(t('dev.skip.toast.stage4')));
         } else {
           renderAdventureUI();
-          showZoneToast('⏭ 4단계 속성전 스킵 · 북쪽 출구 개방 (+별 1)');
+          showZoneToast(t('dev.skip.toast.stage4'));
         }
       } else if (!advState.visitedNorthRoad) {
-        transitionToMap('forest_north', 210, 765, () => showZoneToast('⏭ 마나숲 북쪽 길 이동'));
+        transitionToMap('forest_north', 210, 765, () => showZoneToast(t('dev.skip.toast.north_enter')));
       } else if (!advState.clearedStages[6]) {
         advState.clearedStages[6] = true;
         advState._notifiedNorthOpen = true;
         advState.stars += 1;
         state.stage = Math.max(state.stage, 7);
         if (advState.currentMap !== 'forest_north') {
-          transitionToMap('forest_north', 216, 265, () => showZoneToast('⏭ 6단계 파수전 스킵 · 마을 입구 개방 (+별 1)'));
+          transitionToMap('forest_north', 216, 265, () => showZoneToast(t('dev.skip.toast.stage6')));
         } else {
           renderAdventureUI();
-          showZoneToast('⏭ 6단계 파수전 스킵 · 마을 입구 개방 (+별 1)');
+          showZoneToast(t('dev.skip.toast.stage6'));
         }
       } else if (!advState.visitedVillage) {
         transitionToMap('village', 320, 815, () => {
           advState.visitedVillage = true;
           renderAdventureUI();
-          showZoneToast('⏭ 초승달 마을 이동 완료');
+          showZoneToast(t('dev.skip.toast.village_enter'));
         });
       } else {
-        showZoneToast('모든 메인 이벤트 완료!');
+        showZoneToast(t('dev.skip.toast.all_done'));
       }
     }
 
@@ -15425,6 +15475,93 @@
       }
     }
 
+    function findAdvObjectAtPointer(clientX, clientY, directEl) {
+      if (advState.forceTouchPouch) {
+        const pouchEl = document.querySelector('[data-adv-obj="pouch"]');
+        if (directEl && directEl.getAttribute('data-adv-obj') === 'pouch') return pouchEl || directEl;
+        if (!pouchEl || pouchEl.classList.contains('hidden')) return null;
+        const r = pouchEl.getBoundingClientRect();
+        if (r.width <= 0 && r.height <= 0) return null;
+        let vLeft = r.left, vTop = r.top, vRight = r.right, vBottom = r.bottom;
+        const mEl = document.getElementById('advMarkerPouch');
+        if (mEl && !mEl.classList.contains('hidden')) {
+          const mr = mEl.getBoundingClientRect();
+          if (mr.width > 0 || mr.height > 0) {
+            vLeft = Math.min(vLeft, mr.left);
+            vTop = Math.min(vTop, mr.top);
+            vRight = Math.max(vRight, mr.right);
+            vBottom = Math.max(vBottom, mr.bottom);
+          }
+        }
+        let hLeft = vLeft - 28, hRight = vRight + 28, hTop = vTop - 28, hBottom = vBottom + 28;
+        if (hRight - hLeft < 88) {
+          const add = (88 - (hRight - hLeft)) / 2;
+          hLeft -= add; hRight += add;
+        }
+        if (hBottom - hTop < 88) {
+          const add = (88 - (hBottom - hTop)) / 2;
+          hTop -= add; hBottom += add;
+        }
+        return (clientX >= hLeft && clientX <= hRight && clientY >= hTop && clientY <= hBottom) ? pouchEl : null;
+      }
+
+      const candidates = [];
+      document.querySelectorAll(`[data-adv-obj][data-adv-map="${advState.currentMap}"]`).forEach((el) => {
+        if (!el.classList.contains('hidden')) candidates.push(el);
+      });
+      const followerEl = document.getElementById('advFollowerActor');
+      if (followerEl && advState.wizardJoined && !followerEl.classList.contains('hidden')) {
+        candidates.push(followerEl);
+      }
+
+      let bestEl = null;
+      let bestTier = 99;
+      let bestDist = Infinity;
+      for (const el of candidates) {
+        const key = el.getAttribute('data-adv-obj');
+        const isFollower = (key === 'follower_wizard');
+        const r = el.getBoundingClientRect();
+        if (r.width <= 0 && r.height <= 0) continue;
+        const cx = (r.left + r.right) / 2;
+        const cy = (r.top + r.bottom) / 2;
+        let vLeft = r.left, vTop = r.top, vRight = r.right, vBottom = r.bottom;
+        const mEl = el.querySelector('.adv-obj-marker');
+        if (mEl && !mEl.classList.contains('hidden')) {
+          const mr = mEl.getBoundingClientRect();
+          if (mr.width > 0 || mr.height > 0) {
+            vLeft = Math.min(vLeft, mr.left);
+            vTop = Math.min(vTop, mr.top);
+            vRight = Math.max(vRight, mr.right);
+            vBottom = Math.max(vBottom, mr.bottom);
+          }
+        }
+        const directVisual = (clientX >= vLeft && clientX <= vRight && clientY >= vTop && clientY <= vBottom);
+        const padX = isFollower ? 12 : 22;
+        const padTop = isFollower ? 14 : 22;
+        const padBottom = isFollower ? 12 : 20;
+        const minW = isFollower ? 56 : 74;
+        const minH = isFollower ? 56 : 74;
+        let hLeft = vLeft - padX, hRight = vRight + padX, hTop = vTop - padTop, hBottom = vBottom + padBottom;
+        if (hRight - hLeft < minW) {
+          const add = (minW - (hRight - hLeft)) / 2;
+          hLeft -= add; hRight += add;
+        }
+        if (hBottom - hTop < minH) {
+          const add = (minH - (hBottom - hTop)) / 2;
+          hTop -= add; hBottom += add;
+        }
+        if (clientX < hLeft || clientX > hRight || clientY < hTop || clientY > hBottom) continue;
+        const dist = Math.hypot(clientX - cx, clientY - cy);
+        const tier = directVisual ? (isFollower ? 1 : 0) : (isFollower ? 3 : 2);
+        if (tier < bestTier || (tier === bestTier && dist < bestDist)) {
+          bestTier = tier;
+          bestDist = dist;
+          bestEl = el;
+        }
+      }
+      return bestEl;
+    }
+
     function initAdventureMode(opts = {}) {
       const stage = document.getElementById('advMapStage');
       if (stage) {
@@ -15443,7 +15580,8 @@
             }
             return;
           }
-          const objEl = e.target.closest('[data-adv-obj]');
+          const directObjEl = e.target.closest('[data-adv-obj]');
+          const objEl = findAdvObjectAtPointer(e.clientX, e.clientY, directObjEl);
           if (advState.forceTouchPouch) {
             if (objEl && objEl.getAttribute('data-adv-obj') === 'pouch') {
               sfxAdvInspect();
