@@ -4442,6 +4442,9 @@
       if (externalBgmSourceNode && activeExternalBgmKey && !externalBgmFadingOut) {
         setExternalBgmGain(getExternalBgmTargetVol(activeExternalBgmKey), 0.16);
       }
+      if (externalAmbientSourceNode && externalAmbientPlayingKey && !externalAmbientFadingOut) {
+        setExternalAmbientGain(getExternalAmbientTargetVol(externalAmbientPlayingKey), 0.16);
+      }
       if (bgmMasterGain && audioCtx) {
         const now = audioCtx.currentTime;
         const target = bgmDucked ? BGM_DUCKED_GAIN : BGM_NORMAL_GAIN;
@@ -4651,6 +4654,7 @@
       cancelBattleIntroOverlay();
       // 1) 기존 BGM 즉시 정지(잔향·여음까지 완벽 컷) -> 전투 시작 연출과 효과음이 깔끔하게 돋보이게!
       stopAdventureBgm();
+      stopExternalAmbient();
       setBgmDucking(false);
 
       const shell = document.getElementById('gameShell');
@@ -5205,6 +5209,7 @@
     }
 
     function syncBgmState() {
+      if (typeof syncAmbientState === 'function') syncAmbientState();
       if (!bgmEnabled || document.hidden) {
         stopSynthBgm();
         stopExternalBgm(false);
@@ -5314,10 +5319,13 @@
     // =========================================================================
     const EXTERNAL_SFX_TRACKS = {
       ui_click:          { src: './assets/audio/sfx/sfx_ui_click.mp3',          vol: 0.92 },
-      ui_page_turn:      { src: './assets/audio/sfx/sfx_ui_page_turn.m4a',      vol: 1.28 },
+      ui_page_turn:      { src: './assets/audio/sfx/sfx_ui_page_turn.mp3',      vol: 0.90 },
       adv_interact:      { src: './assets/audio/sfx/sfx_adv_interact.mp3',      vol: 0.88 },
       barrier_break:     { src: './assets/audio/sfx/sfx_barrier_break.mp3',     vol: 1.12 },
       story_magic_chime: { src: './assets/audio/sfx/sfx_story_magic_chime.mp3', vol: 1.05 },
+      map_transition:    { src: './assets/audio/sfx/sfx_map_transition.mp3',    vol: 0.95 },
+      necro_revive:      { src: './assets/audio/sfx/sfx_necro_revive.mp3',      vol: 1.02 },
+      dialogue_blip:     { src: './assets/audio/sfx/sfx_dialogue_blip.mp3',     vol: 0.68 },
     };
     const externalSfxRawBytes = {};
     const externalSfxFetchPromises = {};
@@ -5396,11 +5404,14 @@
       });
     }
 
-    function playDecodedSfxBuffer(ctx, buf, vol) {
+    function playDecodedSfxBuffer(ctx, buf, vol, playbackRate = 1.0) {
       try {
         const src = ctx.createBufferSource();
         const gain = ctx.createGain();
         src.buffer = buf;
+        if (playbackRate && playbackRate !== 1.0) {
+          src.playbackRate.value = playbackRate;
+        }
         gain.gain.value = vol;
         src.connect(gain);
         gain.connect(ctx.destination);
@@ -5408,23 +5419,25 @@
       } catch (err) {}
     }
 
-    function playExternalSfx(key, fallbackFn) {
+    function playExternalSfx(key, fallbackFn, opts = null) {
       if (!soundEnabled) return;
       const track = EXTERNAL_SFX_TRACKS[key];
       if (!track || externalSfxFailed[key]) {
         if (typeof fallbackFn === 'function') fallbackFn();
         return;
       }
+      const rate = opts && typeof opts.rate === 'number' ? opts.rate : 1.0;
+      const vol = (opts && typeof opts.vol === 'number') ? opts.vol : track.vol;
       runAudio((ctx) => {
         const cached = externalSfxBuffers[key];
         if (cached) {
-          playDecodedSfxBuffer(ctx, cached, track.vol);
+          playDecodedSfxBuffer(ctx, cached, vol, rate);
           return;
         }
         decodeExternalSfx(key, ctx).then((decoded) => {
           if (!soundEnabled) return;
           if (decoded && ctx.state === 'running') {
-            playDecodedSfxBuffer(ctx, decoded, track.vol);
+            playDecodedSfxBuffer(ctx, decoded, vol, rate);
           } else if (typeof fallbackFn === 'function') {
             fallbackFn();
           }
@@ -5455,8 +5468,210 @@
       playExternalSfx('story_magic_chime', () => sfxPhaseShift());
     }
 
+    function sfxMapTransition() {
+      playExternalSfx('map_transition', () => sfxPhaseShift());
+    }
+
+    function sfxNecroRevive() {
+      playExternalSfx('necro_revive', () => sfxStageClear());
+    }
+
+    function sfxDialogueBlip(mood = 'normal') {
+      const rate = mood === 'zombie' ? 0.84 : 1.0;
+      playExternalSfx('dialogue_blip', null, { rate });
+    }
+
     function sfxGlassPick() {
       sfxUiClick();
+    }
+
+    // =========================================================================
+    // 3-D. 외부 환경음 루프 엔진 (마나숲 전용 — Lazy Load + iOS Safari 볼륨 호환)
+    // =========================================================================
+    const EXTERNAL_AMBIENT_TRACKS = {
+      forest: { src: './assets/audio/sfx/amb_campfire_forest.mp3', volume: 0.24, loop: true }
+    };
+    let externalAmbientGainNode = null;
+    let externalAmbientSourceNode = null;
+    let externalAmbientPlayingKey = null;
+    let externalAmbientPlayToken = 0;
+    let externalAmbientFadeTimer = null;
+    let externalAmbientFadingOut = false;
+    const externalAmbientFailed = {};
+    const externalAmbientFetchPromises = {};
+    const externalAmbientRawCache = {};
+    const externalAmbientBuffers = {};
+
+    function getExternalAmbientTargetVol(mode = 'forest') {
+      const cfg = EXTERNAL_AMBIENT_TRACKS[mode];
+      return (cfg ? cfg.volume : 0.24) * (bgmDucked ? 0.55 : 1.0);
+    }
+
+    function ensureExternalAmbientGainNode(ctx) {
+      if (!ctx) return null;
+      if (!externalAmbientGainNode || externalAmbientGainNode.context !== ctx) {
+        externalAmbientGainNode = ctx.createGain();
+        externalAmbientGainNode.gain.value = 0.0001;
+        externalAmbientGainNode.connect(ctx.destination);
+      }
+      return externalAmbientGainNode;
+    }
+
+    function setExternalAmbientGain(val, rampSec = 0) {
+      if (!externalAmbientGainNode || !audioCtx) return;
+      const target = Math.max(0.0001, val);
+      const g = externalAmbientGainNode.gain;
+      const now = audioCtx.currentTime;
+      try {
+        g.cancelScheduledValues(now);
+        if (rampSec > 0 && audioCtx.state === 'running') {
+          g.setValueAtTime(Math.max(0.0001, g.value), now);
+          g.linearRampToValueAtTime(target, now + rampSec);
+        } else {
+          g.setValueAtTime(target, now);
+        }
+      } catch (e) {
+        try { g.value = target; } catch (e2) {}
+      }
+    }
+
+    function preloadExternalAmbientBytes(mode = 'forest') {
+      const cfg = EXTERNAL_AMBIENT_TRACKS[mode];
+      if (!cfg || externalAmbientFailed[mode]) return Promise.resolve(null);
+      if (externalAmbientBuffers[mode]) return Promise.resolve(null);
+      if (externalAmbientRawCache[mode]) return Promise.resolve(externalAmbientRawCache[mode]);
+      if (!externalAmbientFetchPromises[mode]) {
+        externalAmbientFetchPromises[mode] = fetch(cfg.src)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.arrayBuffer();
+          })
+          .then((buf) => {
+            externalAmbientRawCache[mode] = buf;
+            return buf;
+          })
+          .catch((err) => {
+            externalAmbientFailed[mode] = true;
+            console.warn('[AMBIENT] Failed to fetch', mode, err && err.message ? err.message : err);
+            return null;
+          })
+          .finally(() => {
+            delete externalAmbientFetchPromises[mode];
+          });
+      }
+      return externalAmbientFetchPromises[mode];
+    }
+
+    function loadExternalAmbientBuffer(mode, ctx) {
+      if (!ctx || externalAmbientFailed[mode]) return Promise.resolve(null);
+      if (externalAmbientBuffers[mode]) return Promise.resolve(externalAmbientBuffers[mode]);
+      return preloadExternalAmbientBytes(mode)
+        .then((raw) => {
+          if (!raw) return null;
+          return decodeAudioDataCompat(ctx, raw.slice(0));
+        })
+        .then((decoded) => {
+          delete externalAmbientRawCache[mode];
+          if (decoded) externalAmbientBuffers[mode] = decoded;
+          return decoded || null;
+        })
+        .catch((err) => {
+          delete externalAmbientRawCache[mode];
+          externalAmbientFailed[mode] = true;
+          console.warn('[AMBIENT] Failed to decode', mode, err && err.message ? err.message : err);
+          return null;
+        });
+    }
+
+    function stopExternalAmbientNodeOnly() {
+      if (externalAmbientSourceNode) {
+        try { externalAmbientSourceNode.stop(); } catch (e) {}
+        try { externalAmbientSourceNode.disconnect(); } catch (e) {}
+        externalAmbientSourceNode = null;
+      }
+      externalAmbientPlayingKey = null;
+    }
+
+    function clearExternalAmbientFade() {
+      if (externalAmbientFadeTimer) {
+        clearTimeout(externalAmbientFadeTimer);
+        externalAmbientFadeTimer = null;
+      }
+      externalAmbientFadingOut = false;
+    }
+
+    function stopExternalAmbient() {
+      externalAmbientPlayToken += 1;
+      clearExternalAmbientFade();
+      stopExternalAmbientNodeOnly();
+    }
+
+    function fadeOutExternalAmbient(durationMs = 240, onDone = null) {
+      clearExternalAmbientFade();
+      if (!externalAmbientSourceNode || !externalAmbientGainNode || !audioCtx || audioCtx.state !== 'running') {
+        stopExternalAmbient();
+        if (onDone) onDone();
+        return;
+      }
+      externalAmbientFadingOut = true;
+      setExternalAmbientGain(0.0001, Math.max(50, durationMs) / 1000);
+      externalAmbientFadeTimer = setTimeout(() => {
+        externalAmbientFadeTimer = null;
+        externalAmbientFadingOut = false;
+        stopExternalAmbient();
+        if (onDone) onDone();
+      }, Math.max(50, durationMs) + 20);
+    }
+
+    function shouldPlayForestAmbient() {
+      if (!soundEnabled || document.hidden) return false;
+      if (typeof advState === 'undefined' || advState.activeScreen !== 'adventure' || advState.currentMap !== 'forest') return false;
+      const proOverlay = document.getElementById('advPrologueOverlay');
+      if (proOverlay && !proOverlay.classList.contains('hidden')) return false;
+      return true;
+    }
+
+    function startExternalAmbient(mode = 'forest') {
+      if (!shouldPlayForestAmbient() || externalAmbientFadingOut) return false;
+      const cfg = EXTERNAL_AMBIENT_TRACKS[mode];
+      if (!cfg || externalAmbientFailed[mode]) return false;
+
+      preloadExternalAmbientBytes(mode);
+
+      if (externalAmbientSourceNode && externalAmbientPlayingKey === mode && audioCtx && audioCtx.state === 'running') {
+        setExternalAmbientGain(getExternalAmbientTargetVol(mode), 0.15);
+        return true;
+      }
+
+      if (!audioCtx || audioCtx.state !== 'running') return false;
+      const ctx = audioCtx;
+      const token = ++externalAmbientPlayToken;
+      loadExternalAmbientBuffer(mode, ctx).then((decoded) => {
+        if (token !== externalAmbientPlayToken) return;
+        if (!decoded || !shouldPlayForestAmbient() || externalAmbientFadingOut || ctx.state !== 'running') return;
+        stopExternalAmbientNodeOnly();
+        const gainNode = ensureExternalAmbientGainNode(ctx);
+        const src = ctx.createBufferSource();
+        src.buffer = decoded;
+        src.loop = cfg.loop !== false;
+        src.connect(gainNode);
+        setExternalAmbientGain(0.0001, 0);
+        src.start(0);
+        setExternalAmbientGain(getExternalAmbientTargetVol(mode), 0.6);
+        externalAmbientSourceNode = src;
+        externalAmbientPlayingKey = mode;
+      });
+      return true;
+    }
+
+    function syncAmbientState() {
+      if (!shouldPlayForestAmbient()) {
+        stopExternalAmbient();
+        return;
+      }
+      if (!externalAmbientFadingOut) {
+        startExternalAmbient('forest');
+      }
     }
 
     let longNoiseBuf = null;
@@ -10851,6 +11066,7 @@
           unlockAudioOnGesture();
           sfxGlassPick();
         }
+        syncAmbientState();
       });
 
       // 첫 조작 즉시 오디오 잠금 해제 & BGM 시작 (iOS Safari 자동재생 제한 대응)
@@ -11614,7 +11830,7 @@
       return dSeq('campsite.forced', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' });
     }
 
-    function renderPrologueScene() {
+    function renderPrologueScene(opts = {}) {
       const scenes = getPrologueScenes();
       const scene = scenes[advState.prologueIdx];
       if (!scene) return;
@@ -11634,6 +11850,7 @@
       if (prog) prog.textContent = `${advState.prologueIdx + 1} / ${scenes.length}`;
       const dText = document.getElementById('prologueDialogueText');
       if (dText) dText.textContent = scene.text;
+      if (opts && opts.playSound) sfxDialogueBlip(scene.mood || 'normal');
     }
 
     function startPrologueCutscene() {
@@ -11664,6 +11881,7 @@
       if (activeExternalBgmKey === 'prologue') {
         fadeOutExternalBgm(340);
       }
+      preloadExternalAmbientBytes('forest');
       advState.catX = 258;
       advState.catY = 1264;
       advState.targetX = 258;
@@ -11793,8 +12011,12 @@
 
       const curtain = document.getElementById('advMapTransition');
       if (curtain) curtain.classList.add('active');
-      if (targetMap !== advState.currentMap) fadeOutExternalBgm(220);
-      sfxPhaseShift();
+      if (targetMap !== advState.currentMap) {
+        fadeOutExternalBgm(220);
+        if (advState.currentMap === 'forest') fadeOutExternalAmbient(220);
+        if (targetMap === 'forest') preloadExternalAmbientBytes('forest');
+      }
+      sfxMapTransition();
 
       setTimeout(() => {
         advState.currentMap = targetMap;
@@ -12260,6 +12482,7 @@
       }
       if (closeBtn) closeBtn.classList.toggle('hidden', !opts.showCloseBtn);
       if (dText) dText.textContent = line.text;
+      sfxDialogueBlip(line.mood || 'normal');
 
       if (line.choices && line.choices.length > 0 && cRow) {
         cRow.innerHTML = '';
@@ -12313,6 +12536,7 @@
       closeSettingsDropdown();
       closeAdvSettingsDropdown();
       stopAdventureBgm();
+      stopExternalAmbient();
       setBgmDucking(false);
       advState.battleSource = source;
       const targetStage = stageNum || state.stage || 1;
@@ -12579,7 +12803,7 @@
             openAdvDialogue(dSeq('obj.tent.scroll', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }), () => {
               advState.stars -= 1;
               advState.wizardResurrected = true;
-              sfxStageClear();
+              sfxNecroRevive();
               renderAdventureUI();
             });
           } else {
@@ -13097,12 +13321,12 @@
         prologueOverlay.addEventListener('click', () => {
           if (prologueOverlay.classList.contains('hidden') || prologueOverlay.classList.contains('closing')) return;
           ensureAudio();
-          sfxUiPageTurn();
           if (advState.prologueIdx + 1 < getPrologueScenes().length) {
             syncBgmState();
             advState.prologueIdx += 1;
-            renderPrologueScene();
+            renderPrologueScene({ playSound: true });
           } else {
+            sfxUiPageTurn();
             if (!externalBgmUnlockedOnce && bgmEnabled) {
               primeExternalBgmForTrack('adventure');
             }
@@ -13153,7 +13377,8 @@
           const cur = advState.dialogueQueue[advState.dialogueIdx];
           if (cur && cur.choices && cur.choices.length > 0) return;
           ensureAudio();
-          sfxUiPageTurn();
+          const hasNext = advState.dialogueIdx + 1 < advState.dialogueQueue.length;
+          if (!hasNext) sfxUiPageTurn();
           advState.dialogueIdx += 1;
           renderAdvDialogueStep();
         });
@@ -13563,6 +13788,7 @@
       } else if (proOverlay) {
         proOverlay.classList.remove('prologue-loading', 'closing');
         proOverlay.classList.add('hidden');
+        preloadExternalAmbientBytes('forest');
       }
     };
   </script>
