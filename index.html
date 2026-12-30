@@ -12,8 +12,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
-  <link rel="preload" as="image" href="./assets/prologue-1.png" />
-  <link rel="preload" as="image" href="./assets/prologue-2.png" />
+  <link rel="preload" as="image" href="./assets/prologue-1.png?v=45" />
+  <link rel="preload" as="image" href="./assets/prologue-2.png?v=45" />
   <link rel="preload" as="image" href="./assets/tileset-overworld.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2552,17 +2552,18 @@
     #prologueTapNextHint.invisible {
       visibility: hidden;
     }
-    /* 프롤로그 도트 CG 컷씬 오버레이 */
+    /* 프롤로그 풀스크린 도트 CG 컷씬 오버레이 (v45) */
     #advPrologueOverlay {
       position: absolute;
       inset: 0;
       z-index: 46;
-      background: radial-gradient(circle at 50% 34%, #1d1636 0%, #0d0a1a 74%);
+      background: #0d0a1a;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       padding: 14px 12px 17vh 12px;
       gap: 12px;
+      overflow: hidden;
       cursor: pointer;
       touch-action: none;
       user-select: none;
@@ -2577,6 +2578,10 @@
     #advPrologueOverlay > * {
       transition: opacity 0.22s ease;
     }
+    #advPrologueOverlay > :not(.prologue-cg-stage) {
+      position: relative;
+      z-index: 2;
+    }
     #advPrologueOverlay.prologue-loading > * {
       opacity: 0;
       visibility: hidden;
@@ -2586,26 +2591,41 @@
       pointer-events: none;
     }
     .prologue-cg-stage {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 0;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
     }
     .prologue-cg-frame {
       width: 100%;
-      max-width: 384px;
-      aspect-ratio: 4 / 3;
-      background: #0a0814;
-      border: 2px solid #d9b86c;
-      box-shadow: 0 0 0 2px #100c1c, inset 0 0 0 2px #362d57, 0 14px 34px rgba(4, 3, 14, 0.92);
+      height: 100%;
+      max-width: none;
+      aspect-ratio: auto;
+      background: #0d0a1a;
+      border: none;
+      box-shadow: none;
       overflow: hidden;
       position: relative;
+    }
+    .prologue-cg-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 8, 22, 0.56) 0%,
+        rgba(11, 8, 22, 0.0) 16%,
+        rgba(11, 8, 22, 0.0) 58%,
+        rgba(11, 8, 22, 0.72) 100%
+      );
     }
     .prologue-cg-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
       image-rendering: pixelated;
       pointer-events: none;
@@ -3971,7 +3991,7 @@
 
         <div class="prologue-cg-stage">
           <div class="prologue-cg-frame">
-            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png" alt="프롤로그 장면" draggable="false" />
+            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=45" alt="프롤로그 장면" draggable="false" />
           </div>
         </div>
 
@@ -15731,7 +15751,8 @@
       const img = document.getElementById('prologueCgImg');
       if (img && img.dataset.currentCg !== scene.image) {
         img.dataset.currentCg = scene.image;
-        img.src = scene.image;
+        const verSrc = scene.image + (scene.image.includes('?') ? '&' : '?') + 'v=45';
+        img.src = verSrc;
         img.classList.remove('fade-in');
         void img.offsetWidth;
         img.classList.add('fade-in');
