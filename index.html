@@ -12,8 +12,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
-  <link rel="preload" as="image" href="./assets/prologue-1.png?v=46" />
-  <link rel="preload" as="image" href="./assets/prologue-2.png?v=46" />
+  <link rel="preload" as="image" href="./assets/prologue-1.png?v=47" />
+  <link rel="preload" as="image" href="./assets/prologue-2.png?v=47" />
   <link rel="preload" as="image" href="./assets/tileset-overworld.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -3971,7 +3971,7 @@
 
         <div class="prologue-cg-stage">
           <div class="prologue-cg-frame">
-            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=46" alt="프롤로그 장면" draggable="false" />
+            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=47" alt="프롤로그 장면" draggable="false" />
           </div>
         </div>
 
@@ -5589,16 +5589,16 @@
 
     function getStageConfig(stageNum) {
       const table = [
-        { activeSlots: 2, totalEnemies: 2, rule: 'moves', moves: 12, timeSec: 0, basePips: 3, pool: 'neutral', gridSize: 6, subtitle: t('stage.sub.1') },
-        { activeSlots: 2, totalEnemies: 3, rule: 'moves', moves: 16, timeSec: 0, basePips: 4, pool: 'neutral', gridSize: 6, subtitle: t('stage.sub.2') },
-        { activeSlots: 2, totalEnemies: 3, rule: 'moves', moves: 16, timeSec: 0, basePips: 4, pool: 'neutral', gridSize: 7, subtitle: t('stage.sub.3') },
-        { activeSlots: 2, totalEnemies: 4, rule: 'moves', moves: 18, timeSec: 0, basePips: 4, pool: 'neutral', gridSize: 7, subtitle: t('stage.sub.4') },
+        { activeSlots: 2, totalEnemies: 6, rule: 'moves', moves: 26, timeSec: 0, basePips: 6, pool: 'neutral', gridSize: 6, subtitle: t('stage.sub.1') },
+        { activeSlots: 2, totalEnemies: 6, rule: 'moves', moves: 28, timeSec: 0, basePips: 7, pool: 'neutral', gridSize: 6, subtitle: t('stage.sub.2') },
+        { activeSlots: 2, totalEnemies: 8, rule: 'moves', moves: 28, timeSec: 0, basePips: 7, pool: 'neutral', gridSize: 7, subtitle: t('stage.sub.3') },
+        { activeSlots: 2, totalEnemies: 8, rule: 'moves', moves: 30, timeSec: 0, basePips: 8, pool: 'neutral', gridSize: 7, subtitle: t('stage.sub.4') },
         {
-          activeSlots: 1, totalEnemies: 1, rule: 'moves', moves: 22, timeSec: 0, basePips: 18, pool: 'zombie_boss', gridSize: 7,
+          activeSlots: 1, totalEnemies: 1, rule: 'moves', moves: 30, timeSec: 0, basePips: 28, pool: 'zombie_boss', gridSize: 7,
           subtitle: t('stage.sub.5'),
           bossPhases: null
         },
-        { activeSlots: 2, totalEnemies: 2, rule: 'moves', moves: 16, timeSec: 0, basePips: 3, pool: 'tutorial_elemental', fixedKinds: ['thorn', 'cinder'], gridSize: 7, subtitle: t('stage.sub.6') },
+        { activeSlots: 2, totalEnemies: 4, rule: 'moves', moves: 28, timeSec: 0, basePips: 4, pool: 'tutorial_elemental', fixedKinds: ['thorn', 'cinder'], gridSize: 7, subtitle: t('stage.sub.6') },
         { activeSlots: 3, totalEnemies: 5, rule: 'moves', moves: 22, timeSec: 0, basePips: 3, pool: 'elemental', gridSize: 7, subtitle: t('stage.sub.7') },
         {
           activeSlots: 1, totalEnemies: 1, rule: 'moves', moves: 22, timeSec: 0, basePips: 3, pool: 'boss', gridSize: 7,
@@ -10291,7 +10291,8 @@
         cfg.fixedKinds.forEach((kind, idx) => {
           state.monsters.push(createFixedElementalMonster(idx, kind, cfg.basePips));
         });
-        state.reserveEnemies = 0;
+        state.spawnCounter = cfg.fixedKinds.length;
+        state.reserveEnemies = Math.max(0, cfg.totalEnemies - cfg.fixedKinds.length);
       } else if (cfg.pool === 'boss' && cfg.bossPhases) {
         state.monsters.push(createBossMonster(0, cfg.bossPhases));
         state.reserveEnemies = 0;
