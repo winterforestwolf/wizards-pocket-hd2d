@@ -1594,13 +1594,13 @@
       opacity: 1;
       pointer-events: auto;
     }
-    /* 2D 탑다운 도트 타일맵 월드 (16x16 x 2 = 32px, 마나숲 34x104=1088x3328 / 마을 20x30=640x960) + HD 광원/이펙트 */
+    /* 2D 탑다운 도트 타일맵 월드 (16x16 x 2 = 32px, 마나숲 34x90=1088x2880 / 마을 20x30=640x960) */
     #advWorld {
       position: absolute;
       left: 0;
       top: 0;
       width: 1088px;
-      height: 3328px;
+      height: 2880px;
       background: #17301a;
       image-rendering: pixelated;
       transform-origin: 0 0;
@@ -1623,19 +1623,19 @@
     #advTileOverheadCanvas {
       z-index: 16;
     }
-    /* 모닥불 3프레임 도트 불꽃 + 2px 불씨 상승 애니메이션 */
+    /* 모닥불 2x2 (64x64px) 3프레임 도트 불꽃 + 2px 불씨 상승 애니메이션 */
     .adv-campfire-wrap {
       position: relative;
-      width: 40px;
-      height: 40px;
+      width: 64px;
+      height: 64px;
       pointer-events: none;
     }
     .adv-campfire-wrap .adv-cf-frame {
       position: absolute;
       left: 0;
       top: 0;
-      width: 40px;
-      height: 40px;
+      width: 64px;
+      height: 64px;
       image-rendering: pixelated;
       pointer-events: none;
       opacity: 0;
@@ -1670,16 +1670,22 @@
       opacity: 0;
     }
     .adv-cf-ember.e1 {
-      left: 16px;
-      top: 10px;
+      left: 24px;
+      top: 18px;
       background: #fef08a;
       animation: advCfEmber1 1.05s steps(6, end) infinite;
     }
     .adv-cf-ember.e2 {
-      left: 22px;
-      top: 12px;
+      left: 38px;
+      top: 20px;
       background: #fb923c;
       animation: advCfEmber2 1.25s steps(6, end) 0.45s infinite;
+    }
+    .adv-cf-ember.e3 {
+      left: 30px;
+      top: 14px;
+      background: #fef9c3;
+      animation: advCfEmber1 0.92s steps(6, end) 0.22s infinite;
     }
     @keyframes advCfEmber1 {
       0%   { transform: translate(0, 0); opacity: 0; }
@@ -1876,10 +1882,10 @@
     .adv-road-sign.hidden {
       display: none !important;
     }
-    /* 월드 인터랙션 오브젝트 */
+    /* 월드 인터랙션 오브젝트 (타일 하단 정중앙 앵커) */
     .adv-obj {
       position: absolute;
-      transform: translate(-50%, -82%);
+      transform: translate(-50%, -100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1942,7 +1948,7 @@
     }
     .adv-obj-shadow {
       position: absolute;
-      bottom: -3px;
+      bottom: -2px;
       width: 78%;
       height: 8px;
       background: rgba(12, 18, 14, 0.44);
@@ -2017,9 +2023,13 @@
       white-space: nowrap;
       pointer-events: none;
     }
-    /* 특수장소 하단 표지판 배지 (중복 이름표 없이 단일 표시) */
+    /* 특수장소 하단 표지판 배지 (절대 배치로 앵커 왜곡 방지 · 중복 이름표 없이 단일 표시) */
     .adv-obj-badge {
-      margin-top: 3px;
+      position: absolute;
+      top: calc(100% + 2px);
+      left: 50%;
+      transform: translateX(-50%);
+      margin-top: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -2053,6 +2063,9 @@
       left: 0;
       top: 0;
       z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       pointer-events: none;
       will-change: transform;
     }
@@ -2075,6 +2088,9 @@
       left: 0;
       top: 0;
       z-index: 11;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       cursor: pointer;
       will-change: transform;
     }
@@ -3443,30 +3459,30 @@
           <span class="adv-firefly" data-adv-map="forest" style="left:870px;top:1085px;animation-delay:1.5s;"></span>
 
           <!-- ===== [통합 마나숲 v42] 야영지 (햇빛 드는 공터) ===== -->
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="campfire" role="button" aria-label="모닥불" style="left:544px;top:2240px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="campfire" role="button" aria-label="모닥불" style="left:544px;top:2272px;">
             <div class="adv-campfire-wrap" id="advCampfireSprite"></div>
-            <div class="adv-obj-shadow" style="width:34px;height:8px;bottom:2px;background:rgba(14,10,18,0.36);"></div>
+            <div class="adv-obj-shadow" style="width:56px;height:10px;bottom:0px;background:rgba(14,10,18,0.36);"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="tent" role="button" aria-label="마법사의 텐트" style="left:448px;top:2112px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="tent" role="button" aria-label="마법사의 텐트" style="left:448px;top:2144px;">
             <span class="adv-obj-marker bubble-icon hidden" id="advMarkerTent"></span>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 48" width="60" height="48" shape-rendering="crispEdges"><rect x="28" y="0" width="4" height="2" fill="#140c1c"/><rect x="26" y="2" width="2" height="2" fill="#140c1c"/><rect x="28" y="2" width="4" height="2" fill="#facc15"/><rect x="32" y="2" width="2" height="2" fill="#140c1c"/><rect x="24" y="4" width="2" height="2" fill="#140c1c"/><rect x="26" y="4" width="8" height="2" fill="#3b82f6"/><rect x="34" y="4" width="4" height="2" fill="#140c1c"/><rect x="22" y="6" width="2" height="2" fill="#140c1c"/><rect x="24" y="6" width="4" height="2" fill="#3b82f6"/><rect x="28" y="6" width="2" height="2" fill="#2563eb"/><rect x="30" y="6" width="8" height="2" fill="#3b82f6"/><rect x="38" y="6" width="2" height="2" fill="#140c1c"/><rect x="20" y="8" width="2" height="2" fill="#140c1c"/><rect x="22" y="8" width="4" height="2" fill="#3b82f6"/><rect x="26" y="8" width="2" height="2" fill="#2563eb"/><rect x="28" y="8" width="8" height="2" fill="#3b82f6"/><rect x="36" y="8" width="2" height="2" fill="#2563eb"/><rect x="38" y="8" width="2" height="2" fill="#3b82f6"/><rect x="40" y="8" width="2" height="2" fill="#140c1c"/><rect x="18" y="10" width="2" height="2" fill="#140c1c"/><rect x="20" y="10" width="4" height="2" fill="#3b82f6"/><rect x="24" y="10" width="2" height="2" fill="#2563eb"/><rect x="26" y="10" width="12" height="2" fill="#3b82f6"/><rect x="38" y="10" width="2" height="2" fill="#2563eb"/><rect x="40" y="10" width="2" height="2" fill="#3b82f6"/><rect x="42" y="10" width="2" height="2" fill="#140c1c"/><rect x="16" y="12" width="2" height="2" fill="#140c1c"/><rect x="18" y="12" width="4" height="2" fill="#3b82f6"/><rect x="22" y="12" width="2" height="2" fill="#2563eb"/><rect x="24" y="12" width="4" height="2" fill="#3b82f6"/><rect x="28" y="12" width="4" height="2" fill="#facc15"/><rect x="32" y="12" width="8" height="2" fill="#3b82f6"/><rect x="40" y="12" width="2" height="2" fill="#2563eb"/><rect x="42" y="12" width="2" height="2" fill="#3b82f6"/><rect x="44" y="12" width="2" height="2" fill="#140c1c"/><rect x="14" y="14" width="2" height="2" fill="#140c1c"/><rect x="16" y="14" width="4" height="2" fill="#3b82f6"/><rect x="20" y="14" width="2" height="2" fill="#2563eb"/><rect x="22" y="14" width="4" height="2" fill="#3b82f6"/><rect x="26" y="14" width="8" height="2" fill="#facc15"/><rect x="34" y="14" width="8" height="2" fill="#3b82f6"/><rect x="42" y="14" width="2" height="2" fill="#2563eb"/><rect x="44" y="14" width="2" height="2" fill="#3b82f6"/><rect x="46" y="14" width="2" height="2" fill="#140c1c"/><rect x="12" y="16" width="2" height="2" fill="#140c1c"/><rect x="14" y="16" width="4" height="2" fill="#3b82f6"/><rect x="18" y="16" width="2" height="2" fill="#2563eb"/><rect x="20" y="16" width="8" height="2" fill="#3b82f6"/><rect x="28" y="16" width="4" height="2" fill="#facc15"/><rect x="32" y="16" width="12" height="2" fill="#3b82f6"/><rect x="44" y="16" width="2" height="2" fill="#2563eb"/><rect x="46" y="16" width="2" height="2" fill="#3b82f6"/><rect x="48" y="16" width="2" height="2" fill="#140c1c"/><rect x="10" y="18" width="2" height="2" fill="#140c1c"/><rect x="12" y="18" width="4" height="2" fill="#3b82f6"/><rect x="16" y="18" width="2" height="2" fill="#2563eb"/><rect x="18" y="18" width="28" height="2" fill="#3b82f6"/><rect x="46" y="18" width="2" height="2" fill="#2563eb"/><rect x="48" y="18" width="2" height="2" fill="#3b82f6"/><rect x="50" y="18" width="2" height="2" fill="#140c1c"/><rect x="8" y="20" width="2" height="2" fill="#140c1c"/><rect x="10" y="20" width="4" height="2" fill="#3b82f6"/><rect x="14" y="20" width="2" height="2" fill="#2563eb"/><rect x="16" y="20" width="10" height="2" fill="#3b82f6"/><rect x="26" y="20" width="4" height="2" fill="#140c1c"/><rect x="30" y="20" width="18" height="2" fill="#3b82f6"/><rect x="48" y="20" width="2" height="2" fill="#2563eb"/><rect x="50" y="20" width="2" height="2" fill="#3b82f6"/><rect x="52" y="20" width="2" height="2" fill="#140c1c"/><rect x="6" y="22" width="2" height="2" fill="#140c1c"/><rect x="8" y="22" width="4" height="2" fill="#3b82f6"/><rect x="12" y="22" width="2" height="2" fill="#2563eb"/><rect x="14" y="22" width="10" height="2" fill="#3b82f6"/><rect x="24" y="22" width="2" height="2" fill="#140c1c"/><rect x="26" y="22" width="4" height="2" fill="#0f172a"/><rect x="30" y="22" width="2" height="2" fill="#140c1c"/><rect x="32" y="22" width="18" height="2" fill="#3b82f6"/><rect x="50" y="22" width="2" height="2" fill="#2563eb"/><rect x="52" y="22" width="2" height="2" fill="#3b82f6"/><rect x="54" y="22" width="2" height="2" fill="#140c1c"/><rect x="4" y="24" width="2" height="2" fill="#140c1c"/><rect x="6" y="24" width="4" height="2" fill="#3b82f6"/><rect x="10" y="24" width="2" height="2" fill="#2563eb"/><rect x="12" y="24" width="10" height="2" fill="#3b82f6"/><rect x="22" y="24" width="2" height="2" fill="#140c1c"/><rect x="24" y="24" width="8" height="2" fill="#0f172a"/><rect x="32" y="24" width="2" height="2" fill="#140c1c"/><rect x="34" y="24" width="18" height="2" fill="#3b82f6"/><rect x="52" y="24" width="2" height="2" fill="#2563eb"/><rect x="54" y="24" width="2" height="2" fill="#3b82f6"/><rect x="56" y="24" width="2" height="2" fill="#140c1c"/><rect x="2" y="26" width="2" height="2" fill="#140c1c"/><rect x="4" y="26" width="4" height="2" fill="#3b82f6"/><rect x="8" y="26" width="2" height="2" fill="#2563eb"/><rect x="10" y="26" width="10" height="2" fill="#3b82f6"/><rect x="20" y="26" width="2" height="2" fill="#140c1c"/><rect x="22" y="26" width="12" height="2" fill="#0f172a"/><rect x="34" y="26" width="2" height="2" fill="#140c1c"/><rect x="36" y="26" width="18" height="2" fill="#3b82f6"/><rect x="54" y="26" width="2" height="2" fill="#2563eb"/><rect x="56" y="26" width="2" height="2" fill="#3b82f6"/><rect x="58" y="26" width="2" height="2" fill="#140c1c"/><rect x="2" y="28" width="2" height="2" fill="#140c1c"/><rect x="4" y="28" width="2" height="2" fill="#3b82f6"/><rect x="6" y="28" width="2" height="2" fill="#2563eb"/><rect x="8" y="28" width="10" height="2" fill="#3b82f6"/><rect x="18" y="28" width="2" height="2" fill="#140c1c"/><rect x="20" y="28" width="6" height="2" fill="#0f172a"/><rect x="26" y="28" width="4" height="2" fill="#fef08a"/><rect x="30" y="28" width="6" height="2" fill="#0f172a"/><rect x="36" y="28" width="2" height="2" fill="#140c1c"/><rect x="38" y="28" width="16" height="2" fill="#3b82f6"/><rect x="54" y="28" width="2" height="2" fill="#2563eb"/><rect x="56" y="28" width="2" height="2" fill="#3b82f6"/><rect x="58" y="28" width="2" height="2" fill="#140c1c"/><rect x="2" y="30" width="2" height="2" fill="#140c1c"/><rect x="4" y="30" width="14" height="2" fill="#3b82f6"/><rect x="18" y="30" width="2" height="2" fill="#140c1c"/><rect x="20" y="30" width="4" height="2" fill="#0f172a"/><rect x="24" y="30" width="8" height="2" fill="#fef08a"/><rect x="32" y="30" width="4" height="2" fill="#0f172a"/><rect x="36" y="30" width="2" height="2" fill="#140c1c"/><rect x="38" y="30" width="20" height="2" fill="#3b82f6"/><rect x="58" y="30" width="2" height="2" fill="#140c1c"/><rect x="2" y="32" width="2" height="2" fill="#140c1c"/><rect x="4" y="32" width="14" height="2" fill="#3b82f6"/><rect x="18" y="32" width="2" height="2" fill="#140c1c"/><rect x="20" y="32" width="6" height="2" fill="#0f172a"/><rect x="26" y="32" width="4" height="2" fill="#fef08a"/><rect x="30" y="32" width="6" height="2" fill="#0f172a"/><rect x="36" y="32" width="2" height="2" fill="#140c1c"/><rect x="38" y="32" width="20" height="2" fill="#3b82f6"/><rect x="58" y="32" width="2" height="2" fill="#140c1c"/><rect x="2" y="34" width="2" height="2" fill="#140c1c"/><rect x="4" y="34" width="14" height="2" fill="#3b82f6"/><rect x="18" y="34" width="2" height="2" fill="#140c1c"/><rect x="20" y="34" width="16" height="2" fill="#0f172a"/><rect x="36" y="34" width="2" height="2" fill="#140c1c"/><rect x="38" y="34" width="20" height="2" fill="#3b82f6"/><rect x="58" y="34" width="2" height="2" fill="#140c1c"/><rect x="2" y="36" width="2" height="2" fill="#140c1c"/><rect x="4" y="36" width="14" height="2" fill="#3b82f6"/><rect x="18" y="36" width="2" height="2" fill="#140c1c"/><rect x="20" y="36" width="16" height="2" fill="#0f172a"/><rect x="36" y="36" width="2" height="2" fill="#140c1c"/><rect x="38" y="36" width="20" height="2" fill="#3b82f6"/><rect x="58" y="36" width="2" height="2" fill="#140c1c"/><rect x="2" y="38" width="2" height="2" fill="#140c1c"/><rect x="4" y="38" width="4" height="2" fill="#3b82f6"/><rect x="8" y="38" width="4" height="2" fill="#1d4ed8"/><rect x="12" y="38" width="6" height="2" fill="#3b82f6"/><rect x="18" y="38" width="2" height="2" fill="#140c1c"/><rect x="20" y="38" width="16" height="2" fill="#0f172a"/><rect x="36" y="38" width="2" height="2" fill="#140c1c"/><rect x="38" y="38" width="6" height="2" fill="#3b82f6"/><rect x="44" y="38" width="4" height="2" fill="#1d4ed8"/><rect x="48" y="38" width="10" height="2" fill="#3b82f6"/><rect x="58" y="38" width="2" height="2" fill="#140c1c"/><rect x="2" y="40" width="2" height="2" fill="#140c1c"/><rect x="4" y="40" width="2" height="2" fill="#3b82f6"/><rect x="6" y="40" width="8" height="2" fill="#1d4ed8"/><rect x="14" y="40" width="4" height="2" fill="#3b82f6"/><rect x="18" y="40" width="2" height="2" fill="#140c1c"/><rect x="20" y="40" width="16" height="2" fill="#0f172a"/><rect x="36" y="40" width="2" height="2" fill="#140c1c"/><rect x="38" y="40" width="4" height="2" fill="#3b82f6"/><rect x="42" y="40" width="8" height="2" fill="#1d4ed8"/><rect x="50" y="40" width="8" height="2" fill="#3b82f6"/><rect x="58" y="40" width="2" height="2" fill="#140c1c"/><rect x="2" y="42" width="18" height="2" fill="#140c1c"/><rect x="20" y="42" width="16" height="2" fill="#0f172a"/><rect x="36" y="42" width="24" height="2" fill="#140c1c"/></svg>
-            <div class="adv-obj-shadow" style="width:56px;height:9px;bottom:2px;background:rgba(14,10,18,0.36);"></div>
+            <div class="adv-sprite-slot" id="advSpriteTent"></div>
+            <div class="adv-obj-shadow" style="width:60px;height:10px;bottom:0px;background:rgba(14,10,18,0.36);"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="storage_box" role="button" aria-label="보관함" style="left:392px;top:2156px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="storage_box" role="button" aria-label="보관함" style="left:400px;top:2144px;">
             <span class="adv-obj-marker bubble-icon" id="advMarkerStorageBox"></span>
             <div class="adv-sprite-slot" id="advSpriteStorageBox"></div>
             <div class="adv-obj-shadow" style="width:26px;"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="wizard" role="button" aria-label="죽은 마법사" style="left:644px;top:2124px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="wizard" role="button" aria-label="죽은 마법사" style="left:640px;top:2144px;">
             <span class="adv-obj-marker bubble-icon hidden" id="advMarkerWizard"></span>
             <div id="advWizardSprite"></div>
-            <div class="adv-obj-shadow"></div>
+            <div class="adv-obj-shadow" style="width:54px;"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="pouch" role="button" aria-label="마법사의 주머니" style="left:624px;top:2196px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="pouch" role="button" aria-label="마법사의 주머니" style="left:624px;top:2208px;">
             <span id="advPouchFocusRing" class="pouch-focus-ring hidden" aria-hidden="true"></span>
             <span class="adv-obj-marker bubble-icon" id="advMarkerPouch"></span>
             <div class="adv-pouch-wrap">
@@ -3478,95 +3494,95 @@
             <div class="adv-obj-shadow" style="width:24px;"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="feather" role="button" aria-label="검은 깃털" style="left:416px;top:2348px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="feather" role="button" aria-label="검은 깃털" style="left:432px;top:2368px;">
             <span class="adv-obj-marker bubble-icon" id="advMarkerFeather"></span>
             <div class="adv-sprite-slot" id="advSpriteFeather"></div>
             <div class="adv-obj-shadow" style="width:22px;"></div>
           </div>
 
           <!-- 야영지 복귀 시 출현: 피에 이끌린 마물 (Stage 4 마법봉 튜토) -->
-          <div class="adv-obj hidden" data-adv-map="forest" data-adv-obj="blood_fiend" role="button" aria-label="피에 이끌린 마물" style="left:604px;top:2138px;">
+          <div class="adv-obj hidden" data-adv-map="forest" data-adv-obj="blood_fiend" role="button" aria-label="피에 이끌린 마물" style="left:592px;top:2144px;">
             <div class="adv-roam-sprite fiend-attacking" id="advSpriteBloodFiend"></div>
-            <div class="adv-obj-shadow" style="width:28px;"></div>
+            <div class="adv-obj-shadow" style="width:26px;"></div>
           </div>
 
-          <!-- ===== [통합 마나숲 v42] 남쪽 숲길 (좁은 오솔길, 기존 절반 길이) ===== -->
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="south_monster" role="button" aria-label="길막 마물" style="left:544px;top:1776px;">
+          <!-- ===== [통합 마나숲 v43] 남쪽 숲길 (좁은 2타일 오솔길) ===== -->
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="south_monster" role="button" aria-label="길막 마물" style="left:544px;top:1792px;">
             <div class="adv-roam-sprite" id="advSpriteSouthMonster"></div>
-            <div class="adv-obj-shadow"></div>
+            <div class="adv-obj-shadow" style="width:26px;"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="footprints" role="button" aria-label="수상한 발자국" style="left:544px;top:1584px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="footprints" role="button" aria-label="수상한 발자국" style="left:528px;top:1600px;">
             <div class="adv-sprite-slot" id="advSpriteFootprints"></div>
           </div>
 
-          <!-- ===== [통합 마나숲 v42] 깊은 숲 (오솔길 끊긴 풀밭 갈림길) ===== -->
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="center_monster" role="button" aria-label="깊은 숲 마물" style="left:544px;top:1120px;">
+          <!-- ===== [통합 마나숲 v43] 깊은 숲 (오솔길 끊긴 풀밭 갈림길) ===== -->
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="center_monster" role="button" aria-label="깊은 숲 마물" style="left:560px;top:1120px;">
             <div class="adv-roam-sprite" id="advSpriteCenterMonster"></div>
-            <div class="adv-obj-shadow"></div>
+            <div class="adv-obj-shadow" style="width:26px;"></div>
           </div>
 
           <div class="adv-obj" data-adv-map="forest" data-adv-obj="mud_note" role="button" aria-label="떨어진 쪽지" style="left:656px;top:1184px;">
             <div class="adv-sprite-slot" id="advSpriteMudNote"></div>
-            <div class="adv-obj-shadow" style="width:18px;"></div>
+            <div class="adv-obj-shadow" style="width:20px;"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="west_monster" role="button" aria-label="두루마리 수호 마물" style="left:320px;top:1088px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="west_monster" role="button" aria-label="두루마리 수호 마물" style="left:320px;top:1120px;">
             <div class="adv-roam-sprite" id="advSpriteWestMonster"></div>
-            <div class="adv-obj-shadow" style="width:36px;"></div>
+            <div class="adv-obj-shadow" style="width:54px;height:9px;bottom:-1px;"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="revive_scroll" role="button" aria-label="좀비 부활 두루마리(반값특가!)" style="left:208px;top:1088px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="revive_scroll" role="button" aria-label="좀비 부활 두루마리(반값특가!)" style="left:208px;top:1120px;">
             <span class="adv-obj-marker bubble-icon" id="advMarkerReviveScroll"></span>
             <div class="adv-sprite-slot" id="advSpriteReviveScroll"></div>
             <div class="adv-obj-shadow" style="width:24px;"></div>
           </div>
 
-          <div class="adv-obj adv-glint-obj glint-hidden" data-adv-map="forest" data-adv-obj="deep_gold" role="button" aria-label="빛나는 물체" style="left:912px;top:1088px;">
+          <div class="adv-obj adv-glint-obj glint-hidden" data-adv-map="forest" data-adv-obj="deep_gold" role="button" aria-label="빛나는 물체" style="left:912px;top:1120px;">
             <div class="adv-glint-visual" data-glint-theme="gold"></div>
           </div>
 
-          <!-- ===== [통합 마나숲 v42] 북쪽 숲길 (오솔길 재개 → 초승달 마을) ===== -->
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="signpost" role="button" aria-label="숲길 표지판" style="left:598px;top:650px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 28" width="36" height="28" shape-rendering="crispEdges"><rect x="12" y="0" width="12" height="2" fill="#27170c"/><rect x="8" y="2" width="4" height="2" fill="#27170c"/><rect x="12" y="2" width="12" height="2" fill="#b45309"/><rect x="24" y="2" width="6" height="2" fill="#27170c"/><rect x="4" y="4" width="4" height="2" fill="#27170c"/><rect x="8" y="4" width="4" height="2" fill="#b45309"/><rect x="12" y="4" width="8" height="2" fill="#78350f"/><rect x="20" y="4" width="8" height="2" fill="#b45309"/><rect x="28" y="4" width="4" height="2" fill="#27170c"/><rect x="2" y="6" width="2" height="2" fill="#27170c"/><rect x="4" y="6" width="26" height="2" fill="#b45309"/><rect x="30" y="6" width="2" height="2" fill="#78350f"/><rect x="32" y="6" width="2" height="2" fill="#27170c"/><rect x="2" y="8" width="2" height="2" fill="#27170c"/><rect x="4" y="8" width="4" height="2" fill="#b45309"/><rect x="8" y="8" width="2" height="2" fill="#78350f"/><rect x="10" y="8" width="2" height="2" fill="#b45309"/><rect x="12" y="8" width="4" height="2" fill="#78350f"/><rect x="16" y="8" width="6" height="2" fill="#b45309"/><rect x="22" y="8" width="2" height="2" fill="#78350f"/><rect x="24" y="8" width="6" height="2" fill="#b45309"/><rect x="30" y="8" width="2" height="2" fill="#78350f"/><rect x="32" y="8" width="2" height="2" fill="#27170c"/><rect x="4" y="10" width="4" height="2" fill="#27170c"/><rect x="8" y="10" width="20" height="2" fill="#b45309"/><rect x="28" y="10" width="4" height="2" fill="#27170c"/><rect x="8" y="12" width="8" height="2" fill="#27170c"/><rect x="16" y="12" width="4" height="2" fill="#b45309"/><rect x="20" y="12" width="8" height="2" fill="#27170c"/><rect x="14" y="14" width="2" height="2" fill="#27170c"/><rect x="16" y="14" width="4" height="2" fill="#b45309"/><rect x="20" y="14" width="2" height="2" fill="#27170c"/><rect x="14" y="16" width="2" height="2" fill="#27170c"/><rect x="16" y="16" width="2" height="2" fill="#b45309"/><rect x="18" y="16" width="2" height="2" fill="#78350f"/><rect x="20" y="16" width="2" height="2" fill="#27170c"/><rect x="14" y="18" width="2" height="2" fill="#27170c"/><rect x="16" y="18" width="2" height="2" fill="#b45309"/><rect x="18" y="18" width="2" height="2" fill="#78350f"/><rect x="20" y="18" width="2" height="2" fill="#27170c"/><rect x="12" y="20" width="4" height="2" fill="#27170c"/><rect x="16" y="20" width="2" height="2" fill="#b45309"/><rect x="18" y="20" width="2" height="2" fill="#78350f"/><rect x="20" y="20" width="4" height="2" fill="#27170c"/><rect x="10" y="22" width="2" height="2" fill="#27170c"/><rect x="12" y="22" width="4" height="2" fill="#4d7c0f"/><rect x="16" y="22" width="4" height="2" fill="#b45309"/><rect x="20" y="22" width="4" height="2" fill="#4d7c0f"/><rect x="24" y="22" width="2" height="2" fill="#27170c"/><rect x="12" y="24" width="12" height="2" fill="#27170c"/></svg>
-            <div class="adv-obj-shadow"></div>
+          <!-- ===== [통합 마나숲 v43] 북쪽 숲길 (오솔길 재개 → 초승달 마을) ===== -->
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="signpost" role="button" aria-label="숲길 표지판" style="left:592px;top:672px;">
+            <div class="adv-sprite-slot" id="advSpriteSignpost"></div>
+            <div class="adv-obj-shadow" style="width:24px;"></div>
           </div>
 
           <!-- 초승달 마을로 이어지는 북쪽 관문 (부활 완료 전에도 입구 노출, 터치 시 제한 대사) -->
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="village_gate" style="left:544px;top:112px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 28" width="44" height="28" shape-rendering="crispEdges"><rect x="16" y="0" width="12" height="2" fill="#1a1526"/><rect x="12" y="2" width="4" height="2" fill="#1a1526"/><rect x="16" y="2" width="12" height="2" fill="#eab308"/><rect x="28" y="2" width="4" height="2" fill="#1a1526"/><rect x="10" y="4" width="2" height="2" fill="#1a1526"/><rect x="12" y="4" width="4" height="2" fill="#eab308"/><rect x="16" y="4" width="12" height="2" fill="#fef08a"/><rect x="28" y="4" width="4" height="2" fill="#eab308"/><rect x="32" y="4" width="2" height="2" fill="#1a1526"/><rect x="8" y="6" width="2" height="2" fill="#1a1526"/><rect x="10" y="6" width="2" height="2" fill="#eab308"/><rect x="12" y="6" width="4" height="2" fill="#fef08a"/><rect x="16" y="6" width="12" height="2" fill="#ffffff"/><rect x="28" y="6" width="4" height="2" fill="#fef08a"/><rect x="32" y="6" width="2" height="2" fill="#eab308"/><rect x="34" y="6" width="2" height="2" fill="#1a1526"/><rect x="8" y="8" width="2" height="2" fill="#1a1526"/><rect x="10" y="8" width="2" height="2" fill="#eab308"/><rect x="12" y="8" width="4" height="2" fill="#fef08a"/><rect x="16" y="8" width="2" height="2" fill="#ffffff"/><rect x="18" y="8" width="8" height="2" fill="#fef08a"/><rect x="26" y="8" width="2" height="2" fill="#ffffff"/><rect x="28" y="8" width="4" height="2" fill="#fef08a"/><rect x="32" y="8" width="2" height="2" fill="#eab308"/><rect x="34" y="8" width="2" height="2" fill="#1a1526"/><rect x="10" y="10" width="2" height="2" fill="#1a1526"/><rect x="12" y="10" width="4" height="2" fill="#eab308"/><rect x="16" y="10" width="12" height="2" fill="#fef08a"/><rect x="28" y="10" width="4" height="2" fill="#eab308"/><rect x="32" y="10" width="2" height="2" fill="#1a1526"/><rect x="12" y="12" width="4" height="2" fill="#1a1526"/><rect x="16" y="12" width="12" height="2" fill="#cbd5e1"/><rect x="28" y="12" width="4" height="2" fill="#1a1526"/><rect x="10" y="14" width="2" height="2" fill="#1a1526"/><rect x="12" y="14" width="4" height="2" fill="#cbd5e1"/><rect x="16" y="14" width="4" height="2" fill="#64748b"/><rect x="20" y="14" width="4" height="2" fill="#cbd5e1"/><rect x="24" y="14" width="4" height="2" fill="#64748b"/><rect x="28" y="14" width="4" height="2" fill="#cbd5e1"/><rect x="32" y="14" width="2" height="2" fill="#1a1526"/><rect x="8" y="16" width="2" height="2" fill="#1a1526"/><rect x="10" y="16" width="4" height="2" fill="#cbd5e1"/><rect x="14" y="16" width="4" height="2" fill="#64748b"/><rect x="18" y="16" width="8" height="2" fill="#cbd5e1"/><rect x="26" y="16" width="4" height="2" fill="#64748b"/><rect x="30" y="16" width="4" height="2" fill="#cbd5e1"/><rect x="34" y="16" width="2" height="2" fill="#1a1526"/><rect x="6" y="18" width="4" height="2" fill="#1a1526"/><rect x="10" y="18" width="4" height="2" fill="#cbd5e1"/><rect x="14" y="18" width="16" height="2" fill="#64748b"/><rect x="30" y="18" width="4" height="2" fill="#cbd5e1"/><rect x="34" y="18" width="4" height="2" fill="#1a1526"/><rect x="4" y="20" width="2" height="2" fill="#1a1526"/><rect x="6" y="20" width="4" height="2" fill="#eab308"/><rect x="10" y="20" width="4" height="2" fill="#cbd5e1"/><rect x="14" y="20" width="4" height="2" fill="#64748b"/><rect x="18" y="20" width="8" height="2" fill="#cbd5e1"/><rect x="26" y="20" width="4" height="2" fill="#64748b"/><rect x="30" y="20" width="4" height="2" fill="#cbd5e1"/><rect x="34" y="20" width="4" height="2" fill="#eab308"/><rect x="38" y="20" width="2" height="2" fill="#1a1526"/><rect x="4" y="22" width="2" height="2" fill="#1a1526"/><rect x="6" y="22" width="8" height="2" fill="#eab308"/><rect x="14" y="22" width="16" height="2" fill="#cbd5e1"/><rect x="30" y="22" width="8" height="2" fill="#eab308"/><rect x="38" y="22" width="2" height="2" fill="#1a1526"/><rect x="6" y="24" width="32" height="2" fill="#1a1526"/></svg>
-            <div class="adv-obj-shadow"></div>
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="village_gate" style="left:544px;top:128px;">
+            <div class="adv-sprite-slot" id="advSpriteVillageGate"></div>
+            <div class="adv-obj-shadow" style="width:54px;"></div>
             <span class="adv-obj-badge village"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="6" y="0" width="4" height="2" fill="#140c1c"/><rect x="4" y="2" width="2" height="2" fill="#140c1c"/><rect x="6" y="2" width="4" height="2" fill="#6366f1"/><rect x="10" y="2" width="2" height="2" fill="#140c1c"/><rect x="2" y="4" width="2" height="2" fill="#140c1c"/><rect x="4" y="4" width="8" height="2" fill="#6366f1"/><rect x="12" y="4" width="2" height="2" fill="#140c1c"/><rect x="0" y="6" width="2" height="2" fill="#140c1c"/><rect x="2" y="6" width="12" height="2" fill="#6366f1"/><rect x="14" y="6" width="2" height="2" fill="#140c1c"/><rect x="2" y="8" width="2" height="2" fill="#140c1c"/><rect x="4" y="8" width="8" height="2" fill="#fef3c7"/><rect x="12" y="8" width="2" height="2" fill="#140c1c"/><rect x="2" y="10" width="2" height="2" fill="#140c1c"/><rect x="4" y="10" width="2" height="2" fill="#fef3c7"/><rect x="6" y="10" width="4" height="2" fill="#fde047"/><rect x="10" y="10" width="2" height="2" fill="#fef3c7"/><rect x="12" y="10" width="2" height="2" fill="#140c1c"/><rect x="2" y="12" width="2" height="2" fill="#140c1c"/><rect x="4" y="12" width="2" height="2" fill="#fef3c7"/><rect x="6" y="12" width="4" height="2" fill="#78350f"/><rect x="10" y="12" width="2" height="2" fill="#fef3c7"/><rect x="12" y="12" width="2" height="2" fill="#140c1c"/><rect x="2" y="14" width="12" height="2" fill="#140c1c"/></svg> <span data-i18n="label.village_gate">초승달 마을</span></span>
           </div>
 
           <!-- ===== [마을 맵] 초승달 마을 (단일 하단 도트 표지판 배지 · 중복 텍스트 제거) ===== -->
-          <div class="adv-obj hidden" data-adv-map="village" data-adv-obj="village_hunting" style="left:320px;top:235px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 36" width="40" height="36" shape-rendering="crispEdges"><rect x="8" y="0" width="4" height="2" fill="#1c1018"/><rect x="28" y="0" width="4" height="2" fill="#1c1018"/><rect x="6" y="2" width="2" height="2" fill="#1c1018"/><rect x="8" y="2" width="4" height="2" fill="#e2e8f0"/><rect x="12" y="2" width="2" height="2" fill="#1c1018"/><rect x="26" y="2" width="2" height="2" fill="#1c1018"/><rect x="28" y="2" width="4" height="2" fill="#e2e8f0"/><rect x="32" y="2" width="2" height="2" fill="#1c1018"/><rect x="8" y="4" width="2" height="2" fill="#1c1018"/><rect x="10" y="4" width="4" height="2" fill="#e2e8f0"/><rect x="14" y="4" width="2" height="2" fill="#1c1018"/><rect x="24" y="4" width="2" height="2" fill="#1c1018"/><rect x="26" y="4" width="4" height="2" fill="#e2e8f0"/><rect x="30" y="4" width="2" height="2" fill="#1c1018"/><rect x="10" y="6" width="2" height="2" fill="#1c1018"/><rect x="12" y="6" width="4" height="2" fill="#e2e8f0"/><rect x="16" y="6" width="8" height="2" fill="#1c1018"/><rect x="24" y="6" width="4" height="2" fill="#e2e8f0"/><rect x="28" y="6" width="2" height="2" fill="#1c1018"/><rect x="12" y="8" width="2" height="2" fill="#1c1018"/><rect x="14" y="8" width="4" height="2" fill="#e2e8f0"/><rect x="18" y="8" width="4" height="2" fill="#92400e"/><rect x="22" y="8" width="4" height="2" fill="#e2e8f0"/><rect x="26" y="8" width="2" height="2" fill="#1c1018"/><rect x="10" y="10" width="4" height="2" fill="#1c1018"/><rect x="14" y="10" width="2" height="2" fill="#eab308"/><rect x="16" y="10" width="8" height="2" fill="#92400e"/><rect x="24" y="10" width="2" height="2" fill="#eab308"/><rect x="26" y="10" width="4" height="2" fill="#1c1018"/><rect x="8" y="12" width="2" height="2" fill="#1c1018"/><rect x="10" y="12" width="4" height="2" fill="#e11d48"/><rect x="14" y="12" width="2" height="2" fill="#1c1018"/><rect x="16" y="12" width="8" height="2" fill="#92400e"/><rect x="24" y="12" width="2" height="2" fill="#1c1018"/><rect x="26" y="12" width="4" height="2" fill="#e11d48"/><rect x="30" y="12" width="2" height="2" fill="#1c1018"/><rect x="8" y="14" width="2" height="2" fill="#1c1018"/><rect x="10" y="14" width="4" height="2" fill="#e11d48"/><rect x="14" y="14" width="2" height="2" fill="#1c1018"/><rect x="16" y="14" width="2" height="2" fill="#92400e"/><rect x="18" y="14" width="4" height="2" fill="#78350f"/><rect x="22" y="14" width="2" height="2" fill="#92400e"/><rect x="24" y="14" width="2" height="2" fill="#1c1018"/><rect x="26" y="14" width="4" height="2" fill="#e11d48"/><rect x="30" y="14" width="2" height="2" fill="#1c1018"/><rect x="10" y="16" width="4" height="2" fill="#1c1018"/><rect x="14" y="16" width="2" height="2" fill="#eab308"/><rect x="16" y="16" width="8" height="2" fill="#92400e"/><rect x="24" y="16" width="2" height="2" fill="#eab308"/><rect x="26" y="16" width="4" height="2" fill="#1c1018"/><rect x="12" y="18" width="2" height="2" fill="#1c1018"/><rect x="14" y="18" width="4" height="2" fill="#e2e8f0"/><rect x="18" y="18" width="4" height="2" fill="#92400e"/><rect x="22" y="18" width="4" height="2" fill="#e2e8f0"/><rect x="26" y="18" width="2" height="2" fill="#1c1018"/><rect x="10" y="20" width="2" height="2" fill="#1c1018"/><rect x="12" y="20" width="4" height="2" fill="#e2e8f0"/><rect x="16" y="20" width="2" height="2" fill="#1c1018"/><rect x="18" y="20" width="4" height="2" fill="#92400e"/><rect x="22" y="20" width="2" height="2" fill="#1c1018"/><rect x="24" y="20" width="4" height="2" fill="#e2e8f0"/><rect x="28" y="20" width="2" height="2" fill="#1c1018"/><rect x="8" y="22" width="2" height="2" fill="#1c1018"/><rect x="10" y="22" width="4" height="2" fill="#eab308"/><rect x="14" y="22" width="2" height="2" fill="#1c1018"/><rect x="18" y="22" width="4" height="2" fill="#92400e"/><rect x="24" y="22" width="2" height="2" fill="#1c1018"/><rect x="26" y="22" width="4" height="2" fill="#eab308"/><rect x="30" y="22" width="2" height="2" fill="#1c1018"/><rect x="10" y="24" width="4" height="2" fill="#1c1018"/><rect x="18" y="24" width="4" height="2" fill="#92400e"/><rect x="26" y="24" width="4" height="2" fill="#1c1018"/><rect x="16" y="26" width="2" height="2" fill="#1c1018"/><rect x="18" y="26" width="2" height="2" fill="#92400e"/><rect x="20" y="26" width="2" height="2" fill="#78350f"/><rect x="22" y="26" width="2" height="2" fill="#1c1018"/><rect x="16" y="28" width="2" height="2" fill="#1c1018"/><rect x="18" y="28" width="2" height="2" fill="#92400e"/><rect x="20" y="28" width="2" height="2" fill="#78350f"/><rect x="22" y="28" width="2" height="2" fill="#1c1018"/><rect x="14" y="30" width="4" height="2" fill="#1c1018"/><rect x="18" y="30" width="2" height="2" fill="#92400e"/><rect x="20" y="30" width="2" height="2" fill="#78350f"/><rect x="22" y="30" width="4" height="2" fill="#1c1018"/><rect x="12" y="32" width="2" height="2" fill="#1c1018"/><rect x="14" y="32" width="12" height="2" fill="#eab308"/><rect x="26" y="32" width="4" height="2" fill="#1c1018"/><rect x="14" y="34" width="14" height="2" fill="#1c1018"/></svg>
-            <div class="adv-obj-shadow"></div>
+          <div class="adv-obj hidden" data-adv-map="village" data-adv-obj="village_hunting" style="left:320px;top:256px;">
+            <div class="adv-sprite-slot" id="advSpriteVillageHunting"></div>
+            <div class="adv-obj-shadow" style="width:26px;"></div>
             <span class="adv-obj-badge battle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="0" y="0" width="4" height="2" fill="#181020"/><rect x="12" y="0" width="4" height="2" fill="#181020"/><rect x="0" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="2" width="2" height="2" fill="#e2e8f0"/><rect x="4" y="2" width="2" height="2" fill="#181020"/><rect x="10" y="2" width="2" height="2" fill="#181020"/><rect x="12" y="2" width="2" height="2" fill="#e2e8f0"/><rect x="14" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="4" width="2" height="2" fill="#e2e8f0"/><rect x="6" y="4" width="4" height="2" fill="#181020"/><rect x="10" y="4" width="2" height="2" fill="#e2e8f0"/><rect x="12" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="6" width="2" height="2" fill="#181020"/><rect x="6" y="6" width="4" height="2" fill="#e2e8f0"/><rect x="10" y="6" width="2" height="2" fill="#181020"/><rect x="2" y="8" width="2" height="2" fill="#181020"/><rect x="4" y="8" width="2" height="2" fill="#facc15"/><rect x="6" y="8" width="4" height="2" fill="#181020"/><rect x="10" y="8" width="2" height="2" fill="#facc15"/><rect x="12" y="8" width="2" height="2" fill="#181020"/><rect x="0" y="10" width="2" height="2" fill="#181020"/><rect x="2" y="10" width="2" height="2" fill="#facc15"/><rect x="4" y="10" width="2" height="2" fill="#181020"/><rect x="10" y="10" width="2" height="2" fill="#181020"/><rect x="12" y="10" width="2" height="2" fill="#facc15"/><rect x="14" y="10" width="2" height="2" fill="#181020"/><rect x="0" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="12" width="2" height="2" fill="#92400e"/><rect x="4" y="12" width="2" height="2" fill="#181020"/><rect x="10" y="12" width="2" height="2" fill="#181020"/><rect x="12" y="12" width="2" height="2" fill="#92400e"/><rect x="14" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="14" width="2" height="2" fill="#181020"/><rect x="12" y="14" width="2" height="2" fill="#181020"/></svg> <span data-i18n="label.village_hunting">사냥터</span></span>
           </div>
 
-          <div class="adv-obj hidden" data-adv-map="village" data-adv-obj="village_shop" style="left:205px;top:355px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 32" width="36" height="32" shape-rendering="crispEdges"><rect x="4" y="0" width="28" height="2" fill="#23140c"/><rect x="2" y="2" width="2" height="2" fill="#23140c"/><rect x="4" y="2" width="4" height="2" fill="#ef4444"/><rect x="8" y="2" width="6" height="2" fill="#fef3c7"/><rect x="14" y="2" width="4" height="2" fill="#ef4444"/><rect x="18" y="2" width="6" height="2" fill="#fef3c7"/><rect x="24" y="2" width="4" height="2" fill="#ef4444"/><rect x="28" y="2" width="4" height="2" fill="#fef3c7"/><rect x="32" y="2" width="2" height="2" fill="#23140c"/><rect x="0" y="4" width="2" height="2" fill="#23140c"/><rect x="2" y="4" width="4" height="2" fill="#ef4444"/><rect x="6" y="4" width="6" height="2" fill="#fef3c7"/><rect x="12" y="4" width="4" height="2" fill="#ef4444"/><rect x="16" y="4" width="6" height="2" fill="#fef3c7"/><rect x="22" y="4" width="4" height="2" fill="#ef4444"/><rect x="26" y="4" width="6" height="2" fill="#fef3c7"/><rect x="32" y="4" width="2" height="2" fill="#ef4444"/><rect x="34" y="4" width="2" height="2" fill="#23140c"/><rect x="0" y="6" width="2" height="2" fill="#23140c"/><rect x="2" y="6" width="4" height="2" fill="#ef4444"/><rect x="6" y="6" width="6" height="2" fill="#fef3c7"/><rect x="12" y="6" width="4" height="2" fill="#ef4444"/><rect x="16" y="6" width="6" height="2" fill="#fef3c7"/><rect x="22" y="6" width="4" height="2" fill="#ef4444"/><rect x="26" y="6" width="6" height="2" fill="#fef3c7"/><rect x="32" y="6" width="2" height="2" fill="#ef4444"/><rect x="34" y="6" width="2" height="2" fill="#23140c"/><rect x="2" y="8" width="32" height="2" fill="#23140c"/><rect x="4" y="10" width="2" height="2" fill="#23140c"/><rect x="6" y="10" width="4" height="2" fill="#fef3c7"/><rect x="10" y="10" width="2" height="2" fill="#23140c"/><rect x="14" y="10" width="8" height="2" fill="#23140c"/><rect x="24" y="10" width="2" height="2" fill="#23140c"/><rect x="26" y="10" width="4" height="2" fill="#fef3c7"/><rect x="30" y="10" width="2" height="2" fill="#23140c"/><rect x="4" y="12" width="2" height="2" fill="#23140c"/><rect x="6" y="12" width="4" height="2" fill="#fef3c7"/><rect x="10" y="12" width="4" height="2" fill="#23140c"/><rect x="14" y="12" width="2" height="2" fill="#eab308"/><rect x="16" y="12" width="4" height="2" fill="#fef08a"/><rect x="20" y="12" width="2" height="2" fill="#eab308"/><rect x="22" y="12" width="4" height="2" fill="#23140c"/><rect x="26" y="12" width="4" height="2" fill="#fef3c7"/><rect x="30" y="12" width="2" height="2" fill="#23140c"/><rect x="4" y="14" width="2" height="2" fill="#23140c"/><rect x="6" y="14" width="4" height="2" fill="#fef3c7"/><rect x="10" y="14" width="2" height="2" fill="#23140c"/><rect x="12" y="14" width="2" height="2" fill="#eab308"/><rect x="14" y="14" width="8" height="2" fill="#fef08a"/><rect x="22" y="14" width="2" height="2" fill="#eab308"/><rect x="24" y="14" width="2" height="2" fill="#23140c"/><rect x="26" y="14" width="4" height="2" fill="#fef3c7"/><rect x="30" y="14" width="2" height="2" fill="#23140c"/><rect x="4" y="16" width="2" height="2" fill="#23140c"/><rect x="6" y="16" width="4" height="2" fill="#fef3c7"/><rect x="10" y="16" width="4" height="2" fill="#23140c"/><rect x="14" y="16" width="8" height="2" fill="#ef4444"/><rect x="22" y="16" width="4" height="2" fill="#23140c"/><rect x="26" y="16" width="4" height="2" fill="#fef3c7"/><rect x="30" y="16" width="2" height="2" fill="#23140c"/><rect x="4" y="18" width="2" height="2" fill="#23140c"/><rect x="6" y="18" width="4" height="2" fill="#fef3c7"/><rect x="10" y="18" width="2" height="2" fill="#23140c"/><rect x="12" y="18" width="4" height="2" fill="#ef4444"/><rect x="16" y="18" width="4" height="2" fill="#fca5a5"/><rect x="20" y="18" width="4" height="2" fill="#ef4444"/><rect x="24" y="18" width="2" height="2" fill="#23140c"/><rect x="26" y="18" width="4" height="2" fill="#fef3c7"/><rect x="30" y="18" width="2" height="2" fill="#23140c"/><rect x="4" y="20" width="2" height="2" fill="#23140c"/><rect x="6" y="20" width="4" height="2" fill="#fef3c7"/><rect x="10" y="20" width="4" height="2" fill="#23140c"/><rect x="14" y="20" width="8" height="2" fill="#ef4444"/><rect x="22" y="20" width="4" height="2" fill="#23140c"/><rect x="26" y="20" width="4" height="2" fill="#fef3c7"/><rect x="30" y="20" width="2" height="2" fill="#23140c"/><rect x="2" y="22" width="4" height="2" fill="#23140c"/><rect x="6" y="22" width="4" height="2" fill="#fef3c7"/><rect x="10" y="22" width="16" height="2" fill="#23140c"/><rect x="26" y="22" width="4" height="2" fill="#fef3c7"/><rect x="30" y="22" width="4" height="2" fill="#23140c"/><rect x="2" y="24" width="2" height="2" fill="#23140c"/><rect x="4" y="24" width="28" height="2" fill="#fef3c7"/><rect x="32" y="24" width="2" height="2" fill="#23140c"/><rect x="2" y="26" width="2" height="2" fill="#23140c"/><rect x="4" y="26" width="4" height="2" fill="#fef3c7"/><rect x="8" y="26" width="20" height="2" fill="#92400e"/><rect x="28" y="26" width="4" height="2" fill="#fef3c7"/><rect x="32" y="26" width="2" height="2" fill="#23140c"/><rect x="4" y="28" width="28" height="2" fill="#23140c"/></svg>
-            <div class="adv-obj-shadow"></div>
+          <div class="adv-obj hidden" data-adv-map="village" data-adv-obj="village_shop" style="left:208px;top:384px;">
+            <div class="adv-sprite-slot" id="advSpriteVillageShop"></div>
+            <div class="adv-obj-shadow" style="width:26px;"></div>
             <span class="adv-obj-badge village"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="4" y="0" width="8" height="2" fill="#23140c"/><rect x="4" y="2" width="2" height="2" fill="#23140c"/><rect x="6" y="2" width="4" height="2" fill="#eab308"/><rect x="10" y="2" width="2" height="2" fill="#23140c"/><rect x="2" y="4" width="4" height="2" fill="#23140c"/><rect x="6" y="4" width="4" height="2" fill="#eab308"/><rect x="10" y="4" width="4" height="2" fill="#23140c"/><rect x="0" y="6" width="2" height="2" fill="#23140c"/><rect x="2" y="6" width="4" height="2" fill="#ef4444"/><rect x="6" y="6" width="4" height="2" fill="#fca5a5"/><rect x="10" y="6" width="4" height="2" fill="#ef4444"/><rect x="14" y="6" width="2" height="2" fill="#23140c"/><rect x="0" y="8" width="2" height="2" fill="#23140c"/><rect x="2" y="8" width="12" height="2" fill="#ef4444"/><rect x="14" y="8" width="2" height="2" fill="#23140c"/><rect x="0" y="10" width="2" height="2" fill="#23140c"/><rect x="2" y="10" width="4" height="2" fill="#ef4444"/><rect x="6" y="10" width="4" height="2" fill="#b91c1c"/><rect x="10" y="10" width="4" height="2" fill="#ef4444"/><rect x="14" y="10" width="2" height="2" fill="#23140c"/><rect x="2" y="12" width="2" height="2" fill="#23140c"/><rect x="4" y="12" width="8" height="2" fill="#ef4444"/><rect x="12" y="12" width="2" height="2" fill="#23140c"/><rect x="4" y="14" width="8" height="2" fill="#23140c"/></svg> <span data-i18n="label.village_shop">달빛 잡화점</span></span>
           </div>
 
-          <div class="adv-obj hidden" data-adv-map="village" data-adv-obj="village_guild" style="left:435px;top:365px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 40" width="36" height="40" shape-rendering="crispEdges"><rect x="16" y="0" width="4" height="2" fill="#140c1c"/><rect x="14" y="2" width="2" height="2" fill="#140c1c"/><rect x="16" y="2" width="4" height="2" fill="#eab308"/><rect x="20" y="2" width="2" height="2" fill="#140c1c"/><rect x="4" y="4" width="28" height="2" fill="#140c1c"/><rect x="2" y="6" width="2" height="2" fill="#140c1c"/><rect x="4" y="6" width="28" height="2" fill="#eab308"/><rect x="32" y="6" width="4" height="2" fill="#140c1c"/><rect x="4" y="8" width="4" height="2" fill="#140c1c"/><rect x="8" y="8" width="20" height="2" fill="#2563eb"/><rect x="28" y="8" width="4" height="2" fill="#140c1c"/><rect x="6" y="10" width="2" height="2" fill="#140c1c"/><rect x="8" y="10" width="20" height="2" fill="#2563eb"/><rect x="28" y="10" width="4" height="2" fill="#140c1c"/><rect x="6" y="12" width="2" height="2" fill="#140c1c"/><rect x="8" y="12" width="8" height="2" fill="#2563eb"/><rect x="16" y="12" width="4" height="2" fill="#eab308"/><rect x="20" y="12" width="8" height="2" fill="#2563eb"/><rect x="28" y="12" width="2" height="2" fill="#140c1c"/><rect x="6" y="14" width="2" height="2" fill="#140c1c"/><rect x="8" y="14" width="6" height="2" fill="#2563eb"/><rect x="14" y="14" width="2" height="2" fill="#eab308"/><rect x="16" y="14" width="4" height="2" fill="#fef08a"/><rect x="20" y="14" width="2" height="2" fill="#eab308"/><rect x="22" y="14" width="6" height="2" fill="#2563eb"/><rect x="28" y="14" width="2" height="2" fill="#140c1c"/><rect x="6" y="16" width="2" height="2" fill="#140c1c"/><rect x="8" y="16" width="4" height="2" fill="#2563eb"/><rect x="12" y="16" width="2" height="2" fill="#eab308"/><rect x="14" y="16" width="8" height="2" fill="#fef08a"/><rect x="22" y="16" width="2" height="2" fill="#eab308"/><rect x="24" y="16" width="4" height="2" fill="#2563eb"/><rect x="28" y="16" width="2" height="2" fill="#140c1c"/><rect x="6" y="18" width="2" height="2" fill="#140c1c"/><rect x="8" y="18" width="6" height="2" fill="#2563eb"/><rect x="14" y="18" width="2" height="2" fill="#eab308"/><rect x="16" y="18" width="4" height="2" fill="#fef08a"/><rect x="20" y="18" width="2" height="2" fill="#eab308"/><rect x="22" y="18" width="6" height="2" fill="#2563eb"/><rect x="28" y="18" width="2" height="2" fill="#140c1c"/><rect x="6" y="20" width="2" height="2" fill="#140c1c"/><rect x="8" y="20" width="8" height="2" fill="#2563eb"/><rect x="16" y="20" width="4" height="2" fill="#eab308"/><rect x="20" y="20" width="8" height="2" fill="#2563eb"/><rect x="28" y="20" width="2" height="2" fill="#140c1c"/><rect x="6" y="22" width="2" height="2" fill="#140c1c"/><rect x="8" y="22" width="20" height="2" fill="#2563eb"/><rect x="28" y="22" width="4" height="2" fill="#140c1c"/><rect x="6" y="24" width="2" height="2" fill="#140c1c"/><rect x="8" y="24" width="4" height="2" fill="#2563eb"/><rect x="12" y="24" width="4" height="2" fill="#1d4ed8"/><rect x="16" y="24" width="4" height="2" fill="#2563eb"/><rect x="20" y="24" width="4" height="2" fill="#1d4ed8"/><rect x="24" y="24" width="4" height="2" fill="#2563eb"/><rect x="28" y="24" width="2" height="2" fill="#140c1c"/><rect x="8" y="26" width="2" height="2" fill="#140c1c"/><rect x="10" y="26" width="4" height="2" fill="#2563eb"/><rect x="14" y="26" width="8" height="2" fill="#1d4ed8"/><rect x="22" y="26" width="4" height="2" fill="#2563eb"/><rect x="26" y="26" width="2" height="2" fill="#140c1c"/><rect x="10" y="28" width="2" height="2" fill="#140c1c"/><rect x="12" y="28" width="4" height="2" fill="#2563eb"/><rect x="16" y="28" width="4" height="2" fill="#1d4ed8"/><rect x="20" y="28" width="4" height="2" fill="#2563eb"/><rect x="24" y="28" width="2" height="2" fill="#140c1c"/><rect x="12" y="30" width="4" height="2" fill="#140c1c"/><rect x="16" y="30" width="2" height="2" fill="#2563eb"/><rect x="18" y="30" width="2" height="2" fill="#1d4ed8"/><rect x="20" y="30" width="4" height="2" fill="#140c1c"/><rect x="14" y="32" width="2" height="2" fill="#140c1c"/><rect x="16" y="32" width="4" height="2" fill="#92400e"/><rect x="20" y="32" width="2" height="2" fill="#140c1c"/><rect x="12" y="34" width="4" height="2" fill="#140c1c"/><rect x="16" y="34" width="4" height="2" fill="#92400e"/><rect x="20" y="34" width="4" height="2" fill="#140c1c"/><rect x="10" y="36" width="2" height="2" fill="#140c1c"/><rect x="12" y="36" width="12" height="2" fill="#92400e"/><rect x="24" y="36" width="2" height="2" fill="#140c1c"/><rect x="12" y="38" width="12" height="2" fill="#140c1c"/></svg>
-            <div class="adv-obj-shadow"></div>
+          <div class="adv-obj hidden" data-adv-map="village" data-adv-obj="village_guild" style="left:432px;top:384px;">
+            <div class="adv-sprite-slot" id="advSpriteVillageGuild"></div>
+            <div class="adv-obj-shadow" style="width:26px;"></div>
             <span class="adv-obj-badge village"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="2" y="0" width="12" height="2" fill="#140c1c"/><rect x="0" y="2" width="2" height="2" fill="#140c1c"/><rect x="2" y="2" width="12" height="2" fill="#2563eb"/><rect x="14" y="2" width="4" height="2" fill="#140c1c"/><rect x="0" y="4" width="2" height="2" fill="#140c1c"/><rect x="2" y="4" width="4" height="2" fill="#2563eb"/><rect x="6" y="4" width="4" height="2" fill="#eab308"/><rect x="10" y="4" width="4" height="2" fill="#2563eb"/><rect x="14" y="4" width="2" height="2" fill="#140c1c"/><rect x="0" y="6" width="2" height="2" fill="#140c1c"/><rect x="2" y="6" width="2" height="2" fill="#2563eb"/><rect x="4" y="6" width="2" height="2" fill="#eab308"/><rect x="6" y="6" width="4" height="2" fill="#fef08a"/><rect x="10" y="6" width="2" height="2" fill="#eab308"/><rect x="12" y="6" width="2" height="2" fill="#2563eb"/><rect x="14" y="6" width="2" height="2" fill="#140c1c"/><rect x="0" y="8" width="2" height="2" fill="#140c1c"/><rect x="2" y="8" width="4" height="2" fill="#2563eb"/><rect x="6" y="8" width="4" height="2" fill="#eab308"/><rect x="10" y="8" width="4" height="2" fill="#2563eb"/><rect x="14" y="8" width="2" height="2" fill="#140c1c"/><rect x="2" y="10" width="2" height="2" fill="#140c1c"/><rect x="4" y="10" width="8" height="2" fill="#2563eb"/><rect x="12" y="10" width="2" height="2" fill="#140c1c"/><rect x="4" y="12" width="2" height="2" fill="#140c1c"/><rect x="6" y="12" width="4" height="2" fill="#2563eb"/><rect x="10" y="12" width="2" height="2" fill="#140c1c"/><rect x="6" y="14" width="4" height="2" fill="#140c1c"/></svg> <span data-i18n="label.village_guild">모험가 길드</span></span>
           </div>
 
-          <div class="adv-obj hidden" data-adv-map="village" data-adv-obj="village_board" style="left:175px;top:575px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 36" width="40" height="36" shape-rendering="crispEdges"><rect x="4" y="0" width="32" height="2" fill="#24140a"/><rect x="2" y="2" width="2" height="2" fill="#24140a"/><rect x="4" y="2" width="32" height="2" fill="#b45309"/><rect x="36" y="2" width="4" height="2" fill="#24140a"/><rect x="2" y="4" width="2" height="2" fill="#24140a"/><rect x="4" y="4" width="4" height="2" fill="#b45309"/><rect x="8" y="4" width="24" height="2" fill="#78350f"/><rect x="32" y="4" width="4" height="2" fill="#b45309"/><rect x="36" y="4" width="2" height="2" fill="#24140a"/><rect x="2" y="6" width="2" height="2" fill="#24140a"/><rect x="4" y="6" width="4" height="2" fill="#b45309"/><rect x="8" y="6" width="2" height="2" fill="#78350f"/><rect x="10" y="6" width="8" height="2" fill="#fef3c7"/><rect x="18" y="6" width="4" height="2" fill="#78350f"/><rect x="22" y="6" width="8" height="2" fill="#fef3c7"/><rect x="30" y="6" width="2" height="2" fill="#78350f"/><rect x="32" y="6" width="4" height="2" fill="#b45309"/><rect x="36" y="6" width="2" height="2" fill="#24140a"/><rect x="2" y="8" width="2" height="2" fill="#24140a"/><rect x="4" y="8" width="4" height="2" fill="#b45309"/><rect x="8" y="8" width="2" height="2" fill="#78350f"/><rect x="10" y="8" width="4" height="2" fill="#fef3c7"/><rect x="14" y="8" width="2" height="2" fill="#ef4444"/><rect x="16" y="8" width="2" height="2" fill="#fef3c7"/><rect x="18" y="8" width="2" height="2" fill="#78350f"/><rect x="20" y="8" width="4" height="2" fill="#fef3c7"/><rect x="24" y="8" width="4" height="2" fill="#facc15"/><rect x="28" y="8" width="2" height="2" fill="#fef3c7"/><rect x="30" y="8" width="2" height="2" fill="#78350f"/><rect x="32" y="8" width="4" height="2" fill="#b45309"/><rect x="36" y="8" width="2" height="2" fill="#24140a"/><rect x="2" y="10" width="2" height="2" fill="#24140a"/><rect x="4" y="10" width="4" height="2" fill="#b45309"/><rect x="8" y="10" width="2" height="2" fill="#78350f"/><rect x="10" y="10" width="8" height="2" fill="#fef3c7"/><rect x="18" y="10" width="4" height="2" fill="#78350f"/><rect x="22" y="10" width="8" height="2" fill="#fef3c7"/><rect x="30" y="10" width="2" height="2" fill="#78350f"/><rect x="32" y="10" width="4" height="2" fill="#b45309"/><rect x="36" y="10" width="2" height="2" fill="#24140a"/><rect x="2" y="12" width="2" height="2" fill="#24140a"/><rect x="4" y="12" width="4" height="2" fill="#b45309"/><rect x="8" y="12" width="2" height="2" fill="#78350f"/><rect x="10" y="12" width="6" height="2" fill="#fef3c7"/><rect x="16" y="12" width="8" height="2" fill="#78350f"/><rect x="24" y="12" width="6" height="2" fill="#fef3c7"/><rect x="30" y="12" width="4" height="2" fill="#78350f"/><rect x="34" y="12" width="2" height="2" fill="#b45309"/><rect x="36" y="12" width="2" height="2" fill="#24140a"/><rect x="2" y="14" width="2" height="2" fill="#24140a"/><rect x="4" y="14" width="4" height="2" fill="#b45309"/><rect x="8" y="14" width="10" height="2" fill="#78350f"/><rect x="18" y="14" width="8" height="2" fill="#fef3c7"/><rect x="26" y="14" width="6" height="2" fill="#78350f"/><rect x="32" y="14" width="4" height="2" fill="#b45309"/><rect x="36" y="14" width="2" height="2" fill="#24140a"/><rect x="2" y="16" width="2" height="2" fill="#24140a"/><rect x="4" y="16" width="4" height="2" fill="#b45309"/><rect x="8" y="16" width="2" height="2" fill="#78350f"/><rect x="10" y="16" width="4" height="2" fill="#fef3c7"/><rect x="14" y="16" width="4" height="2" fill="#78350f"/><rect x="18" y="16" width="4" height="2" fill="#fef3c7"/><rect x="22" y="16" width="2" height="2" fill="#ef4444"/><rect x="24" y="16" width="2" height="2" fill="#fef3c7"/><rect x="26" y="16" width="2" height="2" fill="#78350f"/><rect x="28" y="16" width="4" height="2" fill="#fef3c7"/><rect x="32" y="16" width="4" height="2" fill="#b45309"/><rect x="36" y="16" width="2" height="2" fill="#24140a"/><rect x="2" y="18" width="2" height="2" fill="#24140a"/><rect x="4" y="18" width="4" height="2" fill="#b45309"/><rect x="8" y="18" width="2" height="2" fill="#78350f"/><rect x="10" y="18" width="4" height="2" fill="#fef3c7"/><rect x="14" y="18" width="4" height="2" fill="#78350f"/><rect x="18" y="18" width="8" height="2" fill="#fef3c7"/><rect x="26" y="18" width="2" height="2" fill="#78350f"/><rect x="28" y="18" width="4" height="2" fill="#fef3c7"/><rect x="32" y="18" width="4" height="2" fill="#b45309"/><rect x="36" y="18" width="2" height="2" fill="#24140a"/><rect x="2" y="20" width="2" height="2" fill="#24140a"/><rect x="4" y="20" width="4" height="2" fill="#b45309"/><rect x="8" y="20" width="24" height="2" fill="#78350f"/><rect x="32" y="20" width="4" height="2" fill="#b45309"/><rect x="36" y="20" width="2" height="2" fill="#24140a"/><rect x="2" y="22" width="2" height="2" fill="#24140a"/><rect x="4" y="22" width="32" height="2" fill="#b45309"/><rect x="36" y="22" width="2" height="2" fill="#24140a"/><rect x="4" y="24" width="6" height="2" fill="#24140a"/><rect x="10" y="24" width="4" height="2" fill="#b45309"/><rect x="14" y="24" width="12" height="2" fill="#24140a"/><rect x="26" y="24" width="4" height="2" fill="#b45309"/><rect x="30" y="24" width="6" height="2" fill="#24140a"/><rect x="8" y="26" width="2" height="2" fill="#24140a"/><rect x="10" y="26" width="4" height="2" fill="#b45309"/><rect x="14" y="26" width="2" height="2" fill="#24140a"/><rect x="24" y="26" width="2" height="2" fill="#24140a"/><rect x="26" y="26" width="4" height="2" fill="#b45309"/><rect x="30" y="26" width="2" height="2" fill="#24140a"/><rect x="8" y="28" width="2" height="2" fill="#24140a"/><rect x="10" y="28" width="2" height="2" fill="#b45309"/><rect x="12" y="28" width="2" height="2" fill="#78350f"/><rect x="14" y="28" width="2" height="2" fill="#24140a"/><rect x="24" y="28" width="2" height="2" fill="#24140a"/><rect x="26" y="28" width="2" height="2" fill="#b45309"/><rect x="28" y="28" width="2" height="2" fill="#78350f"/><rect x="30" y="28" width="2" height="2" fill="#24140a"/><rect x="6" y="30" width="4" height="2" fill="#24140a"/><rect x="10" y="30" width="2" height="2" fill="#b45309"/><rect x="12" y="30" width="2" height="2" fill="#78350f"/><rect x="14" y="30" width="4" height="2" fill="#24140a"/><rect x="22" y="30" width="4" height="2" fill="#24140a"/><rect x="26" y="30" width="2" height="2" fill="#b45309"/><rect x="28" y="30" width="2" height="2" fill="#78350f"/><rect x="30" y="30" width="4" height="2" fill="#24140a"/><rect x="6" y="32" width="2" height="2" fill="#24140a"/><rect x="8" y="32" width="8" height="2" fill="#4d7c0f"/><rect x="16" y="32" width="8" height="2" fill="#24140a"/><rect x="24" y="32" width="8" height="2" fill="#4d7c0f"/><rect x="32" y="32" width="2" height="2" fill="#24140a"/><rect x="8" y="34" width="8" height="2" fill="#24140a"/><rect x="24" y="34" width="8" height="2" fill="#24140a"/></svg>
-            <div class="adv-obj-shadow"></div>
+          <div class="adv-obj hidden" data-adv-map="village" data-adv-obj="village_board" style="left:208px;top:608px;">
+            <div class="adv-sprite-slot" id="advSpriteVillageBoard"></div>
+            <div class="adv-obj-shadow" style="width:26px;"></div>
             <span class="adv-obj-badge quest"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="2" y="0" width="12" height="2" fill="#24140a"/><rect x="0" y="2" width="2" height="2" fill="#24140a"/><rect x="2" y="2" width="12" height="2" fill="#b45309"/><rect x="14" y="2" width="2" height="2" fill="#24140a"/><rect x="0" y="4" width="2" height="2" fill="#24140a"/><rect x="2" y="4" width="2" height="2" fill="#b45309"/><rect x="4" y="4" width="4" height="2" fill="#fef3c7"/><rect x="8" y="4" width="2" height="2" fill="#b45309"/><rect x="10" y="4" width="4" height="2" fill="#fef3c7"/><rect x="14" y="4" width="2" height="2" fill="#24140a"/><rect x="0" y="6" width="2" height="2" fill="#24140a"/><rect x="2" y="6" width="2" height="2" fill="#b45309"/><rect x="4" y="6" width="2" height="2" fill="#fef3c7"/><rect x="6" y="6" width="2" height="2" fill="#ef4444"/><rect x="8" y="6" width="2" height="2" fill="#b45309"/><rect x="10" y="6" width="4" height="2" fill="#fef3c7"/><rect x="14" y="6" width="2" height="2" fill="#24140a"/><rect x="0" y="8" width="2" height="2" fill="#24140a"/><rect x="2" y="8" width="12" height="2" fill="#b45309"/><rect x="14" y="8" width="2" height="2" fill="#24140a"/><rect x="0" y="10" width="2" height="2" fill="#24140a"/><rect x="2" y="10" width="2" height="2" fill="#b45309"/><rect x="4" y="10" width="4" height="2" fill="#fef3c7"/><rect x="8" y="10" width="2" height="2" fill="#b45309"/><rect x="10" y="10" width="4" height="2" fill="#fef3c7"/><rect x="14" y="10" width="2" height="2" fill="#24140a"/><rect x="0" y="12" width="2" height="2" fill="#24140a"/><rect x="2" y="12" width="12" height="2" fill="#b45309"/><rect x="14" y="12" width="2" height="2" fill="#24140a"/><rect x="2" y="14" width="12" height="2" fill="#24140a"/></svg> <span data-i18n="label.village_board">의뢰 표지판</span></span>
           </div>
 
-          <div class="adv-obj hidden" data-adv-map="village" data-adv-obj="forest_return_gate" style="left:320px;top:895px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 28" width="44" height="28" shape-rendering="crispEdges"><rect x="16" y="0" width="12" height="2" fill="#1a1526"/><rect x="12" y="2" width="4" height="2" fill="#1a1526"/><rect x="16" y="2" width="12" height="2" fill="#eab308"/><rect x="28" y="2" width="4" height="2" fill="#1a1526"/><rect x="10" y="4" width="2" height="2" fill="#1a1526"/><rect x="12" y="4" width="4" height="2" fill="#eab308"/><rect x="16" y="4" width="12" height="2" fill="#fef08a"/><rect x="28" y="4" width="4" height="2" fill="#eab308"/><rect x="32" y="4" width="2" height="2" fill="#1a1526"/><rect x="8" y="6" width="2" height="2" fill="#1a1526"/><rect x="10" y="6" width="2" height="2" fill="#eab308"/><rect x="12" y="6" width="4" height="2" fill="#fef08a"/><rect x="16" y="6" width="12" height="2" fill="#ffffff"/><rect x="28" y="6" width="4" height="2" fill="#fef08a"/><rect x="32" y="6" width="2" height="2" fill="#eab308"/><rect x="34" y="6" width="2" height="2" fill="#1a1526"/><rect x="8" y="8" width="2" height="2" fill="#1a1526"/><rect x="10" y="8" width="2" height="2" fill="#eab308"/><rect x="12" y="8" width="4" height="2" fill="#fef08a"/><rect x="16" y="8" width="2" height="2" fill="#ffffff"/><rect x="18" y="8" width="8" height="2" fill="#fef08a"/><rect x="26" y="8" width="2" height="2" fill="#ffffff"/><rect x="28" y="8" width="4" height="2" fill="#fef08a"/><rect x="32" y="8" width="2" height="2" fill="#eab308"/><rect x="34" y="8" width="2" height="2" fill="#1a1526"/><rect x="10" y="10" width="2" height="2" fill="#1a1526"/><rect x="12" y="10" width="4" height="2" fill="#eab308"/><rect x="16" y="10" width="12" height="2" fill="#fef08a"/><rect x="28" y="10" width="4" height="2" fill="#eab308"/><rect x="32" y="10" width="2" height="2" fill="#1a1526"/><rect x="12" y="12" width="4" height="2" fill="#1a1526"/><rect x="16" y="12" width="12" height="2" fill="#cbd5e1"/><rect x="28" y="12" width="4" height="2" fill="#1a1526"/><rect x="10" y="14" width="2" height="2" fill="#1a1526"/><rect x="12" y="14" width="4" height="2" fill="#cbd5e1"/><rect x="16" y="14" width="4" height="2" fill="#64748b"/><rect x="20" y="14" width="4" height="2" fill="#cbd5e1"/><rect x="24" y="14" width="4" height="2" fill="#64748b"/><rect x="28" y="14" width="4" height="2" fill="#cbd5e1"/><rect x="32" y="14" width="2" height="2" fill="#1a1526"/><rect x="8" y="16" width="2" height="2" fill="#1a1526"/><rect x="10" y="16" width="4" height="2" fill="#cbd5e1"/><rect x="14" y="16" width="4" height="2" fill="#64748b"/><rect x="18" y="16" width="8" height="2" fill="#cbd5e1"/><rect x="26" y="16" width="4" height="2" fill="#64748b"/><rect x="30" y="16" width="4" height="2" fill="#cbd5e1"/><rect x="34" y="16" width="2" height="2" fill="#1a1526"/><rect x="6" y="18" width="4" height="2" fill="#1a1526"/><rect x="10" y="18" width="4" height="2" fill="#cbd5e1"/><rect x="14" y="18" width="16" height="2" fill="#64748b"/><rect x="30" y="18" width="4" height="2" fill="#cbd5e1"/><rect x="34" y="18" width="4" height="2" fill="#1a1526"/><rect x="4" y="20" width="2" height="2" fill="#1a1526"/><rect x="6" y="20" width="4" height="2" fill="#eab308"/><rect x="10" y="20" width="4" height="2" fill="#cbd5e1"/><rect x="14" y="20" width="4" height="2" fill="#64748b"/><rect x="18" y="20" width="8" height="2" fill="#cbd5e1"/><rect x="26" y="20" width="4" height="2" fill="#64748b"/><rect x="30" y="20" width="4" height="2" fill="#cbd5e1"/><rect x="34" y="20" width="4" height="2" fill="#eab308"/><rect x="38" y="20" width="2" height="2" fill="#1a1526"/><rect x="4" y="22" width="2" height="2" fill="#1a1526"/><rect x="6" y="22" width="8" height="2" fill="#eab308"/><rect x="14" y="22" width="16" height="2" fill="#cbd5e1"/><rect x="30" y="22" width="8" height="2" fill="#eab308"/><rect x="38" y="22" width="2" height="2" fill="#1a1526"/><rect x="6" y="24" width="32" height="2" fill="#1a1526"/></svg>
-            <div class="adv-obj-shadow"></div>
+          <div class="adv-obj hidden" data-adv-map="village" data-adv-obj="forest_return_gate" style="left:320px;top:896px;">
+            <div class="adv-sprite-slot" id="advSpriteReturnGate"></div>
+            <div class="adv-obj-shadow" style="width:54px;"></div>
             <span class="adv-obj-badge village"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="6" y="0" width="4" height="2" fill="#052e16"/><rect x="4" y="2" width="2" height="2" fill="#052e16"/><rect x="6" y="2" width="4" height="2" fill="#22c55e"/><rect x="10" y="2" width="2" height="2" fill="#052e16"/><rect x="2" y="4" width="2" height="2" fill="#052e16"/><rect x="4" y="4" width="8" height="2" fill="#22c55e"/><rect x="12" y="4" width="4" height="2" fill="#052e16"/><rect x="0" y="6" width="2" height="2" fill="#052e16"/><rect x="2" y="6" width="4" height="2" fill="#22c55e"/><rect x="6" y="6" width="4" height="2" fill="#15803d"/><rect x="10" y="6" width="4" height="2" fill="#22c55e"/><rect x="14" y="6" width="2" height="2" fill="#052e16"/><rect x="2" y="8" width="2" height="2" fill="#052e16"/><rect x="4" y="8" width="2" height="2" fill="#22c55e"/><rect x="6" y="8" width="4" height="2" fill="#15803d"/><rect x="10" y="8" width="2" height="2" fill="#22c55e"/><rect x="12" y="8" width="2" height="2" fill="#052e16"/><rect x="6" y="10" width="2" height="2" fill="#052e16"/><rect x="8" y="10" width="2" height="2" fill="#78350f"/><rect x="10" y="10" width="2" height="2" fill="#052e16"/><rect x="4" y="12" width="4" height="2" fill="#052e16"/><rect x="8" y="12" width="2" height="2" fill="#78350f"/><rect x="10" y="12" width="4" height="2" fill="#052e16"/><rect x="4" y="14" width="10" height="2" fill="#052e16"/></svg> <span data-i18n="label.forest_return_gate">마나숲 숲길 입구</span></span>
           </div>
 
@@ -3575,7 +3591,7 @@
             <div id="advFollowerSpriteWrap">
               <div id="advFollowerSpriteInner"></div>
             </div>
-            <div class="adv-obj-shadow" style="width:28px;left:8px;"></div>
+            <div class="adv-obj-shadow" style="width:28px;"></div>
           </div>
 
           <!-- 플레이어블 마법사냥이 (카메라가 중앙 추적!) -->
@@ -3584,7 +3600,7 @@
             <div id="advCatSpriteWrap">
               <div id="advCatSpriteInner"></div>
             </div>
-            <div class="adv-obj-shadow" style="width:26px;left:7px;"></div>
+            <div class="adv-obj-shadow" style="width:26px;"></div>
           </div>
         </div>
       </div>
@@ -12841,8 +12857,8 @@
     const ADV_DEEP_BOT_Y = 1472;           // 1472..1888: 남쪽 숲길(기존 절반), 1888..2880: 야영지
     const ADV_NORTH_BORDER_Y = 1888;       // y < 1888 -> 남쪽 숲길, y >= 1888 -> 야영지
     const ADV_CAMP_GATE_Y = 1952;          // 야영지 필수 3종 미조사 시 차단선
-    const ADV_SOUTH_MONSTER_BLOCK_Y = 1820;// Stage 1 남쪽 길 길막 마물 차단선
-    const ADV_WEST_MONSTER_BLOCK_X = 356;  // Stage 3 서쪽 두루마리 수호 마물 차단선
+    const ADV_SOUTH_MONSTER_BLOCK_Y = 1824;// Stage 1 남쪽 길 길막 마물 차단선
+    const ADV_WEST_MONSTER_BLOCK_X = 368;  // Stage 3 서쪽 두루마리 수호 마물 차단선
     const ADV_FOREST_MIN_X = 352;
     const ADV_FOREST_MAX_X = 736;
     const ADV_FOREST_MAX_Y = 2448;
@@ -12929,74 +12945,111 @@
       B: '#92400e',
       D: '#78350f',
       S: '#94a3b8',
+      L: '#cbd5e1',
       G: '#475569',
     };
     let ADV_CAMPFIRE_FRAMES = [
       pxGridToSvg([
-        '.........OO.........',
-        '........OYYO........',
-        '.......OYYFYO.......',
-        '......OYYWFYFO......',
-        '...Y.OFRYWYFFRO.....',
-        '.....OFRYWWYFRRO....',
-        '....ORFFYWWYFFRRO...',
-        '....ORFFYWWYFFRRO...',
-        '.....ORFFYYFFRRO....',
-        '....OOBOORROOBOO....',
-        '...OBBDORFFRODBBO...',
-        '..OSOOOBBBBBBOOOSO..',
-        '.OSGSOOBBBBBBOOSGSO.',
-        '.OSGSOOBBDDBBOOSGSO.',
-        '..OSSGOOBBBBOOGSSO..',
-        '...OOOSSGGGGSSOOO...',
-        '....OOGSGSSGSGOO....',
-        '.....OOOOOOOOOO.....',
-        '....................',
-        '....................',
+        '................................',
+        '................................',
+        '................OO..............',
+        '...............OYYO.............',
+        '..............OYYFYO............',
+        '..............OYYWYO..Y.........',
+        '........Y....OFYWWYFO...........',
+        '............OFRYWWYFRO..........',
+        '...........OFRYYWWYYFRO.........',
+        '.......F..ORFFYWWWWYFFRO........',
+        '..........ORFFYWWWWYFFRRO.......',
+        '.........ORFFYYWWWWYYFFRO...Y...',
+        '........ORRFFYWWWWWYYFFRRO......',
+        '........ORRFFYYWWWWYYFFRRO......',
+        '........ORRFFFYYYYYYFFFRRO......',
+        '.........ORRRFFFFFFFFRRRO.......',
+        '.........OORRRFFFFFFRRROO.......',
+        '..........OORRRRFFRRRROO........',
+        '..........OOBBDDDBBBOO..........',
+        '........OOBBDDDDDDDDDBOO........',
+        '......OOBBDDDBBFRRBBDDDBOO......',
+        '....OOSSSOOBBBRRFFRRBBBOOSSSOO..',
+        '...OSLLGSOOBBFRRYFRFBBBOOSGLLSO.',
+        '..OSLLGGLSOOBFRRYFRFBBOOSLGGLLSO',
+        '..OSGGGGSSOOOBBDRRDBBOOOSGGGGGSO',
+        '..OOSGSSSLGOOOBBBBBBOOGSLSSGSOO.',
+        '...OOSGGGSLLGOOOOOOOGLLSGSSSOO..',
+        '....OOSGGLSSLLGGSGGLLSSLLGSOO...',
+        '.....OOSSGGGGSSSSSSSGGGGSSOO....',
+        '.......OOOSSSSGGGGGGSSSSOOO.....',
+        '.........OOOOOOOOOOOOOOO........',
+        '................................'
       ], ADV_CAMPFIRE_PALETTE, { dot: 2, explicitWH: true }),
       pxGridToSvg([
-        '....................',
-        '..........OO........',
-        '.........OYYO..Y....',
-        '........OFYFYO..F...',
-        '......OORFYWYFO.....',
-        '.....ORFFYWYFFRO....',
-        '....ORFFYWWYYFRRO...',
-        '....ORFFYWWYFFRRO...',
-        '.....ORFFYYFFRRO....',
-        '....OOBOORROOBOO....',
-        '...OBBDORFFRODBBO...',
-        '..OSOOOBBBBBBOOOSO..',
-        '.OSGSOOBBBBBBOOSGSO.',
-        '.OSGSOOBBDDBBOOSGSO.',
-        '..OSSGOOBBBBOOGSSO..',
-        '...OOOSSGGGGSSOOO...',
-        '....OOGSGSSGSGOO....',
-        '.....OOOOOOOOOO.....',
-        '....................',
-        '....................',
+        '................................',
+        '................................',
+        '.................OO.............',
+        '................OYYO............',
+        '...............OFYYO...F........',
+        '.........Y....OYYWYO............',
+        '.............OFYYWWYO...........',
+        '............OFRYWWYYFO..........',
+        '...........OFRYYWWYFFRO.........',
+        '..........ORFFYWWWWYFFRO...Y....',
+        '.....Y....ORFFYWWWWYFFRRO.......',
+        '.........ORFFYYWWWWYYFFRO.......',
+        '........ORRFFYWWWWWYYFFRRO......',
+        '........ORRFFYYWWWWYYFFRRO......',
+        '........ORRFFFYYYYYYFFFRRO......',
+        '.........ORRRFFFFFFFFRRRO.......',
+        '.........OORRRFFFFFFRRROO.......',
+        '..........OORRRRFFRRRROO........',
+        '..........OOBBDDDBBBOO..........',
+        '........OOBBDDDDDDDDDBOO........',
+        '......OOBBDDDBBFRRBBDDDBOO......',
+        '....OOSSSOOBBBRRFFRRBBBOOSSSOO..',
+        '...OSLLGSOOBBFRRYFRFBBBOOSGLLSO.',
+        '..OSLLGGLSOOBFRRYFRFBBOOSLGGLLSO',
+        '..OSGGGGSSOOOBBDRRDBBOOOSGGGGGSO',
+        '..OOSGSSSLGOOOBBBBBBOOGSLSSGSOO.',
+        '...OOSGGGSLLGOOOOOOOGLLSGSSSOO..',
+        '....OOSGGLSSLLGGSGGLLSSLLGSOO...',
+        '.....OOSSGGGGSSSSSSSGGGGSSOO....',
+        '.......OOOSSSSGGGGGGSSSSOOO.....',
+        '.........OOOOOOOOOOOOOOO........',
+        '................................'
       ], ADV_CAMPFIRE_PALETTE, { dot: 2, explicitWH: true }),
       pxGridToSvg([
-        '.......OO...........',
-        '......OYYO..OO......',
-        '......OYFYOOYYO.....',
-        '.....OFRYYFFYFO.....',
-        '.....ORFYWWYFFRO.F..',
-        '....ORFFYWWYFFRO.Y..',
-        '....ORFFYWWYFFRRO...',
-        '....ORFFYWWYFFRRO...',
-        '.....ORFFYYFFRRO....',
-        '....OOBOORROOBOO....',
-        '...OBBDORFFRODBBO...',
-        '..OSOOOBBBBBBOOOSO..',
-        '.OSGSOOBBBBBBOOSGSO.',
-        '.OSGSOOBBDDBBOOSGSO.',
-        '..OSSGOOBBBBOOGSSO..',
-        '...OOOSSGGGGSSOOO...',
-        '....OOGSGSSGSGOO....',
-        '.....OOOOOOOOOO.....',
-        '....................',
-        '....................',
+        '................................',
+        '................................',
+        '...............OO...............',
+        '..............OYYO..OO..........',
+        '..............OYFYOOYYO.........',
+        '.............OFRYYFFYFO.........',
+        '............OFRYWWYYFRO...Y.....',
+        '.......Y...OFRYYWWYFFRO.........',
+        '...........ORFYWWWWYFFRO........',
+        '..........ORFFYWWWWYFFRRO.......',
+        '..........ORFFYWWWWYFFRRO..F....',
+        '.........ORFFYYWWWWYYFFRO.......',
+        '........ORRFFYWWWWWYYFFRRO......',
+        '........ORRFFYYWWWWYYFFRRO......',
+        '........ORRFFFYYYYYYFFFRRO......',
+        '.........ORRRFFFFFFFFRRRO.......',
+        '.........OORRRFFFFFFRRROO.......',
+        '..........OORRRRFFRRRROO........',
+        '..........OOBBDDDBBBOO..........',
+        '........OOBBDDDDDDDDDBOO........',
+        '......OOBBDDDBBFRRBBDDDBOO......',
+        '....OOSSSOOBBBRRFFRRBBBOOSSSOO..',
+        '...OSLLGSOOBBFRRYFRFBBBOOSGLLSO.',
+        '..OSLLGGLSOOBFRRYFRFBBOOSLGGLLSO',
+        '..OSGGGGSSOOOBBDRRDBBOOOSGGGGGSO',
+        '..OOSGSSSLGOOOBBBBBBOOGSLSSGSOO.',
+        '...OOSGGGSLLGOOOOOOOGLLSGSSSOO..',
+        '....OOSGGLSSLLGGSGGLLSSLLGSOO...',
+        '.....OOSSGGGGSSSSSSSGGGGSSOO....',
+        '.......OOOSSSSGGGGGGSSSSOOO.....',
+        '.........OOOOOOOOOOOOOOO........',
+        '................................'
       ], ADV_CAMPFIRE_PALETTE, { dot: 2, explicitWH: true }),
     ];
 
@@ -13255,11 +13308,22 @@
       }
       // 야영지 남쪽/옆 나무가 적은 장식 경계 일부만 시각적 개방감 유지 (walkMask 밖은 여전히 차단)
 
-      // 7) 투명 배경 꽃/버섯/새싹 데코 오버레이 (순수 잔디 && 빈 칸에만 배치)
+      // 7) 투명 배경 꽃/버섯/새싹 데코 오버레이 (순수 잔디 && 빈 칸 && 바위/그루터기/통나무/덤불 인접 제외)
+      const _isPropTile = (k) => typeof k === 'string' && /^(ROCK_|STUMP_|LOG_|BUSH_)/.test(k);
+      const _adjToProp = (r, c) => {
+        for (const [dr, dc] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+          const nr = r + dr, nc = c + dc;
+          if (nr >= 0 && nr < map.rows && nc >= 0 && nc < map.cols && _isPropTile(map.deco[nr][nc])) {
+            return true;
+          }
+        }
+        return false;
+      };
       for (let r = 0; r < map.rows; r++) {
         for (let c = 0; c < map.cols; c++) {
           if (map.deco[r][c] || map.overhead[r][c]) continue;
           if (!map.ground[r][c].startsWith('GRASS')) continue;
+          if (_adjToProp(r, c)) continue;
           const v = rng();
           if (v < 0.03) map.deco[r][c] = 'FLOWER_WHITE';
           else if (v < 0.05) map.deco[r][c] = 'FLOWER_Y2';
@@ -13780,127 +13844,117 @@
 
     const ADV_SPRITES = {
       catPlain: pxGridToSvg([
-          '......................',
-          '....OO..........OO....',
-          '...OTGO........OGTO...',
-          '...OTPO.OOOOOO.OPTO...',
-          '...OTROOSSSSSSOOCTO...',
-          '..OTGSGGSGSGSGSGGSTO..',
-          '..OTTTTTTTTTTTTTTTTO..',
-          '..OTTTCCCCCCCCCCCTTO..',
-          '..OTTCIECCCCCCIECTTO..',
-          '..OTTCEACCCCCCEACTTO..',
-          '..OTCPCCWWPPWWCCPCTO..',
-          '...OCCCWWWWWWWWCCCO...',
-          '....OOOWWWWWWWWOOO.OO.',
-          '....OTTWWWWWWWWTTTOGTO',
-          '....OTTTWWWWWWTTTTOSTO',
-          '....OGTTWWWWWWTTTTOGTO',
-          '.....OTTTWWWWTTTTOCTO.',
-          '.....OGTTWWWWTTTTOOO..',
-          '.....OTTTOTTOOTTTO....',
-          '.....OWWWO..OWWWOO....',
-          '......OOO....OOO......',
-          '......................'
-        ], { A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', E: '#1e1b4b', G: '#ea580c', I: '#ffffff', K: '#1e1038', L: '#fef08a', N: '#4c1d95', O: '#3b1d12', P: '#fda4af', R: '#fb7185', S: '#c2410c', T: '#fb923c', V: '#8b5cf6', W: '#fff7ed', Y: '#facc15' }, { dot: 2, explicitWH: true }),
+        '..OO........OO....',
+        '.OTGO.OOOO.OGTO...',
+        '.OTPOGSSSSGOPTO...',
+        'OTGGGGSGSGSGGGTO..',
+        'OTTTTTTTTTTTTTTO..',
+        'OTTTCCCCCCCCCTTO..',
+        'OTTIECCCCCCIECTO..',
+        'OTTEACCCCCCEACTO..',
+        'OTCPCCWWPPWWCPTO..',
+        '.OCCCWWWWWWCCCO...',
+        '..OOTWWWWWWTOO.OO.',
+        '..OTTWWWWWWTTTOGTO',
+        '..OGTWWWWWWTTTOSTO',
+        '...OTTWWWWTTTOGTO.',
+        '...OGTWWWWTTTOOO..',
+        '...OTTOOOOTTO.....',
+        '...OWWO..OWWO.....',
+        '....OO....OO......'
+      ], { A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', E: '#1e1b4b', G: '#ea580c', I: '#ffffff', K: '#1e1038', L: '#fef08a', M: '#fef3c7', O: '#3b1d12', P: '#fda4af', Q: '#a855f7', S: '#c2410c', T: '#fb923c', V: '#8b5cf6', W: '#fff7ed', Y: '#facc15', Z: '#fde68a' }, { dot: 2, explicitWH: true }),
       catWizard: pxGridToSvg([
-          '......................',
-          '....OO..........OO....',
-          '...OTGO........OGTO...',
-          '...OTPO.OOOOOO.OPTO...',
-          '...OTROOSSSSSSOOCTO...',
-          '..OTGSGGSGSGSGSGGSTO..',
-          '..OTTTTTTTTTTTTTTTTO..',
-          '..OTTTCCCCCCCCCCCTTO..',
-          '..OTTCIECCCCCCIECTTO..',
-          '..OTTCEACCCCCCEACTTO..',
-          '..OTCPCCWWPPWWCCPCTO..',
-          '...OCCCWWWWWWWWCCCO...',
-          '....OOOWYWWWWYWOOO.OO.',
-          '....OTTWYKKKKYWTTTOGTO',
-          '....OTTWKVYYVKWTTTOSTO',
-          '....OGTWKBLLBKWTTTOGTO',
-          '.....OTWKBBBBKWTTOCTO.',
-          '.....OGTWKKKKWTTOOOO..',
-          '.....OTTTOTTOOTTTO....',
-          '.....OWWWO..OWWWOO....',
-          '......OOO....OOO......',
-          '......................'
-        ], { A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', E: '#1e1b4b', G: '#ea580c', I: '#ffffff', K: '#1e1038', L: '#fef08a', N: '#4c1d95', O: '#3b1d12', P: '#fda4af', R: '#fb7185', S: '#c2410c', T: '#fb923c', V: '#8b5cf6', W: '#fff7ed', Y: '#facc15' }, { dot: 2, explicitWH: true }),
+        '..OO........OO....',
+        '.OTGO.OOOO.OGTO...',
+        '.OTPOGSSSSGOPTO...',
+        'OTGGGGSGSGSGGGTO..',
+        'OTTTTTTTTTTTTTTO..',
+        'OTTTCCCCCCCCCTTO..',
+        'OTTIECCCCCCIECTO..',
+        'OTTEACCCCCCEACTO..',
+        'OTCPCCWWPPWWCPTO..',
+        '.OCCCWWWWWWCCCO...',
+        '..OOYWWWWWWYOO.OO.',
+        '..OTWKYYYYKWTTOGTO',
+        '..OGWKBBBBKWTTOSTO',
+        '...OWKLLLLKWTOGTO.',
+        '...OWKBBBBKWTOOO..',
+        '...OTTOOOOTTO.....',
+        '...OWWO..OWWO.....',
+        '....OO....OO......'
+      ], { A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', E: '#1e1b4b', G: '#ea580c', I: '#ffffff', K: '#1e1038', L: '#fef08a', M: '#fef3c7', O: '#3b1d12', P: '#fda4af', Q: '#a855f7', S: '#c2410c', T: '#fb923c', V: '#8b5cf6', W: '#fff7ed', Y: '#facc15', Z: '#fde68a' }, { dot: 2, explicitWH: true }),
       catWizardScroll: pxGridToSvg([
-          '......................',
-          '....OO..........OO....',
-          '...OTGO........OGTO...',
-          '...OTPO.OOOOOO.OPTO...',
-          '...OTROOSSSSSSOOCTO...',
-          '..OTGSGGSGSGSGSGGSTO..',
-          '..OTTTTTTTTTTTTTTTTO..',
-          '..OTTTCCCCCCCCCCCTTO..',
-          '..OTTCIECCCCCCIECTTO..',
-          '..OTTCEACCCCCCEACTTO..',
-          '..OTCPCCOOOOOOCCPCTO..',
-          '...OCCCZQMMMMQZCCCO...',
-          '....OOOZQMMMMQZOOO.OO.',
-          '....OTTWOOOOOOOTTTOGTO',
-          '....OTTWKVYYVKWTTTOSTO',
-          '....OGTWKBLLBKWTTTOGTO',
-          '.....OTWKBBBBKWTTOCTO.',
-          '.....OGTWKKKKWTTOOOO..',
-          '.....OTTTOTTOOTTTO....',
-          '.....OWWWO..OWWWOO....',
-          '......OOO....OOO......',
-          '......................'
-        ], { A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', E: '#1e1b4b', G: '#ea580c', I: '#ffffff', K: '#1e1038', L: '#fef08a', M: '#fef3c7', N: '#4c1d95', O: '#3b1d12', P: '#fda4af', Q: '#a855f7', R: '#fb7185', S: '#c2410c', T: '#fb923c', V: '#8b5cf6', W: '#fff7ed', Y: '#facc15', Z: '#fde68a' }, { dot: 2, explicitWH: true }),
+        '..OO........OO....',
+        '.OTGO.OOOO.OGTO...',
+        '.OTPOGSSSSGOPTO...',
+        'OTGGGGSGSGSGGGTO..',
+        'OTTTTTTTTTTTTTTO..',
+        'OTTTCCCCCCCCCTTO..',
+        'OTTIECCCCCCIECTO..',
+        'OTTEACCCCCCEACTO..',
+        'OTCPCOOOOOOOCPTO..',
+        '.OCCZQMMMMQZCCO...',
+        '..OOZOOOOOOZOO.OO.',
+        '..OTWKYYYYKWTTOGTO',
+        '..OGWKBBBBKWTTOSTO',
+        '...OWKLLLLKWTOGTO.',
+        '...OWKBBBBKWTOOO..',
+        '...OTTOOOOTTO.....',
+        '...OWWO..OWWO.....',
+        '....OO....OO......'
+      ], { A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', E: '#1e1b4b', G: '#ea580c', I: '#ffffff', K: '#1e1038', L: '#fef08a', M: '#fef3c7', O: '#3b1d12', P: '#fda4af', Q: '#a855f7', S: '#c2410c', T: '#fb923c', V: '#8b5cf6', W: '#fff7ed', Y: '#facc15', Z: '#fde68a' }, { dot: 2, explicitWH: true }),
       wizardFallen: pxGridToSvg([
-          '.........L.......L............',
-          '........LYL.....LYL...........',
-          '.........L.......L............',
-          '..............................',
-          '..OO...OOOOOO.................',
-          '.OVBO.OHHHHHhOO...............',
-          'OVVBBOHHSSsSHhOO..............',
-          'OVYBYOHSESESSsOORRRROO........',
-          '.OOOOOHSSsSESsOMMMYMMRRROO....',
-          '..OO..OSSSSSPsOMMMLMMMRRMMOO..',
-          '.......OOOOOsOMMMMYMMMRMMNMO..',
-          '......ORRRRRMMMYMMMMMMNNMMNO..',
-          '.....ORMMMMMMNMMYYMMMMNNMNNO..',
-          '....OSSOMMMNNNNMMMMMMNNNMNNO..',
-          '.....OOMMNNNNNNMMNNNNNNNNKOO..',
-          '......OOONNNNKKKKNNNNKKOOTTO..',
-          '........OOOOOOOOOOOOOOOOTttO..',
-          '........................OOTO..',
-          '.........................OO...'
-        ], { B: '#4c1d95', D: '#451a03', E: '#334155', h: '#78350f', H: '#92400e', K: '#1e1b4b', L: '#fef08a', M: '#4338ca', N: '#312e81', O: '#140c1c', P: '#fda4af', R: '#6366f1', s: '#fcd34d', S: '#fde68a', t: '#451a03', T: '#92400e', V: '#7c3aed', Y: '#facc15' }, { dot: 2, explicitWH: true }),
+        '................................',
+        '..OOO...........................',
+        '.OVBBO...OOOOO..................',
+        'OVVBBBO.OHHHHHHO................',
+        'OVYBYBOOHSSssSHHO...............',
+        'OVVBBBOHSESESSssO.OORRRROO......',
+        '.OOOOOOHSSSSsPssOOMMMYYMMRROO...',
+        '..OOO..OHSSSSsssOMMMLLLLMMRMMO..',
+        '........OOOOOOsOMMMMMYYMMMRNMNO.',
+        '......ORRRRRRRMMMYMMMMMMNNMNNNO.',
+        '.....ORMMMMMMNNMMMMYYMMMNNNNNKO.',
+        '....OSSOMMMMNNNNMMMMMMNNNNNKTTTO',
+        '.....OOMMNNNNNNNNNNNNNNNNKKOTttO',
+        '......OOONNNNNKKKKKKKNNNNKKOOTO.',
+        '........OOOOOOOOOOOOOOOOOOOOOO..',
+        '................................'
+      ], { B: '#4c1d95', E: '#334155', h: '#78350f', H: '#92400e', K: '#1e1b4b', L: '#fef08a', M: '#4338ca', N: '#312e81', O: '#140c1c', P: '#fda4af', R: '#6366f1', s: '#fcd34d', S: '#fde68a', t: '#451a03', T: '#92400e', V: '#7c3aed', Y: '#facc15' }, { dot: 2, explicitWH: true }),
       wizardZombie: pxGridToSvg([
-          '.........OOOO..........',
-          '........OVBBNO.........',
-          '.......OVVBBBNO..OO....',
-          '......OVVBBBBBNONNO....',
-          '.....OVVBBLLBBBNNO.....',
-          '....OYYYYYYYYYYYYO.....',
-          '...OOVVBBBBBBBBBBNOO...',
-          '..OOOTHTTTHTTTHTTHOO...',
-          '.....OHMMMMMMMMMMHO....',
-          '.....OMSSMMSSMMSSMO....',
-          '....OMMLOMSSMLOMSSMO...',
-          '....OMSUUMSSSUUMSSMO...',
-          '....OMSSSSMSSSSGSDMO...',
-          '.....OSSSSKKKSSGGO.....',
-          '......OOMSMKMSGGO......',
-          '.....OORRIYLYIRROO.....',
-          '...OORRRIIIYIIIRRRCO...',
-          '..OORRRIIIIIIIIIRRCCO..',
-          '.OMMOORIIIIIIIIIRROOMO.',
-          '.OMSO.OIIIIIIIIIO.OSMO.',
-          '..OO..OIIICIIICIO..OO..',
-          '......OIICCIIICCO......',
-          '......OICCIICCCIO......',
-          '......OOCCOOOCCOO......',
-          '......OHHHO.OHHHO......',
-          '......OPPPO.OPPPO......',
-          '.......OOO...OOO.......'
-        ], { A: '#eab308', B: '#6d28d9', C: '#312e81', D: '#059669', G: '#34d399', H: '#1e293b', I: '#4338ca', K: '#450a0a', L: '#fef08a', M: '#d1fae5', N: '#4c1d95', O: '#0f172a', P: '#475569', R: '#6366f1', S: '#86efac', T: '#334155', U: '#6b21a8', V: '#8b5cf6', W: '#f1f5f9', Y: '#facc15' }, { dot: 2, explicitWH: true }),
+        '.........OOOO.........',
+        '........OVBBNO........',
+        '.......OVVBBBNO.......',
+        '......OVVBLBBBNO......',
+        '.....OVVBBLLBBBNO.....',
+        '....OVVBBBBBBBBNO.....',
+        '...OOYYYYYYYYYYYOO....',
+        '..OOVVVBBBBBBBBVVOO...',
+        '..OOOTHTTTHTTTHTHOO...',
+        '....OOHMMMMMMMMHOO....',
+        '....OMSSMMSSMMSSMO....',
+        '...OMMSOMSSSSOMSSMO...',
+        '...OMSLUMSSSSLUMSMO...',
+        '...OMSSSSMSSSSGSSMO...',
+        '....OSSSSKKKSSGGSO....',
+        '.....OOMSMKMSGGSO.....',
+        '......OOSSMSSOOO......',
+        '....OORRIYLYIRROO.....',
+        '..OORRRRIIYIIIRRRRO...',
+        '.OORRRRIIIIIIIIIRRRO..',
+        '.OMMOORIIIIIIIIIOOMMO.',
+        '.OMSO.OIIIIIIIIIO.OSMO',
+        '..OO..OIIYIIIYIIO..OO.',
+        '......OIIICCCIIIO.....',
+        '......OIICCICCIIO.....',
+        '......OIICCIICCIO.....',
+        '......OICCCICCCIO.....',
+        '......OCCCCOCCCCO.....',
+        '......OHHHO.OHHHO.....',
+        '......OPPPO.OPPPO.....',
+        '......OODDO.ODDOO.....',
+        '.......OOO...OOO......'
+      ], { B: '#6d28d9', C: '#312e81', D: '#059669', G: '#34d399', H: '#1e293b', I: '#4338ca', K: '#450a0a', L: '#fef08a', M: '#d1fae5', N: '#4c1d95', O: '#0f172a', P: '#475569', R: '#6366f1', S: '#86efac', T: '#334155', U: '#6b21a8', V: '#8b5cf6', Y: '#facc15' }, { dot: 2, explicitWH: true }),
       portraitsPlain: {
         normal: pxGridToSvg([
           'qqqqqqqqqqqqqqqqqqqqqqqqqq',
@@ -14275,78 +14329,92 @@
       },
       // Strict 1 dot = 2px overworld monsters & props (v33)
       patrolSlime: pxGridToSvg([
-        '......OOOOOOOO......',
-        '....OORRRRRRRROO....',
-        '...ORRSSSSSRRRRRO...',
-        '..ORRSSRRRRRRRRRRO..',
-        '..ORRRRRRRRRRRRRRO..',
-        '.ORRRRORRRRORRRRRO..',
-        '.ORRRWGRRRWGRRRRRO..',
-        '.ORRRGGORRRGGORRRO..',
-        '.ORRRRRRRRRRRRRRRO..',
-        '.ORRRRRRRRRRRRRRRO..',
-        '.ORRDDRRRRRRRDDDRO..',
-        '..ORRRRRRRRRRRRRO...',
-        '..ODDRRRRRRRRRDDO...',
-        '...ODDDDDDDDDDDO....',
-        '....OOOOOOOOOOO.....',
-        '....................'
+        '.....OOOOOO.....',
+        '...OORRRRRROO...',
+        '..ORRSSSSRRRRO..',
+        '.ORRSSRRRRRRRRO.',
+        '.ORRRRRRRRRRRRO.',
+        'ORRRORRRRORRRRRO',
+        'ORRWGRRRWGRRRRRO',
+        'ORRRGORRRGORRRRO',
+        'ORRRRRRRRRRRRRRO',
+        'ORRRRRRRRRRRRRRO',
+        'ORRDDRRRRRRDDDRO',
+        '.ORRRRRRRRRRRRO.',
+        '.ODDRRRRRRRRDDO.',
+        '..ODDDDDDDDDDO..',
+        '...OOOOOOOOOO...',
+        '................'
       ], { O: '#1c0912', R: '#e11d48', S: '#fda4af', D: '#9f1239', G: '#0f172a', W: '#ffffff' }, { dot: 2, explicitWH: true }),
       trailPatrol: pxGridToSvg([
-        '.........OO.........',
-        '........OLLO........',
-        '.......OCLLCO.......',
-        '......OCCWWCCO......',
-        '....O.OCCCCCCO.O....',
-        '...OMOOCCEECCOOFO...',
-        '..OMMOCEWGGEWCOFFO..',
-        '..OMMOCCGGGGCCOFFO..',
-        '..OOMOCCHHHHCCOMOO..',
-        '...OCCCCYLLYCCCCO...',
-        '....OCCCDYYDCCCO....',
-        '.....OCCDDDDCCO.....',
-        '......OCCDDCCO......',
-        '.....OODCOOCDOO.....',
-        '......OO....OO......',
-        '....................'
+        '.......OO.......',
+        '......OLLO......',
+        '.....OCLLCO.....',
+        '....OCCWWCCO....',
+        '..O.OCCCCCCO.O..',
+        '.OMOOCEEEECOOMO.',
+        '.OMMOCWGGWCOFMO.',
+        '.OMMOCGGGGCOFFO.',
+        '..OMOCCHHHCOMOO.',
+        '..OCCCYLLYCCCO..',
+        '...OCCDYYDCCO...',
+        '....OCDDDDCO....',
+        '....OCDDDCCO....',
+        '...OODCOOCDOO...',
+        '....OO....OO....',
+        '................'
       ], { O: '#0f172a', C: '#06b6d4', D: '#0e7490', L: '#a5f3fc', W: '#ffffff', E: '#1e1b4b', G: '#fef08a', H: '#083344', Y: '#fb7185', M: '#c084fc', F: '#34d399' }, { dot: 2, explicitWH: true }),
       deepElite: pxGridToSvg([
-        '....OO..........OO....',
-        '...OHHO........OHHO...',
-        '...OHPOOOOOOOOOOPHO...',
-        '..OHPOVVBBBBBBVVOPHO..',
-        '..OOOBVVMLLLLMVVBOOO..',
-        '...OBVVBBBBBBBBVVBO...',
-        '..OBBVBBBBBBBBBBVBBO..',
-        '.OBBVOOBBBOOBBBOOBBBO.',
-        '.OBBVOEGOBOOEGOBOBBBO.',
-        '.OBBVOEWOOBOOEWOOBBBO.',
-        '.OBBBBOOBBVVBBOBOBBBO.',
-        '.OBBBWBBMOOOOOMBBWBBO.',
-        '.OBBBNBBWMMMMMMWBNBBB.',
-        '..OBBNBBBBBBBBBBNNBO..',
-        '..ONNNNBBVVVVBBNNNNO..',
-        '...ONNNONN..NNONNNO...',
-        '....OOONNO..ONNOOO....',
-        '.....OOOO....OOOO.....'
-      ], { O: '#14091e', H: '#e2e8f0', P: '#94a3b8', V: '#a855f7', B: '#581c87', N: '#3b0764', L: '#e879f9', M: '#f43f5e', E: '#14091e', G: '#fde047', W: '#ffffff' }, { dot: 2, explicitWH: true }),
+        '................................',
+        '....OOO..................OOO....',
+        '...OHHHO................OHHHO...',
+        '...OHPPO................OPPPO...',
+        '...OHPPOO...OOOOOOOO...OOPPPO...',
+        '..OOHPPOOOOVVVVVVVVVVOOOOPPPOO..',
+        '..OOOHPPOVVBBBBBBBBBBVVOPPPPOO..',
+        '...OOBBOVVVBBMLLLLMBBVVVOOBOO...',
+        '....OBBVVVBBBBLLLLBBBBVVVBBO....',
+        '...OBBVVBBBBBBBBBBBBBBBBVVVBO...',
+        '..OBBVBBBBBBBBBBBBBBBBBBBBVBBO..',
+        '.OBBVBBBBBNNNNBBBBNNNNBBBBBVBBO.',
+        '.OBBVBBBBOOOBBBBBBBBOOBBBBBVBBO.',
+        'OBBBVBBBOGGGOOBBBBOOGGGOBBBBVBBO',
+        'OBBBVBBBOGWGOOBBBBOOGWGOBBBBVBBO',
+        'OBBBVBBBBOGGOOBBBBOOGGOBBBBBVBBO',
+        'OBBBVBBBBBOOOBBVVBBBOOOBBBBBVBBO',
+        'OBBBBBBBBBBBBBVVVVBBBBBBBBBBBBBO',
+        'OBBBBBWWBBBBMOOOOOOMBBBBWWBBBBBO',
+        'OBBBBBNNBBBBWMMMMMMWBBBBNNBBBBBO',
+        '.OBBBNNNBBBBWWMMMMWWBBBBNNNBBBO.',
+        '.OBBNNNNBBBBBBBBBBBBBBBBNNNNBBO.',
+        '..OBNNNNNBBBBBVVVVBBBBBBNNNNBO..',
+        '..OONNNNNNBBBBVVVVBBBBNNNNNNOO..',
+        '...OONNNNNNNNNBBBBNNNNNNNNNOO...',
+        '....OONNNNNNOOOOOOOONNNNNNOO....',
+        '.....ONNNNNOO......OONNNNNO.....',
+        '.....ONNNNOO........OONNNNO.....',
+        '.....OOBBBOO........OOBBBOO.....',
+        '......OOOOO..........OOOOO......',
+        '................................',
+        '................................'
+      ], { O: '#14091e', H: '#e2e8f0', P: '#94a3b8', V: '#a855f7', B: '#581c87', N: '#3b0764', L: '#e879f9', M: '#f43f5e', G: '#fde047', W: '#ffffff' }, { dot: 2, explicitWH: true }),
       northPatrol: pxGridToSvg([
-        '........O..O........',
-        '.......OYOOYO.......',
-        '......OYYOOYYO......',
-        '....OOOYAAAYYYOOO...',
-        '...OAAYYAAAAAYYAAO..',
-        '..OAARRRAAAAARRRAAO.',
-        '..OARRRRRRRRRRRRRAO.',
-        '.OARRROGRRRROGRRRRAO',
-        '.OARRROWOORROWORRRAO',
-        '.OARRRROOORROORRRRAO',
-        '.OARRRWOOOOOOWRRRRAO',
-        '.OADRRWWDDDDWWRRDRAO',
-        '..OADRRRRRRRRRRDDAO.',
-        '..OADDDDRRRRDDDDDAO.',
-        '...OODDDDOODDDDOO...',
-        '.....OOOO..OOOO.....'
+        '......O..O......',
+        '.....OYOOYO.....',
+        '....OYYOOYYO....',
+        '..OOOYAAAYYOOO..',
+        '.OAAYYAAAAAYYAO.',
+        '.OAARRAAAAARRAA.',
+        'OARRRRRRRRRRRRAO',
+        'OARROGRRRROGRRAO',
+        'OARROWOORROWORAO',
+        'OARRRROOORRORRAO',
+        'OARRWOOOOOOWRRAO',
+        'OADRWDDDDDDWDRAO',
+        '.OADRRRRRRRRDAO.',
+        '..OADDDRRRDDDO..',
+        '...OODDOODDOO...',
+        '....OOO..OOO....'
       ], { O: '#1c0912', Y: '#fef08a', A: '#fb923c', R: '#ea580c', D: '#9a3412', G: '#facc15', W: '#ffffff' }, { dot: 2, explicitWH: true }),
       deepWatcher: pxGridToSvg([
         '.....OOOOOOO......',
@@ -14585,7 +14653,24 @@
       ], { O: '#0f172a', S: '#64748b', M: '#94a3b8', W: '#ffffff', L: '#a5f3fc', C: '#38bdf8', D: '#334155' }, { dot: 2, explicitWH: true }),
       // v36 발견 카드 전용 보관 스프라이트 (필드에서 광점으로 전환된 기존 도트 3종 보존)
       feather: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges"><rect x="22" y="0" width="4" height="2" fill="#090d16"/><rect x="20" y="2" width="2" height="2" fill="#090d16"/><rect x="22" y="2" width="4" height="2" fill="#1e1b4b"/><rect x="26" y="2" width="4" height="2" fill="#090d16"/><rect x="18" y="4" width="2" height="2" fill="#090d16"/><rect x="20" y="4" width="2" height="2" fill="#1e1b4b"/><rect x="22" y="4" width="2" height="2" fill="#a855f7"/><rect x="24" y="4" width="6" height="2" fill="#1e1b4b"/><rect x="30" y="4" width="2" height="2" fill="#090d16"/><rect x="16" y="6" width="2" height="2" fill="#090d16"/><rect x="18" y="6" width="4" height="2" fill="#1e1b4b"/><rect x="22" y="6" width="2" height="2" fill="#a855f7"/><rect x="24" y="6" width="6" height="2" fill="#1e1b4b"/><rect x="30" y="6" width="2" height="2" fill="#090d16"/><rect x="14" y="8" width="2" height="2" fill="#090d16"/><rect x="16" y="8" width="4" height="2" fill="#1e1b4b"/><rect x="20" y="8" width="4" height="2" fill="#a855f7"/><rect x="24" y="8" width="4" height="2" fill="#1e1b4b"/><rect x="28" y="8" width="2" height="2" fill="#090d16"/><rect x="12" y="10" width="2" height="2" fill="#090d16"/><rect x="14" y="10" width="4" height="2" fill="#1e1b4b"/><rect x="18" y="10" width="4" height="2" fill="#a855f7"/><rect x="22" y="10" width="4" height="2" fill="#1e1b4b"/><rect x="26" y="10" width="2" height="2" fill="#090d16"/><rect x="10" y="12" width="2" height="2" fill="#090d16"/><rect x="12" y="12" width="4" height="2" fill="#1e1b4b"/><rect x="16" y="12" width="4" height="2" fill="#a855f7"/><rect x="20" y="12" width="4" height="2" fill="#1e1b4b"/><rect x="24" y="12" width="2" height="2" fill="#090d16"/><rect x="8" y="14" width="2" height="2" fill="#090d16"/><rect x="10" y="14" width="4" height="2" fill="#1e1b4b"/><rect x="14" y="14" width="4" height="2" fill="#a855f7"/><rect x="18" y="14" width="4" height="2" fill="#1e1b4b"/><rect x="22" y="14" width="2" height="2" fill="#090d16"/><rect x="6" y="16" width="2" height="2" fill="#090d16"/><rect x="8" y="16" width="4" height="2" fill="#1e1b4b"/><rect x="12" y="16" width="4" height="2" fill="#a855f7"/><rect x="16" y="16" width="4" height="2" fill="#1e1b4b"/><rect x="20" y="16" width="2" height="2" fill="#090d16"/><rect x="26" y="16" width="2" height="2" fill="#fde047"/><rect x="6" y="18" width="2" height="2" fill="#090d16"/><rect x="8" y="18" width="4" height="2" fill="#1e1b4b"/><rect x="12" y="18" width="2" height="2" fill="#a855f7"/><rect x="14" y="18" width="4" height="2" fill="#1e1b4b"/><rect x="18" y="18" width="2" height="2" fill="#090d16"/><rect x="24" y="18" width="6" height="2" fill="#fde047"/><rect x="4" y="20" width="2" height="2" fill="#090d16"/><rect x="6" y="20" width="4" height="2" fill="#1e1b4b"/><rect x="10" y="20" width="4" height="2" fill="#a855f7"/><rect x="14" y="20" width="2" height="2" fill="#1e1b4b"/><rect x="16" y="20" width="2" height="2" fill="#090d16"/><rect x="26" y="20" width="2" height="2" fill="#fde047"/><rect x="4" y="22" width="2" height="2" fill="#090d16"/><rect x="6" y="22" width="6" height="2" fill="#1e1b4b"/><rect x="12" y="22" width="2" height="2" fill="#090d16"/><rect x="2" y="24" width="2" height="2" fill="#090d16"/><rect x="4" y="24" width="4" height="2" fill="#cbd5e1"/><rect x="8" y="24" width="4" height="2" fill="#090d16"/><rect x="2" y="26" width="2" height="2" fill="#090d16"/><rect x="4" y="26" width="2" height="2" fill="#cbd5e1"/><rect x="6" y="26" width="2" height="2" fill="#090d16"/><rect x="4" y="28" width="2" height="2" fill="#090d16"/></svg>`,
-      footprints: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 28" width="36" height="28" shape-rendering="crispEdges"><rect x="20" y="0" width="8" height="2" fill="#291a10"/><rect x="18" y="2" width="2" height="2" fill="#291a10"/><rect x="20" y="2" width="8" height="2" fill="#451a03"/><rect x="28" y="2" width="4" height="2" fill="#291a10"/><rect x="18" y="4" width="2" height="2" fill="#291a10"/><rect x="20" y="4" width="2" height="2" fill="#451a03"/><rect x="22" y="4" width="2" height="2" fill="#a855f7"/><rect x="24" y="4" width="6" height="2" fill="#451a03"/><rect x="30" y="4" width="2" height="2" fill="#291a10"/><rect x="20" y="6" width="2" height="2" fill="#291a10"/><rect x="22" y="6" width="6" height="2" fill="#451a03"/><rect x="28" y="6" width="2" height="2" fill="#291a10"/><rect x="20" y="8" width="8" height="2" fill="#291a10"/><rect x="6" y="10" width="8" height="2" fill="#291a10"/><rect x="4" y="12" width="2" height="2" fill="#291a10"/><rect x="6" y="12" width="8" height="2" fill="#451a03"/><rect x="14" y="12" width="4" height="2" fill="#291a10"/><rect x="24" y="12" width="2" height="2" fill="#e9d5ff"/><rect x="4" y="14" width="2" height="2" fill="#291a10"/><rect x="6" y="14" width="2" height="2" fill="#451a03"/><rect x="8" y="14" width="2" height="2" fill="#a855f7"/><rect x="10" y="14" width="6" height="2" fill="#451a03"/><rect x="16" y="14" width="2" height="2" fill="#291a10"/><rect x="22" y="14" width="6" height="2" fill="#e9d5ff"/><rect x="6" y="16" width="2" height="2" fill="#291a10"/><rect x="8" y="16" width="6" height="2" fill="#451a03"/><rect x="14" y="16" width="2" height="2" fill="#291a10"/><rect x="24" y="16" width="2" height="2" fill="#e9d5ff"/><rect x="6" y="18" width="8" height="2" fill="#291a10"/><rect x="14" y="20" width="8" height="2" fill="#291a10"/><rect x="12" y="22" width="2" height="2" fill="#291a10"/><rect x="14" y="22" width="8" height="2" fill="#451a03"/><rect x="22" y="22" width="4" height="2" fill="#291a10"/><rect x="12" y="24" width="2" height="2" fill="#291a10"/><rect x="14" y="24" width="4" height="2" fill="#451a03"/><rect x="18" y="24" width="2" height="2" fill="#a855f7"/><rect x="20" y="24" width="4" height="2" fill="#451a03"/><rect x="24" y="24" width="2" height="2" fill="#291a10"/><rect x="14" y="26" width="10" height="2" fill="#291a10"/></svg>`,
+      footprints: pxGridToSvg([
+        '................',
+        '.........OOO....',
+        '........OODDO...',
+        '........ODPDO...',
+        '........ODPDO...',
+        '.........OOO..L.',
+        '...OOO.......LWL',
+        '..OODDO.......L.',
+        '..ODPDO.........',
+        '..ODPDO..OOO....',
+        '...OOO..OODDO...',
+        '........ODPDO...',
+        '........ODPDO...',
+        '.........OOO....',
+        '................',
+        '................'
+      ], { O: '#291a10', D: '#451a03', P: '#a855f7', L: '#e9d5ff', W: '#ffffff' }, { dot: 2, explicitWH: true }),
       brokenStaff: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 28" width="36" height="28" shape-rendering="crispEdges"><rect x="24" y="0" width="8" height="2" fill="#0f172a"/><rect x="22" y="2" width="2" height="2" fill="#0f172a"/><rect x="24" y="2" width="8" height="2" fill="#a855f7"/><rect x="32" y="2" width="2" height="2" fill="#0f172a"/><rect x="20" y="4" width="2" height="2" fill="#0f172a"/><rect x="22" y="4" width="2" height="2" fill="#a855f7"/><rect x="24" y="4" width="2" height="2" fill="#fef08a"/><rect x="26" y="4" width="6" height="2" fill="#a855f7"/><rect x="32" y="4" width="2" height="2" fill="#0f172a"/><rect x="18" y="6" width="4" height="2" fill="#0f172a"/><rect x="22" y="6" width="4" height="2" fill="#a855f7"/><rect x="26" y="6" width="2" height="2" fill="#6b21a8"/><rect x="28" y="6" width="4" height="2" fill="#a855f7"/><rect x="32" y="6" width="2" height="2" fill="#0f172a"/><rect x="16" y="8" width="2" height="2" fill="#0f172a"/><rect x="18" y="8" width="4" height="2" fill="#eab308"/><rect x="22" y="8" width="8" height="2" fill="#0f172a"/><rect x="14" y="10" width="2" height="2" fill="#0f172a"/><rect x="16" y="10" width="2" height="2" fill="#57534e"/><rect x="18" y="10" width="4" height="2" fill="#eab308"/><rect x="22" y="10" width="4" height="2" fill="#0f172a"/><rect x="12" y="12" width="2" height="2" fill="#0f172a"/><rect x="14" y="12" width="4" height="2" fill="#57534e"/><rect x="18" y="12" width="2" height="2" fill="#292524"/><rect x="20" y="12" width="2" height="2" fill="#0f172a"/><rect x="10" y="14" width="2" height="2" fill="#0f172a"/><rect x="12" y="14" width="4" height="2" fill="#57534e"/><rect x="16" y="14" width="2" height="2" fill="#292524"/><rect x="18" y="14" width="2" height="2" fill="#0f172a"/><rect x="8" y="16" width="2" height="2" fill="#0f172a"/><rect x="10" y="16" width="4" height="2" fill="#57534e"/><rect x="14" y="16" width="2" height="2" fill="#292524"/><rect x="16" y="16" width="2" height="2" fill="#0f172a"/><rect x="24" y="16" width="2" height="2" fill="#fef08a"/><rect x="6" y="18" width="2" height="2" fill="#0f172a"/><rect x="8" y="18" width="4" height="2" fill="#57534e"/><rect x="12" y="18" width="2" height="2" fill="#292524"/><rect x="14" y="18" width="2" height="2" fill="#0f172a"/><rect x="22" y="18" width="6" height="2" fill="#fef08a"/><rect x="4" y="20" width="2" height="2" fill="#0f172a"/><rect x="6" y="20" width="4" height="2" fill="#57534e"/><rect x="10" y="20" width="2" height="2" fill="#292524"/><rect x="12" y="20" width="2" height="2" fill="#0f172a"/><rect x="24" y="20" width="2" height="2" fill="#fef08a"/><rect x="2" y="22" width="2" height="2" fill="#0f172a"/><rect x="4" y="22" width="2" height="2" fill="#57534e"/><rect x="6" y="22" width="2" height="2" fill="#292524"/><rect x="8" y="22" width="4" height="2" fill="#0f172a"/><rect x="2" y="24" width="6" height="2" fill="#0f172a"/></svg>`,
       // v42 신규 도트: 야영지 보관함 & 좀비 부활 두루마리 (1 dot = 2px)
       storageBox: pxGridToSvg([
@@ -14620,6 +14705,153 @@
         '..OO..OO..OO..',
         '..............'
       ], { O: '#181020', P: '#fef3c7', D: '#fde68a', W: '#ffffff', Y: '#eab308', Q: '#a855f7' }, { dot: 2, explicitWH: true }),
+      // v43 Time Fantasy 16x16 규격 통일 신규/교체 스프라이트
+      tent: pxGridToSvg([
+        '................................',
+        '...............OO...............',
+        '..............OYYO..............',
+        '..............OLLO..............',
+        '.............OOYYOO.............',
+        '............OOBBBBOO............',
+        '...........OBBBBBBBBO...........',
+        '..........OBBCBBBBBBBO..........',
+        '.........OBBCCBBBBBBBBO.........',
+        '........OBBCCBBYYBBBBBBO........',
+        '.......OBBCCBBYLLYBBBBBBO.......',
+        '......OBBCCBBBYYYYBBBBBDBO......',
+        '.....OBBCCBBBBBBBBBBBBBDDDO.....',
+        '....OBBCCBBBBBBBBBBBBBBDDDDO....',
+        '...OBBCCBBBBBBBBBBBBBBBDDDDDO...',
+        '..OBBCCBBBBBBBBBBBBBBBBDDDDDDO..',
+        '.OBBBBBBBBBBBDDDDDBBBBBBDDDDDDO.',
+        '.OBBBBBBBBBBDKKKKKDBBBBBDDDDDDO.',
+        '.OBBBBBBBBBDKKKKKKKDBBBBDDDDDDO.',
+        '.OBBBBBBBBDKKKYYYKKKDBBBDDDDDDO.',
+        '.OBBBBBBBBDKKYLLLYKKDBBBDDDDDDO.',
+        '.OBBBBBBBBDKKYWWWYKKDBBBDDDDDDO.',
+        '.OBBBBBBBBDKKYLLLYKKDBBBDDDDDDO.',
+        '.OBBBBBBBBDKKKYYYKKKDBBBDDDDDDO.',
+        '.OBBBBBBBBDKKKKKKKKKDBBBDDDDDDO.',
+        '.OBBDDDDBBDKKKKKKKKKDBBDDDDDDDO.',
+        '.OBDDDDDBBDKKKKKKKKKDBDDDDDDDDO.',
+        '.OBBBBBBBBDKKKKKKKKKDBBDDDDDDDO.',
+        '.OOTBBBBBBOKKKKKKKKKOBBBBBBBTOO.',
+        '..OTTOOOOOOKKKKKKKKKOOOOOOOTTO..',
+        '..OOWO....................OWOO..',
+        '...OO......................OO...'
+      ], { O: '#140c1c', B: '#3b82f6', C: '#60a5fa', D: '#1d4ed8', K: '#0f172a', Y: '#facc15', L: '#fef08a', W: '#ffffff', T: '#92400e' }, { dot: 2, explicitWH: true }),
+      signpost: pxGridToSvg([
+        '....OOOOOOOOO...',
+        '..OOBBBBBBBBBO..',
+        '.OBLLLLLLLLLLBO.',
+        '.OBLDDLLDDDLLBO.',
+        '.OBLLLLLLLLLLBBO',
+        '.OBLLDDLDDLLLBO.',
+        '.OBBBBBBBBBBBBO.',
+        '..OOOOOOBOOOOO..',
+        '......OBDO......',
+        '......OBDO......',
+        '......OBDO......',
+        '......OBDO......',
+        '.....OGBBGO.....',
+        '....OGGBBGGO....',
+        '.....OOOOOO.....',
+        '................'
+      ], { O: '#27170c', B: '#b45309', L: '#d97706', D: '#78350f', G: '#4d7c0f' }, { dot: 2, explicitWH: true }),
+      gateArch: pxGridToSvg([
+        '...........OOOOOOOOOO...........',
+        '........OOOSSSSSSSSSSOOO........',
+        '......OOSSLLLLLLLLLLLLSSOO......',
+        '.....OSSSLDDYYYYYYYYDDLLSSO.....',
+        '....OSSLDDYYLLWWWWLLYYDDLSSO....',
+        '...OSSLDDYLLCCCCCCCCLLYDDLSSO...',
+        '..OSSSDDYLCWWWWWWWWWWCLYDDSSSO..',
+        '..OYYSSDYLCWWCCCCCCWWCLYDSSYYO..',
+        '..OYYSGDYLCCWWWWWWWWCCLYDGSYYO..',
+        '..OSSSSDYLLCCCCCCCCCCLLYDSSSSO..',
+        '..OSSGSDYLLCCCCWWCCCCLLYDSGSSO..',
+        '..OSSGSDDYLLCCCCCCCCLLYDDSGSSO..',
+        '..OSSGSDDDYYYYLLLLYYYYDDDSGSSO..',
+        '.OOYYSSDDDSSSSSSSSSSSSDDDSSYYOO.',
+        '.OOSSSSSSSSSSSSSSSSSSSSSSSSSSOO.',
+        '..OOOOOOOOOOOOOOOOOOOOOOOOOOOO..'
+      ], { O: '#1a1526', S: '#cbd5e1', D: '#64748b', G: '#475569', L: '#a5f3fc', C: '#38bdf8', W: '#ffffff', Y: '#eab308' }, { dot: 2, explicitWH: true }),
+      villageHunting: pxGridToSvg([
+        '..OO........OO..',
+        '.OWWO......OWWO.',
+        '..OWWO.OO.OWWO..',
+        '...OWWOYYOWWO...',
+        '....OWWBBOOW....',
+        '...OORBBBBROO...',
+        '..ORROBBBBORRO..',
+        '..ORRODDDDORRO..',
+        '...OOYBBBBYOO...',
+        '....OWWOOWWO....',
+        '...OWWO..OWWO...',
+        '..OWWOO..OOWWO..',
+        '.OYYYO....OYYYO.',
+        '..OOO..OO..OOO..',
+        '......OYYO......',
+        '.......OO.......'
+      ], { O: '#1c1018', W: '#e2e8f0', Y: '#eab308', B: '#92400e', D: '#78350f', R: '#e11d48' }, { dot: 2, explicitWH: true }),
+      villageShop: pxGridToSvg([
+        '..OOOOOOOOOOOO..',
+        '.ORRWWRRWWRRWRO.',
+        'ORRRWWRRWWRRWRRO',
+        'ORRRWWRRWWRRWRRO',
+        '.OOOOOOOOOOOOOO.',
+        '..OCCCCOOCCCCO..',
+        '..OCOOYLLYOOCCO.',
+        '..OCOYWWWYLOCCO.',
+        '..OCCORRRROCCCO.',
+        '..OCCORLLROCCCO.',
+        '..OCCORRRROCCCO.',
+        '..OCCCCCCCCCCCO.',
+        '..OCCBBBBBBCCCO.',
+        '..OCCBDDDDCCCCO.',
+        '..OOOOOOOOOOOOO.',
+        '................'
+      ], { O: '#23140c', R: '#ef4444', W: '#fef3c7', C: '#fde68a', Y: '#eab308', L: '#fef08a', B: '#92400e', D: '#78350f' }, { dot: 2, explicitWH: true }),
+      villageGuild: pxGridToSvg([
+        '.......OO.......',
+        '......OYYO......',
+        '..OOOOOOOOOOOO..',
+        '.OYYYYYYYYYYYYO.',
+        '..OOBBBBBBBBOO..',
+        '..OBBBBBBBBBBO..',
+        '..OBBBYYYYBBBO..',
+        '..OBBYWWWWYBBO..',
+        '..OBBYYYYYYBBO..',
+        '..OBBBYYYYBBBO..',
+        '..OBBBBBBBBBBO..',
+        '..OBBDDDDDDBBO..',
+        '...OBBDDDDBBO...',
+        '...OBBDDDDBBO...',
+        '....OBDDDDDO....',
+        '....OOYYYYOO....',
+        '.....OBBBBO.....',
+        '.....OBBBBO.....',
+        '....OODDDDOO....',
+        '.....OOOOOO.....'
+      ], { O: '#140c1c', Y: '#eab308', W: '#fef08a', B: '#2563eb', D: '#1d4ed8' }, { dot: 2, explicitWH: true }),
+      villageBoard: pxGridToSvg([
+        '.OOOOOOOOOOOOOO.',
+        'OBBBBBBBBBBBBBBO',
+        'OBBDDDDDDDDDDBBO',
+        'OBDWWWWWDDYYYYBO',
+        'OBDWRWWWDDYRYYBO',
+        'OBDWWWWWDDYYYYBO',
+        'OBDDDDDDDDDDDDBO',
+        'OBDDDWWWWWDDDBBO',
+        'OBDDDWYWWWDDDBBO',
+        'OBDDDWWWWWDDDBBO',
+        'OBBBBBBBBBBBBBBO',
+        '.OOOOOOOOOOOOOO.',
+        '...OBDO..OBDO...',
+        '...OBDO..OBDO...',
+        '..OGBBGOOGBBGO..',
+        '...OOOO..OOOO...'
+      ], { O: '#24140a', B: '#b45309', D: '#78350f', W: '#fef3c7', Y: '#facc15', R: '#ef4444', G: '#4d7c0f' }, { dot: 2, explicitWH: true }),
     };
 
     // v42: 히든 빛나는 물체 전용 픽셀 광점 4테마 (14x14, 1 dot = 2px)
@@ -14778,12 +15010,12 @@
       prologueSeen: false,
       prologueIdx: 0,
       isTransitioning: false,
-      catX: 594,
-      catY: 2140,
-      followerX: 644,
-      followerY: 2124,
-      targetX: 594,
-      targetY: 2140,
+      catX: 592,
+      catY: 2160,
+      followerX: 640,
+      followerY: 2144,
+      targetX: 592,
+      targetY: 2160,
       camX: 326,
       camY: 1850,
       walking: false,
@@ -14796,32 +15028,32 @@
     };
 
     const ADV_OBJ_POS = {
-      // 통합 마나숲 v42 (1088x2880: 북쪽길 0..704 / 깊은숲 704..1472 / 남쪽길 1472..1888 / 야영지 1888..2880)
-      campfire:       { map: 'forest', x: 544, y: 2240 },
-      tent:           { map: 'forest', x: 448, y: 2112 },
-      storage_box:    { map: 'forest', x: 392, y: 2156 },
-      wizard:         { map: 'forest', x: 644, y: 2124 },
-      pouch:          { map: 'forest', x: 624, y: 2196 },
-      feather:        { map: 'forest', x: 416, y: 2348 },
-      blood_fiend:    { map: 'forest', x: 604, y: 2138 },
-      // 남쪽 숲길 (좁은 오솔길, 기존 절반 길이)
-      south_monster:  { map: 'forest', x: 544, y: 1776 },
-      footprints:     { map: 'forest', x: 544, y: 1584 },
+      // 통합 마나숲 v43 (1088x2880 · 32px 타일 격자 정중앙/하단 스냅)
+      campfire:       { map: 'forest', x: 544, y: 2272 },
+      tent:           { map: 'forest', x: 448, y: 2144 },
+      storage_box:    { map: 'forest', x: 400, y: 2144 },
+      wizard:         { map: 'forest', x: 640, y: 2144 },
+      pouch:          { map: 'forest', x: 624, y: 2208 },
+      feather:        { map: 'forest', x: 432, y: 2368 },
+      blood_fiend:    { map: 'forest', x: 592, y: 2144 },
+      // 남쪽 숲길 (좁은 2타일 오솔길)
+      south_monster:  { map: 'forest', x: 544, y: 1792 },
+      footprints:     { map: 'forest', x: 528, y: 1600 },
       // 깊은 숲 (오솔길 끊긴 풀밭 갈림길)
-      center_monster: { map: 'forest', x: 544, y: 1120 },
+      center_monster: { map: 'forest', x: 560, y: 1120 },
       mud_note:       { map: 'forest', x: 656, y: 1184 },
-      west_monster:   { map: 'forest', x: 320, y: 1088 },
-      revive_scroll:  { map: 'forest', x: 208, y: 1088 },
-      deep_gold:      { map: 'forest', x: 912, y: 1088 },
+      west_monster:   { map: 'forest', x: 320, y: 1120 },
+      revive_scroll:  { map: 'forest', x: 208, y: 1120 },
+      deep_gold:      { map: 'forest', x: 912, y: 1120 },
       // 북쪽 숲길 (오솔길 재개 → 초승달 마을)
-      signpost:       { map: 'forest', x: 598, y: 650 },
-      village_gate:   { map: 'forest', x: 544, y: 112 },
-      // 초승달 마을
-      village_hunting:    { map: 'village', x: 320, y: 275 },
-      village_shop:       { map: 'village', x: 235, y: 385 },
-      village_guild:      { map: 'village', x: 405, y: 395 },
-      village_board:      { map: 'village', x: 210, y: 585 },
-      forest_return_gate: { map: 'village', x: 320, y: 860 },
+      signpost:       { map: 'forest', x: 592, y: 672 },
+      village_gate:   { map: 'forest', x: 544, y: 128 },
+      // 초승달 마을 (20x30=640x960 · 32px 타일 격자 스냅)
+      village_hunting:    { map: 'village', x: 320, y: 256 },
+      village_shop:       { map: 'village', x: 208, y: 384 },
+      village_guild:      { map: 'village', x: 432, y: 384 },
+      village_board:      { map: 'village', x: 208, y: 608 },
+      forest_return_gate: { map: 'village', x: 320, y: 896 },
     };
 
     function getPrologueScenes() {
@@ -15051,10 +15283,10 @@
         fadeOutExternalBgm(340);
       }
       preloadExternalAmbientBytes('forest');
-      advState.catX = 594;
-      advState.catY = 2140;
-      advState.targetX = 594;
-      advState.targetY = 2140;
+      advState.catX = 592;
+      advState.catY = 2160;
+      advState.targetX = 592;
+      advState.targetY = 2160;
       const actor = advDom.actor || document.getElementById('advCatActor');
       if (actor) actor.classList.remove('facing-left', 'walking');
       updateAdvCamera();
@@ -15100,10 +15332,10 @@
     }
 
     function startCampsiteForcedEvent() {
-      advState.catX = 594;
-      advState.catY = 2140;
-      advState.targetX = 594;
-      advState.targetY = 2140;
+      advState.catX = 592;
+      advState.catY = 2160;
+      advState.targetX = 592;
+      advState.targetY = 2160;
       const actor = advDom.actor || document.getElementById('advCatActor');
       if (actor) actor.classList.remove('facing-left', 'walking');
       renderAdventureUI();
@@ -15183,7 +15415,7 @@
           setTimeout(() => shard.remove(), 760);
         }
 
-        const pPos = ADV_OBJ_POS.pouch || { x: 624, y: 2196 };
+        const pPos = ADV_OBJ_POS.pouch || { x: 624, y: 2208 };
         const tx = Math.round(advState.catX - pPos.x);
         const ty = Math.round((advState.catY - 12) - pPos.y);
         for (let i = 0; i < 6; i++) {
@@ -15223,7 +15455,7 @@
       advState.pendingObj = null;
       hideCatEmote();
 
-      const wizPos = ADV_OBJ_POS.wizard || { x: 644, y: 2124 };
+      const wizPos = ADV_OBJ_POS.wizard || { x: 640, y: 2144 };
       const sx = Math.round(advState.catX + 10);
       const sy = Math.round(advState.catY - 16);
       const tx = Math.round(wizPos.x);
@@ -15635,9 +15867,9 @@
         ? `translate3d(${-Math.round(cx * scale)}px, ${-Math.round(cy * scale)}px, 0) scale(${scale})`
         : `translate3d(${-Math.round(cx)}px, ${-Math.round(cy)}px, 0)`;
 
-      if (actor) setAdvActorPos(actor, advState.catX, advState.catY, '-86%');
+      if (actor) setAdvActorPos(actor, advState.catX, advState.catY, '-94%');
       if (follower && advState.wizardJoined) {
-        setAdvActorPos(follower, advState.followerX, advState.followerY, '-88%');
+        setAdvActorPos(follower, advState.followerX, advState.followerY, '-95%');
       }
 
       if (advState.currentMap === 'forest') {
@@ -16192,8 +16424,8 @@
         const completeWizardJoin = (forTeleport = false) => {
           if (advState.wizardJoined) return;
           advState.wizardJoined = true;
-          advState.followerX = forTeleport ? 544 : 644;
-          advState.followerY = forTeleport ? 233 : 2124;
+          advState.followerX = forTeleport ? 544 : 640;
+          advState.followerY = forTeleport ? 233 : 2144;
           sfxStoryMagicChime();
           showZoneToast(t('toast.wizard_joined'));
           renderAdventureUI();
@@ -16263,7 +16495,7 @@
                 actor.classList.remove('facing-left');
                 actor.classList.add('walking');
               }
-              const pPos = ADV_OBJ_POS.pouch || { x: 624, y: 2196 };
+              const pPos = ADV_OBJ_POS.pouch || { x: 624, y: 2208 };
               const startX = advState.catX, startY = advState.catY;
               const destX = pPos.x - 18, destY = pPos.y + 4;
               const t0 = performance.now();
@@ -16683,7 +16915,7 @@
     }
 
     const ADV_MONSTER_ROAM = {
-      center_monster: { map: 'forest', homeX: 544, homeY: 1120, x: 544, y: 1120, tx: 544, ty: 1120, rx: 42, ry: 24, speed: 30, pauseUntil: 0, facingLeft: false },
+      center_monster: { map: 'forest', homeX: 560, homeY: 1120, x: 560, y: 1120, tx: 560, ty: 1120, rx: 42, ry: 24, speed: 30, pauseUntil: 0, facingLeft: false },
     };
 
     function isRoamingMonsterAlive(key) {
@@ -16711,8 +16943,9 @@
     function getApproachPointForObj(objKey) {
       const pos = ADV_OBJ_POS[objKey] || { x: advState.catX, y: advState.catY };
       let pad = 28;
-      if (['tent', 'wizard', 'storage_box', 'village_shop', 'village_guild', 'village_board', 'village_hunting'].includes(objKey)) pad = 36;
-      else if (['south_monster', 'center_monster', 'west_monster', 'blood_fiend'].includes(objKey)) pad = 40;
+      if (['campfire', 'tent', 'west_monster'].includes(objKey)) pad = 44;
+      else if (['wizard', 'storage_box', 'village_shop', 'village_guild', 'village_board', 'village_hunting'].includes(objKey)) pad = 34;
+      else if (['south_monster', 'center_monster', 'blood_fiend'].includes(objKey)) pad = 36;
       else if (['village_gate', 'forest_return_gate'].includes(objKey)) pad = 24;
 
       const dx = advState.catX - pos.x;
@@ -16761,7 +16994,7 @@
         }
         ADV_OBJ_POS[key] = { map: m.map, x: Math.round(m.x), y: Math.round(m.y) };
         if (objEl) {
-          objEl.style.transform = `translate3d(${Math.round(m.x - m.homeX)}px, ${Math.round(m.y - m.homeY)}px, 0) translate(-50%, -82%)`;
+          objEl.style.transform = `translate3d(${Math.round(m.x - m.homeX)}px, ${Math.round(m.y - m.homeY)}px, 0) translate(-50%, -100%)`;
         }
       }
     }
@@ -16769,7 +17002,7 @@
     function checkMonsterProximityEncounter(ts) {
       if (isAdvModalOpen() || advState.isTransitioning || advState.currentMap !== 'forest') return false;
       // 1) 남쪽 길 길막 마물 1차 대사 (거리를 두고 멈춤)
-      if (!advState.clearedStages[1] && !advState.seenSouthMonsterIntro && isCampsiteCluesDone() && advState.catY <= 1862) {
+      if (!advState.clearedStages[1] && !advState.seenSouthMonsterIntro && isCampsiteCluesDone() && advState.catY <= 1872) {
         advState.seenSouthMonsterIntro = true;
         advState.walking = false;
         advState.pendingObj = null;
@@ -16839,7 +17072,7 @@
             m.x = startX + (lungeX - startX) * u;
             m.y = startY + (lungeY - startY) * u;
             if (objEl) {
-              objEl.style.transform = `translate3d(${Math.round(m.x - m.homeX)}px, ${Math.round(m.y - m.homeY)}px, 0) translate(-50%, -82%)`;
+              objEl.style.transform = `translate3d(${Math.round(m.x - m.homeX)}px, ${Math.round(m.y - m.homeY)}px, 0) translate(-50%, -100%)`;
             }
             if (u < 1) {
               requestAnimationFrame(stepLunge);
@@ -16997,7 +17230,7 @@
           if (moved) {
             keepRunning = true;
             const follower = advDom.follower || document.getElementById('advFollowerActor');
-            if (follower) setAdvActorPos(follower, advState.followerX, advState.followerY, '-88%');
+            if (follower) setAdvActorPos(follower, advState.followerX, advState.followerY, '-95%');
           }
         }
       }
@@ -17289,13 +17522,13 @@
         advState.visitedDeepForest = true;
         advState.stars += 1;
         state.stage = Math.max(state.stage, 3);
-        teleportInForest(544, 1120, '⏭ 2단계 깊은 숲 마물 스킵');
+        teleportInForest(560, 1120, '⏭ 2단계 깊은 숲 마물 스킵');
       } else if (!advState.clearedStages[3]) {
         advState.clearedStages[3] = true;
         advState.seenScrollSpotEvent = true;
         advState.stars += 1;
         state.stage = Math.max(state.stage, 4);
-        teleportInForest(360, 1088, '⏭ 3단계 수호 마물 스킵');
+        teleportInForest(368, 1104, '⏭ 3단계 수호 마물 스킵');
       } else if (!advState.holdingScroll && !advState.scrollUsed && !advState.wizardResurrected) {
         advState.holdingScroll = true;
         renderAdventureUI();
@@ -17306,12 +17539,12 @@
         advState.notifiedAfterS4 = true;
         advState.stars += 1;
         state.stage = Math.max(state.stage, 5);
-        teleportInForest(594, 2140, '⏭ 4단계 피에 이끌린 마물 스킵');
+        teleportInForest(592, 2160, '⏭ 4단계 피에 이끌린 마물 스킵');
       } else if (!advState.wizardResurrected) {
         advState.holdingScroll = false;
         advState.scrollUsed = true;
         advState.wizardResurrected = true;
-        teleportInForest(594, 2140, t('dev.skip.toast.revive_done'));
+        teleportInForest(592, 2160, t('dev.skip.toast.revive_done'));
       } else if (!advState.wizardJoined) {
         advState.clearedStages[5] = true;
         advState.wizardJoined = true;
@@ -17762,6 +17995,7 @@
       bgmStep = 0;
       initAdvDomCache();
       const spriteInjectMap = {
+        advSpriteTent:          ADV_SPRITES.tent,
         advSpriteStorageBox:    ADV_SPRITES.storageBox,
         advSpriteFeather:       ADV_SPRITES.feather,
         advSpriteBloodFiend:    ADV_SPRITES.northPatrol,
@@ -17771,6 +18005,13 @@
         advSpriteMudNote:       ADV_SPRITES.northNote,
         advSpriteWestMonster:   ADV_SPRITES.deepElite,
         advSpriteReviveScroll:  ADV_SPRITES.reviveScroll,
+        advSpriteSignpost:      ADV_SPRITES.signpost,
+        advSpriteVillageGate:   ADV_SPRITES.gateArch,
+        advSpriteReturnGate:    ADV_SPRITES.gateArch,
+        advSpriteVillageHunting:ADV_SPRITES.villageHunting,
+        advSpriteVillageShop:   ADV_SPRITES.villageShop,
+        advSpriteVillageGuild:  ADV_SPRITES.villageGuild,
+        advSpriteVillageBoard:  ADV_SPRITES.villageBoard,
       };
       Object.keys(spriteInjectMap).forEach((elId) => {
         const el = document.getElementById(elId);
@@ -17781,7 +18022,8 @@
         campfireEl.innerHTML =
           ADV_CAMPFIRE_FRAMES.map((svg, i) => `<div class="adv-cf-frame f${i + 1}">${svg}</div>`).join('') +
           '<span class="adv-cf-ember e1" aria-hidden="true"></span>' +
-          '<span class="adv-cf-ember e2" aria-hidden="true"></span>';
+          '<span class="adv-cf-ember e2" aria-hidden="true"></span>' +
+          '<span class="adv-cf-ember e3" aria-hidden="true"></span>';
       }
       document.querySelectorAll('.adv-glint-visual[data-glint-theme]').forEach((el) => {
         const theme = el.getAttribute('data-glint-theme');
