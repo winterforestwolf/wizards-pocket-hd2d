@@ -12,8 +12,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
-  <link rel="preload" as="image" href="./assets/prologue-1.png?v=47" />
-  <link rel="preload" as="image" href="./assets/prologue-2.png?v=47" />
+  <link rel="preload" as="image" href="./assets/prologue-1.png?v=48" />
+  <link rel="preload" as="image" href="./assets/prologue-2.png?v=48" />
   <link rel="preload" as="image" href="./assets/tileset-overworld.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1950,9 +1950,21 @@
       position: absolute;
       bottom: -2px;
       width: 78%;
-      height: 8px;
-      background: rgba(12, 18, 14, 0.44);
-      border-radius: 50%;
+      height: 10px;
+      background: rgba(14, 12, 24, 0.44);
+      border-radius: 0;
+      clip-path: polygon(
+        6px 0, calc(100% - 6px) 0,
+        calc(100% - 6px) 2px, calc(100% - 2px) 2px,
+        calc(100% - 2px) 4px, 100% 4px,
+        100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px),
+        calc(100% - 2px) calc(100% - 2px), calc(100% - 6px) calc(100% - 2px),
+        calc(100% - 6px) 100%, 6px 100%,
+        6px calc(100% - 2px), 2px calc(100% - 2px),
+        2px calc(100% - 4px), 0 calc(100% - 4px),
+        0 4px, 2px 4px,
+        2px 2px, 6px 2px
+      );
       z-index: -1;
     }
     .adv-obj-marker {
@@ -2074,10 +2086,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      filter: drop-shadow(0 3px 0 rgba(12, 16, 18, 0.48));
+    }
+    #advCatSpriteInner {
+      transform: translateX(-4px);
     }
     #advCatActor.facing-left #advCatSpriteInner {
-      transform: scaleX(-1);
+      transform: scaleX(-1) translateX(-4px);
     }
     #advCatActor.walking #advCatSpriteWrap {
       animation: catWalkBounce 0.22s ease-in-out infinite;
@@ -3204,18 +3218,30 @@
         0 2px 0 rgba(8, 6, 18, 0.72) !important;
     }
     .monster-ground-shadow {
-      width: 46px;
-      height: 8px;
+      width: 48px;
+      height: 10px;
       margin: -4px auto 3px;
-      background: rgba(12, 20, 12, 0.42);
-      border-radius: 50%;
+      background: rgba(14, 12, 24, 0.44);
+      border-radius: 0;
+      clip-path: polygon(
+        6px 0, calc(100% - 6px) 0,
+        calc(100% - 6px) 2px, calc(100% - 2px) 2px,
+        calc(100% - 2px) 4px, 100% 4px,
+        100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px),
+        calc(100% - 2px) calc(100% - 2px), calc(100% - 6px) calc(100% - 2px),
+        calc(100% - 6px) 100%, 6px 100%,
+        6px calc(100% - 2px), 2px calc(100% - 2px),
+        2px calc(100% - 4px), 0 calc(100% - 4px),
+        0 4px, 2px 4px,
+        2px 2px, 6px 2px
+      );
       pointer-events: none;
     }
     .monster-ground-shadow.is-boss {
       width: 68px;
-      height: 10px;
+      height: 12px;
       margin: -5px auto 4px;
-      background: rgba(12, 16, 18, 0.48);
+      background: rgba(14, 12, 24, 0.48);
     }
 
     /* Stone Puzzle Board & Double-Bevel Frame */
@@ -3830,7 +3856,7 @@
 
           <div class="adv-obj" data-adv-map="forest" data-adv-obj="west_monster" role="button" aria-label="두루마리 수호 마물" style="left:320px;top:1120px;">
             <div class="adv-roam-sprite" id="advSpriteWestMonster"></div>
-            <div class="adv-obj-shadow" style="width:54px;height:9px;bottom:-1px;"></div>
+            <div class="adv-obj-shadow" style="width:54px;height:10px;bottom:-1px;"></div>
           </div>
 
           <div class="adv-obj" data-adv-map="forest" data-adv-obj="revive_scroll" role="button" aria-label="좀비 부활 두루마리(반값특가!)" style="left:208px;top:1120px;">
@@ -3901,7 +3927,7 @@
             <div id="advCatSpriteWrap">
               <div id="advCatSpriteInner"></div>
             </div>
-            <div class="adv-obj-shadow" style="width:26px;"></div>
+            <div class="adv-obj-shadow" style="width:32px;bottom:0px;"></div>
           </div>
         </div>
       </div>
@@ -3971,7 +3997,7 @@
 
         <div class="prologue-cg-stage">
           <div class="prologue-cg-frame">
-            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=47" alt="프롤로그 장면" draggable="false" />
+            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=48" alt="프롤로그 장면" draggable="false" />
           </div>
         </div>
 
@@ -14334,65 +14360,83 @@
 
     const ADV_SPRITES = {
       catPlain: pxGridToSvg([
-        '..OO........OO....',
-        '.OTGO.OOOO.OGTO...',
-        '.OTPOGSSSSGOPTO...',
-        'OTGGGGSGSGSGGGTO..',
-        'OTTTTTTTTTTTTTTO..',
-        'OTTTCCCCCCCCCTTO..',
-        'OTTIECCCCCCIECTO..',
-        'OTTEACCCCCCEACTO..',
-        'OTCPCCWWPPWWCPTO..',
-        '.OCCCWWWWWWCCCO...',
-        '..OOTWWWWWWTOO.OO.',
-        '..OTTWWWWWWTTTOGTO',
-        '..OGTWWWWWWTTTOSTO',
-        '...OTTWWWWTTTOGTO.',
-        '...OGTWWWWTTTOOO..',
-        '...OTTOOOOTTO.....',
-        '...OWWO..OWWO.....',
-        '....OO....OO......'
-      ], { A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', E: '#1e1b4b', G: '#ea580c', I: '#ffffff', K: '#1e1038', L: '#fef08a', M: '#fef3c7', O: '#3b1d12', P: '#fda4af', Q: '#a855f7', S: '#c2410c', T: '#fb923c', V: '#8b5cf6', W: '#fff7ed', Y: '#facc15', Z: '#fde68a' }, { dot: 2, explicitWH: true }),
+        '............A......A....',
+        '...........ABA....ABA...',
+        '..........ABCBA..ADCBA..',
+        '..........ABEBBAADFEBA..',
+        '.....AAA..ABBBBBFBFFDA..',
+        '....AGGGAAFBBBHHFHFBFDA.',
+        '...AHGGGAAFFFHEEEHEHBFA.',
+        '..AFHHGAAFFFBHEIEEEIBFDA',
+        '..FFBFFA.AFBHHEIEEEIHBA.',
+        '..AFBFA.AFBBHCCEEFECCHDA',
+        '..FFBFA..ABHHHEEFEFEHDA.',
+        '...ABFFAADFBHEEEEEEEBA..',
+        '...AFBFDFFFFBHEHHEEBFA..',
+        '....AFBFFBFBHEEEEEEEHFA.',
+        '.....AFBFBFBBHEEEEEHHBFA',
+        '......ABBBBBHHEEEEHEHFA.',
+        '......ABBFFFBHHHHHHBBBA.',
+        '......ABFFDFFBHHBBBDFA..',
+        '......AFFDAAABBBBADBBA..',
+        '......AFFA.ADABBA.ABFA..',
+        '......AFA...AABFA.AFFA..',
+        '.......A.....AFFA..AA...',
+        '..............AA........',
+        '........................'
+      ], { A: '#6d2e18', B: '#ffc096', C: '#ff9cb4', D: '#a64c2b', E: '#fff8f0', F: '#f49764', G: '#ffffff', H: '#ffe2cc', I: '#190f1a' }, { dot: 2, explicitWH: true }),
       catWizard: pxGridToSvg([
-        '..OO........OO....',
-        '.OTGO.OOOO.OGTO...',
-        '.OTPOGSSSSGOPTO...',
-        'OTGGGGSGSGSGGGTO..',
-        'OTTTTTTTTTTTTTTO..',
-        'OTTTCCCCCCCCCTTO..',
-        'OTTIECCCCCCIECTO..',
-        'OTTEACCCCCCEACTO..',
-        'OTCPCCWWPPWWCPTO..',
-        '.OCCCWWWWWWCCCO...',
-        '..OOYWWWWWWYOO.OO.',
-        '..OTWKYYYYKWTTOGTO',
-        '..OGWKBBBBKWTTOSTO',
-        '...OWKLLLLKWTOGTO.',
-        '...OWKBBBBKWTOOO..',
-        '...OTTOOOOTTO.....',
-        '...OWWO..OWWO.....',
-        '....OO....OO......'
-      ], { A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', E: '#1e1b4b', G: '#ea580c', I: '#ffffff', K: '#1e1038', L: '#fef08a', M: '#fef3c7', O: '#3b1d12', P: '#fda4af', Q: '#a855f7', S: '#c2410c', T: '#fb923c', V: '#8b5cf6', W: '#fff7ed', Y: '#facc15', Z: '#fde68a' }, { dot: 2, explicitWH: true }),
+        '............A......A....',
+        '...........ABA....ABA...',
+        '..........ABCBA..ADCBA..',
+        '..........ABEBBAADFEBA..',
+        '.....AAA..ABBBBBFBFFDA..',
+        '....AGGGAAFBBBHHFHFBFDA.',
+        '...AHGGGAAFFFHEEEHEHBFA.',
+        '..AFHHGAAFFFBHEIEEEIBFDA',
+        '..FFBFFA.AFBHHEIEEEIHBA.',
+        '..AFBFA.AFBBHCCEEFECCHDA',
+        '..FFBFA..ABHHHEEFEFEHDA.',
+        '...ABFFAADFBHEEEEEEEBA..',
+        '...AFBFDFFFFBHJHHEEBJA..',
+        '....AFBFFBFBHEEJEEEJHFA.',
+        '.....AFBFBFBBHEEJKJHHBFA',
+        '......ABBBBBHHEELLLEHFA.',
+        '......ABBFFFBHHLMMMLBBA.',
+        '......ABFFDFFBHLMMNLFA..',
+        '......AFFDAAABBBLLLBBA..',
+        '......AFFA.ADABBA.ABFA..',
+        '......AFA...AABFA.AFFA..',
+        '.......A.....AFFA..AA...',
+        '..............AA........',
+        '........................'
+      ], { A: '#6d2e18', B: '#ffc096', C: '#ff9cb4', D: '#a64c2b', E: '#fff8f0', F: '#f49764', G: '#ffffff', H: '#ffe2cc', I: '#190f1a', J: '#f2b922', K: '#fef08a', L: '#24103d', M: '#7c3aed', N: '#5b21b6' }, { dot: 2, explicitWH: true }),
       catWizardScroll: pxGridToSvg([
-        '..OO........OO....',
-        '.OTGO.OOOO.OGTO...',
-        '.OTPOGSSSSGOPTO...',
-        'OTGGGGSGSGSGGGTO..',
-        'OTTTTTTTTTTTTTTO..',
-        'OTTTCCCCCCCCCTTO..',
-        'OTTIECCCCCCIECTO..',
-        'OTTEACCCCCCEACTO..',
-        'OTCPCOOOOOOOCPTO..',
-        '.OCCZQMMMMQZCCO...',
-        '..OOZOOOOOOZOO.OO.',
-        '..OTWKYYYYKWTTOGTO',
-        '..OGWKBBBBKWTTOSTO',
-        '...OWKLLLLKWTOGTO.',
-        '...OWKBBBBKWTOOO..',
-        '...OTTOOOOTTO.....',
-        '...OWWO..OWWO.....',
-        '....OO....OO......'
-      ], { A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', E: '#1e1b4b', G: '#ea580c', I: '#ffffff', K: '#1e1038', L: '#fef08a', M: '#fef3c7', O: '#3b1d12', P: '#fda4af', Q: '#a855f7', S: '#c2410c', T: '#fb923c', V: '#8b5cf6', W: '#fff7ed', Y: '#facc15', Z: '#fde68a' }, { dot: 2, explicitWH: true }),
+        '............A......A....',
+        '...........ABA....ABA...',
+        '..........ABCBA..ADCBA..',
+        '..........ABEBBAADFEBA..',
+        '.....AAA..ABBBBBFBFFDA..',
+        '....AGGGAAFBBBHHFHFBFDA.',
+        '...AHGGGAAFFFHEEEHEHBFA.',
+        '..AFHHGAAFFFBHEIEEEIBFDA',
+        '..FFBFFA.AFBHHEIEEEIHBA.',
+        '..AFBFA.AFBBHCCEEFECCHDA',
+        '..FFBFA..ABHHJJJJJJJJJA.',
+        '...ABFFAADFBJGGGKKKGGGJ.',
+        '...AFBFDFFFFJLLLMMMLLLJ.',
+        '....AFBFFBFBHJJJJJJJJJA.',
+        '.....AFBFBFBBHEENONHHBFA',
+        '......ABBBBBHHEEPPPEHFA.',
+        '......ABBFFFBHHPQQQPBBA.',
+        '......ABFFDFFBHPQQRPFA..',
+        '......AFFDAAABBBPPPBBA..',
+        '......AFFA.ADABBA.ABFA..',
+        '......AFA...AABFA.AFFA..',
+        '.......A.....AFFA..AA...',
+        '..............AA........',
+        '........................'
+      ], { A: '#6d2e18', B: '#ffc096', C: '#ff9cb4', D: '#a64c2b', E: '#fff8f0', F: '#f49764', G: '#ffffff', H: '#ffe2cc', I: '#190f1a', J: '#110b14', K: '#facc15', L: '#e5e7eb', M: '#d99816', N: '#f2b922', O: '#fef08a', P: '#24103d', Q: '#7c3aed', R: '#5b21b6' }, { dot: 2, explicitWH: true }),
       wizardFallen: pxGridToSvg([
         '................................',
         '..OOO...........................',
