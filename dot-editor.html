@@ -84,7 +84,7 @@
       align-items: center;
       gap: 6px;
       padding: calc(env(safe-area-inset-top) + 6px) 8px 6px;
-      min-height: 54px;
+      min-height: 58px;
       background: var(--panel);
       border-bottom: 1px solid var(--border);
       z-index: 10;
@@ -113,8 +113,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
+      width: 52px;
+      height: 52px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background-color: #20202c;
@@ -172,9 +172,10 @@
     }
 
     #editorCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
       display: block;
-      width: 100%;
-      height: 100%;
       touch-action: none;
       cursor: crosshair;
     }
@@ -604,9 +605,7 @@
       overflow: hidden;
     }
     .export-zoom-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+      display: block;
       image-rendering: pixelated;
       image-rendering: crisp-edges;
     }
@@ -1013,10 +1012,17 @@
       let showGrid = true;
       let previewBgIdx = 0;
 
-      // View transform (in CSS px inside stage)
+      // View transform (in CSS px inside stage) + exact physical-pixel square tracking
       let zoom = 12;
       let panX = 0;
       let panY = 0;
+      let stageCssW = 0;
+      let stageCssH = 0;
+      let stageDpr = 1;
+      let lastCellPx = 12;
+      let lastOriginX = 0;
+      let lastOriginY = 0;
+      let hasInitialFit = false;
 
       // History
       let undoStack = [];
@@ -1326,14 +1332,20 @@
 
       function resizeCanvas() {
         const rect = stage.getBoundingClientRect();
+        const cssW = Math.max(1, Math.floor(rect.width));
+        const cssH = Math.max(1, Math.floor(rect.height));
         const dpr = Math.min(window.devicePixelRatio || 1, 3);
-        const targetW = Math.max(1, Math.round(rect.width * dpr));
-        const targetH = Math.max(1, Math.round(rect.height * dpr));
-        if (canvas.width !== targetW || canvas.height !== targetH) {
+        const targetW = Math.round(cssW * dpr);
+        const targetH = Math.round(cssH * dpr);
+        if (canvas.width !== targetW || canvas.height !== targetH || stageCssW !== cssW || stageCssH !== cssH) {
           canvas.width = targetW;
           canvas.height = targetH;
+          canvas.style.width = cssW + 'px';
+          canvas.style.height = cssH + 'px';
         }
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        stageCssW = cssW;
+        stageCssH = cssH;
+        stageDpr = dpr;
       }
 
       function fitView() {
@@ -1360,19 +1372,13 @@
 
       function renderPreview() {
         const bg = PREVIEW_BGS[previewBgIdx];
-        const maxSide = Math.max(gridW, gridH);
-        const scale = maxSide <= 24 ? 1.5 : 1.0;
-        const cssW = Math.round(gridW * (maxSide <= 24 ? 1.5 : 1.15));
-        const cssH = Math.round(gridH * (maxSide <= 24 ? 1.5 : 1.15));
-        // Keep crisp pixel aspect within 40x40 frame
-        const fitPx = Math.min(38 / gridW, 38 / gridH);
-        const drawW = Math.max(1, Math.round(gridW * fitPx));
-        const drawH = Math.max(1, Math.round(gridH * fitPx));
+        // Strict integer square scaling inside 48x48 box (24x24 -> exact 2x = 48x48px)
+        const intScale = Math.max(1, Math.floor(48 / Math.max(gridW, gridH)));
 
         previewCanvas.width = gridW;
         previewCanvas.height = gridH;
-        previewCanvas.style.width = drawW + 'px';
-        previewCanvas.style.height = drawH + 'px';
+        previewCanvas.style.width = (gridW * intScale) + 'px';
+        previewCanvas.style.height = (gridH * intScale) + 'px';
         previewCtx.imageSmoothingEnabled = false;
         previewCtx.clearRect(0, 0, gridW, gridH);
         previewCtx.drawImage(bufCanvas, 0, 0);
@@ -1390,55 +1396,55 @@
             'linear-gradient(-45deg, transparent 75%, #2d2d3d 75%)';
           btnPreviewBg.style.backgroundSize = '8px 8px';
           btnPreviewBg.style.backgroundPosition = '0 0, 0 4px, 4px -4px, -4px 0px';
-          previewBadge.textContent = '2×';
+          previewBadge.textContent = intScale + '×';
         }
-        void scale; void cssW; void cssH;
       }
 
       function render() {
         resizeCanvas();
         syncBufCanvas();
 
-        const rect = stage.getBoundingClientRect();
-        ctx.clearRect(0, 0, rect.width, rect.height);
+        // Draw strictly in exact physical device pixel coordinates so every dot is a true 1:1 square
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        const drawX = Math.round(panX);
-        const drawY = Math.round(panY);
-        const drawW = Math.round(gridW * zoom);
-        const drawH = Math.round(gridH * zoom);
+        const cellPx = Math.max(4, Math.round(zoom * stageDpr));
+        const originX = Math.round(panX * stageDpr);
+        const originY = Math.round(panY * stageDpr);
+        const boardW = gridW * cellPx;
+        const boardH = gridH * cellPx;
+        lastCellPx = cellPx;
+        lastOriginX = originX;
+        lastOriginY = originY;
 
         // Subtle drop frame around canvas
         ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
-        ctx.fillRect(drawX - 1, drawY + 3, drawW + 2, drawH + 1);
+        ctx.fillRect(originX - 1, originY + Math.round(3 * stageDpr), boardW + 2, boardH + 1);
 
-        // Crisp checkerboard inside sprite bounds
+        // Crisp checkerboard inside sprite bounds (exact cellPx x cellPx squares)
         for (let y = 0; y < gridH; y++) {
           for (let x = 0; x < gridW; x++) {
-            const px = Math.round(panX + x * zoom);
-            const py = Math.round(panY + y * zoom);
-            const pw = Math.round(panX + (x + 1) * zoom) - px;
-            const ph = Math.round(panY + (y + 1) * zoom) - py;
             ctx.fillStyle = ((x + y) & 1) === 0 ? '#232330' : '#2c2c3c';
-            ctx.fillRect(px, py, pw, ph);
+            ctx.fillRect(originX + x * cellPx, originY + y * cellPx, cellPx, cellPx);
           }
         }
 
-        // Nearest-neighbor sprite draw
+        // Nearest-neighbor sprite draw (exact integer multiple of gridW and gridH)
         ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(bufCanvas, drawX, drawY, drawW, drawH);
+        ctx.drawImage(bufCanvas, originX, originY, boardW, boardH);
 
         // Optional pixel grid when zoom >= 6x
         if (showGrid && zoom >= 6) {
           ctx.beginPath();
           for (let x = 1; x < gridW; x++) {
-            const gx = Math.round(panX + x * zoom) + 0.5;
-            ctx.moveTo(gx, drawY);
-            ctx.lineTo(gx, drawY + drawH);
+            const gx = originX + x * cellPx + 0.5;
+            ctx.moveTo(gx, originY);
+            ctx.lineTo(gx, originY + boardH);
           }
           for (let y = 1; y < gridH; y++) {
-            const gy = Math.round(panY + y * zoom) + 0.5;
-            ctx.moveTo(drawX, gy);
-            ctx.lineTo(drawX + drawW, gy);
+            const gy = originY + y * cellPx + 0.5;
+            ctx.moveTo(originX, gy);
+            ctx.lineTo(originX + boardW, gy);
           }
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.10)';
           ctx.lineWidth = 1;
@@ -1448,9 +1454,9 @@
         // Outer border
         ctx.strokeStyle = 'rgba(226, 184, 87, 0.48)';
         ctx.lineWidth = 1;
-        ctx.strokeRect(drawX - 0.5, drawY - 0.5, drawW + 1, drawH + 1);
+        ctx.strokeRect(originX - 0.5, originY - 0.5, boardW + 1, boardH + 1);
 
-        zoomVal.textContent = `${Math.round(zoom)}×`;
+        zoomVal.textContent = `${Math.round(cellPx / stageDpr)}×`;
         renderPreview();
       }
 
@@ -1484,11 +1490,14 @@
         const rect = stage.getBoundingClientRect();
         const lx = clientX - rect.left;
         const ly = clientY - rect.top;
+        const cellCss = lastCellPx / stageDpr;
+        const oxCss = lastOriginX / stageDpr;
+        const oyCss = lastOriginY / stageDpr;
         return {
           lx,
           ly,
-          gx: Math.floor((lx - panX) / zoom),
-          gy: Math.floor((ly - panY) / zoom)
+          gx: Math.floor((lx - oxCss) / cellCss),
+          gy: Math.floor((ly - oyCss) / cellCss)
         };
       }
 
@@ -2004,6 +2013,9 @@
       document.getElementById('btnSave').addEventListener('click', () => {
         syncBufCanvas();
         const dataUrl = bufCanvas.toDataURL('image/png');
+        const expScale = Math.max(1, Math.floor(144 / Math.max(gridW, gridH)));
+        exportZoomImg.style.width = (gridW * expScale) + 'px';
+        exportZoomImg.style.height = (gridH * expScale) + 'px';
         exportZoomImg.src = dataUrl;
         exportMeta.textContent = `${gridW}×${gridH}px 원본 투명 PNG · ${currentFileName}`;
         btnDownloadPng.href = dataUrl;
@@ -2036,6 +2048,23 @@
         }
       });
 
+      // Bulletproof iOS Safari resize tracking so backing store & CSS size never drift
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => {
+          resizeCanvas();
+          if (!hasInitialFit && stageCssW > 10 && stageCssH > 10) {
+            hasInitialFit = true;
+            fitView();
+          } else {
+            render();
+          }
+        }).observe(stage);
+      }
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', render);
+      }
+      window.addEventListener('orientationchange', () => setTimeout(fitView, 150));
+
       // Init: restore autosave if present, else load default rolled-back v2 plain cat
       if (!loadFromStorage()) {
         loadPreset('cat_v2_plain', false);
@@ -2046,6 +2075,10 @@
         fitView();
       }
       setActiveColor('#de6526');
+      requestAnimationFrame(() => {
+        hasInitialFit = true;
+        fitView();
+      });
     })();
   </script>
 </body>
