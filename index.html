@@ -12,8 +12,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
-  <link rel="preload" as="image" href="./assets/prologue-1.png?v=49" />
-  <link rel="preload" as="image" href="./assets/prologue-2.png?v=49" />
+  <link rel="preload" as="image" href="./assets/prologue-1.png?v=50" />
+  <link rel="preload" as="image" href="./assets/prologue-2.png?v=50" />
   <link rel="preload" as="image" href="./assets/tileset-overworld.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1403,17 +1403,18 @@
     }
     .immune-badge-popup {
       position: fixed;
-      z-index: 65;
+      z-index: 965;
       pointer-events: none;
       transform: translate(-50%, 0);
-      padding: 3px 8px;
-      background: #1e1633;
-      border: 2px solid #f43f5e;
-      color: #fecdd3;
-      font-size: 11px;
+      padding: 2px 7px;
+      background: #10182b;
+      border: 2px solid #38bdf8;
+      color: #e0f2fe;
+      font-family: 'NeoDunggeunmo', monospace !important;
+      font-size: 10px;
       font-weight: 400;
       white-space: nowrap;
-      box-shadow: 0 2px 0 #0c0916;
+      box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.25), 0 2px 0 #070b14;
       animation: immunePopAnim 0.95s ease-out forwards;
     }
     @keyframes immunePopAnim {
@@ -4139,7 +4140,7 @@
 
         <div class="prologue-cg-stage">
           <div class="prologue-cg-frame">
-            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=49" alt="프롤로그 장면" draggable="false" />
+            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=50" alt="프롤로그 장면" draggable="false" />
           </div>
         </div>
 
@@ -7940,6 +7941,7 @@
     let particles = [];
     let shockwaves = [];
     let magicCircles = [];
+let shieldBarriers = [];
     let spellLances = [];
     let projectiles = [];
     let lightningArcs = [];
@@ -9002,7 +9004,53 @@
       startFxIfIdle();
     }
 
-    function launchTargetedElementalProjectile(originCoords, targetCoords, elementKey, tier, onImpact) {
+    let lastShieldBlockSfxTs = 0;
+    function sfxElementShieldBlock() {
+      const now = performance.now();
+      if (now - lastShieldBlockSfxTs < 90) return;
+      lastShieldBlockSfxTs = now;
+      playGlassStrike(1480, 0.20, 0);
+      playGlassStrike(2220, 0.14, 0.018);
+      playTone(660, 'triangle', 0.16, 0.16, 0, 990);
+      playNoiseBurst(0.08, 'highpass', 2400, 1400, 1.2, 0.12, 0);
+    }
+
+    function spawnMonsterShieldBlockFx(cx, cy, elementKey, isBoss = false) {
+      const accent = (GEMS[elementKey] && GEMS[elementKey].primary) || '#a78bfa';
+      shieldBarriers.push({
+        x: cx,
+        y: cy,
+        r: isBoss ? 18 : 14,
+        maxR: isBoss ? 44 : 32,
+        rot: 0,
+        life: 1.0,
+        decay: 0.036,
+        isBoss: !!isBoss,
+        color: '#7dd3fc',
+        rim: '#e0f2fe',
+        core: '#38bdf8',
+        accent
+      });
+      // Deflected crisp 2px pixel sparks bouncing outward & downward off the ward
+      for (let i = 0; i < 10; i++) {
+        const dir = i % 2 === 0 ? 1 : -1;
+        particles.push({
+          kind: 'pxspark',
+          x: cx + dir * (4 + Math.random() * 8),
+          y: cy + (Math.random() * 10 - 5),
+          vx: dir * (1.5 + Math.random() * 2.7),
+          vy: 0.8 + Math.random() * 2.6,
+          gravity: 0.14,
+          size: i % 3 === 0 ? 4 : 2,
+          color: i % 3 === 0 ? '#e0f2fe' : (i % 3 === 1 ? '#38bdf8' : accent),
+          life: 0.85 + Math.random() * 0.2,
+          decay: 0.048
+        });
+      }
+      startFxIfIdle();
+    }
+
+    function launchTargetedElementalProjectile(originCoords, targetCoords, elementKey, tier, onImpact, opts = {}) {
       const targetX = targetCoords.x;
       const targetY = targetCoords.y;
       const mx = (originCoords.x + targetX) / 2;
@@ -9030,6 +9078,8 @@
         seed: Math.random() * 1000,
         startTime: performance.now(),
         duration,
+        blocked: !!opts.blocked,
+        isBoss: !!opts.isBoss,
         onImpact
       });
       startFxIfIdle();
@@ -9665,17 +9715,22 @@
         if (Math.random() < 0.72) emitElementalWakeParticle(x, y, pr.elementKey, sz * 0.9);
 
         if (t >= 1) {
-          if (pr.elementKey === 'topaz') {
-            lightningArcs.push({
-              points: buildJaggedPoints(pr.sx, pr.sy, pr.tx, pr.ty, 7, 15),
-              color: '#facc15',
-              thick: pr.tier === 'grand' ? 6.5 : (pr.tier === 'strong' ? 5.2 : 4.2),
-              life: 0.85
-            });
-          }
           projectiles.splice(i, 1);
-          spawnMonsterElementalBurst(pr.elementKey, pr.tx, pr.ty, pr.tier);
-          if (pr.onImpact) pr.onImpact();
+          if (pr.blocked) {
+            spawnMonsterShieldBlockFx(pr.tx, pr.ty, pr.elementKey, pr.isBoss);
+            if (pr.onImpact) pr.onImpact();
+          } else {
+            if (pr.elementKey === 'topaz') {
+              lightningArcs.push({
+                points: buildJaggedPoints(pr.sx, pr.sy, pr.tx, pr.ty, 7, 15),
+                color: '#facc15',
+                thick: pr.tier === 'grand' ? 6.5 : (pr.tier === 'strong' ? 5.2 : 4.2),
+                life: 0.85
+              });
+            }
+            spawnMonsterElementalBurst(pr.elementKey, pr.tx, pr.ty, pr.tier);
+            if (pr.onImpact) pr.onImpact();
+          }
         }
       }
 
@@ -9729,6 +9784,64 @@
         fxCtx.lineWidth = 1.2;
         const sq = m.r * 0.7;
         fxCtx.strokeRect(-sq, -sq, sq * 2, sq * 2);
+        fxCtx.restore();
+      }
+
+      // 4-2) Pixel Arcane Shield Barriers (Blocked elemental attacks)
+      for (let i = shieldBarriers.length - 1; i >= 0; i--) {
+        const sb = shieldBarriers[i];
+        sb.r += (sb.maxR - sb.r) * 0.2;
+        sb.rot += 0.06;
+        sb.life -= (sb.decay || 0.036);
+        if (sb.life <= 0) { shieldBarriers.splice(i, 1); continue; }
+        const sx = Math.round(sb.x / 2) * 2;
+        const sy = Math.round(sb.y / 2) * 2;
+        const rad = Math.max(8, Math.round(sb.r / 2) * 2);
+        const alpha = Math.max(0, Math.min(1, sb.life * 1.2));
+
+        fxCtx.save();
+        fxCtx.imageSmoothingEnabled = false;
+        // Translucent octagonal interior scanline fill (strict 2px grid)
+        fxCtx.globalAlpha = alpha * 0.24;
+        fxCtx.fillStyle = sb.core;
+        for (let dy = -rad; dy <= rad; dy += 2) {
+          const ady = Math.abs(dy);
+          const halfW = ady <= rad * 0.5 ? rad : Math.max(2, Math.round((rad - (ady - rad * 0.5)) / 2) * 2);
+          fxCtx.fillRect(sx - halfW, sy + dy, halfW * 2, 2);
+        }
+        // Crisp 2px outer octagonal barrier rim
+        fxCtx.globalAlpha = alpha * 0.92;
+        for (let dy = -rad; dy <= rad; dy += 2) {
+          const ady = Math.abs(dy);
+          const halfW = ady <= rad * 0.5 ? rad : Math.max(2, Math.round((rad - (ady - rad * 0.5)) / 2) * 2);
+          if (ady >= rad - 2) {
+            fxCtx.fillStyle = sb.rim;
+            fxCtx.fillRect(sx - halfW, sy + dy, halfW * 2, 2);
+          } else {
+            fxCtx.fillStyle = sb.color;
+            fxCtx.fillRect(sx - halfW, sy + dy, 2, 2);
+            fxCtx.fillRect(sx + halfW - 2, sy + dy, 2, 2);
+          }
+        }
+        // Rotating inner arcane rune diamond dots
+        const rIn = Math.max(4, Math.round((rad * 0.58) / 2) * 2);
+        fxCtx.fillStyle = sb.rim;
+        fxCtx.globalAlpha = alpha * 0.85;
+        for (let k = 0; k < 8; k++) {
+          const ang = sb.rot + (k * Math.PI) / 4;
+          const rx = Math.round((Math.cos(ang) * rIn) / 2) * 2;
+          const ry = Math.round((Math.sin(ang) * rIn) / 2) * 2;
+          fxCtx.fillRect(sx + rx - 1, sy + ry - 1, 2, 2);
+        }
+        // Bright impact cross flash when projectile first hits shield
+        if (sb.life > 0.72) {
+          const fAlpha = (sb.life - 0.72) / 0.28;
+          fxCtx.globalAlpha = fAlpha * 0.95;
+          fxCtx.fillStyle = '#ffffff';
+          const fl = Math.max(6, Math.round((rad * 0.45) / 2) * 2);
+          fxCtx.fillRect(sx - fl, sy - 1, fl * 2, 2);
+          fxCtx.fillRect(sx - 1, sy - fl, 2, fl * 2);
+        }
         fxCtx.restore();
       }
 
@@ -10110,7 +10223,7 @@
       }
 
       if (
-        particles.length || shockwaves.length || magicCircles.length ||
+        particles.length || shockwaves.length || magicCircles.length || shieldBarriers.length ||
         spellLances.length || projectiles.length || lightningArcs.length ||
         arenaFlashes.length || fireworkBeams.length || omniNovas.length || homingArrows.length || pixelVfxAnims.length
       ) {
@@ -10808,6 +10921,21 @@
       });
 
       if (targets.length === 0) {
+        const projElement = isOmniWave ? 'omni' : elementKey;
+        const blockedTargets = [];
+        state.monsters.forEach((m, idx) => {
+          if (m && m.pips > 0 && m.weakness !== 'neutral') {
+            blockedTargets.push({ m, idx });
+          }
+        });
+        blockedTargets.forEach(({ m, idx }) => {
+          const targetCoords = getMonsterCoords(idx);
+          launchTargetedElementalProjectile(originCoords, targetCoords, projElement, tier, () => {
+            if (session !== battleSessionId || !state.monsters[idx]) return;
+            sfxElementShieldBlock();
+            spawnWeaknessBlockedPopup(idx);
+          }, { blocked: true, isBoss: !!m.isBoss });
+        });
         return false;
       }
 
@@ -11258,7 +11386,6 @@
                 const didHit = hitWeakMonstersTargeted(attrOrigins[color], pipDmg, color, tier, false);
                 if (!didHit) {
                   state.score += cnt * 35;
-                  spawnWeaknessBlockedPopup();
                 }
               }
 
@@ -11364,7 +11491,6 @@
             const didHit = hitWeakMonstersTargeted(origin, pipDmg, g.color, tier, false);
             if (!didHit) {
               state.score += g.cells.length * 30;
-              spawnWeaknessBlockedPopup();
             }
           }
 
@@ -12889,9 +13015,42 @@
     let activeRefillQueues = null;
     let lastWeaknessPopupTs = 0;
 
-    function spawnWeaknessBlockedPopup() {
+    const lastWeaknessPopupBySlot = {};
+    function spawnWeaknessBlockedPopup(slotIdx = null) {
       if (state.mode !== 'puzzle') return;
       const now = performance.now();
+      if (typeof slotIdx === 'number') {
+        if (lastWeaknessPopupBySlot[slotIdx] && now - lastWeaknessPopupBySlot[slotIdx] < 260) return;
+        const el = document.querySelector(`[data-monster-slot="${slotIdx}"]`);
+        if (!el) return;
+        lastWeaknessPopupBySlot[slotIdx] = now;
+        const rect = el.getBoundingClientRect();
+        if (!monsterHitPopupStacks[slotIdx]) monsterHitPopupStacks[slotIdx] = [];
+        const stack = monsterHitPopupStacks[slotIdx];
+        for (let i = stack.length - 1; i >= 0; i--) {
+          if (!stack[i].el.isConnected) {
+            stack.splice(i, 1);
+          } else {
+            stack[i].top -= 20;
+            stack[i].el.style.top = `${stack[i].top}px`;
+          }
+        }
+        const startTop = rect.top - 12;
+        const pop = document.createElement('div');
+        pop.className = 'immune-badge-popup';
+        pop.style.left = `${Math.round(rect.left + rect.width / 2)}px`;
+        pop.style.top = `${startTop}px`;
+        pop.textContent = t('battle.weakness_blocked');
+        document.body.appendChild(pop);
+        const entry = { el: pop, top: startTop };
+        stack.push(entry);
+        setTimeout(() => {
+          pop.remove();
+          const idx = stack.indexOf(entry);
+          if (idx >= 0) stack.splice(idx, 1);
+        }, 960);
+        return;
+      }
       if (now - lastWeaknessPopupTs < 700) return;
       const hasElementalAlive = state.monsters.some(m => m && m.pips > 0 && m.weakness !== 'neutral');
       if (!hasElementalAlive) return;
