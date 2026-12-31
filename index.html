@@ -12,8 +12,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
-  <link rel="preload" as="image" href="./assets/prologue-1.png?v=48" />
-  <link rel="preload" as="image" href="./assets/prologue-2.png?v=48" />
+  <link rel="preload" as="image" href="./assets/prologue-1.png?v=49" />
+  <link rel="preload" as="image" href="./assets/prologue-2.png?v=49" />
   <link rel="preload" as="image" href="./assets/tileset-overworld.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -3244,6 +3244,148 @@
       background: rgba(14, 12, 24, 0.48);
     }
 
+    /* Option A: Pixel HP Bar + Single Weakness Badge + Numeric Damage Popups (v49) */
+    .monster-hp-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      margin-top: 2px;
+      gap: 3px;
+    }
+    .monster-hp-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+      max-width: 118px;
+    }
+    .monster-hp-wrap.is-boss {
+      max-width: 268px;
+      gap: 6px;
+    }
+    .monster-weak-badge {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      padding: 2px;
+      background: #141022;
+      border: 2px solid #8a6c3c;
+      box-shadow: inset 1px 1px 0 #090712, 0 2px 0 rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .monster-hp-wrap.is-boss .monster-weak-badge {
+      width: 26px;
+      height: 26px;
+    }
+    .monster-weak-badge.weak-ruby     { border-color: #f43f5e; }
+    .monster-weak-badge.weak-sapphire { border-color: #38bdf8; }
+    .monster-weak-badge.weak-emerald  { border-color: #22c55e; }
+    .monster-weak-badge.weak-topaz    { border-color: #facc15; }
+    .monster-weak-badge.weak-neutral  { border-color: #9e8455; }
+    .monster-hp-bar {
+      position: relative;
+      flex: 1;
+      height: 16px;
+      background: #100c1b;
+      border: 2px solid #b89852;
+      box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.85), 0 2px 0 rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+    .monster-hp-wrap.is-boss .monster-hp-bar {
+      height: 20px;
+      border-color: #e5c485;
+    }
+    .monster-hp-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      transition: width 0.22s ease-out;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+    }
+    .monster-hp-fill.fill-neutral  { background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%); }
+    .monster-hp-fill.fill-ruby     { background: linear-gradient(180deg, #fb7185 0%, #be123c 100%); }
+    .monster-hp-fill.fill-sapphire { background: linear-gradient(180deg, #38bdf8 0%, #0369a1 100%); }
+    .monster-hp-fill.fill-emerald  { background: linear-gradient(180deg, #4ade80 0%, #15803d 100%); }
+    .monster-hp-fill.fill-topaz    { background: linear-gradient(180deg, #fbbf24 0%, #b45309 100%); }
+    .monster-hp-text {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Press Start 2P', 'NeoDunggeunmo', monospace;
+      font-weight: 400;
+      font-size: 8.5px;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      color: #fffdf5;
+      text-shadow: 1px 0 0 #090612, -1px 0 0 #090612, 0 1px 0 #090612, 0 -1px 0 #090612, 0 2px 0 #090612;
+      pointer-events: none;
+    }
+    .monster-hp-wrap.is-boss .monster-hp-text {
+      font-size: 10px;
+    }
+    .boss-phase-queue {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 1px;
+    }
+    .boss-phase-tag {
+      font-family: 'Press Start 2P', 'NeoDunggeunmo', monospace;
+      font-weight: 400;
+      font-size: 7.5px;
+      color: #e5c485;
+      text-shadow: 1px 1px 0 #090612;
+      letter-spacing: 0.03em;
+    }
+    .boss-phase-chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 6px;
+      background: #141022;
+      border: 2px solid #594b6b;
+      font-family: 'Press Start 2P', 'NeoDunggeunmo', monospace;
+      font-weight: 400;
+      font-size: 8px;
+      color: #cbd5e1;
+      opacity: 0.84;
+    }
+    .dmg-num-icon {
+      width: 15px;
+      height: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .dmg-num-val {
+      font-family: 'Press Start 2P', 'NeoDunggeunmo', monospace;
+      font-weight: 400;
+      font-size: 13px;
+      line-height: 1;
+      color: #fffdf5;
+      text-shadow: 2px 0 0 #120918, -2px 0 0 #120918, 0 2px 0 #120918, 0 -2px 0 #120918, 0 3px 0 rgba(0, 0, 0, 0.72);
+    }
+    .dmg-num-val.dmg-num-big {
+      font-size: 15px;
+      color: #fef08a;
+    }
+    .dmg-num-val.dmg-num-overkill {
+      font-size: 14px;
+      color: #fda4af;
+    }
+
     /* Stone Puzzle Board & Double-Bevel Frame */
     .twist-board-wrap {
       background: linear-gradient(180deg, #17132a 0%, #100d1f 100%) !important;
@@ -3997,7 +4139,7 @@
 
         <div class="prologue-cg-stage">
           <div class="prologue-cg-frame">
-            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=48" alt="프롤로그 장면" draggable="false" />
+            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=49" alt="프롤로그 장면" draggable="false" />
           </div>
         </div>
 
@@ -4322,7 +4464,7 @@
       "label.mana_spring": "마력 샘물",
       "tut.default": "빛나는 4개의 보석 중앙을 눌러보세요.",
       "tut.s1.1": "빛나는 4개의 보석 중앙을 눌러 시계 방향으로 돌려보세요!",
-      "tut.s1.2": "원소 보석 3개가 모이면 1의 피해를 줘요! 한 번 더 돌려보세요.",
+      "tut.s1.2": "원소 보석 3개가 모이면 10의 피해를 줘요! 한 번 더 돌려보세요.",
       "tut.s2.1": "같은 보석을 2×2 네모로 맞추면 강화 보석이 생겨요!",
       "tut.s2.2": "강화 보석(×2)을 포함해 맞추면 더 큰 피해를 줘요!",
       "tut.s3.1": "보석을 L자로 맞추면 3×3 폭발 플라스크가 생겨요!",
@@ -4402,12 +4544,12 @@
       "stage.map.endless.3": "고대 마탑 회랑",
       "stage.map.endless.4": "마력의 성소",
       "stage.map.endless_fmt": "{area} {stage}구역",
-      "stage.sub.1": "길막 마물 2마리",
-      "stage.sub.2": "깊은 숲 마물 3마리",
-      "stage.sub.3": "두루마리 수호 마물 3마리",
-      "stage.sub.4": "피에 이끌린 마물 4마리",
+      "stage.sub.1": "길막 마물 6마리",
+      "stage.sub.2": "깊은 숲 마물 6마리",
+      "stage.sub.3": "두루마리 수호 마물 8마리",
+      "stage.sub.4": "피에 이끌린 마물 8마리",
       "stage.sub.5": "★ 보스전 · 무속성 고체력",
-      "stage.sub.6": "속성 마물 2마리 (불·물 약점)",
+      "stage.sub.6": "속성 마물 4마리 (불·물 약점 등)",
       "stage.sub.7": "속성 잠금 몬스터 5마리",
       "stage.sub.8": "★ 보스전 · 1P 화염 → 2P 빙결",
       "stage.sub.9": "★ 보스전 · 1P 화염 → 2P 빙결",
@@ -4545,7 +4687,7 @@
       "obj.wizard.revive_after.2": "세상에 진짜 살아났어!! 좀비처럼 멍하긴 한데 일단 말은 통하는 것 같아! 얼른 말을 걸어보자!",
       "tut.s1.board.1": "주머니 안에 보석이 가득해! 마법사가 쓰던 원소 마력 결정들이야.",
       "tut.s1.board.2": "보석을 깨뜨리면 원소 마법이 발동될거야!",
-      "tut.s2.rule": "보석 3개를 터뜨리면 몬스터의 히트 포인트 1개를 깎을 수 있고, 그보다 더 많은 보석을 터뜨리면 대미지가 추가돼요!",
+      "tut.s2.rule": "보석 3개를 터뜨리면 몬스터에게 10의 피해를 주고, 더 많이 터뜨릴수록 추가 피해가 들어가!",
       "tut.done.s1": "좋아, 이렇게 하면 이정도 마물은 이길 수 있겠어!",
       "tut.done.s2": "강화보석을 많이 만들면 더 강하게 공격할 수 있겠는걸!",
       "tut.done.s3": "폭발은 예술이다냥!",
@@ -10594,44 +10736,44 @@
       return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
     }
 
+    const HP_PER_PIP = 10;
+    function toDisplayHp(pips) {
+      return Math.max(0, Math.round((pips || 0) * HP_PER_PIP));
+    }
+
     const monsterHitPopupStacks = {};
     function spawnMonsterPipLossPopup(slotIdx, pipDamage, weaknessKey, isOverkill = false) {
       const amt = roundHalf(pipDamage);
-      if (amt <= 0) return;
+      const hpDmg = Math.round(amt * HP_PER_PIP);
+      if (hpDmg <= 0) return;
       const el = document.querySelector(`[data-monster-slot="${slotIdx}"]`);
       if (!el) return;
       const rect = el.getBoundingClientRect();
 
       if (!monsterHitPopupStacks[slotIdx]) monsterHitPopupStacks[slotIdx] = [];
       const stack = monsterHitPopupStacks[slotIdx];
-      // Prune detached popups & rapidly push all prior hit icons straight UP!
+      // Prune detached popups & push all prior hit numbers cleanly UP!
       for (let i = stack.length - 1; i >= 0; i--) {
         if (!stack[i].el.isConnected) {
           stack.splice(i, 1);
         } else {
-          stack[i].top -= 13;
+          stack[i].top -= 18;
           stack[i].el.style.top = `${stack[i].top}px`;
         }
       }
 
-      const pipSvg = getPipIconSvg(weaknessKey);
-      const fullCount = Math.floor(amt);
-      const hasHalf = (amt - fullCount) >= 0.49;
+      const iconHtml = (weaknessKey && weaknessKey !== 'neutral')
+        ? `<span class="dmg-num-icon">${getPipIconSvg(weaknessKey)}</span>`
+        : '';
+      const cls = isOverkill ? 'dmg-num-val dmg-num-overkill' : (hpDmg >= 20 ? 'dmg-num-val dmg-num-big' : 'dmg-num-val');
+      const label = `-${hpDmg}${hpDmg >= 20 || isOverkill ? '!' : ''}`;
 
-      let iconsHtml = '<span class="pip-loss-minus">−</span>';
-      for (let i = 0; i < fullCount; i++) {
-        iconsHtml += `<span class="pip-loss-icon">${pipSvg}</span>`;
-      }
-      if (hasHalf) {
-        iconsHtml += `<span class="pip-loss-half-wrap"><span class="pip-loss-half-clip">${pipSvg}</span><span class="pip-loss-half-edge"></span></span>`;
-      }
-
-      const startTop = rect.top - 12;
+      const startTop = rect.top - 10;
       const popup = document.createElement('div');
       popup.className = `pip-loss-popup${isOverkill ? ' pip-loss-overkill' : ''}`;
       popup.style.left = `${rect.left + rect.width / 2}px`;
       popup.style.top = `${startTop}px`;
-      popup.innerHTML = iconsHtml;
+      popup.innerHTML = `${iconHtml}<span class="${cls}">${label}</span>`;
       document.body.appendChild(popup);
 
       const entry = { el: popup, top: startTop };
@@ -12015,27 +12157,33 @@
     }
 
     function buildPipIconsHtml(m) {
-      if (m.isBoss && m.phases && m.phases.length > 0) {
-        // 모든 페이즈 핍을 밝게 나열하되, 잠긴 다음 페이즈는 가로로 엮인 철사슬 + 중앙 자물쇠로 프리즈!
-        let html = '<div class="gem-pip-row flex-wrap">';
-        for (let pIdx = m.phases.length - 1; pIdx >= 0; pIdx--) {
+      const weakKey = m.weakness || 'neutral';
+      const pipSvg = getPipIconSvg(weakKey);
+      const curHp = toDisplayHp(m.pips);
+      const maxHp = Math.max(1, toDisplayHp(m.maxPips));
+      const pct = Math.max(0, Math.min(100, Math.round((curHp / maxHp) * 100)));
+      const hpText = m.isBoss ? `${curHp} / ${maxHp}` : `${curHp}/${maxHp}`;
+
+      let html = `<div class="monster-hp-block">`;
+      html += `<div class="monster-hp-wrap ${m.isBoss ? 'is-boss' : ''}">`;
+      html += `<div class="monster-weak-badge weak-${weakKey}">${pipSvg}</div>`;
+      html += `<div class="monster-hp-bar"><div class="monster-hp-fill fill-${weakKey}" style="width:${pct}%"></div><div class="monster-hp-text">${hpText}</div></div>`;
+      html += `</div>`;
+
+      if (m.isBoss && m.phases && m.phases.length > 1) {
+        html += `<div class="boss-phase-queue">`;
+        html += `<span class="boss-phase-tag">P${m.phaseIdx + 1}/${m.phases.length}</span>`;
+        for (let pIdx = m.phaseIdx + 1; pIdx < m.phases.length; pIdx++) {
           const ph = m.phases[pIdx];
-          const pipSvg = getPipIconSvg(ph.weakness);
-          const totalSlots = Math.ceil(ph.pips);
-          const locked = pIdx > m.phaseIdx;
-          if (locked) {
-            html += `<div class="boss-phase-group is-locked" data-boss-phase="${pIdx}">${renderPipSlice(pipSvg, ph.rem, totalSlots, true)}<div class="phase-chain-bar">${buildPhaseChainXSvg(totalSlots)}</div></div>`;
-          } else {
-            html += `<div class="boss-phase-group" data-boss-phase="${pIdx}">${renderPipSlice(pipSvg, ph.rem, totalSlots, false)}</div>`;
-          }
+          const phSvg = getPipIconSvg(ph.weakness);
+          const phMax = toDisplayHp(ph.pips);
+          html += `<div class="boss-phase-chip is-locked" data-boss-phase="${pIdx}"><span class="dmg-num-icon">${phSvg}</span><span>${phMax}</span><div class="phase-chain-bar">${buildPhaseChainXSvg(2)}</div></div>`;
         }
-        html += '</div>';
-        return html;
+        html += `</div>`;
       }
 
-      const totalSlots = Math.ceil(m.maxPips);
-      const pipSvg = getPipIconSvg(m.weakness);
-      return `<div class="gem-pip-row">${renderPipSlice(pipSvg, m.pips, totalSlots, false)}</div>`;
+      html += `</div>`;
+      return html;
     }
 
     function renderMonsters() {
@@ -12559,7 +12707,7 @@
         doneKey: 'tut.done.s1',
         steps: [
           { pr: 2, pc: 2, cw: true, msg: '빛나는 4개의 보석 중앙을 눌러 시계 방향으로 돌려보세요!' },
-          { pr: 3, pc: 2, cw: true, msg: '원소 보석 3개가 모이면 1의 피해를 줘요! 한 번 더 돌려보세요.' }
+          { pr: 3, pc: 2, cw: true, msg: '원소 보석 3개가 모이면 10의 피해를 줘요! 한 번 더 돌려보세요.' }
         ]
       },
       2: {
