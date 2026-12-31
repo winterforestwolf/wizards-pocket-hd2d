@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#121218">
+  <title>도트 에디터 · 마법사의 주머니</title>
+  <style>
+    :root {
+      --bg: #121218;
+      --panel: #1b1b24;
+      --elev: #262634;
+      --border: #343448;
+      --accent: #e2b857;
+      --accent-soft: rgba(226, 184, 87, 0.16);
+      --text: #f0efe8;
+      --muted: #9a9ab0;
+      --danger: #e06c75;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      overscroll-behavior: none;
+    }
+
+    button {
+      font-family: inherit;
+      font-weight: 400;
+      color: var(--text);
+      background: var(--elev);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0 10px;
+      font-size: 13px;
+      line-height: 1;
+      transition: background 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
+    }
+
+    button:active:not(:disabled) {
+      filter: brightness(1.18);
+    }
+
+    button:disabled {
+      opacity: 0.36;
+      cursor: default;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100dvh;
+      background: var(--bg);
+    }
+
+    /* 1. Top bar */
+    .topbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: calc(env(safe-area-inset-top) + 6px) 8px 6px;
+      min-height: 54px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+
+    .btn-preset {
+      height: 38px;
+      max-width: 138px;
+      padding: 0 9px;
+      background: var(--elev);
+      border-color: var(--border);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      justify-content: space-between;
+      flex-shrink: 1;
+    }
+    .btn-preset span.label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-chip {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: #20202c;
+      flex-shrink: 0;
+      overflow: hidden;
+      padding: 0;
+      margin: 0 auto;
+    }
+    .preview-chip canvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      display: block;
+    }
+    .preview-badge {
+      position: absolute;
+      right: 1px;
+      bottom: 1px;
+      font-size: 9px;
+      line-height: 1;
+      padding: 1px 2px;
+      border-radius: 3px;
+      background: rgba(18, 18, 24, 0.78);
+      color: var(--accent);
+      pointer-events: none;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .btn-save {
+      height: 38px;
+      padding: 0 12px;
+      background: var(--accent);
+      color: #16141a;
+      border-color: var(--accent);
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    /* 2. Main Canvas Workspace */
+    .stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 45%, #1c1c28 0%, #121218 72%);
+      touch-action: none;
+    }
+
+    #editorCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .hud-top-left {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .info-pill {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: rgba(27, 27, 36, 0.88);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      backdrop-filter: blur(6px);
+    }
+
+    .loupe-pill {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(22, 22, 32, 0.94);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      font-size: 12px;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      pointer-events: none;
+      z-index: 8;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+    .loupe-pill.show {
+      display: inline-flex;
+    }
+    .loupe-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background-size: 6px 6px;
+      background-image:
+        linear-gradient(45deg, #2b2b38 25%, transparent 25%),
+        linear-gradient(-45deg, #2b2b38 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #2b2b38 75%),
+        linear-gradient(-45deg, transparent 75%, #2b2b38 75%);
+    }
+
+    .zoom-pill {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 10px;
+      background: rgba(27, 27, 36, 0.90);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(6px);
+      z-index: 6;
+    }
+    .zoom-pill button {
+      height: 30px;
+      min-width: 30px;
+      padding: 0 6px;
+      border-radius: 7px;
+      background: transparent;
+      border-color: transparent;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .zoom-pill button.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .zoom-val {
+      min-width: 34px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toast {
+      position: absolute;
+      bottom: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(27, 27, 36, 0.94);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      font-size: 12px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      z-index: 9;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* 3. Palette Bar */
+    .palette-bar {
+      flex-shrink: 0;
+      height: 56px;
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 8px;
+    }
+
+    .active-color-wrap {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-right: 8px;
+      border-right: 1px solid var(--border);
+    }
+    .active-swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 0 1px #0d0d14;
+      flex-shrink: 0;
+    }
+    .active-hex {
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 52px;
+    }
+
+    .swatch-scroll {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 6px 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .swatch-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .swatch-group-label {
+      flex-shrink: 0;
+      font-size: 10px;
+      color: var(--muted);
+      writing-mode: horizontal-tb;
+      white-space: nowrap;
+      padding: 0 2px;
+    }
+
+    .swatch-divider {
+      flex-shrink: 0;
+      width: 1px;
+      height: 24px;
+      background: var(--border);
+      margin: 0 2px;
+    }
+
+    .swatch {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      position: relative;
+    }
+    .swatch.selected {
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 2px var(--accent);
+      transform: scale(1.06);
+    }
+
+    .swatch-add {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 7px;
+      background: var(--elev);
+      border: 1px dashed var(--muted);
+      color: var(--text);
+      font-size: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .swatch-add input[type="color"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* 4. Bottom Thumb Dock */
+    .dock {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      padding: 7px 8px calc(env(safe-area-inset-bottom) + 7px);
+      background: #16161f;
+      border-top: 1px solid var(--border);
+    }
+
+    .tool-btn {
+      height: 48px;
+      flex-direction: column;
+      gap: 3px;
+      padding: 4px 2px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .tool-btn .ico {
+      font-size: 17px;
+      line-height: 1;
+    }
+    .tool-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Modals & Sheets */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 8, 14, 0.72);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      padding-bottom: calc(env(safe-area-inset-bottom) + 12px);
+      z-index: 40;
+    }
+    .backdrop.open {
+      display: flex;
+    }
+    .backdrop.center {
+      align-items: center;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 420px;
+      max-height: 84dvh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sheet-title {
+      font-size: 15px;
+      color: var(--text);
+    }
+    .sheet-close {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      font-size: 16px;
+    }
+
+    .preset-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .preset-item {
+      width: 100%;
+      height: auto;
+      padding: 10px;
+      justify-content: flex-start;
+      gap: 12px;
+      text-align: left;
+      background: var(--elev);
+      border-color: var(--border);
+    }
+    .preset-item.current {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .preset-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: #1c1c28;
+      background-size: 8px 8px;
+      background-image:
+        linear-gradient(45deg, #2a2a38 25%, transparent 25%),
+        linear-gradient(-45deg, #2a2a38 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #2a2a38 75%),
+        linear-gradient(-45deg, transparent 75%, #2a2a38 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .preset-thumb canvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .preset-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .preset-name {
+      font-size: 13px;
+      color: var(--text);
+    }
+    .preset-desc {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .section-sep {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 0;
+    }
+
+    .row-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .row-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .action-btn {
+      height: 42px;
+      font-size: 12.5px;
+    }
+    .action-btn.primary {
+      background: var(--accent);
+      color: #16141a;
+      border-color: var(--accent);
+    }
+    .action-btn.danger {
+      color: var(--danger);
+      border-color: rgba(224, 108, 117, 0.4);
+    }
+
+    .nudge-pad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .export-preview-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #14141d;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .export-zoom-wrap {
+      width: 144px;
+      height: 144px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #1e1e2b;
+      background-size: 12px 12px;
+      background-image:
+        linear-gradient(45deg, #2a2a3a 25%, transparent 25%),
+        linear-gradient(-45deg, #2a2a3a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #2a2a3a 75%),
+        linear-gradient(-45deg, transparent 75%, #2a2a3a 75%);
+      overflow: hidden;
+    }
+    .export-zoom-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .export-tip {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      text-align: center;
+      margin: 0;
+    }
+    .export-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .export-actions a.btn-link {
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--elev);
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .export-actions .action-btn {
+      height: 44px;
+    }
+
+    .import-note {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .hidden-input {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- 1. Top bar -->
+    <header class="topbar">
+      <button id="btnPreset" class="btn-preset" type="button" title="프리셋 선택">
+        <span class="label" id="presetLabel">고양이 기본 24×24</span>
+        <span>▾</span>
+      </button>
+
+      <button id="btnPreviewBg" class="preview-chip" type="button" title="배경 전환 (체크/풀밭/흙길/대사창)">
+        <canvas id="previewCanvas" width="24" height="24"></canvas>
+        <span class="preview-badge" id="previewBadge">2×</span>
+      </button>
+
+      <button id="btnUndo" class="icon-btn" type="button" title="실행 취소 (Undo)" aria-label="실행 취소">↶</button>
+      <button id="btnRedo" class="icon-btn" type="button" title="다시 실행 (Redo)" aria-label="다시 실행">↷</button>
+      <button id="btnSave" class="btn-save" type="button">저장</button>
+    </header>
+
+    <!-- 2. Main interactive canvas area -->
+    <main class="stage" id="stage">
+      <canvas id="editorCanvas"></canvas>
+
+      <div class="hud-top-left">
+        <span class="info-pill" id="canvasInfo">24×24</span>
+      </div>
+
+      <div class="loupe-pill" id="loupePill">
+        <span class="loupe-swatch" id="loupeSwatch"></span>
+        <span id="loupeText">#000000 (0,0)</span>
+      </div>
+
+      <div class="zoom-pill">
+        <button id="btnZoomOut" type="button" aria-label="축소">−</button>
+        <span class="zoom-val" id="zoomVal">12×</span>
+        <button id="btnZoomIn" type="button" aria-label="확대">+</button>
+        <button id="btnZoomFit" type="button">맞춤</button>
+        <button id="btnGrid" type="button" class="active">격자</button>
+      </div>
+
+      <div class="toast" id="toast"></div>
+    </main>
+
+    <!-- 3. Horizontal scrollable palette bar -->
+    <section class="palette-bar">
+      <div class="active-color-wrap">
+        <div class="active-swatch" id="activeSwatch"></div>
+        <span class="active-hex" id="activeHex">#de6526</span>
+      </div>
+      <div class="swatch-scroll" id="swatchScroll"></div>
+    </section>
+
+    <!-- 4. Bottom thumb dock -->
+    <nav class="dock">
+      <button class="tool-btn active" data-tool="draw" type="button">
+        <span class="ico">✎</span><span>찍기</span>
+      </button>
+      <button class="tool-btn" data-tool="erase" type="button">
+        <span class="ico">⌫</span><span>지우기</span>
+      </button>
+      <button class="tool-btn" data-tool="pick" type="button">
+        <span class="ico">💧</span><span>추출</span>
+      </button>
+      <button class="tool-btn" data-tool="pan" type="button">
+        <span class="ico">✋</span><span>이동</span>
+      </button>
+      <button class="tool-btn" id="btnMore" type="button">
+        <span class="ico">⋯</span><span>도구</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Preset Modal -->
+  <div class="backdrop" id="presetModal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-title">프리셋 · 파일 열기</span>
+        <button class="sheet-close" data-close="presetModal" type="button">✕</button>
+      </div>
+      <div class="preset-list" id="presetList"></div>
+      <div class="section-sep"></div>
+      <div class="row-grid-2" style="margin-bottom:8px;">
+        <button class="action-btn" id="btnImportTrigger1" type="button">PNG 불러오기</button>
+        <button class="action-btn" id="btnNewBlank24" type="button">새 캔버스 24×24</button>
+      </div>
+      <div class="row-grid-2">
+        <button class="action-btn" id="btnNewBlank16" type="button">새 캔버스 16×16</button>
+        <button class="action-btn" id="btnNewBlank32" type="button">새 캔버스 32×32</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tools Popover Modal -->
+  <div class="backdrop" id="toolsModal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-title">편집 도구</span>
+        <button class="sheet-close" data-close="toolsModal" type="button">✕</button>
+      </div>
+      <div style="font-size:11.5px; color:var(--muted); margin-bottom:6px;">전체 1칸 이동</div>
+      <div class="nudge-pad">
+        <button class="action-btn" data-nudge="0,-1" type="button">↑</button>
+        <button class="action-btn" data-nudge="0,1" type="button">↓</button>
+        <button class="action-btn" data-nudge="-1,0" type="button">←</button>
+        <button class="action-btn" data-nudge="1,0" type="button">→</button>
+      </div>
+      <div class="row-grid-2" style="margin-bottom:8px;">
+        <button class="action-btn" id="btnFlipX" type="button">좌우 반전</button>
+        <button class="action-btn" id="btnImportTrigger2" type="button">PNG 불러오기</button>
+      </div>
+      <div style="font-size:11.5px; color:var(--muted); margin:10px 0 6px;">새 빈 캔버스</div>
+      <div class="row-grid" style="margin-bottom:10px;">
+        <button class="action-btn" data-blank="16" type="button">16×16</button>
+        <button class="action-btn" data-blank="24" type="button">24×24</button>
+        <button class="action-btn" data-blank="32" type="button">32×32</button>
+      </div>
+      <div class="section-sep"></div>
+      <button class="action-btn danger" id="btnResetPreset" style="width:100%;" type="button">원본으로 되돌리기</button>
+    </div>
+  </div>
+
+  <!-- Export Modal -->
+  <div class="backdrop center" id="exportModal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-title">1:1 원본 PNG 저장</span>
+        <button class="sheet-close" data-close="exportModal" type="button">✕</button>
+      </div>
+      <div class="export-preview-box">
+        <div class="export-zoom-wrap">
+          <img id="exportZoomImg" alt="편집한 도트 미리보기">
+        </div>
+        <div style="font-size:12px; color:var(--text);" id="exportMeta">24×24px 투명 PNG</div>
+        <p class="export-tip">
+          iPhone Safari: 아래 <strong>사진에 저장 / 공유하기</strong> → <strong>이미지 저장</strong> 또는 <strong>파일에 저장</strong> 후 채팅에 그대로 첨부하세요.<br>
+          (위 이미지를 길게 눌러 저장해도 됩니다.)
+        </p>
+      </div>
+      <div class="export-actions">
+        <button class="action-btn primary" id="btnSharePng" type="button">사진에 저장 / 공유하기</button>
+        <a class="btn-link" id="btnDownloadPng" download="sprite_24x24.png" href="#">PNG 파일 다운로드</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Large PNG Import Resize Modal -->
+  <div class="backdrop center" id="importResizeModal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-title">이미지 크기 맞추기</span>
+        <button class="sheet-close" data-close="importResizeModal" type="button">✕</button>
+      </div>
+      <p class="import-note" id="importResizeText"></p>
+      <div class="row-grid-2">
+        <button class="action-btn primary" id="btnFit24" type="button">24×24로 불러오기</button>
+        <button class="action-btn" id="btnFit32" type="button">32×32로 불러오기</button>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="fileInput" class="hidden-input" accept="image/png,image/webp,image/*">
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'wizards_pocket_dot_editor_v1';
+      const MAX_HISTORY = 50;
+
+      // Shared Time Fantasy Palette (17 core game colors)
+      const TF_PALETTE = [
+        '#1a1024', '#542118', '#9e351c', '#de6526', '#f7a040', '#ffd47a',
+        '#fff4de', '#e0be98', '#c96b62', '#10b981', '#6ee7b7', '#ffffff',
+        '#eab308', '#fef08a', '#7c3aed', '#4c1d95', '#a78bfa'
+      ];
+
+      const V2_PAL = {
+        K: '#1a1024', O: '#542118', D: '#9e351c', M: '#de6526', L: '#f7a040',
+        H: '#ffd47a', W: '#fff4de', S: '#e0be98', R: '#c96b62', E: '#10b981',
+        G: '#6ee7b7', I: '#ffffff', Y: '#eab308', Z: '#fef08a', P: '#7c3aed',
+        V: '#4c1d95', Q: '#a78bfa',
+        '1': '#261e45', '2': '#1c1635', '3': '#141028', '4': '#6d5a9e'
+      };
+
+      const V48_PAL = {
+        A: '#6d2e18', B: '#ffc096', C: '#ff9cb4', D: '#a64c2b', E: '#fff8f0',
+        F: '#f49764', G: '#ffffff', H: '#ffe2cc', I: '#190f1a'
+      };
+
+      const PRESETS = [
+        {
+          id: 'cat_v2_plain',
+          name: '고양이 필드 (직전버전 · 기본 24×24)',
+          shortName: '고양이 기본 24×24',
+          fileName: 'cat_field_plain_24x24.png',
+          desc: '직전버전 341px 롤백 · 진저 에메랄드 팔레트',
+          w: 24,
+          h: 24,
+          palette: V2_PAL,
+          rows: [
+            '............O......O....',
+            '...........OHO....OLO...',
+            '..........OHRHO..OLRLK..',
+            '..........OHWLLOOLLMLK..',
+            '.....OOO..OHLLDMDMDMLK..',
+            '....OIWWOOMHLHLLDMLLMLK.',
+            '...OHIWWOOMMMLMLDLMLLLK.',
+            '..OMHDDOOMMLWLKKWWLKKMLK',
+            '..MMDMMO.OMLWLGKWWWGKMLK',
+            '..OMLMO.OMLLWWSWWOWWSLK.',
+            '..MMDMO..OLWWWSWSSOWWSK.',
+            '...OMDMOOLLMLSWWWWWWSK..',
+            '...OMDMDMMMMLLSWWWSWMK..',
+            '....OMDMMMDMLLSWWWWWWLK.',
+            '.....OMDMDMMLLSWWWWWSMLK',
+            '......KLLLLLSSWWWWWSWLK.',
+            '......KLLMMMLSSWWWWSSK..',
+            '......KLMDMMLMSSWWKDMK..',
+            '......KMDKKKLLKKKMDKK...',
+            '......KMDK.KDKLLK.KLMK..',
+            '......KMK...KKLMK.KMMK..',
+            '.......K.....KMMK..KK...',
+            '..............KK........',
+            '........................'
+          ]
+        },
+        {
+          id: 'cat_v2_pouch',
+          name: '고양이 필드 (직전버전 · 주머니 24×24)',
+          shortName: '고양이 주머니 24×24',
+          fileName: 'cat_field_pouch_24x24.png',
+          desc: '직전버전 341px 롤백 · 금빛 끈 + 보라 주머니',
+          w: 24,
+          h: 24,
+          palette: V2_PAL,
+          rows: [
+            '............O......O....',
+            '...........OHO....OLO...',
+            '..........OHRHO..OLRLK..',
+            '..........OHWLLOOLLMLK..',
+            '.....OOO..OHLLDMDMDMLK..',
+            '....OIWWOOMHLHLLDMLLMLK.',
+            '...OHIWWOOMMMLMLDLMLLLK.',
+            '..OMHDDOOMMLWLKKWWLKKMLK',
+            '..MMDMMO.OMLWLGKWWWGKMLK',
+            '..OMLMO.OMLLWWSWWOWWSLK.',
+            '..MMDMO..OLWWWSWSSOWWSK.',
+            '...OMDMOOLLMLSWWWWWWSK..',
+            '...OMDMDMMMMLLYSSWSWYK..',
+            '....OMDMMMDMLLSYWSWYSLK.',
+            '.....OMDMDMMLLSSYZYSSMLK',
+            '......KLLLLLSSWKKKWSWLK.',
+            '......KLLMMMLSKQPPKSSK..',
+            '......KLMDMMLMKPVVKDMK..',
+            '......KMDKKKLLKKKKDKK...',
+            '......KMDK.KDKLLK.KLMK..',
+            '......KMK...KKLMK.KMMK..',
+            '.......K.....KMMK..KK...',
+            '..............KK........',
+            '........................'
+          ]
+        },
+        {
+          id: 'cat_v2_portrait',
+          name: '고양이 포트레이트 (신규 32×32)',
+          shortName: '포트레이트 32×32',
+          fileName: 'cat_portrait_32x32.png',
+          desc: '눈·코·입 x=16.5 정렬 · 대칭 고양이 ω 썩소',
+          w: 32,
+          h: 32,
+          palette: V2_PAL,
+          rows: [
+            '11111111111111111111141111111111',
+            '111111KK11111111111111111KK11111',
+            '11111KLLK111111111111111KMMK1111',
+            '1111KLRMLK1111111111111KMRMK1111',
+            '11111KRMLMK11KKKKKK111KMRRMK1111',
+            '1111KLRRMMKKLLLDMMMLKKKMRRMK1111',
+            '111KLLRRMMLLLLDDMMMDDLLMRMMK1111',
+            '111KMMRRMMLLLLDDMLMDDLLMMMMK1111',
+            '141KLLLLLLLLLLLLLLLLLLMMMMMK1111',
+            '111KLLLLLLLLLLLLLLLLLLMMMMMK1111',
+            '111KLLDDDDLLLLLLLLLLDDDDMMMK1111',
+            '222KLLLLLOKKKKKLLLLLKKKKOMMK2222',
+            '222KLLMMMKIGKELLLLLKEIGKKMMK2222',
+            '222KMDMMMKGEKELLLLLKEGEKKMMK2222',
+            '222KMDMMMOOKKKLLLLLLOKKKOMMK2222',
+            '222KMMMMLLWWWWWWWWWWWWWLLMMK2222',
+            '22KMDMMMWWWWWWWWOOWWWWWWMMDK2222',
+            '22KMDMMMWWWWWWWWWWWWWWWWMMDK2222',
+            '222KMDMWWWWWWKWWKKWWKWWWMMK22222',
+            '2222KMMWWWWWWWKKWWKKWWWWKK222222',
+            '33333KKWWWWWWWWWWWWSSWWWK3333333',
+            '3333333KKSSWWWWWWWWWWSSK33333333',
+            '333333333KKSSSSSSSSSSKK333333333',
+            '3333333KMMKYSSWWWWWWSSYKMMK33333',
+            '333333KLLMMKYYWWWWWWYYKMMMDK3333',
+            '33333KMLLMMKKYWWWWWWYKKMMMMK3333',
+            '3333KMMLMMMSSKKYZZYKKSSMMMMDK333',
+            '3333KMDMMMSSSKKKKKKKSSSMMMMDK333',
+            '333KMDMMMMSSSKQPPPPKSSSMMMMMK333',
+            '333KMDMMMMSSSKPPPQPVKSSMMMMMK333',
+            '333KMDMMMMSSSKPVVVVVKSSMMMMMK333',
+            '333KMDMMMMSSSKKKKKKKKSSMMMMMK333'
+          ]
+        },
+        {
+          id: 'cat_v48_plain',
+          name: '고양이 기존 원본 (v48 · 기본 24×24)',
+          shortName: '기존 원본 24×24',
+          fileName: 'cat_v48_plain_24x24.png',
+          desc: '현재 게임(v48)에 적용된 파스텔 살구 원본',
+          w: 24,
+          h: 24,
+          palette: V48_PAL,
+          rows: [
+            '............A......A....',
+            '...........ABA....ABA...',
+            '..........ABCBA..ADCBA..',
+            '..........ABEBBAADFEBA..',
+            '.....AAA..ABBBBBFBFFDA..',
+            '....AGGGAAFBBBHHFHFBFDA.',
+            '...AHGGGAAFFFHEEEHEHBFA.',
+            '..AFHHGAAFFFBHEIEEEIBFDA',
+            '..FFBFFA.AFBHHEIEEEIHBA.',
+            '..AFBFA.AFBBHCCEEFECCHDA',
+            '..FFBFA..ABHHHEEFEFEHDA.',
+            '...ABFFAADFBHEEEEEEEBA..',
+            '...AFBFDFFFFBHEHHEEBFA..',
+            '....AFBFFBFBHEEEEEEEHFA.',
+            '.....AFBFBFBBHEEEEEHHBFA',
+            '......ABBBBBHHEEEEHEHFA.',
+            '......ABBFFFBHHHHHHBBBA.',
+            '......ABFFDFFBHHBBBDFA..',
+            '......AFFDAAABBBBADBBA..',
+            '......AFFA.ADABBA.ABFA..',
+            '......AFA...AABFA.AFFA..',
+            '.......A.....AFFA..AA...',
+            '..............AA........',
+            '........................'
+          ]
+        }
+      ];
+
+      // Backdrop cycle for live 2x preview
+      const PREVIEW_BGS = [
+        { id: 'check', label: '체크', color: null },
+        { id: 'grass', label: '풀밭', color: '#3a7a34' },
+        { id: 'dirt',  label: '흙길', color: '#8c6b53' },
+        { id: 'dlg',   label: '대사창', color: '#1b1630' }
+      ];
+
+      // State
+      let gridW = 24;
+      let gridH = 24;
+      let pixels = new Uint32Array(24 * 24); // 0 = transparent, else packed 0xFFBBGGRR
+      let activePresetId = 'cat_v2_plain';
+      let currentFileName = 'cat_field_plain_24x24.png';
+      let currentTool = 'draw'; // draw | erase | pick | pan
+      let activeColor = '#de6526';
+      let customColors = [];
+      let showGrid = true;
+      let previewBgIdx = 0;
+
+      // View transform (in CSS px inside stage)
+      let zoom = 12;
+      let panX = 0;
+      let panY = 0;
+
+      // History
+      let undoStack = [];
+      let redoStack = [];
+
+      // Offscreen pixel buffer canvas
+      const bufCanvas = document.createElement('canvas');
+      const bufCtx = bufCanvas.getContext('2d', { willReadFrequently: true });
+
+      // DOM refs
+      const stage = document.getElementById('stage');
+      const canvas = document.getElementById('editorCanvas');
+      const ctx = canvas.getContext('2d');
+      const previewCanvas = document.getElementById('previewCanvas');
+      const previewCtx = previewCanvas.getContext('2d');
+      const btnPreviewBg = document.getElementById('btnPreviewBg');
+      const previewBadge = document.getElementById('previewBadge');
+      const presetLabel = document.getElementById('presetLabel');
+      const canvasInfo = document.getElementById('canvasInfo');
+      const zoomVal = document.getElementById('zoomVal');
+      const btnGrid = document.getElementById('btnGrid');
+      const btnUndo = document.getElementById('btnUndo');
+      const btnRedo = document.getElementById('btnRedo');
+      const activeSwatch = document.getElementById('activeSwatch');
+      const activeHex = document.getElementById('activeHex');
+      const swatchScroll = document.getElementById('swatchScroll');
+      const loupePill = document.getElementById('loupePill');
+      const loupeSwatch = document.getElementById('loupeSwatch');
+      const loupeText = document.getElementById('loupeText');
+      const toastEl = document.getElementById('toast');
+      const fileInput = document.getElementById('fileInput');
+
+      // Color helpers (ABGR uint32 matching ImageData little-endian)
+      function hexToU32(hex) {
+        const clean = hex.replace('#', '');
+        const r = parseInt(clean.slice(0, 2), 16) & 255;
+        const g = parseInt(clean.slice(2, 4), 16) & 255;
+        const b = parseInt(clean.slice(4, 6), 16) & 255;
+        return ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
+      }
+
+      function u32ToHex(u) {
+        if ((u >>> 24) === 0) return null;
+        const r = (u & 255).toString(16).padStart(2, '0');
+        const g = ((u >>> 8) & 255).toString(16).padStart(2, '0');
+        const b = ((u >>> 16) & 255).toString(16).padStart(2, '0');
+        return '#' + r + g + b;
+      }
+
+      function decodePreset(preset) {
+        const arr = new Uint32Array(preset.w * preset.h);
+        for (let y = 0; y < preset.h; y++) {
+          const row = preset.rows[y];
+          for (let x = 0; x < preset.w; x++) {
+            const ch = row[x];
+            if (ch && ch !== '.') {
+              const hex = preset.palette[ch];
+              if (hex) arr[y * preset.w + x] = hexToU32(hex);
+            }
+          }
+        }
+        return arr;
+      }
+
+      function arraysEqual(a, b) {
+        if (a.length !== b.length) return false;
+        for (let i = 0; i < a.length; i++) {
+          if (a[i] !== b[i]) return false;
+        }
+        return true;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1450);
+      }
+
+      function syncBufCanvas() {
+        if (bufCanvas.width !== gridW || bufCanvas.height !== gridH) {
+          bufCanvas.width = gridW;
+          bufCanvas.height = gridH;
+        }
+        const img = bufCtx.createImageData(gridW, gridH);
+        const u32View = new Uint32Array(img.data.buffer);
+        u32View.set(pixels);
+        bufCtx.putImageData(img, 0, 0);
+      }
+
+      function saveToStorage() {
+        try {
+          const hexList = [];
+          const paletteIdx = new Map();
+          const data = new Array(pixels.length);
+          for (let i = 0; i < pixels.length; i++) {
+            const u = pixels[i];
+            if ((u >>> 24) === 0) {
+              data[i] = -1;
+            } else {
+              let idx = paletteIdx.get(u);
+              if (idx === undefined) {
+                idx = hexList.length;
+                paletteIdx.set(u, idx);
+                hexList.push(u32ToHex(u));
+              }
+              data[i] = idx;
+            }
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            w: gridW,
+            h: gridH,
+            presetId: activePresetId,
+            fileName: currentFileName,
+            palette: hexList,
+            data,
+            customColors
+          }));
+        } catch (e) {
+          // Ignore quota errors on private browsing
+        }
+      }
+
+      function loadFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return false;
+          const obj = JSON.parse(raw);
+          if (!obj || !obj.w || !obj.h || !Array.isArray(obj.data) || !Array.isArray(obj.palette)) return false;
+          if (obj.w > 64 || obj.h > 64 || obj.data.length !== obj.w * obj.h) return false;
+          gridW = obj.w;
+          gridH = obj.h;
+          activePresetId = obj.presetId || 'custom';
+          currentFileName = obj.fileName || `sprite_${gridW}x${gridH}.png`;
+          pixels = new Uint32Array(gridW * gridH);
+          for (let i = 0; i < obj.data.length; i++) {
+            const idx = obj.data[i];
+            if (idx >= 0 && obj.palette[idx]) {
+              pixels[i] = hexToU32(obj.palette[idx]);
+            }
+          }
+          if (Array.isArray(obj.customColors)) {
+            customColors = obj.customColors.filter(c => /^#[0-9a-f]{6}$/i.test(c));
+          }
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function snapshotState() {
+        return { w: gridW, h: gridH, pixels: new Uint32Array(pixels) };
+      }
+
+      function pushUndo(snap) {
+        undoStack.push(snap || snapshotState());
+        if (undoStack.length > MAX_HISTORY) undoStack.shift();
+        redoStack = [];
+        updateUndoButtons();
+      }
+
+      function updateUndoButtons() {
+        btnUndo.disabled = undoStack.length === 0;
+        btnRedo.disabled = redoStack.length === 0;
+      }
+
+      function doUndo() {
+        if (undoStack.length === 0) return;
+        redoStack.push(snapshotState());
+        const prev = undoStack.pop();
+        const sizeChanged = (prev.w !== gridW || prev.h !== gridH);
+        gridW = prev.w;
+        gridH = prev.h;
+        pixels = new Uint32Array(prev.pixels);
+        updateUndoButtons();
+        updateHeaderLabels();
+        renderPalette();
+        if (sizeChanged) fitView();
+        else render();
+        saveToStorage();
+      }
+
+      function doRedo() {
+        if (redoStack.length === 0) return;
+        undoStack.push(snapshotState());
+        const next = redoStack.pop();
+        const sizeChanged = (next.w !== gridW || next.h !== gridH);
+        gridW = next.w;
+        gridH = next.h;
+        pixels = new Uint32Array(next.pixels);
+        updateUndoButtons();
+        updateHeaderLabels();
+        renderPalette();
+        if (sizeChanged) fitView();
+        else render();
+        saveToStorage();
+      }
+
+      function updateHeaderLabels() {
+        const preset = PRESETS.find(p => p.id === activePresetId);
+        presetLabel.textContent = preset ? preset.shortName : `커스텀 ${gridW}×${gridH}`;
+        canvasInfo.textContent = `${gridW}×${gridH}`;
+      }
+
+      function setActiveColor(hex) {
+        activeColor = hex.toLowerCase();
+        activeSwatch.style.background = activeColor;
+        activeHex.textContent = activeColor;
+        const buttons = swatchScroll.querySelectorAll('.swatch');
+        buttons.forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.color === activeColor);
+        });
+      }
+
+      function extractSpriteColors() {
+        const counts = new Map();
+        for (let i = 0; i < pixels.length; i++) {
+          const hex = u32ToHex(pixels[i]);
+          if (hex) counts.set(hex, (counts.get(hex) || 0) + 1);
+        }
+        return Array.from(counts.entries())
+          .sort((a, b) => b[1] - a[1])
+          .map(e => e[0]);
+      }
+
+      function createSwatchButton(hex) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'swatch' + (hex.toLowerCase() === activeColor ? ' selected' : '');
+        b.dataset.color = hex.toLowerCase();
+        b.style.background = hex;
+        b.title = hex;
+        b.addEventListener('click', () => {
+          setActiveColor(hex);
+          if (currentTool === 'erase' || currentTool === 'pan') setTool('draw');
+        });
+        return b;
+      }
+
+      function renderPalette() {
+        swatchScroll.innerHTML = '';
+        const spriteColors = extractSpriteColors();
+
+        if (spriteColors.length > 0) {
+          const lbl1 = document.createElement('span');
+          lbl1.className = 'swatch-group-label';
+          lbl1.textContent = '사용중';
+          swatchScroll.appendChild(lbl1);
+          spriteColors.forEach(hex => swatchScroll.appendChild(createSwatchButton(hex)));
+
+          const div = document.createElement('div');
+          div.className = 'swatch-divider';
+          swatchScroll.appendChild(div);
+        }
+
+        const customExtra = customColors.filter(c => !spriteColors.includes(c) && !TF_PALETTE.includes(c));
+        customExtra.forEach(hex => swatchScroll.appendChild(createSwatchButton(hex)));
+
+        const lbl2 = document.createElement('span');
+        lbl2.className = 'swatch-group-label';
+        lbl2.textContent = '추천';
+        swatchScroll.appendChild(lbl2);
+        TF_PALETTE.forEach(hex => {
+          if (!spriteColors.includes(hex)) {
+            swatchScroll.appendChild(createSwatchButton(hex));
+          }
+        });
+
+        const addWrap = document.createElement('div');
+        addWrap.className = 'swatch-add';
+        addWrap.title = '직접 색상 선택';
+        addWrap.textContent = '+';
+        const picker = document.createElement('input');
+        picker.type = 'color';
+        picker.value = activeColor;
+        picker.addEventListener('input', e => {
+          const hex = e.target.value.toLowerCase();
+          setActiveColor(hex);
+        });
+        picker.addEventListener('change', e => {
+          const hex = e.target.value.toLowerCase();
+          if (!customColors.includes(hex)) {
+            customColors.unshift(hex);
+            if (customColors.length > 16) customColors.pop();
+          }
+          setActiveColor(hex);
+          renderPalette();
+          saveToStorage();
+        });
+        addWrap.appendChild(picker);
+        swatchScroll.appendChild(addWrap);
+
+        activeSwatch.style.background = activeColor;
+        activeHex.textContent = activeColor;
+      }
+
+      function setTool(tool) {
+        currentTool = tool;
+        document.querySelectorAll('.tool-btn[data-tool]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tool === tool);
+        });
+        if (tool === 'pan') canvas.style.cursor = 'grab';
+        else if (tool === 'pick') canvas.style.cursor = 'cell';
+        else canvas.style.cursor = 'crosshair';
+      }
+
+      function resizeCanvas() {
+        const rect = stage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        const targetW = Math.max(1, Math.round(rect.width * dpr));
+        const targetH = Math.max(1, Math.round(rect.height * dpr));
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function fitView() {
+        const rect = stage.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        const padX = 28;
+        const padY = 58;
+        const maxZ = Math.min((rect.width - padX) / gridW, (rect.height - padY) / gridH);
+        zoom = Math.max(4, Math.min(36, Math.floor(maxZ)));
+        panX = Math.round((rect.width - gridW * zoom) / 2);
+        panY = Math.round((rect.height - gridH * zoom) / 2) - 4;
+        render();
+      }
+
+      function setZoomAt(newZoom, anchorX, anchorY) {
+        const clamped = Math.max(4, Math.min(36, newZoom));
+        const worldX = (anchorX - panX) / zoom;
+        const worldY = (anchorY - panY) / zoom;
+        zoom = clamped;
+        panX = anchorX - worldX * zoom;
+        panY = anchorY - worldY * zoom;
+        render();
+      }
+
+      function renderPreview() {
+        const bg = PREVIEW_BGS[previewBgIdx];
+        const maxSide = Math.max(gridW, gridH);
+        const scale = maxSide <= 24 ? 1.5 : 1.0;
+        const cssW = Math.round(gridW * (maxSide <= 24 ? 1.5 : 1.15));
+        const cssH = Math.round(gridH * (maxSide <= 24 ? 1.5 : 1.15));
+        // Keep crisp pixel aspect within 40x40 frame
+        const fitPx = Math.min(38 / gridW, 38 / gridH);
+        const drawW = Math.max(1, Math.round(gridW * fitPx));
+        const drawH = Math.max(1, Math.round(gridH * fitPx));
+
+        previewCanvas.width = gridW;
+        previewCanvas.height = gridH;
+        previewCanvas.style.width = drawW + 'px';
+        previewCanvas.style.height = drawH + 'px';
+        previewCtx.imageSmoothingEnabled = false;
+        previewCtx.clearRect(0, 0, gridW, gridH);
+        previewCtx.drawImage(bufCanvas, 0, 0);
+
+        if (bg.color) {
+          btnPreviewBg.style.backgroundImage = 'none';
+          btnPreviewBg.style.backgroundColor = bg.color;
+          previewBadge.textContent = bg.label;
+        } else {
+          btnPreviewBg.style.backgroundColor = '#20202c';
+          btnPreviewBg.style.backgroundImage =
+            'linear-gradient(45deg, #2d2d3d 25%, transparent 25%),' +
+            'linear-gradient(-45deg, #2d2d3d 25%, transparent 25%),' +
+            'linear-gradient(45deg, transparent 75%, #2d2d3d 75%),' +
+            'linear-gradient(-45deg, transparent 75%, #2d2d3d 75%)';
+          btnPreviewBg.style.backgroundSize = '8px 8px';
+          btnPreviewBg.style.backgroundPosition = '0 0, 0 4px, 4px -4px, -4px 0px';
+          previewBadge.textContent = '2×';
+        }
+        void scale; void cssW; void cssH;
+      }
+
+      function render() {
+        resizeCanvas();
+        syncBufCanvas();
+
+        const rect = stage.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+
+        const drawX = Math.round(panX);
+        const drawY = Math.round(panY);
+        const drawW = Math.round(gridW * zoom);
+        const drawH = Math.round(gridH * zoom);
+
+        // Subtle drop frame around canvas
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+        ctx.fillRect(drawX - 1, drawY + 3, drawW + 2, drawH + 1);
+
+        // Crisp checkerboard inside sprite bounds
+        for (let y = 0; y < gridH; y++) {
+          for (let x = 0; x < gridW; x++) {
+            const px = Math.round(panX + x * zoom);
+            const py = Math.round(panY + y * zoom);
+            const pw = Math.round(panX + (x + 1) * zoom) - px;
+            const ph = Math.round(panY + (y + 1) * zoom) - py;
+            ctx.fillStyle = ((x + y) & 1) === 0 ? '#232330' : '#2c2c3c';
+            ctx.fillRect(px, py, pw, ph);
+          }
+        }
+
+        // Nearest-neighbor sprite draw
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(bufCanvas, drawX, drawY, drawW, drawH);
+
+        // Optional pixel grid when zoom >= 6x
+        if (showGrid && zoom >= 6) {
+          ctx.beginPath();
+          for (let x = 1; x < gridW; x++) {
+            const gx = Math.round(panX + x * zoom) + 0.5;
+            ctx.moveTo(gx, drawY);
+            ctx.lineTo(gx, drawY + drawH);
+          }
+          for (let y = 1; y < gridH; y++) {
+            const gy = Math.round(panY + y * zoom) + 0.5;
+            ctx.moveTo(drawX, gy);
+            ctx.lineTo(drawX + drawW, gy);
+          }
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.10)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        // Outer border
+        ctx.strokeStyle = 'rgba(226, 184, 87, 0.48)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(drawX - 0.5, drawY - 0.5, drawW + 1, drawH + 1);
+
+        zoomVal.textContent = `${Math.round(zoom)}×`;
+        renderPreview();
+      }
+
+      // Bresenham pixel line interpolation
+      function plotPixel(x, y, val) {
+        if (x < 0 || y < 0 || x >= gridW || y >= gridH) return false;
+        const idx = y * gridW + x;
+        if (pixels[idx] === val) return false;
+        pixels[idx] = val;
+        return true;
+      }
+
+      function drawLine(x0, y0, x1, y1, val) {
+        let changed = false;
+        let dx = Math.abs(x1 - x0);
+        let dy = Math.abs(y1 - y0);
+        let sx = x0 < x1 ? 1 : -1;
+        let sy = y0 < y1 ? 1 : -1;
+        let err = dx - dy;
+        while (true) {
+          if (plotPixel(x0, y0, val)) changed = true;
+          if (x0 === x1 && y0 === y1) break;
+          const e2 = 2 * err;
+          if (e2 > -dy) { err -= dy; x0 += sx; }
+          if (e2 < dx) { err += dx; y0 += sy; }
+        }
+        return changed;
+      }
+
+      function screenToGrid(clientX, clientY) {
+        const rect = stage.getBoundingClientRect();
+        const lx = clientX - rect.left;
+        const ly = clientY - rect.top;
+        return {
+          lx,
+          ly,
+          gx: Math.floor((lx - panX) / zoom),
+          gy: Math.floor((ly - panY) / zoom)
+        };
+      }
+
+      function showLoupeAt(gx, gy) {
+        if (gx < 0 || gy < 0 || gx >= gridW || gy >= gridH) {
+          loupePill.classList.remove('show');
+          return;
+        }
+        const hex = u32ToHex(pixels[gy * gridW + gx]);
+        loupePill.classList.add('show');
+        if (hex) {
+          loupeSwatch.style.background = hex;
+          loupeText.textContent = `${hex} (${gx},${gy})`;
+        } else {
+          loupeSwatch.style.background = 'transparent';
+          loupeText.textContent = `투명 (${gx},${gy})`;
+        }
+      }
+
+      // Pointer & Multi-Touch Gesture Engine (with anti-stray-dot pinch guard!)
+      const pointers = new Map();
+      let mode = 'idle'; // idle | stroke | pick | pan | pinch
+      let preStrokeSnap = null;
+      let strokeStartTime = 0;
+      let strokeStartCell = null;
+      let lastCell = null;
+      let strokeMoved = false;
+      let panStart = null;
+      let pinchStart = null;
+      let spaceDown = false;
+
+      function startPinch() {
+        const pts = Array.from(pointers.values());
+        if (pts.length < 2) return;
+        const rect = stage.getBoundingClientRect();
+        const x1 = pts[0].x - rect.left, y1 = pts[0].y - rect.top;
+        const x2 = pts[1].x - rect.left, y2 = pts[1].y - rect.top;
+        pinchStart = {
+          dist: Math.max(10, Math.hypot(x2 - x1, y2 - y1)),
+          midX: (x1 + x2) / 2,
+          midY: (y1 + y2) / 2,
+          zoom,
+          panX,
+          panY
+        };
+        mode = 'pinch';
+        loupePill.classList.remove('show');
+      }
+
+      canvas.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'mouse' && e.button === 2) return;
+        canvas.setPointerCapture(e.pointerId);
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        // 2nd finger arrived -> cancel accidental single dot if within 140ms or <= 1px drag!
+        if (pointers.size === 2) {
+          if (mode === 'stroke' && preStrokeSnap) {
+            const dt = performance.now() - strokeStartTime;
+            if (dt < 140 || !strokeMoved) {
+              pixels = new Uint32Array(preStrokeSnap.pixels);
+            } else {
+              pushUndo(preStrokeSnap);
+              renderPalette();
+            }
+            preStrokeSnap = null;
+          }
+          startPinch();
+          render();
+          return;
+        }
+        if (pointers.size > 2) return;
+
+        // 1-finger or mouse pan
+        const usePan = currentTool === 'pan' || spaceDown || (e.pointerType === 'mouse' && e.button === 1);
+        if (usePan) {
+          mode = 'pan';
+          panStart = { x: e.clientX, y: e.clientY, panX, panY };
+          return;
+        }
+
+        const pos = screenToGrid(e.clientX, e.clientY);
+        if (currentTool === 'pick') {
+          mode = 'pick';
+          showLoupeAt(pos.gx, pos.gy);
+          return;
+        }
+
+        // Draw or Erase stroke
+        mode = 'stroke';
+        preStrokeSnap = snapshotState();
+        strokeStartTime = performance.now();
+        strokeStartCell = { gx: pos.gx, gy: pos.gy };
+        lastCell = { gx: pos.gx, gy: pos.gy };
+        strokeMoved = false;
+        const val = currentTool === 'erase' ? 0 : hexToU32(activeColor);
+        if (plotPixel(pos.gx, pos.gy, val)) render();
+      });
+
+      canvas.addEventListener('pointermove', e => {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (mode === 'pinch' && pointers.size >= 2 && pinchStart) {
+          const pts = Array.from(pointers.values());
+          const rect = stage.getBoundingClientRect();
+          const x1 = pts[0].x - rect.left, y1 = pts[0].y - rect.top;
+          const x2 = pts[1].x - rect.left, y2 = pts[1].y - rect.top;
+          const dist = Math.max(10, Math.hypot(x2 - x1, y2 - y1));
+          const midX = (x1 + x2) / 2;
+          const midY = (y1 + y2) / 2;
+
+          const newZoom = Math.max(4, Math.min(36, pinchStart.zoom * (dist / pinchStart.dist)));
+          const worldMidX = (pinchStart.midX - pinchStart.panX) / pinchStart.zoom;
+          const worldMidY = (pinchStart.midY - pinchStart.panY) / pinchStart.zoom;
+          zoom = newZoom;
+          panX = midX - worldMidX * zoom;
+          panY = midY - worldMidY * zoom;
+          render();
+          return;
+        }
+
+        if (mode === 'pan' && panStart) {
+          panX = panStart.panX + (e.clientX - panStart.x);
+          panY = panStart.panY + (e.clientY - panStart.y);
+          render();
+          return;
+        }
+
+        const pos = screenToGrid(e.clientX, e.clientY);
+        if (mode === 'pick') {
+          showLoupeAt(pos.gx, pos.gy);
+          return;
+        }
+
+        if (mode === 'stroke' && lastCell) {
+          if (Math.abs(pos.gx - strokeStartCell.gx) > 0 || Math.abs(pos.gy - strokeStartCell.gy) > 0) {
+            strokeMoved = true;
+          }
+          const val = currentTool === 'erase' ? 0 : hexToU32(activeColor);
+          if (drawLine(lastCell.gx, lastCell.gy, pos.gx, pos.gy, val)) {
+            render();
+          }
+          lastCell = { gx: pos.gx, gy: pos.gy };
+        }
+      });
+
+      function endPointer(e) {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.delete(e.pointerId);
+
+        if (mode === 'pick') {
+          const pos = screenToGrid(e.clientX, e.clientY);
+          loupePill.classList.remove('show');
+          if (pos.gx >= 0 && pos.gy >= 0 && pos.gx < gridW && pos.gy < gridH) {
+            const hex = u32ToHex(pixels[pos.gy * gridW + pos.gx]);
+            if (hex) {
+              setActiveColor(hex);
+              showToast(`색상 추출: ${hex}`);
+            } else {
+              showToast('투명 칸입니다');
+            }
+          }
+          setTool('draw');
+          mode = 'idle';
+          return;
+        }
+
+        if (mode === 'stroke') {
+          if (preStrokeSnap && !arraysEqual(preStrokeSnap.pixels, pixels)) {
+            pushUndo(preStrokeSnap);
+            renderPalette();
+            saveToStorage();
+          }
+          preStrokeSnap = null;
+          lastCell = null;
+          strokeStartCell = null;
+          mode = 'idle';
+          return;
+        }
+
+        if (mode === 'pinch') {
+          if (pointers.size < 2) {
+            pinchStart = null;
+            mode = pointers.size === 1 ? 'pan' : 'idle';
+            if (mode === 'pan') {
+              const rem = Array.from(pointers.values())[0];
+              panStart = { x: rem.x, y: rem.y, panX, panY };
+            }
+          }
+          return;
+        }
+
+        if (pointers.size === 0) {
+          panStart = null;
+          mode = 'idle';
+        }
+      }
+
+      canvas.addEventListener('pointerup', endPointer);
+      canvas.addEventListener('pointercancel', endPointer);
+
+      // Prevent Safari double-tap / gesture zoom on canvas
+      stage.addEventListener('gesturestart', e => e.preventDefault());
+      stage.addEventListener('gesturechange', e => e.preventDefault());
+
+      // Desktop wheel zoom & shortcuts
+      stage.addEventListener('wheel', e => {
+        e.preventDefault();
+        const rect = stage.getBoundingClientRect();
+        const factor = e.deltaY < 0 ? 1.15 : 0.87;
+        setZoomAt(zoom * factor, e.clientX - rect.left, e.clientY - rect.top);
+      }, { passive: false });
+
+      window.addEventListener('keydown', e => {
+        if (e.code === 'Space') spaceDown = true;
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+          e.preventDefault();
+          if (e.shiftKey) doRedo();
+          else doUndo();
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+          e.preventDefault();
+          doRedo();
+        }
+      });
+      window.addEventListener('keyup', e => {
+        if (e.code === 'Space') spaceDown = false;
+      });
+      window.addEventListener('resize', render);
+
+      // Controls wiring
+      document.querySelectorAll('.tool-btn[data-tool]').forEach(btn => {
+        btn.addEventListener('click', () => setTool(btn.dataset.tool));
+      });
+      btnUndo.addEventListener('click', doUndo);
+      btnRedo.addEventListener('click', doRedo);
+
+      btnPreviewBg.addEventListener('click', () => {
+        previewBgIdx = (previewBgIdx + 1) % PREVIEW_BGS.length;
+        renderPreview();
+        showToast(`미리보기 배경: ${PREVIEW_BGS[previewBgIdx].label}`);
+      });
+
+      document.getElementById('btnZoomIn').addEventListener('click', () => {
+        const rect = stage.getBoundingClientRect();
+        setZoomAt(Math.round(zoom) + 2, rect.width / 2, rect.height / 2);
+      });
+      document.getElementById('btnZoomOut').addEventListener('click', () => {
+        const rect = stage.getBoundingClientRect();
+        setZoomAt(Math.round(zoom) - 2, rect.width / 2, rect.height / 2);
+      });
+      document.getElementById('btnZoomFit').addEventListener('click', fitView);
+      btnGrid.addEventListener('click', () => {
+        showGrid = !showGrid;
+        btnGrid.classList.toggle('active', showGrid);
+        render();
+      });
+
+      // Modals helper
+      function openModal(id) {
+        document.getElementById(id).classList.add('open');
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+      }
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+      document.querySelectorAll('.backdrop').forEach(bd => {
+        bd.addEventListener('click', e => {
+          if (e.target === bd) bd.classList.remove('open');
+        });
+      });
+
+      // Load preset
+      function loadPreset(id, withUndo) {
+        const p = PRESETS.find(x => x.id === id);
+        if (!p) return;
+        if (withUndo) pushUndo();
+        else { undoStack = []; redoStack = []; updateUndoButtons(); }
+        gridW = p.w;
+        gridH = p.h;
+        activePresetId = p.id;
+        currentFileName = p.fileName;
+        pixels = decodePreset(p);
+        updateHeaderLabels();
+        renderPalette();
+        fitView();
+        saveToStorage();
+        closeModal('presetModal');
+        showToast(`불러옴: ${p.shortName}`);
+      }
+
+      function buildPresetList() {
+        const container = document.getElementById('presetList');
+        container.innerHTML = '';
+        PRESETS.forEach(p => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'preset-item' + (p.id === activePresetId ? ' current' : '');
+
+          const thumb = document.createElement('div');
+          thumb.className = 'preset-thumb';
+          const tc = document.createElement('canvas');
+          tc.width = p.w;
+          tc.height = p.h;
+          const tctx = tc.getContext('2d');
+          const img = tctx.createImageData(p.w, p.h);
+          new Uint32Array(img.data.buffer).set(decodePreset(p));
+          tctx.putImageData(img, 0, 0);
+          const fit = Math.min(38 / p.w, 38 / p.h);
+          tc.style.width = Math.round(p.w * fit) + 'px';
+          tc.style.height = Math.round(p.h * fit) + 'px';
+          thumb.appendChild(tc);
+
+          const meta = document.createElement('div');
+          meta.className = 'preset-meta';
+          const nm = document.createElement('div');
+          nm.className = 'preset-name';
+          nm.textContent = p.name;
+          const ds = document.createElement('div');
+          ds.className = 'preset-desc';
+          ds.textContent = p.desc;
+          meta.appendChild(nm);
+          meta.appendChild(ds);
+
+          item.appendChild(thumb);
+          item.appendChild(meta);
+          item.addEventListener('click', () => loadPreset(p.id, true));
+          container.appendChild(item);
+        });
+      }
+
+      document.getElementById('btnPreset').addEventListener('click', () => {
+        buildPresetList();
+        openModal('presetModal');
+      });
+      document.getElementById('btnMore').addEventListener('click', () => openModal('toolsModal'));
+
+      // Nudge / Flip / Blank / Reset
+      function nudgePixels(dx, dy) {
+        const snap = snapshotState();
+        const next = new Uint32Array(gridW * gridH);
+        for (let y = 0; y < gridH; y++) {
+          for (let x = 0; x < gridW; x++) {
+            const nx = x + dx;
+            const ny = y + dy;
+            if (nx >= 0 && ny >= 0 && nx < gridW && ny < gridH) {
+              next[ny * gridW + nx] = pixels[y * gridW + x];
+            }
+          }
+        }
+        if (!arraysEqual(pixels, next)) {
+          pushUndo(snap);
+          pixels = next;
+          render();
+          saveToStorage();
+        }
+      }
+      document.querySelectorAll('[data-nudge]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [dx, dy] = btn.dataset.nudge.split(',').map(Number);
+          nudgePixels(dx, dy);
+        });
+      });
+
+      document.getElementById('btnFlipX').addEventListener('click', () => {
+        const snap = snapshotState();
+        const next = new Uint32Array(gridW * gridH);
+        for (let y = 0; y < gridH; y++) {
+          for (let x = 0; x < gridW; x++) {
+            next[y * gridW + (gridW - 1 - x)] = pixels[y * gridW + x];
+          }
+        }
+        pushUndo(snap);
+        pixels = next;
+        render();
+        saveToStorage();
+        showToast('좌우 반전 완료');
+      });
+
+      function createBlankCanvas(size) {
+        pushUndo();
+        gridW = size;
+        gridH = size;
+        activePresetId = 'custom';
+        currentFileName = `sprite_${size}x${size}.png`;
+        pixels = new Uint32Array(size * size);
+        updateHeaderLabels();
+        renderPalette();
+        fitView();
+        saveToStorage();
+        closeModal('presetModal');
+        closeModal('toolsModal');
+        showToast(`새 ${size}×${size} 캔버스`);
+      }
+      document.getElementById('btnNewBlank16').addEventListener('click', () => createBlankCanvas(16));
+      document.getElementById('btnNewBlank24').addEventListener('click', () => createBlankCanvas(24));
+      document.getElementById('btnNewBlank32').addEventListener('click', () => createBlankCanvas(32));
+      document.querySelectorAll('[data-blank]').forEach(btn => {
+        btn.addEventListener('click', () => createBlankCanvas(Number(btn.dataset.blank)));
+      });
+
+      document.getElementById('btnResetPreset').addEventListener('click', () => {
+        const p = PRESETS.find(x => x.id === activePresetId);
+        if (p) {
+          pushUndo();
+          gridW = p.w;
+          gridH = p.h;
+          pixels = decodePreset(p);
+          updateHeaderLabels();
+          renderPalette();
+          fitView();
+          saveToStorage();
+          closeModal('toolsModal');
+          showToast('프리셋 원본 복원');
+        } else {
+          pushUndo();
+          pixels = new Uint32Array(gridW * gridH);
+          renderPalette();
+          render();
+          saveToStorage();
+          closeModal('toolsModal');
+          showToast('캔버스 초기화');
+        }
+      });
+
+      // PNG Import (lossless <=64x64, fit choice for larger)
+      let pendingImportImg = null;
+      function applyImportedImage(img, targetW, targetH, fileName) {
+        const tmp = document.createElement('canvas');
+        tmp.width = targetW;
+        tmp.height = targetH;
+        const tctx = tmp.getContext('2d', { willReadFrequently: true });
+        tctx.imageSmoothingEnabled = false;
+        tctx.clearRect(0, 0, targetW, targetH);
+        const scale = Math.min(targetW / img.width, targetH / img.height);
+        const dw = Math.max(1, Math.round(img.width * scale));
+        const dh = Math.max(1, Math.round(img.height * scale));
+        const dx = Math.floor((targetW - dw) / 2);
+        const dy = Math.floor((targetH - dh) / 2);
+        tctx.drawImage(img, dx, dy, dw, dh);
+        const data = tctx.getImageData(0, 0, targetW, targetH).data;
+
+        pushUndo();
+        gridW = targetW;
+        gridH = targetH;
+        activePresetId = 'custom';
+        currentFileName = fileName || `imported_${targetW}x${targetH}.png`;
+        pixels = new Uint32Array(targetW * targetH);
+        for (let i = 0; i < pixels.length; i++) {
+          const a = data[i * 4 + 3];
+          if (a >= 128) {
+            const r = data[i * 4];
+            const g = data[i * 4 + 1];
+            const b = data[i * 4 + 2];
+            pixels[i] = ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
+          }
+        }
+        updateHeaderLabels();
+        renderPalette();
+        fitView();
+        saveToStorage();
+        closeModal('presetModal');
+        closeModal('toolsModal');
+        closeModal('importResizeModal');
+        showToast(`PNG 불러옴 (${targetW}×${targetH})`);
+      }
+
+      document.getElementById('btnImportTrigger1').addEventListener('click', () => fileInput.click());
+      document.getElementById('btnImportTrigger2').addEventListener('click', () => fileInput.click());
+
+      fileInput.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        fileInput.value = '';
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const safeName = file.name.replace(/\.[^.]+$/, '') + '.png';
+          if (img.width <= 64 && img.height <= 64) {
+            applyImportedImage(img, img.width, img.height, safeName);
+          } else {
+            pendingImportImg = { img, name: safeName };
+            document.getElementById('importResizeText').textContent =
+              `불러온 이미지 크기가 ${img.width}×${img.height}px 입니다. 도트 작업용으로 최근접(nearest-neighbor) 축소할 크기를 선택하세요.`;
+            openModal('importResizeModal');
+          }
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          showToast('이미지를 열 수 없습니다');
+        };
+        img.src = url;
+      });
+
+      document.getElementById('btnFit24').addEventListener('click', () => {
+        if (pendingImportImg) applyImportedImage(pendingImportImg.img, 24, 24, pendingImportImg.name);
+        pendingImportImg = null;
+      });
+      document.getElementById('btnFit32').addEventListener('click', () => {
+        if (pendingImportImg) applyImportedImage(pendingImportImg.img, 32, 32, pendingImportImg.name);
+        pendingImportImg = null;
+      });
+
+      // iOS-friendly 1:1 PNG Export
+      let latestExportBlob = null;
+      const btnSharePng = document.getElementById('btnSharePng');
+      const btnDownloadPng = document.getElementById('btnDownloadPng');
+      const exportZoomImg = document.getElementById('exportZoomImg');
+      const exportMeta = document.getElementById('exportMeta');
+
+      document.getElementById('btnSave').addEventListener('click', () => {
+        syncBufCanvas();
+        const dataUrl = bufCanvas.toDataURL('image/png');
+        exportZoomImg.src = dataUrl;
+        exportMeta.textContent = `${gridW}×${gridH}px 원본 투명 PNG · ${currentFileName}`;
+        btnDownloadPng.href = dataUrl;
+        btnDownloadPng.download = currentFileName;
+
+        bufCanvas.toBlob(blob => {
+          latestExportBlob = blob;
+          const canShare = !!(
+            blob &&
+            navigator.share &&
+            navigator.canShare &&
+            typeof File !== 'undefined' &&
+            navigator.canShare({ files: [new File([blob], currentFileName, { type: 'image/png' })] })
+          );
+          btnSharePng.style.display = canShare ? 'inline-flex' : 'none';
+        }, 'image/png');
+
+        openModal('exportModal');
+      });
+
+      btnSharePng.addEventListener('click', async () => {
+        if (!latestExportBlob) return;
+        try {
+          const file = new File([latestExportBlob], currentFileName, { type: 'image/png' });
+          await navigator.share({ files: [file], title: currentFileName });
+        } catch (err) {
+          if (err && err.name !== 'AbortError') {
+            showToast('아래 다운로드 버튼을 이용하세요');
+          }
+        }
+      });
+
+      // Init: restore autosave if present, else load default rolled-back v2 plain cat
+      if (!loadFromStorage()) {
+        loadPreset('cat_v2_plain', false);
+      } else {
+        updateHeaderLabels();
+        renderPalette();
+        updateUndoButtons();
+        fitView();
+      }
+      setActiveColor('#de6526');
+    })();
+  </script>
+</body>
+</html>
