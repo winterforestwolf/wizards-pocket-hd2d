@@ -824,6 +824,10 @@
         '#eab308', '#fef08a', '#7c3aed', '#4c1d95', '#a78bfa'
       ];
 
+      const V3_PAL = {
+        A: '#542118', B: '#ffd47a', C: '#f7a040', D: '#c96b62', E: '#1a1024', F: '#fff4de', G: '#de6526', H: '#9e351c', I: '#ffffff', J: '#6ee7b7', K: '#e0be98', L: '#eab308', M: '#fef08a', N: '#a78bfa', O: '#7c3aed', P: '#4c1d95', Q: '#facc15', R: '#e5e7eb', S: '#d99816'
+      };
+
       const V2_PAL = {
         K: '#1a1024', O: '#542118', D: '#9e351c', M: '#de6526', L: '#f7a040',
         H: '#ffd47a', W: '#fff4de', S: '#e0be98', R: '#c96b62', E: '#10b981',
@@ -839,74 +843,110 @@
 
       const PRESETS = [
         {
-          id: 'cat_v2_plain',
-          name: '고양이 필드 (직전버전 · 기본 24×24)',
-          shortName: '고양이 기본 24×24',
-          fileName: 'cat_field_plain_24x24.png',
-          desc: '직전버전 341px 롤백 · 진저 에메랄드 팔레트',
+          id: 'cat_v3_plain',
+          name: '고양이 기본 (직접수정 최신 · 24×24)',
+          shortName: '최신 기본 24×24',
+          fileName: 'cat_v3_plain_24x24.png',
+          desc: '직접 수정하신 342px 최신 원본',
           w: 24,
           h: 24,
-          palette: V2_PAL,
+          palette: V3_PAL,
           rows: [
-            '............O......O....',
-            '...........OHO....OLO...',
-            '..........OHRHO..OLRLK..',
-            '..........OHWLLOOLLMLK..',
-            '.....OOO..OHLLDMDMDMLK..',
-            '....OIWWOOMHLHLLDMLLMLK.',
-            '...OHIWWOOMMMLMLDLMLLLK.',
-            '..OMHDDOOMMLWLKKWWLKKMLK',
-            '..MMDMMO.OMLWLGKWWWGKMLK',
-            '..OMLMO.OMLLWWSWWOWWSLK.',
-            '..MMDMO..OLWWWSWSSOWWSK.',
-            '...OMDMOOLLMLSWWWWWWSK..',
-            '...OMDMDMMMMLLSWWWSWMK..',
-            '....OMDMMMDMLLSWWWWWWLK.',
-            '.....OMDMDMMLLSWWWWWSMLK',
-            '......KLLLLLSSWWWWWSWLK.',
-            '......KLLMMMLSSWWWWSSK..',
-            '......KLMDMMLMSSWWKDMK..',
-            '......KMDKKKLLKKKMDKK...',
-            '......KMDK.KDKLLK.KLMK..',
-            '......KMK...KKLMK.KMMK..',
-            '.......K.....KMMK..KK...',
-            '..............KK........',
+            '............A......A....',
+            '...........ABA....ACA...',
+            '..........ABDCA..ACDCE..',
+            '..........ABFCCAAACGCE..',
+            '.....AAA..ABCCHGHGHGCE..',
+            '....AIIFAAGCCBCCHGHCGCE.',
+            '...ABFIFAAGGGCGCHCGCCCE.',
+            '..AGGBFAAGGCFCEJFFCEJGCE',
+            '..GHGGGA.AGCFFEEFFFEEGCE',
+            '..AGGGA.AGCCKFFFFAFFKCE.',
+            '..GHHGA..ACKFFFFAKAFFKE.',
+            '...AGGHAACCGKFFFFFFFKE..',
+            '...AGHGHGGGCCKFFFFKFGE..',
+            '....AGGGGHCGCFFFFFFFFCE.',
+            '.....AGHGGGCCKFFFFFFKGCE',
+            '......EGGGHCKKFFFFFKFCE.',
+            '......EHGGGGCKKFFFFKKE..',
+            '......EGGHGHCCKKFFKHGE..',
+            '......EGHEEEHCCCEGHACE..',
+            '......EGHE.EHECCE.ECGE..',
+            '......EHE...EECGE.EGGE..',
+            '.......E.....EGGE..EE...',
+            '..............EE........',
             '........................'
           ]
         },
         {
-          id: 'cat_v2_pouch',
-          name: '고양이 필드 (직전버전 · 주머니 24×24)',
-          shortName: '고양이 주머니 24×24',
-          fileName: 'cat_field_pouch_24x24.png',
-          desc: '직전버전 341px 롤백 · 금빛 끈 + 보라 주머니',
+          id: 'cat_v3_pouch',
+          name: '고양이 주머니 (최신 · 24×24)',
+          shortName: '최신 주머니 24×24',
+          fileName: 'cat_v3_pouch_24x24.png',
+          desc: '최신 베이스 + 금빛 끈 & 보라 주머니',
           w: 24,
           h: 24,
-          palette: V2_PAL,
+          palette: V3_PAL,
           rows: [
-            '............O......O....',
-            '...........OHO....OLO...',
-            '..........OHRHO..OLRLK..',
-            '..........OHWLLOOLLMLK..',
-            '.....OOO..OHLLDMDMDMLK..',
-            '....OIWWOOMHLHLLDMLLMLK.',
-            '...OHIWWOOMMMLMLDLMLLLK.',
-            '..OMHDDOOMMLWLKKWWLKKMLK',
-            '..MMDMMO.OMLWLGKWWWGKMLK',
-            '..OMLMO.OMLLWWSWWOWWSLK.',
-            '..MMDMO..OLWWWSWSSOWWSK.',
-            '...OMDMOOLLMLSWWWWWWSK..',
-            '...OMDMDMMMMLLYSSWSWYK..',
-            '....OMDMMMDMLLSYWSWYSLK.',
-            '.....OMDMDMMLLSSYZYSSMLK',
-            '......KLLLLLSSWKKKWSWLK.',
-            '......KLLMMMLSKQPPKSSK..',
-            '......KLMDMMLMKPVVKDMK..',
-            '......KMDKKKLLKKKKDKK...',
-            '......KMDK.KDKLLK.KLMK..',
-            '......KMK...KKLMK.KMMK..',
-            '.......K.....KMMK..KK...',
-            '..............KK........',
+            '............A......A....',
+            '...........ABA....ACA...',
+            '..........ABDCA..ACDCE..',
+            '..........ABFCCAAACGCE..',
+            '.....AAA..ABCCHGHGHGCE..',
+            '....AIIFAAGCCBCCHGHCGCE.',
+            '...ABFIFAAGGGCGCHCGCCCE.',
+            '..AGGBFAAGGCFCEJFFCEJGCE',
+            '..GHGGGA.AGCFFEEFFFEEGCE',
+            '..AGGGA.AGCCKFFFFAFFKCE.',
+            '..GHHGA..ACKFFFFAKAFFKE.',
+            '...AGGHAACCGKFFFFFFFKE..',
+            '...AGHGHGGGCCKLFFFKFLE..',
+            '....AGGGGHCGCFFLFFFLFCE.',
+            '.....AGHGGGCCKFFLMLFKGCE',
+            '......EGGGHCKKFFEEEKFCE.',
+            '......EHGGGGCKKENOOEKE..',
+            '......EGGHGHCCKEOOPEGE..',
+            '......EGHEEEHCCCEEEACE..',
+            '......EGHE.EHECCE.ECGE..',
+            '......EHE...EECGE.EGGE..',
+            '.......E.....EGGE..EE...',
+            '..............EE........',
+            '........................'
+          ]
+        },
+        {
+          id: 'cat_v3_scroll',
+          name: '고양이 두루마리 (최신 · 24×24)',
+          shortName: '최신 두루마리 24×24',
+          fileName: 'cat_v3_scroll_24x24.png',
+          desc: '최신 베이스 + 주머니 & 흰색 두루마리',
+          w: 24,
+          h: 24,
+          palette: V3_PAL,
+          rows: [
+            '............A......A....',
+            '...........ABA....ACA...',
+            '..........ABDCA..ACDCE..',
+            '..........ABFCCAAACGCE..',
+            '.....AAA..ABCCHGHGHGCE..',
+            '....AIIFAAGCCBCCHGHCGCE.',
+            '...ABFIFAAGGGCGCHCGCCCE.',
+            '..AGGBFAAGGCFCEJFFCEJGCE',
+            '..GHGGGA.AGCFFEEFFFEEGCE',
+            '..AGGGA.AGCCKFFFFAFFKCE.',
+            '..GHHGA..ACKFEEEEEEEEEE.',
+            '...AGGHAACCGEIIIQQQIIIE.',
+            '...AGHGHGGGCERRRSSSRRRE.',
+            '....AGGGGHCGCEEEEEEEEEE.',
+            '.....AGHGGGCCKFFLMLFKGCE',
+            '......EGGGHCKKFFEEEKFCE.',
+            '......EHGGGGCKKENOOEKE..',
+            '......EGGHGHCCKEOOPEGE..',
+            '......EGHEEEHCCCEEEACE..',
+            '......EGHE.EHECCE.ECGE..',
+            '......EHE...EECGE.EGGE..',
+            '.......E.....EGGE..EE...',
+            '..............EE........',
             '........................'
           ]
         },
@@ -2065,9 +2105,12 @@
       }
       window.addEventListener('orientationchange', () => setTimeout(fitView, 150));
 
-      // Init: restore autosave if present, else load default rolled-back v2 plain cat
-      if (!loadFromStorage()) {
-        loadPreset('cat_v2_plain', false);
+      // Init: honor ?preset=<id> directly, else restore autosave, else load default v3 pouch cat
+      const urlPreset = new URLSearchParams(window.location.search).get('preset');
+      if (urlPreset && PRESETS.some(p => p.id === urlPreset)) {
+        loadPreset(urlPreset, false);
+      } else if (!loadFromStorage()) {
+        loadPreset('cat_v3_pouch', false);
       } else {
         updateHeaderLabels();
         renderPalette();
