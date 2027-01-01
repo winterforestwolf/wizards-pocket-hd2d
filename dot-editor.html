@@ -824,6 +824,13 @@
         '#eab308', '#fef08a', '#7c3aed', '#4c1d95', '#a78bfa'
       ];
 
+      const V6_PORT_PAL = {
+        A: '#542118', E: '#1a1024', H: '#9e351c', G: '#de6526', C: '#f7a040', B: '#ffd47a',
+        F: '#fff4de', K: '#e0be98', D: '#c96b62', M: '#10b981', J: '#6ee7b7', I: '#ffffff',
+        L: '#b5760a', U: '#c98a12', N: '#fde047', O: '#7c3aed', P: '#4c1d95', Q: '#a78bfa',
+        '1': '#261f42', '2': '#1c1633', '3': '#141026', '4': '#574a85'
+      };
+
       const V3_PAL = {
         A: '#542118', B: '#ffd47a', C: '#f7a040', D: '#c96b62', E: '#1a1024', F: '#fff4de', G: '#de6526', H: '#9e351c', I: '#ffffff', J: '#6ee7b7', K: '#e0be98', L: '#b5760a', M: '#c98a12', N: '#fde047', O: '#a78bfa', P: '#7c3aed', Q: '#4c1d95', R: '#facc15', S: '#e5e7eb', T: '#d99816'
       };
@@ -842,6 +849,94 @@
       };
 
       const PRESETS = [
+        {
+          id: 'cat_v6_port_front',
+          name: '고양이 포트레이트 v6 정면 (주머니 · 32×32)',
+          shortName: '정면 포트 v6 32×32',
+          fileName: 'cat_v6_port_front_32x32.png',
+          desc: '6px 미간 · 펼친 다리 · 8×7 주머니 1칸↓ (확정 정면)',
+          w: 32,
+          h: 32,
+          palette: V6_PORT_PAL,
+          rows: [
+            '11111111111111111111111114111111',
+            '11111AA111111111111111111AA11111',
+            '1111ABCA1111111111111111ACGA1111',
+            '111ABDFCA11111AAAA11111ACFDGA111',
+            '111ABDFGCA11AABCCBAA11ACFDGHA111',
+            '111ABFDGCAABCBHGGHCBAAAFDDGHA111',
+            '11ABCCFDCCCHCHHGGHHCCCDFCGGHBA11',
+            '11ABCCGGGCCHCHHGGHHCCCGGGGGHBA11',
+            '14ABCCGGCCCCHCGHHGCCCCGGGGHHBA11',
+            '111ABCCCCCCCCCCGGCCCCCCCCGHBA111',
+            '11ABCCCCHCCCCCCCCCCCCCCHCGHHBA11',
+            '22ABCCCCEEEEEFFFFFFEEEEECCHHBA22',
+            '22AGGCGCCIMEMFFFFFFMEMICCGHGHA22',
+            '222AAGCKCJMEJFFFFFFJEMJCKGHAA222',
+            '22ABCGCKCKFKKFFFFFFKKFKCKCGHBA22',
+            '2ABCCGGFFFFFFFFDDFFFFFFFFGGHHBA2',
+            '22AHGGCCFFFFFFFAAFFFFFFFGGGHHA22',
+            '222AAHGCKFFFFFFFFFFFFFFKGGHAA222',
+            '22ABCGCKFFFFAFFAAFFAFFFFKCGHBA22',
+            '222AHGCKFFFFFAAFFAAFFFFFKGHAA222',
+            '3333AAHGKFFFFFFFFFFFFFFKGHAA3333',
+            '333333AALLFFFFFFFFFFFFLLAA333333',
+            '33333ABGCUUFKFFFFFFKFUUCGHA33333',
+            '3333ABGGKFLLFFFFFFFFLLFKGGHA3333',
+            '333ABCGCKFFLLEQOOPELLFFKCGHHA333',
+            '33ABCGCKFKFFELUNNULEFFKFKCGHHA33',
+            '33ABCGCKFFFFEQOOOOPEFFFFKCGHHA33',
+            '33ABCHGAFFKFEQONNOPEFKFFAGCGHA33',
+            '33ABCGGAFFKFEOOUUPPEFKFFAGCGHA33',
+            '33ABHGGAFKFKEOOPPPPEKFKFAGHGHA33',
+            '33ABCGGAKFKFKEEEEEEKFKFKAGCGHA33',
+            '33AHGGHAGFFFFKKKKKKFFFFGAGHGHA33'
+          ]
+        },
+        {
+          id: 'cat_v6_port_front_plain',
+          name: '고양이 포트레이트 v6 정면 (기본 · 32×32)',
+          shortName: '정면 기본 v6 32×32',
+          fileName: 'cat_v6_port_front_plain_32x32.png',
+          desc: '6px 미간 · 주머니 없는 기본 갈기 버전',
+          w: 32,
+          h: 32,
+          palette: V6_PORT_PAL,
+          rows: [
+            '11111111111111111111111114111111',
+            '11111AA111111111111111111AA11111',
+            '1111ABCA1111111111111111ACGA1111',
+            '111ABDFCA11111AAAA11111ACFDGA111',
+            '111ABDFGCA11AABCCBAA11ACFDGHA111',
+            '111ABFDGCAABCBHGGHCBAAAFDDGHA111',
+            '11ABCCFDCCCHCHHGGHHCCCDFCGGHBA11',
+            '11ABCCGGGCCHCHHGGHHCCCGGGGGHBA11',
+            '14ABCCGGCCCCHCGHHGCCCCGGGGHHBA11',
+            '111ABCCCCCCCCCCGGCCCCCCCCGHBA111',
+            '11ABCCCCHCCCCCCCCCCCCCCHCGHHBA11',
+            '22ABCCCCEEEEEFFFFFFEEEEECCHHBA22',
+            '22AGGCGCCIMEMFFFFFFMEMICCGHGHA22',
+            '222AAGCKCJMEJFFFFFFJEMJCKGHAA222',
+            '22ABCGCKCKFKKFFFFFFKKFKCKCGHBA22',
+            '2ABCCGGFFFFFFFFDDFFFFFFFFGGHHBA2',
+            '22AHGGCCFFFFFFFAAFFFFFFFGGGHHA22',
+            '222AAHGCKFFFFFFFFFFFFFFKGGHAA222',
+            '22ABCGCKFFFFAFFAAFFAFFFFKCGHBA22',
+            '222AHGCKFFFFFAAFFAAFFFFFKGHAA222',
+            '3333AAHGKFFFFFFFFFFFFFFKGHAA3333',
+            '333333AAHKFFFFFFFFFFFFKHAA333333',
+            '33333ABGCKFFKFFFFFFKFFKCGHA33333',
+            '3333ABGGKFFKFFFFFFFFKFFKGGHA3333',
+            '333ABCGCKFFFFFFFFFFFFFFKCGHHA333',
+            '33ABCGCKFKFFFFFFFFFFFFKFKCGHHA33',
+            '33ABCGCKFFFFFFFFFFFFFFFFKCGHHA33',
+            '33ABCHGAFFKFFFFFFFFFFKFFAGCGHA33',
+            '33ABCGGAFFKFFFFFFFFFFKFFAGCGHA33',
+            '33ABHGGAFKFKFFFFFFFFKFKFAGHGHA33',
+            '33ABCGGAKFKFFFFFFFFFFKFKAGCGHA33',
+            '33AHGGHAGFFFFFFFFFFFFFFGAGHGHA33'
+          ]
+        },
         {
           id: 'cat_v3_plain',
           name: '고양이 기본 (직접수정 최신 · 24×24)',
