@@ -12,8 +12,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
-  <link rel="preload" as="image" href="./assets/prologue-1.png?v=61" />
-  <link rel="preload" as="image" href="./assets/prologue-2.png?v=61" />
+  <link rel="preload" as="image" href="./assets/prologue-1.png?v=62" />
+  <link rel="preload" as="image" href="./assets/prologue-2.png?v=62" />
   <link rel="preload" as="image" href="./assets/tileset-overworld.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1461,7 +1461,7 @@
       pointer-events: none;
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       padding: 0;
       background: transparent;
       border: none;
@@ -1473,16 +1473,19 @@
       will-change: transform, opacity;
     }
     .immune-text-val {
-      font-family: 'NeoDunggeunmo', monospace;
+      font-family: 'Galmuri11', 'NeoDunggeunmo', monospace !important;
       font-weight: 400 !important;
-      font-size: 11.5px;
+      font-size: 12px;
       line-height: 1;
+      letter-spacing: 0.02em;
       color: #bae6fd;
       white-space: nowrap;
       text-shadow:
-        2px 0 0 #120918, -2px 0 0 #120918,
-        0 2px 0 #120918, 0 -2px 0 #120918,
-        0 3px 0 rgba(0, 0, 0, 0.78);
+        1px 0 0 #120918, -1px 0 0 #120918,
+        0 1px 0 #120918, 0 -1px 0 #120918,
+        1px 1px 0 #120918, -1px 1px 0 #120918,
+        1px -1px 0 #120918, -1px -1px 0 #120918,
+        0 2px 0 rgba(0, 0, 0, 0.82);
     }
     .adv-obj.ambush-dropping {
       transition: top 0.62s cubic-bezier(0.22, 1, 0.36, 1);
@@ -4266,7 +4269,7 @@
 
         <div class="prologue-cg-stage">
           <div class="prologue-cg-frame">
-            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=61" alt="프롤로그 장면" draggable="false" />
+            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=62" alt="프롤로그 장면" draggable="false" />
           </div>
         </div>
 
@@ -11140,7 +11143,7 @@ let shieldBarriers = [];
       }, ttlMs);
     }
 
-    function spawnMonsterPipLossPopup(slotIdx, pipDamage, weaknessKey, isOverkill = false) {
+    function spawnMonsterPipLossPopup(slotIdx, pipDamage, isOverkill = false, isComboBoosted = false) {
       const amt = roundHpPip(pipDamage);
       const hpDmg = Math.round(amt * HP_PER_PIP);
       if (hpDmg <= 0) return;
@@ -11148,15 +11151,12 @@ let shieldBarriers = [];
       if (!el) return;
       const rect = el.getBoundingClientRect();
 
-      const iconHtml = (weaknessKey && weaknessKey !== 'neutral')
-        ? `<span class="dmg-num-icon">${getPipIconSvg(weaknessKey)}</span>`
-        : '';
-      const cls = isOverkill ? 'dmg-num-val dmg-num-overkill' : (hpDmg >= 20 ? 'dmg-num-val dmg-num-big' : 'dmg-num-val');
-      const label = `-${hpDmg}${hpDmg >= 20 || isOverkill ? '!' : ''}`;
+      const cls = isOverkill ? 'dmg-num-val dmg-num-overkill' : (isComboBoosted ? 'dmg-num-val dmg-num-big' : 'dmg-num-val');
+      const label = `-${hpDmg}${isComboBoosted ? '!' : ''}`;
 
       const popup = document.createElement('div');
       popup.className = `pip-loss-popup${isOverkill ? ' pip-loss-overkill' : ''}`;
-      popup.innerHTML = `${iconHtml}<span class="${cls}">${label}</span>`;
+      popup.innerHTML = `<span class="${cls}">${label}</span>`;
       pushMonsterPopupToStack(slotIdx, popup, rect, 12, 5, 980);
     }
 
@@ -11236,7 +11236,7 @@ let shieldBarriers = [];
 
       const projElement = isOmniWave ? 'omni' : elementKey;
 
-      const fireHitToTarget = (m, idx, dmg, hitTier, delayMs = 0, trackInFlight = false) => {
+      const fireHitToTarget = (m, idx, dmg, hitTier, delayMs = 0, trackInFlight = false, isComboBoosted = false) => {
         if (trackInFlight && m) {
           m._inFlightPip = roundHpPip((m._inFlightPip || 0) + dmg);
           missileLastImpactAt = Math.max(missileLastImpactAt, performance.now() + delayMs + 430);
@@ -11269,12 +11269,11 @@ let shieldBarriers = [];
             const targetMon = state.monsters[idx];
             releaseInFlight(targetMon);
             const wasAlreadyKO = targetMon.pips <= 0;
-            const hitWeakness = targetMon.weakness;
             const isOverkillHit = wasAlreadyKO || roundHpPip(targetMon.pips - dmg) < 0;
 
             triggerHitHaptic(hitTier, false);
             targetMon.hitFlag = true;
-            spawnMonsterPipLossPopup(idx, dmg, hitWeakness, isOverkillHit);
+            spawnMonsterPipLossPopup(idx, dmg, isOverkillHit, isComboBoosted);
 
             if (wasAlreadyKO) {
               // 사후콤보 오버킬 점수 연산 적용!
@@ -11373,7 +11372,7 @@ let shieldBarriers = [];
             chosen = activePool[cursor % activePool.length];
             cursor = (cursor + 1) % activePool.length;
           }
-          fireHitToTarget(chosen.m, chosen.idx, perShotPip, shotTier, s * staggerMs, true);
+          fireHitToTarget(chosen.m, chosen.idx, perShotPip, shotTier, s * staggerMs, true, comboMult > 1.0);
         }
       } else {
         targets.forEach(({ m, idx }) => fireHitToTarget(m, idx, pipDamage, tier, 0));
