@@ -12,8 +12,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
-  <link rel="preload" as="image" href="./assets/prologue-1.png?v=56" />
-  <link rel="preload" as="image" href="./assets/prologue-2.png?v=56" />
+  <link rel="preload" as="image" href="./assets/prologue-1.png?v=57" />
+  <link rel="preload" as="image" href="./assets/prologue-2.png?v=57" />
   <link rel="preload" as="image" href="./assets/tileset-overworld.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -3748,8 +3748,8 @@
         <div class="flex items-center gap-1 flex-1 justify-end">
           <button id="btnTestAtkAll" type="button" class="px-1.5 py-0.5 rpg-metal-btn font-bold text-[10px]">기본</button>
           <button id="btnTestAtkSplash" type="button" class="px-1.5 py-0.5 rpg-metal-btn font-bold text-[10px]">A 스플래시</button>
-          <button id="btnTestAtkSingle" type="button" class="px-1.5 py-0.5 rpg-gold-btn font-extrabold text-[10px]">B 1/2/전체</button>
-          <button id="btnTestAtkMissile" type="button" class="px-1.5 py-0.5 rpg-metal-btn font-bold text-[10px]">D 분산탄</button>
+          <button id="btnTestAtkSingle" type="button" class="px-1.5 py-0.5 rpg-metal-btn font-bold text-[10px]">B 1/2/전체</button>
+          <button id="btnTestAtkMissile" type="button" class="px-1.5 py-0.5 rpg-gold-btn font-extrabold text-[10px]">D 발사체</button>
         </div>
       </div>
       <div id="paletteGrid" class="grid grid-cols-8 gap-1"></div>
@@ -4191,7 +4191,7 @@
 
         <div class="prologue-cg-stage">
           <div class="prologue-cg-frame">
-            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=56" alt="프롤로그 장면" draggable="false" />
+            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=57" alt="프롤로그 장면" draggable="false" />
           </div>
         </div>
 
@@ -10320,7 +10320,7 @@ let shieldBarriers = [];
       undoStack: [],
       testTool: 'rotate', // 'rotate' | 'paint'
       testSelectedGem: 'ruby',
-      testAttackMode: 'single_aoe', // 'all' | 'splash' | 'single_aoe' | 'missile'
+      testAttackMode: 'missile', // 'all' | 'splash' | 'single_aoe' | 'missile'
       testEnemyPreset: 'neutral3', // 'neutral3' | 'neutral2' | 'mixed'
       testTargetSlot: null // null | 0 | 1 | 2
     };
@@ -10331,6 +10331,7 @@ let shieldBarriers = [];
     let twistAnimLock = false;
     let pendingRescan = false;
     let battleSessionId = 0;
+    let testMissileLastImpactAt = 0;
     let dialTwistAngle = 0;
     let comboHideTimer = null;
     let stageTimerInterval = null;
@@ -10374,6 +10375,10 @@ let shieldBarriers = [];
 
     function roundHalf(val) {
       return Math.round(val * 2) / 2;
+    }
+
+    function roundHpPip(val) {
+      return Math.round(val * 10) / 10;
     }
 
     function waitMs(ms) {
@@ -10686,25 +10691,25 @@ let shieldBarriers = [];
     function spawnTestMonsters() {
       if (state.testEnemyPreset === 'neutral2') {
         return [
-          createMonster(0, 6, [], 'neutral', 0),
-          createMonster(1, 6, [], 'neutral', 1)
+          createMonster(0, 10, [], 'neutral', 0),
+          createMonster(1, 10, [], 'neutral', 1)
         ];
       }
       if (state.testEnemyPreset === 'mixed') {
         return [
-          createMonster(0, 3, [], 'neutral', 0),
-          createMonster(1, 3, ['sapphire', 'emerald', 'topaz'], 'elemental', 1),
+          createMonster(0, 10, [], 'neutral', 0),
+          createMonster(1, 10, ['sapphire', 'emerald', 'topaz'], 'elemental', 1),
           createBossMonster(2, [
-            { label: t('boss.phase.1p_ruby'), weakness: 'ruby', pips: 3 },
-            { label: t('boss.phase.2p_sapphire'), weakness: 'sapphire', pips: 3 }
+            { label: t('boss.phase.1p_ruby'), weakness: 'ruby', pips: 10 },
+            { label: t('boss.phase.2p_sapphire'), weakness: 'sapphire', pips: 10 }
           ])
         ];
       }
-      // Default: neutral3 (slot 1 is center!)
+      // Default: neutral3 (slot 1 is center, 100 HP each!)
       return [
-        createMonster(0, 6, [], 'neutral', 0),
-        createMonster(1, 6, [], 'neutral', 1),
-        createMonster(2, 6, [], 'neutral', 2)
+        createMonster(0, 10, [], 'neutral', 0),
+        createMonster(1, 10, [], 'neutral', 1),
+        createMonster(2, 10, [], 'neutral', 2)
       ];
     }
 
@@ -10754,6 +10759,7 @@ let shieldBarriers = [];
       state.pivotR = Math.min(2, PIVOT_MAX);
       state.pivotC = Math.min(2, PIVOT_MAX);
       state.testTargetSlot = null;
+      testMissileLastImpactAt = 0;
 
       state.monsters = spawnTestMonsters();
 
@@ -10970,7 +10976,7 @@ let shieldBarriers = [];
 
     const monsterHitPopupStacks = {};
     function spawnMonsterPipLossPopup(slotIdx, pipDamage, weaknessKey, isOverkill = false) {
-      const amt = roundHalf(pipDamage);
+      const amt = roundHpPip(pipDamage);
       const hpDmg = Math.round(amt * HP_PER_PIP);
       if (hpDmg <= 0) return;
       const el = document.querySelector(`[data-monster-slot="${slotIdx}"]`);
@@ -11055,22 +11061,41 @@ let shieldBarriers = [];
 
       const projElement = isOmniWave ? 'omni' : elementKey;
 
-      const fireHitToTarget = (m, idx, dmg, hitTier, delayMs = 0) => {
+      const fireHitToTarget = (m, idx, dmg, hitTier, delayMs = 0, trackInFlight = false) => {
+        if (trackInFlight && m) {
+          m._inFlightPip = roundHpPip((m._inFlightPip || 0) + dmg);
+          testMissileLastImpactAt = Math.max(testMissileLastImpactAt, performance.now() + delayMs + 430);
+        }
+        const releaseInFlight = (targetMon) => {
+          if (trackInFlight && targetMon) {
+            targetMon._inFlightPip = Math.max(0, roundHpPip((targetMon._inFlightPip || 0) - dmg));
+          }
+        };
         const launch = () => {
-          if (session !== battleSessionId || !state.monsters[idx]) return;
+          if (session !== battleSessionId || !state.monsters[idx]) {
+            releaseInFlight(m);
+            return;
+          }
           const targetCoords = getMonsterCoords(idx);
           launchTargetedElementalProjectile(originCoords, targetCoords, projElement, hitTier, () => {
-            if (session !== battleSessionId) return;
-            if (!state.monsters[idx]) return;
+            if (session !== battleSessionId) {
+              releaseInFlight(m);
+              return;
+            }
+            if (!state.monsters[idx]) {
+              releaseInFlight(m);
+              return;
+            }
 
             sfxElementSpellImpact(projElement, hitTier);
             if (hitTier === 'grand') triggerScreenShake(true);
             else if (hitTier === 'strong') triggerScreenShake(false);
 
             const targetMon = state.monsters[idx];
+            releaseInFlight(targetMon);
             const wasAlreadyKO = targetMon.pips <= 0;
             const hitWeakness = targetMon.weakness;
-            const isOverkillHit = wasAlreadyKO || roundHalf(targetMon.pips - dmg) < 0;
+            const isOverkillHit = wasAlreadyKO || roundHpPip(targetMon.pips - dmg) < 0;
 
             triggerHitHaptic(hitTier, false);
             targetMon.hitFlag = true;
@@ -11078,12 +11103,12 @@ let shieldBarriers = [];
 
             if (wasAlreadyKO) {
               // 사후콤보 오버킬 점수 연산 적용!
-              targetMon.overkillDamage = roundHalf((targetMon.overkillDamage || 0) + dmg);
+              targetMon.overkillDamage = roundHpPip((targetMon.overkillDamage || 0) + dmg);
               state.score += Math.round(dmg * 250);
             } else {
-              const rawNext = roundHalf(targetMon.pips - dmg);
+              const rawNext = roundHpPip(targetMon.pips - dmg);
               if (rawNext < 0) {
-                targetMon.overkillDamage = roundHalf((targetMon.overkillDamage || 0) + Math.abs(rawNext));
+                targetMon.overkillDamage = roundHpPip((targetMon.overkillDamage || 0) + Math.abs(rawNext));
                 state.score += Math.round(Math.abs(rawNext) * 250);
               }
               targetMon.pips = Math.max(0, rawNext);
@@ -11149,24 +11174,35 @@ let shieldBarriers = [];
           fireHitToTarget(activePool[0].m, activePool[0].idx, pipDamage, tier, 0);
         }
       } else if (state.testAttackMode === 'missile') {
-        if (!isMassAttack) {
-          if (activePool.length === 1) {
-            fireHitToTarget(activePool[0].m, activePool[0].idx, 0.5, 'weak', 0);
-            fireHitToTarget(activePool[0].m, activePool[0].idx, 0.5, 'weak', 80);
-          } else {
-            fireHitToTarget(activePool[0].m, activePool[0].idx, 0.5, 'weak', 0);
-            fireHitToTarget(activePool[1].m, activePool[1].idx, 0.5, 'weak', 75);
-            fireHitToTarget(activePool[0].m, activePool[0].idx, 0.5, 'weak', 150);
+        // 1) 발사체 수량: 일반 매치 = 환산개수 - 2 (3->1, 4/강화3->2, 5->3, 6->4...), 특수아이템 색별 = ceil(개수 / 2)
+        const shotCount = isSpecialBlast
+          ? Math.max(1, Math.ceil(gemCount / 2))
+          : Math.max(1, gemCount - 2);
+        // 2) 발사체 1발당 위력: 기본 10(1.0 pip) × 콤보당 +20% (최대 3.0x = 30)
+        const comboNum = Math.max(1, state.currentCombo || 1);
+        const comboMult = Math.min(3.0, 1.0 + (comboNum - 1) * 0.2);
+        const perShotPip = roundHpPip(1.0 * comboMult);
+        const shotTier = perShotPip >= 2.0 ? 'grand' : (perShotPip >= 1.4 ? 'strong' : 'weak');
+        const staggerMs = shotCount >= 5 ? 65 : 85;
+
+        // 3) 스마트 리타깃 라운드로빈 분배 (주타깃 -> 부타깃 -> 3번째 -> 다시 주타깃...)
+        let cursor = 0;
+        for (let s = 0; s < shotCount; s++) {
+          let chosen = null;
+          for (let step = 0; step < activePool.length; step++) {
+            const candIdx = (cursor + step) % activePool.length;
+            const cand = activePool[candIdx];
+            if (roundHpPip(cand.m.pips - (cand.m._inFlightPip || 0)) > 0) {
+              chosen = cand;
+              cursor = (candIdx + 1) % activePool.length;
+              break;
+            }
           }
-        } else if (pipDamage <= 0.5) {
-          orderedTargets.forEach(({ m, idx }, i) => fireHitToTarget(m, idx, 0.5, 'weak', i * 55));
-        } else {
-          const h1 = roundHalf(Math.ceil(pipDamage) / 2);
-          const h2 = roundHalf(pipDamage - h1);
-          orderedTargets.forEach(({ m, idx }, i) => {
-            fireHitToTarget(m, idx, h1, tier, i * 45);
-            if (h2 > 0) fireHitToTarget(m, idx, h2, 'weak', 135 + i * 45);
-          });
+          if (!chosen) {
+            chosen = activePool[cursor % activePool.length];
+            cursor = (cursor + 1) % activePool.length;
+          }
+          fireHitToTarget(chosen.m, chosen.idx, perShotPip, shotTier, s * staggerMs, true);
         }
       } else {
         targets.forEach(({ m, idx }) => fireHitToTarget(m, idx, pipDamage, tier, 0));
@@ -11766,8 +11802,13 @@ let shieldBarriers = [];
         if (session !== battleSessionId) return;
         await finishPlayerTurnTick(session);
       } else if (state.mode === 'test') {
-        await waitMs(state.testAttackMode === 'missile' ? 360 : 220);
+        const missileWait = (state.testAttackMode === 'missile' && testMissileLastImpactAt > 0)
+          ? Math.max(240, Math.min(950, Math.ceil(testMissileLastImpactAt - performance.now() + 80)))
+          : 220;
+        await waitMs(missileWait);
+        testMissileLastImpactAt = 0;
         if (session !== battleSessionId) return;
+        state.monsters.forEach((m) => { if (m) m._inFlightPip = 0; });
         const testDefeatedList = [];
         state.monsters.forEach((m, s) => {
           if (!m || m.pips > 0) return;
