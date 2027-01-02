@@ -12,8 +12,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
-  <link rel="preload" as="image" href="./assets/prologue-1.png?v=65" />
-  <link rel="preload" as="image" href="./assets/prologue-2.png?v=65" />
+  <link rel="preload" as="image" href="./assets/prologue-1.png?v=66" />
+  <link rel="preload" as="image" href="./assets/prologue-2.png?v=66" />
   <link rel="preload" as="image" href="./assets/tileset-overworld.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -946,7 +946,8 @@
         0 2px 0 rgba(10, 8, 22, 0.65) !important;
     }
     .rpg-metal-btn:active {
-      transform: translateY(2px) !important;
+      transform: translateY(1px) !important;
+      filter: brightness(0.92);
       box-shadow: inset 0 2px 0 rgba(12, 9, 24, 0.5) !important;
     }
     .rpg-gold-btn {
@@ -961,7 +962,8 @@
         0 2px 0 rgba(10, 8, 22, 0.7) !important;
     }
     .rpg-gold-btn:active {
-      transform: translateY(2px) !important;
+      transform: translateY(1px) !important;
+      filter: brightness(0.92);
       box-shadow: inset 0 2px 0 #7c4a0d !important;
     }
     .rpg-hp-trough {
@@ -1156,7 +1158,8 @@
       transition: transform 0.10s ease, filter 0.10s ease;
     }
     .settings-icon-btn:active {
-      transform: translateY(2px) !important;
+      transform: translateY(1px) !important;
+      filter: brightness(0.92);
       box-shadow: inset 0 2px 0 rgba(12, 9, 24, 0.5) !important;
     }
     .settings-icon-btn img,
@@ -2156,6 +2159,37 @@
       background: #fef08a;
       color: #140a24;
     }
+    /* 건물·관문 실제 입구 직접 입장 포털 (광장 중복 아이콘 제거) */
+    .adv-obj.adv-door-portal {
+      width: 116px;
+      height: 118px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 0;
+      z-index: 9;
+    }
+    .adv-obj.adv-door-portal .adv-obj-badge {
+      top: calc(100% + 4px);
+    }
+    .adv-obj.adv-door-portal .adv-obj-marker.bubble-icon {
+      bottom: calc(100% - 34px);
+    }
+    .adv-door-chevron {
+      width: 16px;
+      height: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2px;
+      pointer-events: none;
+      animation: advDoorBob 1.15s ease-in-out infinite;
+    }
+    @keyframes advDoorBob {
+      0%, 100% { transform: translateY(0); opacity: 0.9; }
+      50% { transform: translateY(-3px); opacity: 1; }
+    }
     /* 플레이어블 고양이 캐릭터 */
     #advCatActor {
       position: absolute;
@@ -2967,7 +3001,8 @@
       filter: brightness(1.14);
     }
     .adv-choice-btn:active {
-      transform: translateY(2px);
+      transform: translateY(1px);
+      filter: brightness(0.92);
       box-shadow: inset 0 2px 0 rgba(8, 6, 18, 0.5);
     }
     .adv-portrait-frame {
@@ -3227,6 +3262,7 @@
     .rpg-metal-btn, .rpg-gold-btn, .adv-choice-btn, .dev-quick-skip-btn,
     .adv-obj-badge, #advZoneToast, #advNotebookBadge, .tutorial-skip-btn {
       font-weight: 400 !important;
+      touch-action: manipulation;
     }
 
     /* Headers (unified single-row bevel) */
@@ -4177,26 +4213,23 @@
             <span class="adv-obj-badge village"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="6" y="0" width="4" height="2" fill="#140c1c"/><rect x="4" y="2" width="2" height="2" fill="#140c1c"/><rect x="6" y="2" width="4" height="2" fill="#6366f1"/><rect x="10" y="2" width="2" height="2" fill="#140c1c"/><rect x="2" y="4" width="2" height="2" fill="#140c1c"/><rect x="4" y="4" width="8" height="2" fill="#6366f1"/><rect x="12" y="4" width="2" height="2" fill="#140c1c"/><rect x="0" y="6" width="2" height="2" fill="#140c1c"/><rect x="2" y="6" width="12" height="2" fill="#6366f1"/><rect x="14" y="6" width="2" height="2" fill="#140c1c"/><rect x="2" y="8" width="2" height="2" fill="#140c1c"/><rect x="4" y="8" width="8" height="2" fill="#fef3c7"/><rect x="12" y="8" width="2" height="2" fill="#140c1c"/><rect x="2" y="10" width="2" height="2" fill="#140c1c"/><rect x="4" y="10" width="2" height="2" fill="#fef3c7"/><rect x="6" y="10" width="4" height="2" fill="#fde047"/><rect x="10" y="10" width="2" height="2" fill="#fef3c7"/><rect x="12" y="10" width="2" height="2" fill="#140c1c"/><rect x="2" y="12" width="2" height="2" fill="#140c1c"/><rect x="4" y="12" width="2" height="2" fill="#fef3c7"/><rect x="6" y="12" width="4" height="2" fill="#78350f"/><rect x="10" y="12" width="2" height="2" fill="#fef3c7"/><rect x="12" y="12" width="2" height="2" fill="#140c1c"/><rect x="2" y="14" width="12" height="2" fill="#140c1c"/></svg> <span data-i18n="label.village_gate">초승달 마을</span></span>
           </div>
 
-          <!-- ===== [마을 맵] 초승달 마을 (단일 하단 도트 표지판 배지 · 중복 텍스트 제거) ===== -->
-          <div class="adv-obj hidden" data-adv-map="village" data-adv-obj="village_hunting" style="left:320px;top:256px;">
-            <span class="adv-obj-marker bubble-icon hidden" id="advMarkerVillageHunting"></span>
-            <div class="adv-sprite-slot" id="advSpriteVillageHunting"></div>
-            <div class="adv-obj-shadow" style="width:26px;"></div>
-            <span class="adv-obj-badge battle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="0" y="0" width="4" height="2" fill="#181020"/><rect x="12" y="0" width="4" height="2" fill="#181020"/><rect x="0" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="2" width="2" height="2" fill="#e2e8f0"/><rect x="4" y="2" width="2" height="2" fill="#181020"/><rect x="10" y="2" width="2" height="2" fill="#181020"/><rect x="12" y="2" width="2" height="2" fill="#e2e8f0"/><rect x="14" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="4" width="2" height="2" fill="#e2e8f0"/><rect x="6" y="4" width="4" height="2" fill="#181020"/><rect x="10" y="4" width="2" height="2" fill="#e2e8f0"/><rect x="12" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="6" width="2" height="2" fill="#181020"/><rect x="6" y="6" width="4" height="2" fill="#e2e8f0"/><rect x="10" y="6" width="2" height="2" fill="#181020"/><rect x="2" y="8" width="2" height="2" fill="#181020"/><rect x="4" y="8" width="2" height="2" fill="#facc15"/><rect x="6" y="8" width="4" height="2" fill="#181020"/><rect x="10" y="8" width="2" height="2" fill="#facc15"/><rect x="12" y="8" width="2" height="2" fill="#181020"/><rect x="0" y="10" width="2" height="2" fill="#181020"/><rect x="2" y="10" width="2" height="2" fill="#facc15"/><rect x="4" y="10" width="2" height="2" fill="#181020"/><rect x="10" y="10" width="2" height="2" fill="#181020"/><rect x="12" y="10" width="2" height="2" fill="#facc15"/><rect x="14" y="10" width="2" height="2" fill="#181020"/><rect x="0" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="12" width="2" height="2" fill="#92400e"/><rect x="4" y="12" width="2" height="2" fill="#181020"/><rect x="10" y="12" width="2" height="2" fill="#181020"/><rect x="12" y="12" width="2" height="2" fill="#92400e"/><rect x="14" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="14" width="2" height="2" fill="#181020"/><rect x="12" y="14" width="2" height="2" fill="#181020"/></svg> <span data-i18n="label.village_hunting">옛 유적터</span></span>
-          </div>
-
-          <div class="adv-obj hidden" data-adv-map="village" data-adv-obj="village_shop" style="left:208px;top:384px;">
+          <!-- ===== [마을 맵] 초승달 마을 (실제 건물·석문 입구 직접 입장 · 광장 중복 아이콘 제거) ===== -->
+          <div class="adv-obj adv-door-portal hidden" data-adv-map="village" data-adv-obj="village_shop" role="button" aria-label="달빛 잡화점 입구" style="left:144px;top:196px;">
             <span class="adv-obj-marker bubble-icon hidden" id="advMarkerVillageShop"></span>
-            <div class="adv-sprite-slot" id="advSpriteVillageShop"></div>
-            <div class="adv-obj-shadow" style="width:26px;"></div>
-            <span class="adv-obj-badge village"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="4" y="0" width="8" height="2" fill="#23140c"/><rect x="4" y="2" width="2" height="2" fill="#23140c"/><rect x="6" y="2" width="4" height="2" fill="#eab308"/><rect x="10" y="2" width="2" height="2" fill="#23140c"/><rect x="2" y="4" width="4" height="2" fill="#23140c"/><rect x="6" y="4" width="4" height="2" fill="#eab308"/><rect x="10" y="4" width="4" height="2" fill="#23140c"/><rect x="0" y="6" width="2" height="2" fill="#23140c"/><rect x="2" y="6" width="4" height="2" fill="#ef4444"/><rect x="6" y="6" width="4" height="2" fill="#fca5a5"/><rect x="10" y="6" width="4" height="2" fill="#ef4444"/><rect x="14" y="6" width="2" height="2" fill="#23140c"/><rect x="0" y="8" width="2" height="2" fill="#23140c"/><rect x="2" y="8" width="12" height="2" fill="#ef4444"/><rect x="14" y="8" width="2" height="2" fill="#23140c"/><rect x="0" y="10" width="2" height="2" fill="#23140c"/><rect x="2" y="10" width="4" height="2" fill="#ef4444"/><rect x="6" y="10" width="4" height="2" fill="#b91c1c"/><rect x="10" y="10" width="4" height="2" fill="#ef4444"/><rect x="14" y="10" width="2" height="2" fill="#23140c"/><rect x="2" y="12" width="2" height="2" fill="#23140c"/><rect x="4" y="12" width="8" height="2" fill="#ef4444"/><rect x="12" y="12" width="2" height="2" fill="#23140c"/><rect x="4" y="14" width="8" height="2" fill="#23140c"/></svg> <span data-i18n="label.village_shop">달빛 잡화점</span></span>
+            <span class="adv-door-chevron" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 8" width="12" height="8" shape-rendering="crispEdges"><rect x="4" y="0" width="4" height="2" fill="#fef08a"/><rect x="2" y="2" width="8" height="2" fill="#fde047"/><rect x="0" y="4" width="12" height="2" fill="#d97706"/></svg></span>
+            <span class="adv-obj-badge village"><span data-i18n="label.village_shop">달빛 잡화점</span></span>
           </div>
 
-          <div class="adv-obj hidden" data-adv-map="village" data-adv-obj="village_tavern" style="left:432px;top:384px;">
+          <div class="adv-obj adv-door-portal hidden" data-adv-map="village" data-adv-obj="village_hunting" role="button" aria-label="옛 유적터 입구" style="left:320px;top:196px;">
+            <span class="adv-obj-marker bubble-icon hidden" id="advMarkerVillageHunting"></span>
+            <span class="adv-door-chevron" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 8" width="12" height="8" shape-rendering="crispEdges"><rect x="4" y="0" width="4" height="2" fill="#fecdd3"/><rect x="2" y="2" width="8" height="2" fill="#fb7185"/><rect x="0" y="4" width="12" height="2" fill="#be123c"/></svg></span>
+            <span class="adv-obj-badge battle"><span data-i18n="label.village_hunting">옛 유적터</span></span>
+          </div>
+
+          <div class="adv-obj adv-door-portal hidden" data-adv-map="village" data-adv-obj="village_tavern" role="button" aria-label="초승달 선술집 입구" style="left:496px;top:196px;">
             <span class="adv-obj-marker bubble-icon hidden" id="advMarkerVillageTavern"></span>
-            <div class="adv-sprite-slot" id="advSpriteVillageTavern"></div>
-            <div class="adv-obj-shadow" style="width:26px;"></div>
-            <span class="adv-obj-badge village"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="2" y="0" width="12" height="2" fill="#23140c"/><rect x="2" y="2" width="12" height="2" fill="#fef3c7"/><rect x="2" y="4" width="10" height="8" fill="#d97706"/><rect x="12" y="6" width="2" height="4" fill="#92400e"/><rect x="4" y="6" width="2" height="4" fill="#fef08a"/><rect x="2" y="12" width="10" height="2" fill="#23140c"/></svg> <span data-i18n="label.village_tavern">초승달 선술집</span></span>
+            <span class="adv-door-chevron" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 8" width="12" height="8" shape-rendering="crispEdges"><rect x="4" y="0" width="4" height="2" fill="#fef08a"/><rect x="2" y="2" width="8" height="2" fill="#fde047"/><rect x="0" y="4" width="12" height="2" fill="#d97706"/></svg></span>
+            <span class="adv-obj-badge village"><span data-i18n="label.village_tavern">초승달 선술집</span></span>
           </div>
 
           <div class="adv-obj hidden" data-adv-map="village" data-adv-obj="village_board" style="left:208px;top:608px;">
@@ -4390,7 +4423,7 @@
 
         <div class="prologue-cg-stage">
           <div class="prologue-cg-frame">
-            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=65" alt="프롤로그 장면" draggable="false" />
+            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=66" alt="프롤로그 장면" draggable="false" />
           </div>
         </div>
 
@@ -4759,9 +4792,9 @@
       "label.mana_spring": "마력 샘물",
       "tut.default": "빛나는 4개의 보석 중앙을 눌러보세요.",
       "tut.s1.1": "빛나는 4개의 보석 중앙을 눌러 시계 방향으로 돌려보세요!",
-      "tut.s1.2": "원소 보석 3개가 모이면 10의 피해를 줘요! 한 번 더 돌려보세요.",
-      "tut.s2.1": "같은 보석을 2×2 네모로 맞추면 강화 보석이 생겨요!",
-      "tut.s2.2": "강화 보석(×2)을 포함해 맞추면 더 큰 피해를 줘요!",
+      "tut.s1.2": "보석 3개면 마법 1발(피해 10)! 한 번 더 돌려 몬스터를 공격해 보세요.",
+      "tut.s2.1": "같은 보석을 2×2 네모로 맞추면 강화 보석(×2)이 생겨요!",
+      "tut.s2.2": "강화 보석(×2)은 2개로 계산돼 발사체가 늘어나요! 포함해 맞춰보세요.",
       "tut.s3.1": "보석을 L자로 맞추면 3×3 폭발 플라스크가 생겨요!",
       "tut.s3.2": "플라스크를 마법진에 넣고 돌리면 주변 3×3이 폭발해요!",
       "tut.s4.1": "같은 보석 4개를 한 줄로 맞추면 마법봉이 생겨요!",
@@ -4772,6 +4805,11 @@
       "tut.s5.2": "수정구 오른쪽 보석과 같은 속성의 유도화살이 전체로 쏟아져요!",
       "tut.s6.1": "속성 몬스터는 약점 보석으로만 피해를 입어요! 불 보석을 맞춰보세요.",
       "tut.s6.2": "잘했어요! 이번엔 물 보석을 맞춰 오른쪽 몬스터를 공격해 보세요.",
+      "tut.boss.intro.1": "체력바 옆에 불꽃 아이콘이 떠 있어! 속성 몬스터는 약점 속성 보석으로만 피해를 입어!",
+      "tut.boss.intro.2": "약점이 아닌 속성은 [면역]으로 막히니까, 1페이즈엔 화염 보석(빨강)으로 공략해야 해!",
+      "tut.boss.1": "약점이 아닌 물 보석을 맞추면 어떻게 될까요? 먼저 한 번 돌려 확인해 보세요!",
+      "tut.boss.2": "역시 [면역]으로 막혔어요! 이번엔 약점인 화염(빨강) 보석을 맞춰보세요!",
+      "tut.done.boss": "통했어! 2페이즈로 넘어가면 약점이 빙결(파랑)로 바뀌니까 체력바 옆 아이콘을 꼭 확인하자!",
       "battle.weakness_blocked": "면역",
       "gem.ruby.name": "화염",
       "gem.ruby.weak": "파이어 스파크",
@@ -4889,7 +4927,7 @@
       "modal.exit.btn_confirm": "돌아가기",
       "modal.rules.title": "마법사의 주머니",
       "modal.rules.p1.title": "• 무속성 → 속성 제한 → 페이즈 보스:",
-      "modal.rules.p1.body": "초반 무속성(은빛 보석 3칸)은 어떤 속성을 맞춰도 타격되며, 이후 등장하는 속성 몬스터는 약점 보석으로만 타격됩니다. 보스(LV.4·8)는 페이즈마다 약점 속성이 전환됩니다.",
+      "modal.rules.p1.body": "초반 마나숲과 옛 유적터 일반 마물은 무속성이라 어떤 보석으로도 타격됩니다. 유적 깊은 곳 보스부터 등장하는 속성 몬스터는 체력바 옆 약점 속성 보석으로만 피해를 입으며, 다른 속성은 [면역]으로 막힙니다.",
       "modal.rules.p2.title": "• 연금술 \u0026 마도구 4종:",
       "modal.rules.p2.body": "3매치=1발(기본 10), 4매치·2×2·강화포함 3매치=2발, 5매치=3발(환산개수-2발)로 라운드로빈 공격! 동시·연속 매치로 콤보가 쌓일수록 1발당 피해 +50%(최대 4배). 몬스터를 탭하면 발밑 락온 타깃을 고정할 수 있습니다.",
       "modal.rules.p3.title": "• 제한 턴 \u0026 타임어택:",
@@ -4920,17 +4958,17 @@
       "dev.skip.dialogue": "대화",
       "dev.skip.quest": "퀘스트",
       "dev.skip.toast.pouch": "⏭ 주머니 획득 스킵",
-      "dev.skip.toast.stage1": "⏭ 1단계 전투 스킵 (+별 1)",
+      "dev.skip.toast.stage1": "⏭ 1단계 전투 스킵",
       "dev.skip.toast.wizard": "⏭ 반려인간 조사 스킵",
-      "dev.skip.toast.stage2": "⏭ 2단계 전투 스킵 · 남쪽 길 개방 (+별 1)",
+      "dev.skip.toast.stage2": "⏭ 2단계 전투 스킵 · 남쪽 길 개방",
       "dev.skip.toast.footprints": "⏭ 발자국 조사 스킵",
       "dev.skip.toast.staff": "⏭ 지팡이 감식 스킵",
       "dev.skip.toast.scroll": "⏭ 소생 스크롤 스킵",
-      "dev.skip.toast.stage3": "⏭ 3단계 심연 마물 스킵 · 교차로 개방 (+별 1)",
+      "dev.skip.toast.stage3": "⏭ 3단계 심연 마물 스킵 · 교차로 개방",
       "dev.skip.toast.crystal": "⏭ 심연의 마력 결정 획득 스킵",
-      "dev.skip.toast.stage4": "⏭ 4단계 속성전 스킵 · 북쪽 샘물 개방 (+별 1)",
+      "dev.skip.toast.stage4": "⏭ 4단계 속성전 스킵 · 북쪽 샘물 개방",
       "dev.skip.toast.spring": "⏭ 마력 샘물 획득 스킵",
-      "dev.skip.toast.stage5": "⏭ 5단계 좀비 보스전 스킵 · 반려인간 합류 (+별 1)",
+      "dev.skip.toast.stage5": "⏭ 5단계 좀비 보스전 스킵 · 반려인간 합류",
       "dev.skip.toast.village_enter": "⏭ 초승달 마을 이동 완료",
       "dev.skip.toast.all_done": "모든 메인 이벤트 완료!",
       "campsite.wakeup.1": "…숨이 없어. 설마… 정말 죽어버린 거야?!",
@@ -4985,11 +5023,11 @@
       "tut.s1.board.1": "주머니 안에 보석이 가득해! 마법사가 쓰던 원소 마력 결정들이야.",
       "tut.s1.board.2": "보석을 깨뜨리면 원소 마법이 발동될거야!",
       "tut.s2.rule": "보석 3개는 마법 1발(피해 10), 4개 이상이면 발사체가 늘어나고 연속 콤보마다 피해가 +50%씩 강해져!",
-      "tut.done.s1": "좋아, 이렇게 하면 이정도 마물은 이길 수 있겠어!",
-      "tut.done.s2": "강화보석을 많이 만들면 더 강하게 공격할 수 있겠는걸!",
+      "tut.done.s1": "좋아, 이 정도 마물은 문제없어! 몬스터를 탭하면 먼저 때릴 대상을 고정할 수 있어!",
+      "tut.done.s2": "강화 보석을 섞어 맞추면 발사체가 늘어나서 순식간에 쓸어버릴 수 있겠어!",
       "tut.done.s3": "폭발은 예술이다냥!",
       "tut.done.s4": "이 녀석들 감히 내 반려인간을 건드리다니 마법봉 맛 좀 봐라!",
-      "tut.done.s5": "마법을 마구 날려서 정신 차리게 하자!",
+      "tut.done.s5": "마법을 마구 날려서 루시안을 정신 차리게 하자!",
       "label.storage_box": "보관함",
       "label.south_monster": "길막 마물",
       "label.center_monster": "깊은 숲 마물",
@@ -5204,6 +5242,9 @@
       "tut.s1.board.1": { speaker: "레온", mood: "sparkle" },
       "tut.s1.board.2": { speaker: "레온", mood: "smug" },
       "tut.s2.rule": { speaker: "레온", mood: "normal" },
+      "tut.boss.intro.1": { speaker: "레온", mood: "shock" },
+      "tut.boss.intro.2": { speaker: "레온", mood: "normal" },
+      "tut.done.boss": { speaker: "레온", mood: "smug" },
       "tut.done.s1": { speaker: "레온", mood: "smug" },
       "tut.done.s2": { speaker: "레온", mood: "smug" },
       "tut.done.s3": { speaker: "레온", mood: "sparkle" },
@@ -5399,8 +5440,9 @@
         Object.keys(TUTORIAL_SCRIPTS).forEach((st) => {
           const sc = TUTORIAL_SCRIPTS[st];
           if (sc && Array.isArray(sc.steps)) {
+            const prefix = sc.msgPrefix || ('tut.s' + st);
             sc.steps.forEach((step, idx) => {
-              step.msg = t('tut.s' + st + '.' + (idx + 1));
+              step.msg = t(prefix + '.' + (idx + 1));
             });
           }
         });
@@ -5455,7 +5497,8 @@
       // If tutorial spotlight is visible, update callout message immediately
       const sp = document.getElementById('tutorialSpotlight');
       if (sp && !sp.classList.contains('hidden') && typeof TUTORIAL_SCRIPTS !== 'undefined' && tutorialStep >= 0) {
-        const sc = TUTORIAL_SCRIPTS[state.stage];
+        const tutKey = (typeof getActiveTutorialKey === 'function') ? getActiveTutorialKey() : state.stage;
+        const sc = TUTORIAL_SCRIPTS[tutKey];
         const msgEl = document.getElementById('tutorialMsg');
         if (sc && sc.steps && sc.steps[tutorialStep] && msgEl) {
           msgEl.textContent = sc.steps[tutorialStep].msg;
@@ -6258,7 +6301,7 @@
       const isSkippingPrologue = !!(e && e.target && e.target.closest && e.target.closest('#btnPrologueSkip'));
       const isPrologueBgmToggle = !!(e && e.target && e.target.closest && e.target.closest('#btnPrologueBgm'));
       const ctx = ensureAudio();
-      const shouldStartExtBgm = !isSkippingPrologue && !isPrologueBgmToggle && bgmEnabled && !document.hidden && EXTERNAL_BGM_TRACKS[bgmTrackMode] && !externalBgmFailed[bgmTrackMode] && !externalBgmFadingOut;
+      const shouldStartExtBgm = !isSkippingPrologue && !isPrologueBgmToggle && bgmEnabled && !document.hidden && !!resolveExternalBgmKey(bgmTrackMode) && !externalBgmFadingOut;
       if (!ctx) return;
       try {
         const silentBuf = ctx.createBuffer(1, 1, ctx.sampleRate);
@@ -6328,6 +6371,12 @@
         src: './assets/audio/bgm/bgm_crescent_village.mp3',
         volume: 0.36,
         loop: true
+      },
+      ruins: {
+        src: './assets/audio/bgm/bgm_ruins.mp3',
+        volume: 0.36,
+        loop: true,
+        fallbackTrack: 'adventure'
       },
       battle: {
         src: './assets/audio/bgm/bgm_battle_normal.mp3',
@@ -6533,17 +6582,27 @@
       }, Math.max(50, durationMs) + 20);
     }
 
+    function resolveExternalBgmKey(mode) {
+      const cfg = EXTERNAL_BGM_TRACKS[mode];
+      if (cfg && !externalBgmFailed[mode]) return mode;
+      if (cfg && cfg.fallbackTrack && EXTERNAL_BGM_TRACKS[cfg.fallbackTrack] && !externalBgmFailed[cfg.fallbackTrack]) {
+        return cfg.fallbackTrack;
+      }
+      return null;
+    }
+
     function startExternalBgm(mode) {
       if (!bgmEnabled || document.hidden || externalBgmFadingOut) return false;
-      const cfg = EXTERNAL_BGM_TRACKS[mode];
-      if (!cfg || externalBgmFailed[mode]) return false;
+      const resolvedKey = resolveExternalBgmKey(mode);
+      if (!resolvedKey) return false;
+      const cfg = EXTERNAL_BGM_TRACKS[resolvedKey];
 
-      activeExternalBgmKey = mode;
+      activeExternalBgmKey = resolvedKey;
       externalBgmMutedPrime = false;
-      preloadExternalBgmBytes(mode);
+      preloadExternalBgmBytes(resolvedKey);
 
-      if (externalBgmSourceNode && externalBgmPlayingKey === mode && audioCtx && audioCtx.state === 'running') {
-        setExternalBgmGain(getExternalBgmTargetVol(mode), 0.22);
+      if (externalBgmSourceNode && externalBgmPlayingKey === resolvedKey && audioCtx && audioCtx.state === 'running') {
+        setExternalBgmGain(getExternalBgmTargetVol(resolvedKey), 0.22);
         externalBgmUnlockedOnce = true;
         externalBgmBlocked = false;
         updatePrologueBgmUi();
@@ -6559,7 +6618,7 @@
         ctx.resume().then(() => {
           audioUnlocked = true;
           if (typeof warmDecodeAllExternalSfx === 'function') warmDecodeAllExternalSfx(ctx);
-          if (bgmEnabled && !document.hidden && activeExternalBgmKey === mode && !externalBgmFadingOut && ctx.state === 'running') {
+          if (bgmEnabled && !document.hidden && activeExternalBgmKey === resolvedKey && !externalBgmFadingOut && ctx.state === 'running') {
             startExternalBgm(mode);
           }
         }).catch(() => {});
@@ -6567,12 +6626,12 @@
       }
 
       const token = ++externalBgmPlayToken;
-      loadExternalBgmBuffer(mode, ctx).then((decoded) => {
+      loadExternalBgmBuffer(resolvedKey, ctx).then((decoded) => {
         if (token !== externalBgmPlayToken) return;
-        if (!bgmEnabled || document.hidden || activeExternalBgmKey !== mode || externalBgmFadingOut) return;
+        if (!bgmEnabled || document.hidden || activeExternalBgmKey !== resolvedKey || externalBgmFadingOut) return;
         if (!decoded) {
-          externalBgmFailed[mode] = true;
-          if (activeExternalBgmKey === mode) activeExternalBgmKey = null;
+          externalBgmFailed[resolvedKey] = true;
+          if (activeExternalBgmKey === resolvedKey) activeExternalBgmKey = null;
           externalBgmBlocked = false;
           updatePrologueBgmUi();
           syncBgmState();
@@ -6589,10 +6648,10 @@
         src.buffer = decoded;
         src.loop = cfg.loop !== false;
         src.connect(gainNode);
-        setExternalBgmGain(externalBgmMutedPrime ? 0.0001 : getExternalBgmTargetVol(mode), 0);
+        setExternalBgmGain(externalBgmMutedPrime ? 0.0001 : getExternalBgmTargetVol(resolvedKey), 0);
         src.start(0);
         externalBgmSourceNode = src;
-        externalBgmPlayingKey = mode;
+        externalBgmPlayingKey = resolvedKey;
         externalBgmUnlockedOnce = true;
         externalBgmBlocked = false;
         updatePrologueBgmUi();
@@ -6733,9 +6792,14 @@
       return mapKey === 'forest';
     }
 
+    function getMapBgmKey(mapKey) {
+      if (mapKey === 'ruins') return 'ruins';
+      return ['village', 'tavern', 'shop'].includes(mapKey) ? 'village' : 'adventure';
+    }
+
     function getAdventureMapBgmMode() {
       if (typeof advState === 'undefined') return 'adventure';
-      return ['village', 'tavern', 'shop'].includes(advState.currentMap) ? 'village' : 'adventure';
+      return getMapBgmKey(advState.currentMap);
     }
 
     function getBattleBgmMode(stageNum = (typeof state !== 'undefined' ? state.stage : 1)) {
@@ -6745,12 +6809,13 @@
     }
 
     function setBgmTrack(mode) {
-      const validModes = ['prologue', 'adventure', 'village', 'battle', 'zombie_boss'];
+      const validModes = ['prologue', 'adventure', 'village', 'ruins', 'battle', 'zombie_boss'];
       const nextMode = validModes.includes(mode) ? mode : 'adventure';
+      const nextExtKey = resolveExternalBgmKey(nextMode);
       const changed = bgmTrackMode !== nextMode;
       bgmTrackMode = nextMode;
       bgmStep = 0;
-      if (changed && activeExternalBgmKey && activeExternalBgmKey !== nextMode) {
+      if (changed && activeExternalBgmKey && activeExternalBgmKey !== nextExtKey) {
         stopExternalBgm(true);
       }
       if (bgmRunning && audioCtx && audioCtx.state === 'running') {
@@ -7419,7 +7484,7 @@
 
     function startAdventureBgm() {
       if (!bgmEnabled) return;
-      if (EXTERNAL_BGM_TRACKS[bgmTrackMode] && !externalBgmFailed[bgmTrackMode]) {
+      if (resolveExternalBgmKey(bgmTrackMode)) {
         stopSynthBgm();
         startExternalBgm(bgmTrackMode);
         return;
@@ -7446,7 +7511,7 @@
         stopExternalBgm(false);
         return;
       }
-      const hasExternal = !!(EXTERNAL_BGM_TRACKS[bgmTrackMode] && !externalBgmFailed[bgmTrackMode]);
+      const hasExternal = !!resolveExternalBgmKey(bgmTrackMode);
       if (hasExternal) {
         stopSynthBgm();
         if (!externalBgmFadingOut) {
@@ -11006,10 +11071,13 @@ let shieldBarriers = [];
         }
       }
 
-      const script = TUTORIAL_SCRIPTS[state.stage];
-      if (script && !script.phase2Only && !tutorialDoneByStage[state.stage]) {
-        state.board = buildFixedBoardFromRows(script.rows);
-        activeRefillQueues = cloneRefillQueues(script.refills);
+      const tutKey = getActiveTutorialKey();
+      const script = tutKey ? TUTORIAL_SCRIPTS[tutKey] : null;
+      const useRows = script ? ((GRID_SIZE === 7 && script.rows7) ? script.rows7 : script.rows) : null;
+      const useRefills = script ? ((GRID_SIZE === 7 && script.refills7) ? script.refills7 : script.refills) : null;
+      if (script && !script.phase2Only && !tutorialDoneByStage[tutKey] && useRows && useRows.length === GRID_SIZE) {
+        state.board = buildFixedBoardFromRows(useRows);
+        activeRefillQueues = cloneRefillQueues(useRefills);
         state.rotateCW = true;
         if (script.steps && script.steps.length > 0) {
           state.pivotR = script.steps[0].pr;
@@ -13072,7 +13140,7 @@ let shieldBarriers = [];
           ${buildPipIconsHtml(m)}
         `;
         if (isTargetUI && m.pips > 0) {
-          card.addEventListener('click', () => {
+          bindReliableTap(card, () => {
             ensureAudio();
             state.targetSlot = (state.targetSlot === idx) ? null : idx;
             sfxGlassPick();
@@ -13532,7 +13600,8 @@ let shieldBarriers = [];
         secondaryText: (state.stageRule === 'moves' && state.undoStack.length > 0) ? t('modal.fail.btn_undo') : null,
         onPrimary: () => {
           closeModal();
-          if (TUTORIAL_SCRIPTS[state.stage]) tutorialDoneByStage[state.stage] = false;
+          const tutKey = getActiveTutorialKey();
+          if (tutKey && TUTORIAL_SCRIPTS[tutKey]) tutorialDoneByStage[tutKey] = false;
           initPuzzleStage(state.stage, false);
         },
         onSecondary: () => { closeModal(); if (state.undoStack.length > 0) handleUndo(); }
@@ -13575,8 +13644,13 @@ let shieldBarriers = [];
         showCloseX: true,
         onPrimary: () => {
           closeModal();
-          if (TUTORIAL_SCRIPTS[state.stage] && !advState.clearedStages[state.stage]) {
-            tutorialDoneByStage[state.stage] = false;
+          const tutKey = getActiveTutorialKey();
+          if (tutKey && TUTORIAL_SCRIPTS[tutKey] && (tutKey === 'ruins_boss' ? !advState.ruinsBossDefeated : !advState.clearedStages[state.stage])) {
+            tutorialDoneByStage[tutKey] = false;
+          }
+          if (advState.battleSource === 'ruins') {
+            advState.activeRuinsEncounter = null;
+            advState.battleSource = 'story';
           }
           setBgmDucking(false);
           switchToAdventureScreen();
@@ -13633,7 +13707,7 @@ let shieldBarriers = [];
         doneKey: 'tut.done.s1',
         steps: [
           { pr: 2, pc: 2, cw: true, msg: '빛나는 4개의 보석 중앙을 눌러 시계 방향으로 돌려보세요!' },
-          { pr: 3, pc: 2, cw: true, msg: '원소 보석 3개가 모이면 10의 피해를 줘요! 한 번 더 돌려보세요.' }
+          { pr: 3, pc: 2, cw: true, msg: '보석 3개면 마법 1발(피해 10)! 한 번 더 돌려 몬스터를 공격해 보세요.' }
         ]
       },
       2: {
@@ -13642,22 +13716,22 @@ let shieldBarriers = [];
         preIntro: 'damage_rule',
         doneKey: 'tut.done.s2',
         steps: [
-          { pr: 2, pc: 2, cw: true, msg: '같은 보석을 2×2 네모로 맞추면 강화 보석이 생겨요!' },
-          { pr: 2, pc: 2, cw: true, msg: '강화 보석(×2)을 포함해 맞추면 더 큰 피해를 줘요!' }
+          { pr: 2, pc: 2, cw: true, msg: '같은 보석을 2×2 네모로 맞추면 강화 보석(×2)이 생겨요!' },
+          { pr: 2, pc: 2, cw: true, msg: '강화 보석(×2)은 2개로 계산돼 발사체가 늘어나요! 포함해 맞춰보세요.' }
         ]
       },
       3: {
-        rows: ['ETSTEST', 'TSERTTE', 'ETERSTS', 'TRRESES', 'ESTRTET', 'STESETR', 'RTESRES'],
-        refills: { 0: 'E', 1: 'R', 2: 'S', 3: 'ES', 4: 'T', 5: 'E', 6: 'T' },
+        rows: ['ETRTES', 'TSRSTE', 'RRESRT', 'ESRTES', 'STETSR', 'TESRSE'],
+        refills: { 0: 'ST', 1: 'ER', 2: 'TE', 3: 'SR', 4: 'ET', 5: 'TS' },
         doneKey: 'tut.done.s3',
         steps: [
-          { pr: 3, pc: 3, cw: true, msg: '보석을 L자로 맞추면 3×3 폭발 플라스크가 생겨요!' },
-          { pr: 3, pc: 2, cw: true, msg: '플라스크를 마법진에 넣고 돌리면 주변 3×3이 폭발해요!' }
+          { pr: 2, pc: 2, cw: true, msg: '보석을 L자로 맞추면 3×3 폭발 플라스크가 생겨요!' },
+          { pr: 2, pc: 1, cw: true, msg: '플라스크를 마법진에 넣고 돌리면 주변 3×3이 폭발해요!' }
         ]
       },
       4: {
-        rows: ['TERSTES', 'ESETSRT', 'SSRRERE', 'ETERSET', 'TSRTETS', 'ETSRSTE', 'SRTETSR'],
-        refills: { 0: 'TETETR', 1: 'TRSETR', 2: 'TSERTE', 3: 'ERSTESRTET', 4: 'STETSR', 5: 'TRESET', 6: 'ESTRST' },
+        rows: ['TERSTE', 'ESETSR', 'SSRRER', 'ETERSE', 'TSRTET', 'ETSRST'],
+        refills: { 0: 'TETETR', 1: 'TRSETR', 2: 'ERTETE', 3: 'ERTTESRTET', 4: 'STETSR', 5: 'TRESET' },
         doneKey: 'tut.done.s4',
         steps: [
           { pr: 2, pc: 3, cw: true, msg: '같은 보석 4개를 한 줄로 맞추면 마법봉이 생겨요!' },
@@ -13667,23 +13741,35 @@ let shieldBarriers = [];
         ]
       },
       5: {
-        rows: ['TESTEST', 'ERTESER', 'STSTERE', 'TRRSRRS', 'ESRETSR', 'RTERSET', 'SETSRTE'],
-        refills: { 0: 'E', 1: 'S', 2: 'R', 3: 'E', 4: 'R', 5: 'T', 6: 'S' },
+        rows: ['ERTESE', 'STSTER', 'TRRSRR', 'ESRETS', 'RTERSE', 'SETSRT'],
+        refills: { 0: 'E', 1: 'S', 2: 'R', 3: 'E', 4: 'R', 5: 'T' },
         doneKey: 'tut.done.s5',
         steps: [
-          { pr: 3, pc: 2, cw: true, msg: '5개를 한 줄로 맞춰 현자의 수정구를 만들어 보세요!' },
-          { pr: 3, pc: 3, cw: true, msg: '수정구 오른쪽 보석과 같은 속성의 유도화살이 전체로 쏟아져요!' }
+          { pr: 2, pc: 2, cw: true, msg: '5개를 한 줄로 맞춰 현자의 수정구를 만들어 보세요!' },
+          { pr: 2, pc: 3, cw: true, msg: '수정구 오른쪽 보석과 같은 속성의 유도화살이 전체로 쏟아져요!' }
         ]
       },
-      6: {
-        rows: ['ETSRTES', 'TRESTET', 'RRESRTE', 'ETRTESS', 'TSTETSR', 'ESRTSTE', 'RTESERT'],
-        refills: { 0: 'STET', 1: 'ETSR', 2: 'TRES', 3: 'STER', 4: 'ETSR', 5: 'TRES', 6: 'SERT' },
+      ruins_boss: {
+        msgPrefix: 'tut.boss',
+        rows: ['ETRSTE', 'SSERST', 'TESTRE', 'RRETES', 'STREST', 'ESTESR'],
+        refills: { 0: 'ST', 1: 'TS', 2: 'SR', 3: 'TE', 4: 'ST', 5: 'RE' },
+        rows7: ['ETRSTES', 'SSERSTE', 'TESTRET', 'RRETESR', 'STRESTE', 'ESTESRT', 'TSETESR'],
+        refills7: { 0: 'ST', 1: 'TS', 2: 'SR', 3: 'TE', 4: 'ST', 5: 'RE', 6: 'ST' },
+        preIntro: 'elemental_boss',
+        doneKey: 'tut.done.boss',
         steps: [
-          { pr: 2, pc: 2, cw: true, msg: '속성 몬스터는 약점 보석으로만 피해를 입어요! 불 보석을 맞춰보세요.' },
-          { pr: 3, pc: 3, cw: true, msg: '잘했어요! 이번엔 물 보석을 맞춰 오른쪽 몬스터를 공격해 보세요.' }
+          { pr: 1, pc: 2, cw: true, msg: '약점이 아닌 물 보석을 맞추면 어떻게 될까요? 먼저 한 번 돌려 확인해 보세요!' },
+          { pr: 3, pc: 2, cw: true, msg: '역시 [면역]으로 막혔어요! 이번엔 약점인 화염(빨강) 보석을 맞춰보세요!' }
         ]
       }
     };
+
+    function getActiveTutorialKey() {
+      if (typeof advState !== 'undefined' && advState.battleSource === 'ruins') {
+        return (advState.activeRuinsEncounter && advState.activeRuinsEncounter.tutorialKey) || null;
+      }
+      return state.stage;
+    }
 
     const battleTutTypewriter = createTypewriterController();
     let battleTutQueue = [];
@@ -13851,7 +13937,8 @@ let shieldBarriers = [];
     }
 
     function isTutorialActive() {
-      return isBattleTutDialogueOpen() || (tutorialStep >= 0 && !tutorialDoneByStage[state.stage] && state.mode === 'puzzle' && tutorialStage === state.stage);
+      const tutKey = getActiveTutorialKey();
+      return isBattleTutDialogueOpen() || (tutorialStep >= 0 && tutKey && !tutorialDoneByStage[tutKey] && state.mode === 'puzzle' && tutorialStage === tutKey);
     }
 
     function clearAutoHint() {
@@ -13997,7 +14084,8 @@ let shieldBarriers = [];
     }
 
     function showTutorialStep(stepIdx) {
-      const script = TUTORIAL_SCRIPTS[state.stage];
+      const tutKey = tutorialStage || getActiveTutorialKey();
+      const script = tutKey ? TUTORIAL_SCRIPTS[tutKey] : null;
       if (!script || !script.steps || !script.steps[stepIdx]) {
         endTutorial(true);
         return;
@@ -14012,14 +14100,15 @@ let shieldBarriers = [];
 
     function maybeStartTutorialForStage1() {
       clearAutoHint();
-      const script = TUTORIAL_SCRIPTS[state.stage];
-      if (!script || tutorialDoneByStage[state.stage] || state.mode !== 'puzzle') {
+      const tutKey = getActiveTutorialKey();
+      const script = tutKey ? TUTORIAL_SCRIPTS[tutKey] : null;
+      if (!script || tutorialDoneByStage[tutKey] || state.mode !== 'puzzle') {
         hideTutorialOverlayOnly();
         scheduleAutoHint(4500);
         return;
       }
       state.rotateCW = true;
-      tutorialStage = state.stage;
+      tutorialStage = tutKey;
       tutorialStep = 0;
       tutorialAnimating = false;
       if (script.preIntro === 'board_intro') {
@@ -14029,7 +14118,7 @@ let shieldBarriers = [];
           hideDial: true
         }, () => {
           playMagicCircleSpawnEffect(() => {
-            if (tutorialStage === state.stage && !tutorialDoneByStage[state.stage]) {
+            if (tutorialStage === tutKey && !tutorialDoneByStage[tutKey]) {
               showTutorialStep(0);
             }
           });
@@ -14039,7 +14128,16 @@ let shieldBarriers = [];
       if (script.preIntro === 'damage_rule') {
         hideTutorialOverlayOnly();
         openBattleTutDialogue(dSeq('tut.s2.rule', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }), {}, () => {
-          if (tutorialStage === state.stage && !tutorialDoneByStage[state.stage]) {
+          if (tutorialStage === tutKey && !tutorialDoneByStage[tutKey]) {
+            showTutorialStep(0);
+          }
+        });
+        return;
+      }
+      if (script.preIntro === 'elemental_boss') {
+        hideTutorialOverlayOnly();
+        openBattleTutDialogue(dSeq('tut.boss.intro', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'shock' }), {}, () => {
+          if (tutorialStage === tutKey && !tutorialDoneByStage[tutKey]) {
             showTutorialStep(0);
           }
         });
@@ -14058,7 +14156,7 @@ let shieldBarriers = [];
         endTutorial(true);
         return;
       }
-      const script = TUTORIAL_SCRIPTS[state.stage];
+      const script = tutorialStage ? TUTORIAL_SCRIPTS[tutorialStage] : null;
       if (script && tutorialStep + 1 < script.steps.length) {
         showTutorialStep(tutorialStep + 1);
       } else if (script && script.doneKey) {
@@ -14108,6 +14206,38 @@ let shieldBarriers = [];
 
     function closeAdvSettingsDropdown() {
       setAdvSettingsOpen(false);
+    }
+
+    function bindReliableTap(el, handler, opts = {}) {
+      if (!el || typeof handler !== 'function') return;
+      let downX = 0, downY = 0, downId = null, lastFired = 0;
+      const maxMove = opts.maxMove || 22;
+      const stopProp = opts.stopPropagation !== false;
+      el.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (stopProp) e.stopPropagation();
+        downId = e.pointerId;
+        downX = e.clientX;
+        downY = e.clientY;
+      });
+      el.addEventListener('pointerup', (e) => {
+        if (downId === null || e.pointerId !== downId) return;
+        downId = null;
+        if (stopProp) e.stopPropagation();
+        if (Math.hypot(e.clientX - downX, e.clientY - downY) > maxMove) return;
+        e.preventDefault();
+        lastFired = performance.now();
+        handler(e);
+      });
+      el.addEventListener('pointercancel', () => { downId = null; });
+      el.addEventListener('click', (e) => {
+        if (stopProp) e.stopPropagation();
+        if (performance.now() - lastFired < 500) {
+          e.preventDefault();
+          return;
+        }
+        handler(e);
+      });
     }
 
     function bindControls() {
@@ -14184,23 +14314,22 @@ let shieldBarriers = [];
 
       const skipTutBtn = document.getElementById('btnSkipTutorial');
       if (skipTutBtn) {
-        skipTutBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
+        bindReliableTap(skipTutBtn, () => {
           ensureAudio();
           sfxGlassPick();
           endTutorial(true);
         });
       }
 
-      document.getElementById('btnModalPrimary').addEventListener('click', () => {
+      bindReliableTap(document.getElementById('btnModalPrimary'), () => {
         if (modalPrimaryAction) modalPrimaryAction();
       });
-      document.getElementById('btnModalSecondary').addEventListener('click', () => {
+      bindReliableTap(document.getElementById('btnModalSecondary'), () => {
         if (modalSecondaryAction) modalSecondaryAction();
       });
       const btnModalCloseX = document.getElementById('btnModalCloseX');
       if (btnModalCloseX) {
-        btnModalCloseX.addEventListener('click', () => {
+        bindReliableTap(btnModalCloseX, () => {
           ensureAudio();
           sfxGlassPick();
           if (modalCloseAction) modalCloseAction();
@@ -14283,8 +14412,7 @@ let shieldBarriers = [];
       const battleSettingsBackdrop = document.getElementById('battleSettingsBackdrop');
 
       if (btnSettings && settingsDropdown) {
-        btnSettings.addEventListener('click', (e) => {
-          e.stopPropagation();
+        bindReliableTap(btnSettings, () => {
           ensureAudio();
           sfxGlassPick();
           setBattleSettingsOpen(settingsDropdown.classList.contains('hidden'));
@@ -14403,7 +14531,8 @@ let shieldBarriers = [];
       document.getElementById('btnRestartStage').addEventListener('click', () => {
         ensureAudio();
         if (!cascadeRunning) {
-          if (TUTORIAL_SCRIPTS[state.stage]) tutorialDoneByStage[state.stage] = false;
+          const tutKey = getActiveTutorialKey();
+          if (tutKey && TUTORIAL_SCRIPTS[tutKey]) tutorialDoneByStage[tutKey] = false;
           initPuzzleStage(state.stage, false);
           if (advState.activeScreen === 'battle' && !battleIntroActive) setBgmTrack(getBattleBgmMode(state.stage));
         }
@@ -14456,7 +14585,8 @@ let shieldBarriers = [];
       const battleTutOverlay = document.getElementById('battleTutDialogueOverlay');
       if (battleTutOverlay) {
         let lastBattleTutTs = 0;
-        const advanceBattleTut = (e) => {
+        let lastBattleTutPointerUpTs = 0;
+        const advanceBattleTut = () => {
           if (battleTutOverlay.classList.contains('hidden')) return;
           const now = performance.now();
           if (now - battleTutOpenedAt < 150) return;
@@ -14471,11 +14601,15 @@ let shieldBarriers = [];
           battleTutIdx += 1;
           renderBattleTutDialogueStep({ fromAdvance: true });
         };
-        battleTutOverlay.addEventListener('pointerdown', (e) => {
+        battleTutOverlay.addEventListener('pointerup', (e) => {
           if (e.pointerType === 'mouse' && e.button !== 0) return;
-          advanceBattleTut(e);
+          lastBattleTutPointerUpTs = performance.now();
+          advanceBattleTut();
         });
-        battleTutOverlay.addEventListener('click', (e) => advanceBattleTut(e));
+        battleTutOverlay.addEventListener('click', () => {
+          if (performance.now() - lastBattleTutPointerUpTs < 500) return;
+          advanceBattleTut();
+        });
       }
 
       window.addEventListener('resize', resizeFxCanvas);
@@ -15070,14 +15204,22 @@ let shieldBarriers = [];
         }
       }
 
-      // 8) 마을 오브젝트 5개 & 남쪽 스폰(320,815) 및 중앙 대로 walkable 보장
+      // 8) 마을 오브젝트 & 건물 입구 문턱(좌: 잡화점, 중: 유적터, 우: 선술집) + 남쪽 스폰 walkable 보장
       for (let r = 6; r < map.rows; r++) {
         for (let c = 8; c <= 11; c++) map.solid[r][c] = 0;
+      }
+      for (const c of [3, 4, 5, 8, 9, 10, 11, 14, 15, 16]) {
+        map.solid[6][c] = 0;
+        map.solid[7][c] = 0;
+        map.solid[8][c] = 0;
       }
       Object.keys(ADV_OBJ_POS).forEach((k) => {
         const p = ADV_OBJ_POS[k];
         if (p && p.map === 'village') carveWalkableDisc(map, p.x, p.y, 1);
       });
+      carveWalkableDisc(map, 144, 240, 1);
+      carveWalkableDisc(map, 320, 240, 1);
+      carveWalkableDisc(map, 496, 240, 1);
       carveWalkableDisc(map, 320, 815, 1);
       carveWalkableDisc(map, 320, 520, 1);
       return map;
@@ -17426,6 +17568,7 @@ let shieldBarriers = [];
       camY: 1850,
       walking: false,
       pendingObj: null,
+      doorCooldownUntil: 0,
       dialogueQueue: [],
       dialogueIdx: 0,
       onDialogueDone: null,
@@ -17454,10 +17597,10 @@ let shieldBarriers = [];
       // 북쪽 숲길 (오솔길 재개 → 초승달 마을)
       signpost:       { map: 'forest', x: 592, y: 672 },
       village_gate:   { map: 'forest', x: 544, y: 128 },
-      // 초승달 마을 (20x30=640x960 · 32px 타일 격자 스냅)
-      village_hunting:    { map: 'village', x: 320, y: 256 },
-      village_shop:       { map: 'village', x: 208, y: 384 },
-      village_tavern:     { map: 'village', x: 432, y: 384 },
+      // 초승달 마을 (20x30=640x960 · 실제 건물·석문 입구 문턱 좌표)
+      village_hunting:    { map: 'village', x: 320, y: 196 },
+      village_shop:       { map: 'village', x: 144, y: 196 },
+      village_tavern:     { map: 'village', x: 496, y: 196 },
       village_board:      { map: 'village', x: 208, y: 608 },
       forest_return_gate: { map: 'village', x: 320, y: 896 },
       // 옛 유적터 미로 (24x30=768x960 · BFS 100% 도달 검증 완료)
@@ -18004,11 +18147,15 @@ let shieldBarriers = [];
       return ADV_FOREST_W;
     }
 
-    function getAdvWorldH() {
-      if (advState.currentMap === 'village') return ADV_VILLAGE_H;
-      if (advState.currentMap === 'ruins') return ADV_RUINS_H;
-      if (advState.currentMap === 'tavern' || advState.currentMap === 'shop') return ADV_INTERIOR_H;
+    function getAdvWorldHForMap(mapKey) {
+      if (mapKey === 'village') return ADV_VILLAGE_H;
+      if (mapKey === 'ruins') return ADV_RUINS_H;
+      if (mapKey === 'tavern' || mapKey === 'shop') return ADV_INTERIOR_H;
       return ADV_FOREST_H;
+    }
+
+    function getAdvWorldH() {
+      return getAdvWorldHForMap(advState.currentMap);
     }
 
     function getAdvWorldScale() {
@@ -18111,8 +18258,10 @@ let shieldBarriers = [];
       if (curtain) curtain.classList.add('active');
       const prevIsForest = isForestMapKey(advState.currentMap);
       const nextIsForest = isForestMapKey(targetMap);
-      if (prevIsForest !== nextIsForest) {
+      if (getMapBgmKey(advState.currentMap) !== getMapBgmKey(targetMap)) {
         fadeOutExternalBgm(220);
+      }
+      if (prevIsForest !== nextIsForest) {
         if (prevIsForest) fadeOutExternalAmbient(220);
         if (nextIsForest) preloadExternalAmbientBytes('forest');
       }
@@ -18120,6 +18269,7 @@ let shieldBarriers = [];
 
       setTimeout(() => {
         advState.currentMap = targetMap;
+        advState.doorCooldownUntil = performance.now() + 900;
         advState.catX = spawnX;
         advState.catY = spawnY;
         advState.targetX = spawnX;
@@ -18199,7 +18349,7 @@ let shieldBarriers = [];
           advState.followerY = Math.min(ADV_FOREST_MAX_Y, Math.max(96, y + 38));
         }
         const world = document.getElementById('advWorld');
-        if (world) world.classList.remove('map-village');
+        if (world) world.classList.remove('map-village', 'map-ruins', 'map-tavern', 'map-shop');
         advState.currentZone = getForestZoneForY(y);
         if (advState.currentZone === 'forest_deep') advState.visitedDeepForest = true;
         if (advState.currentZone === 'forest_north') advState.visitedNorthRoad = true;
@@ -18792,8 +18942,7 @@ let shieldBarriers = [];
               btn.className = 'adv-choice-btn';
               btn.textContent = '▸ ' + ch.label;
             }
-            btn.addEventListener('click', (e) => {
-              e.stopPropagation();
+            bindReliableTap(btn, () => {
               advDialogueTypewriter.cancel();
               ensureAudio();
               sfxUiPageTurn();
@@ -18814,15 +18963,22 @@ let shieldBarriers = [];
         }
       };
 
+      // 선택지가 있는 줄은 타이핑 대기·레이아웃 점프 없이 버튼 즉시 노출!
+      if (hasChoices) {
+        revealControls();
+      }
+
       advDialogueTypewriter.start(dText, formattedText, {
         mood: lineMood,
         playAudio: true,
         audioStartDelayMs: opts && opts.fromAdvance ? 115 : 0,
-        onComplete: revealControls
+        onComplete: hasChoices ? null : revealControls
       });
     }
 
-    function closeAdvDialogue(runCallback = true) {
+    function closeAdvDialogue(runCallback = true, opts = null) {
+      const skipPush = !!(opts && opts.skipPush);
+      const skipRender = !!(opts && opts.skipRender);
       advDialogueTypewriter.cancel();
       const overlay = document.getElementById('advDialogueOverlay');
       if (overlay) overlay.classList.add('hidden');
@@ -18836,7 +18992,7 @@ let shieldBarriers = [];
       clearCatAndWizardNudge();
       const prevEnc = advState.activeEncounterObj;
       advState.activeEncounterObj = null;
-      if (!runCallback && prevEnc) {
+      if (!runCallback && !skipPush && prevEnc) {
         advState.proximityDismissedObj = prevEnc;
         advState.monsterProximityCooldownUntil = performance.now() + 1800;
         const mPos = ADV_OBJ_POS[prevEnc];
@@ -18859,9 +19015,11 @@ let shieldBarriers = [];
       advState.dialogueQueue = [];
       advState.dialogueOpts = null;
       if (runCallback && typeof cb === 'function') cb();
-      renderAdventureUI();
-      if (typeof ensureAdvLoopRunning === 'function' && hasActiveRoamingMonstersOnCurrentMap()) {
-        ensureAdvLoopRunning();
+      if (!skipRender) {
+        renderAdventureUI();
+        if (typeof ensureAdvLoopRunning === 'function' && hasActiveRoamingMonstersOnCurrentMap()) {
+          ensureAdvLoopRunning();
+        }
       }
       if (typeof updateDevQuickSkipUi === 'function') updateDevQuickSkipUi();
     }
@@ -18964,6 +19122,28 @@ let shieldBarriers = [];
         showCatEmote('bulb');
         openAdvDialogue(dSeq('story.after_s1', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
       }
+    }
+
+    function openSouthMonsterChoiceDialogue(includeIntro = false) {
+      showCatEmote('sword');
+      const seqKey = includeIntro ? 'obj.south_monster.intro' : 'obj.south_monster.battle';
+      openAdvDialogue(dSeq(seqKey, {
+        fallbackSpeaker: t('speaker.cat'),
+        fallbackMood: includeIntro ? 'shock' : 'angry',
+        keepFallbackIfEmpty: true,
+        lastLineExtra: {
+          choices: [
+            {
+              label: t('obj.south_monster.choice1'),
+              primary: true,
+              onPick: () => {
+                closeAdvDialogue(false, { skipPush: true, skipRender: true });
+                switchToBattleFromAdventure(1, 'story', getStageMonsterName(1));
+              }
+            }
+          ]
+        }
+      }), null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
     }
 
     function triggerAdvObjectEvent(objKey) {
@@ -19099,7 +19279,7 @@ let shieldBarriers = [];
                   label: t('obj.wizard.zombie_boss.choice1'),
                   primary: true,
                   onPick: () => {
-                    closeAdvDialogue(false);
+                    closeAdvDialogue(false, { skipPush: true, skipRender: true });
                     switchToBattleFromAdventure(5, 'story', getStageMonsterName(5));
                   }
                 }
@@ -19123,7 +19303,7 @@ let shieldBarriers = [];
                   label: t('obj.blood_fiend.choice1'),
                   primary: true,
                   onPick: () => {
-                    closeAdvDialogue(false);
+                    closeAdvDialogue(false, { skipPush: true, skipRender: true });
                     switchToBattleFromAdventure(4, 'story', getStageMonsterName(4));
                   }
                 }
@@ -19142,28 +19322,10 @@ let shieldBarriers = [];
           }
           if (!advState.seenSouthMonsterIntro) {
             advState.seenSouthMonsterIntro = true;
-            showCatEmote('sword');
-            openAdvDialogue(dSeq('obj.south_monster.intro', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'shock' }));
+            openSouthMonsterChoiceDialogue(true);
             return;
           }
-          showCatEmote('sword');
-          openAdvDialogue(dSeq('obj.south_monster.battle', {
-            fallbackSpeaker: t('speaker.cat'),
-            fallbackMood: 'angry',
-            keepFallbackIfEmpty: true,
-            lastLineExtra: {
-              choices: [
-                {
-                  label: t('obj.south_monster.choice1'),
-                  primary: true,
-                  onPick: () => {
-                    closeAdvDialogue(false);
-                    switchToBattleFromAdventure(1, 'story', getStageMonsterName(1));
-                  }
-                }
-              ]
-            }
-          }), null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
+          openSouthMonsterChoiceDialogue(false);
         }
         return;
       }
@@ -19191,7 +19353,7 @@ let shieldBarriers = [];
                   label: t('obj.center_monster.choice1'),
                   primary: true,
                   onPick: () => {
-                    closeAdvDialogue(false);
+                    closeAdvDialogue(false, { skipPush: true, skipRender: true });
                     switchToBattleFromAdventure(2, 'story', getStageMonsterName(2));
                   }
                 }
@@ -19224,7 +19386,7 @@ let shieldBarriers = [];
                   label: t('obj.west_monster.choice1'),
                   primary: true,
                   onPick: () => {
-                    closeAdvDialogue(false);
+                    closeAdvDialogue(false, { skipPush: true, skipRender: true });
                     switchToBattleFromAdventure(3, 'story', getStageMonsterName(3));
                   }
                 }
@@ -19337,11 +19499,11 @@ let shieldBarriers = [];
         return;
       }
       if (objKey === 'tavern_exit_gate') {
-        transitionToMap('village', 416, 416);
+        transitionToMap('village', 496, 240);
         return;
       }
       if (objKey === 'shop_exit_gate') {
-        transitionToMap('village', 208, 416);
+        transitionToMap('village', 144, 240);
         return;
       }
       if (objKey === 'npc_margo') {
@@ -19467,7 +19629,7 @@ let shieldBarriers = [];
         return;
       }
       if (objKey === 'ruins_return_gate') {
-        transitionToMap('village', 320, 320);
+        transitionToMap('village', 320, 240);
         return;
       }
       if (objKey.startsWith('ruins_gold_')) {
@@ -19506,6 +19668,7 @@ let shieldBarriers = [];
         openAdvDialogue(dSeq('story.ruins.boss_intro', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'shock' }), () => {
           advState.activeRuinsEncounter = {
             spotKey: 'ruins_boss',
+            tutorialKey: 'ruins_boss',
             title: '유적 수호자',
             isBoss: true,
             moves: 30,
@@ -19543,8 +19706,8 @@ let shieldBarriers = [];
     function clampWalkTarget(wx, wy) {
       const worldH = getAdvWorldH();
       if (advState.currentMap === 'village') {
-        let cx = Math.max(88, Math.min(ADV_VILLAGE_W - 88, wx));
-        let cy = Math.max(195, Math.min(worldH - 55, wy));
+        let cx = Math.max(72, Math.min(ADV_VILLAGE_W - 72, wx));
+        let cy = Math.max(194, Math.min(worldH - 55, wy));
         const nudged = nudgeOutOfSolidTile('village', cx, cy);
         return { x: nudged.x, y: nudged.y, hitBlocker: null };
       }
@@ -19646,6 +19809,9 @@ let shieldBarriers = [];
     }
 
     function getApproachPointForObj(objKey) {
+      if (objKey === 'village_shop') return { x: 144, y: 200 };
+      if (objKey === 'village_hunting') return { x: 320, y: 200 };
+      if (objKey === 'village_tavern') return { x: 496, y: 200 };
       if (objKey === 'npc_bartender' || objKey === 'npc_shopkeeper') return { x: 224, y: 176 };
       if (objKey === 'shop_churu_shelf') return { x: 112, y: 248 };
       if (objKey === 'tavern_exit_gate' || objKey === 'shop_exit_gate') return { x: 224, y: 344 };
@@ -19713,11 +19879,11 @@ let shieldBarriers = [];
       if (!advState.clearedStages[1] && !advState.seenSouthMonsterIntro && isCampsiteCluesDone() && advState.catY <= 1872) {
         advState.seenSouthMonsterIntro = true;
         advState.walking = false;
+        advState.pathQueue = [];
         advState.pendingObj = null;
         const actor = advDom.actor || document.getElementById('advCatActor');
         if (actor) actor.classList.remove('walking');
-        showCatEmote('sword');
-        openAdvDialogue(dSeq('obj.south_monster.intro', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'shock' }));
+        openSouthMonsterChoiceDialogue(true);
         return true;
       }
       // 2) 깊은 숲 서쪽 두루마리 발견(수호 마물 앞) 이벤트
@@ -19952,6 +20118,24 @@ let shieldBarriers = [];
       }
     }
 
+    function checkDoorwayWalkIn(ts) {
+      if (isAdvModalOpen() || advState.isTransitioning) return false;
+      if (ts < (advState.doorCooldownUntil || 0)) return false;
+      const m = advState.currentMap;
+      if (m === 'village' && advState.catY <= 206) {
+        if (Math.abs(advState.catX - 144) <= 22) { triggerAdvObjectEvent('village_shop'); return true; }
+        if (Math.abs(advState.catX - 320) <= 28) { triggerAdvObjectEvent('village_hunting'); return true; }
+        if (Math.abs(advState.catX - 496) <= 22) { triggerAdvObjectEvent('village_tavern'); return true; }
+      } else if (m === 'tavern' && advState.catY >= 344 && Math.abs(advState.catX - 224) <= 28) {
+        triggerAdvObjectEvent('tavern_exit_gate'); return true;
+      } else if (m === 'shop' && advState.catY >= 344 && Math.abs(advState.catX - 224) <= 28) {
+        triggerAdvObjectEvent('shop_exit_gate'); return true;
+      } else if (m === 'ruins' && advState.catY >= 886 && Math.abs(advState.catX - 384) <= 32) {
+        triggerAdvObjectEvent('ruins_return_gate'); return true;
+      }
+      return false;
+    }
+
     let lastAdvFrameTs = 0;
     function advGameLoop(ts) {
       if (advState.activeScreen !== 'adventure' || isAdvModalOpen() || advState.isTransitioning) {
@@ -20101,7 +20285,7 @@ let shieldBarriers = [];
         }
       }
 
-      if (checkMonsterProximityEncounter(ts)) {
+      if (checkDoorwayWalkIn(ts) || checkMonsterProximityEncounter(ts)) {
         advLoopRunning = false;
         lastAdvFrameTs = 0;
         return;
@@ -20326,16 +20510,21 @@ let shieldBarriers = [];
               <button type="button" class="adv-task-cta ${btnCls}">${btnHtml}</button>
             `;
             const btn = row.querySelector('button');
-            btn.addEventListener('click', () => {
+            bindReliableTap(btn, () => {
               document.getElementById('advNotebookModal').classList.add('hidden');
               if (task.isBattleTask) {
                 switchToBattleFromAdventure(task.battleStage || 1, 'story', task.battleTitle || task.title);
               } else if (advState.stars < task.cost) {
                 openAdvDialogue(dSeq('notebook.need_star_msg', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal', vars: { cost: task.cost } }));
               } else {
-                const pos = ADV_OBJ_POS[task.obj] || { map: 'forest', x: 536, y: 2913 };
+                const pos = ADV_OBJ_POS[task.obj] || { map: 'forest', x: 536, y: 2400 };
                 if (pos.map !== advState.currentMap) {
-                  transitionToMap(pos.map, pos.x, Math.min(getAdvWorldH() - 60, pos.y + 28));
+                  let tx = pos.x, ty = Math.min(getAdvWorldHForMap(pos.map) - 60, pos.y + 44);
+                  if (pos.map === 'village') { tx = 320; ty = 520; }
+                  else if (pos.map === 'ruins') { tx = 384; ty = 840; }
+                  else if (pos.map === 'tavern' || pos.map === 'shop') { tx = 224; ty = 304; }
+                  else { const n = nudgeOutOfSolidTile(pos.map, tx, ty); tx = n.x; ty = n.y; }
+                  transitionToMap(pos.map, tx, ty);
                 } else {
                   const ap = getApproachPointForObj(task.obj);
                   if (advState.currentMap === 'forest' && Math.hypot(pos.x - advState.catX, pos.y - advState.catY) > 520) {
@@ -20658,6 +20847,7 @@ let shieldBarriers = [];
       const prologueOverlay = document.getElementById('advPrologueOverlay');
       if (prologueOverlay) {
         let lastPrologueAdvanceTs = 0;
+        let lastProloguePointerUpTs = 0;
         const advancePrologue = (e) => {
           if (prologueOverlay.classList.contains('hidden') || prologueOverlay.classList.contains('closing') || prologueOverlay.classList.contains('prologue-loading')) return;
           if (e && e.target && e.target.closest && e.target.closest('#btnPrologueBgm, #btnPrologueSkip')) return;
@@ -20682,18 +20872,21 @@ let shieldBarriers = [];
             finishPrologueCutscene();
           }
         };
-        prologueOverlay.addEventListener('pointerdown', (e) => {
+        prologueOverlay.addEventListener('pointerup', (e) => {
           if (e.pointerType === 'mouse' && e.button !== 0) return;
+          if (e && e.target && e.target.closest && e.target.closest('#btnPrologueBgm, #btnPrologueSkip')) return;
+          lastProloguePointerUpTs = performance.now();
           advancePrologue(e);
         });
-        prologueOverlay.addEventListener('click', (e) => advancePrologue(e));
+        prologueOverlay.addEventListener('click', (e) => {
+          if (performance.now() - lastProloguePointerUpTs < 500) return;
+          advancePrologue(e);
+        });
       }
 
       const prologueBgmBtn = document.getElementById('btnPrologueBgm');
       if (prologueBgmBtn) {
-        prologueBgmBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
-        prologueBgmBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
+        bindReliableTap(prologueBgmBtn, () => {
           if (bgmEnabled && externalBgmBlocked) {
             unlockAudioOnGesture();
             syncBgmState();
@@ -20715,9 +20908,7 @@ let shieldBarriers = [];
 
       const prologueSkipBtn = document.getElementById('btnPrologueSkip');
       if (prologueSkipBtn) {
-        prologueSkipBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
-        prologueSkipBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
+        bindReliableTap(prologueSkipBtn, () => {
           prologueTypewriter.cancel();
           ensureAudio();
           sfxUiPageTurn();
@@ -20730,7 +20921,7 @@ let shieldBarriers = [];
 
       const dOverlay = document.getElementById('advDialogueOverlay');
       if (dOverlay) {
-        let dlgDownX = 0, dlgDownY = 0, dlgPointerDown = false, lastAdvDlgAdvanceTs = 0;
+        let dlgDownX = 0, dlgDownY = 0, dlgPointerDown = false, lastAdvDlgAdvanceTs = 0, lastAdvDlgPointerUpTs = 0;
         const advanceAdvDialogue = (e) => {
           if (dOverlay.classList.contains('hidden')) return;
           if (e && e.target && e.target.closest && e.target.closest('#btnAdvSkipDialogue, #btnAdvCloseDialogue, #advChoiceRow button')) return;
@@ -20761,16 +20952,19 @@ let shieldBarriers = [];
           if (!dlgPointerDown) return;
           dlgPointerDown = false;
           if (Math.hypot(e.clientX - dlgDownX, e.clientY - dlgDownY) > 28) return;
+          lastAdvDlgPointerUpTs = performance.now();
           advanceAdvDialogue(e);
         });
         dOverlay.addEventListener('pointercancel', () => { dlgPointerDown = false; });
-        dOverlay.addEventListener('click', (e) => advanceAdvDialogue(e));
+        dOverlay.addEventListener('click', (e) => {
+          if (performance.now() - lastAdvDlgPointerUpTs < 500) return;
+          advanceAdvDialogue(e);
+        });
       }
 
       const skipBtn = document.getElementById('btnAdvSkipDialogue');
       if (skipBtn) {
-        skipBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
+        bindReliableTap(skipBtn, () => {
           ensureAudio();
           sfxUiPageTurn();
           closeAdvDialogue(true);
@@ -20779,8 +20973,7 @@ let shieldBarriers = [];
 
       const closeDialogueBtn = document.getElementById('btnAdvCloseDialogue');
       if (closeDialogueBtn) {
-        closeDialogueBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
+        bindReliableTap(closeDialogueBtn, () => {
           ensureAudio();
           sfxUiPageTurn();
           closeAdvDialogue(false);
@@ -20788,7 +20981,7 @@ let shieldBarriers = [];
       }
 
       const nbBtn = document.getElementById('btnAdvNotebook');
-      if (nbBtn) nbBtn.addEventListener('click', () => {
+      if (nbBtn) bindReliableTap(nbBtn, () => {
         ensureAudio();
         sfxUiPageTurn();
         renderAdventureUI();
@@ -20796,7 +20989,7 @@ let shieldBarriers = [];
         updateDevQuickSkipUi();
       });
       const closeNb = document.getElementById('btnCloseNotebook');
-      if (closeNb) closeNb.addEventListener('click', () => {
+      if (closeNb) bindReliableTap(closeNb, () => {
         ensureAudio();
         sfxUiPageTurn();
         document.getElementById('advNotebookModal').classList.add('hidden');
@@ -20806,9 +20999,7 @@ let shieldBarriers = [];
       const devSkipBtn = document.getElementById('btnDevQuickSkip');
       if (devSkipBtn && !devSkipBtn.dataset.bound) {
         devSkipBtn.dataset.bound = '1';
-        devSkipBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
-        devSkipBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
+        bindReliableTap(devSkipBtn, () => {
           handleDevQuickSkip();
         });
       }
@@ -20817,8 +21008,7 @@ let shieldBarriers = [];
       const advDrop = document.getElementById('advSettingsDropdown');
       const advBackdrop = document.getElementById('advSettingsBackdrop');
       if (advSetBtn && advDrop) {
-        advSetBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
+        bindReliableTap(advSetBtn, () => {
           ensureAudio();
           sfxGlassPick();
           setAdvSettingsOpen(advDrop.classList.contains('hidden'));
@@ -20932,9 +21122,6 @@ let shieldBarriers = [];
         advSpriteSignpost:      ADV_SPRITES.signpost,
         advSpriteVillageGate:   ADV_SPRITES.gateArch,
         advSpriteReturnGate:    ADV_SPRITES.gateArch,
-        advSpriteVillageHunting:ADV_SPRITES.villageHunting,
-        advSpriteVillageShop:   ADV_SPRITES.villageShop,
-        advSpriteVillageTavern: ADV_SPRITES.villageTavern,
         advSpriteVillageBoard:  ADV_SPRITES.villageBoard,
         advSpriteRuinsReturn:   ADV_SPRITES.gateArch,
         advSpriteRuins1:        (NEUTRAL_MONSTER_ARCHETYPES.find(a => a.kind === 'slime') || NEUTRAL_MONSTER_ARCHETYPES[0]).svg,
