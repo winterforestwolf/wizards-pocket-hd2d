@@ -12,8 +12,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
-  <link rel="preload" as="image" href="./assets/prologue-1.png?v=60" />
-  <link rel="preload" as="image" href="./assets/prologue-2.png?v=60" />
+  <link rel="preload" as="image" href="./assets/prologue-1.png?v=61" />
+  <link rel="preload" as="image" href="./assets/prologue-2.png?v=61" />
   <link rel="preload" as="image" href="./assets/tileset-overworld.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -278,36 +278,55 @@
       box-shadow: none;
       filter: drop-shadow(0 0 12px rgba(234, 179, 8, 0.32));
     }
-    .monster-plate.test-targetable {
+    .monster-plate.targetable {
       cursor: pointer;
       position: relative;
     }
-    .monster-plate.test-targeted .monster-ground-shadow {
-      outline: 2px solid #fde047;
-      outline-offset: 2px;
-      border-radius: 999px;
-    }
-    @keyframes targetPinBob {
-      0%, 100% { transform: translate(-50%, 0); }
-      50% { transform: translate(-50%, -3px); }
-    }
-    .monster-target-pin {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 1px 5px;
-      font-size: 9px;
-      line-height: 1.25;
-      font-weight: 400;
-      letter-spacing: 0.02em;
-      color: #fde047;
-      background: #141026;
-      border: 1px solid #d9b86c;
-      white-space: nowrap;
+    .monster-ground-wrap {
+      position: relative;
+      width: 68px;
+      height: 20px;
+      margin: -6px auto 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       pointer-events: none;
-      z-index: 6;
-      animation: targetPinBob 1.15s ease-in-out infinite;
+    }
+    .monster-ground-wrap.is-boss {
+      width: 104px;
+      height: 24px;
+      margin: -7px auto 3px;
+    }
+    .monster-ground-wrap .monster-ground-shadow {
+      margin: 0;
+    }
+    @keyframes groundLockPulse {
+      0%, 100% { transform: scale(1); opacity: 0.88; }
+      50% { transform: scale(1.045); opacity: 1; }
+    }
+    @keyframes groundLockSnap {
+      0% { transform: scale(1.22); opacity: 0.45; }
+      55% { transform: scale(0.95); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .monster-lockon-ring {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 2;
+      animation: groundLockPulse 1.35s ease-in-out infinite;
+    }
+    .monster-lockon-ring svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+    }
+    .monster-lockon-ring.is-locked {
+      animation: groundLockSnap 0.24s ease-out 1, groundLockPulse 0.95s ease-in-out 0.24s infinite;
     }
     @keyframes bossPhasePulse {
       0% { transform: scale(1); filter: brightness(1); }
@@ -4247,7 +4266,7 @@
 
         <div class="prologue-cg-stage">
           <div class="prologue-cg-frame">
-            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=60" alt="프롤로그 장면" draggable="false" />
+            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=61" alt="프롤로그 장면" draggable="false" />
           </div>
         </div>
 
@@ -4585,7 +4604,7 @@
       "tut.s5.2": "수정구 오른쪽 보석과 같은 속성의 유도화살이 전체로 쏟아져요!",
       "tut.s6.1": "속성 몬스터는 약점 보석으로만 피해를 입어요! 불 보석을 맞춰보세요.",
       "tut.s6.2": "잘했어요! 이번엔 물 보석을 맞춰 오른쪽 몬스터를 공격해 보세요.",
-      "battle.weakness_blocked": "약점 속성만 피해!",
+      "battle.weakness_blocked": "면역",
       "gem.ruby.name": "화염",
       "gem.ruby.weak": "파이어 스파크",
       "gem.ruby.strong": "크림슨 노바",
@@ -4687,7 +4706,7 @@
       "modal.clear.sub": "{map} Clear",
       "modal.clear.reward": "{n}개 획득!",
       "modal.clear.owned": "(보유 {stars}개)",
-      "modal.clear.stats": "처치한 몬스터 {enemies}마리 / 최대 체인 {chain}회",
+      "modal.clear.stats": "처치한 마물 : {enemies} / 최대 콤보 : {chain}",
       "modal.clear.btn_return": "{map}{ro} 돌아가기",
       "modal.clear.btn_next": "다음 스테이지 이어하기",
       "modal.fail.time_title": "TIME OVER",
@@ -4702,7 +4721,7 @@
       "modal.rules.p1.title": "• 무속성 → 속성 제한 → 페이즈 보스:",
       "modal.rules.p1.body": "초반 무속성(은빛 보석 3칸)은 어떤 속성을 맞춰도 타격되며, 이후 등장하는 속성 몬스터는 약점 보석으로만 타격됩니다. 보스(LV.4·8)는 페이즈마다 약점 속성이 전환됩니다.",
       "modal.rules.p2.title": "• 연금술 \u0026 마도구 4종:",
-      "modal.rules.p2.body": "2×2 매치 → 마력 증폭석(포함 매치 시 개당 +0.5배 대미지), L/T 매치 → 비전 플라스크(회전 시 3×3 폭발), 한 줄 4매치 → 양방향 마법봉(회전 방향 세로/가로 한 줄 광선), 한 줄 5매치 → 현자의 수정구(회전 시 우측 보석 속성 전체 유도화살 폭발). 플라스크·마법봉·수정구 폭발은 속성별 3개당 1칸, 0.5단위 올림 대미지를 입힙니다.",
+      "modal.rules.p2.body": "3매치=1발(기본 10), 4매치·2×2·강화포함 3매치=2발, 5매치=3발(환산개수-2발)로 라운드로빈 공격! 동시·연속 매치로 콤보가 쌓일수록 1발당 피해 +50%(최대 4배). 몬스터를 탭하면 발밑 락온 타깃을 고정할 수 있습니다.",
       "modal.rules.p3.title": "• 제한 턴 \u0026 타임어택:",
       "modal.rules.p3.body": "주어진 턴(또는 3스테이지마다 등장하는 ⏱ 타임어택 제한 시간) 안에 모든 몬스터를 처치하면 클리어! 콤보가 진행 중일 때도 비어 있지 않은 2×2 영역은 동시에 회전할 수 있습니다.",
       "hud.unlimited": "무제한",
@@ -4795,7 +4814,7 @@
       "obj.wizard.revive_after.2": "세상에 진짜 살아났어!! 좀비처럼 멍하긴 한데 일단 말은 통하는 것 같아! 얼른 말을 걸어보자!",
       "tut.s1.board.1": "주머니 안에 보석이 가득해! 마법사가 쓰던 원소 마력 결정들이야.",
       "tut.s1.board.2": "보석을 깨뜨리면 원소 마법이 발동될거야!",
-      "tut.s2.rule": "보석 3개를 터뜨리면 몬스터에게 10의 피해를 주고, 더 많이 터뜨릴수록 추가 피해가 들어가!",
+      "tut.s2.rule": "보석 3개는 마법 1발(피해 10), 4개 이상이면 발사체가 늘어나고 연속 콤보마다 피해가 +50%씩 강해져!",
       "tut.done.s1": "좋아, 이렇게 하면 이정도 마물은 이길 수 있겠어!",
       "tut.done.s2": "강화보석을 많이 만들면 더 강하게 공격할 수 있겠는걸!",
       "tut.done.s3": "폭발은 예술이다냥!",
@@ -10378,7 +10397,7 @@ let shieldBarriers = [];
       testSelectedGem: 'ruby',
       testAttackMode: 'missile', // 'all' | 'splash' | 'single_aoe' | 'missile'
       testEnemyPreset: 'elem3', // 'elem3' | 'neutral3' | 'neutral2' | 'mixed'
-      testTargetSlot: null // null | 0 | 1 | 2
+      targetSlot: null // null | 0 | 1 | 2
     };
 
     let gemUidCounter = 1;
@@ -10387,7 +10406,11 @@ let shieldBarriers = [];
     let twistAnimLock = false;
     let pendingRescan = false;
     let battleSessionId = 0;
-    let testMissileLastImpactAt = 0;
+    let missileLastImpactAt = 0;
+
+    function getActiveAttackMode() {
+      return state.mode === 'puzzle' ? 'missile' : (state.testAttackMode || 'missile');
+    }
     let dialTwistAngle = 0;
     let comboHideTimer = null;
     let stageTimerInterval = null;
@@ -10675,6 +10698,8 @@ let shieldBarriers = [];
       state.stageEnded = false;
       state.timerStarted = false;
       state.undoStack = [];
+      state.targetSlot = null;
+      missileLastImpactAt = 0;
       state.pivotR = Math.floor(PIVOT_MAX / 2);
       state.pivotC = Math.floor(PIVOT_MAX / 2);
 
@@ -10809,8 +10834,8 @@ let shieldBarriers = [];
       if (allIdx.length === 0) return null;
       const aliveIdx = allIdx.filter(i => state.monsters[i] && state.monsters[i].pips > 0);
       const pool = aliveIdx.length > 0 ? aliveIdx : allIdx;
-      if (state.testTargetSlot !== null && pool.includes(state.testTargetSlot)) {
-        return state.testTargetSlot;
+      if (state.targetSlot !== null && pool.includes(state.targetSlot)) {
+        return state.targetSlot;
       }
       const order = getTestTargetPriorityOrder(state.monsters.length);
       for (const idx of order) {
@@ -10833,8 +10858,8 @@ let shieldBarriers = [];
       state.timerStarted = false;
       state.pivotR = Math.min(2, PIVOT_MAX);
       state.pivotC = Math.min(2, PIVOT_MAX);
-      state.testTargetSlot = null;
-      testMissileLastImpactAt = 0;
+      state.targetSlot = null;
+      missileLastImpactAt = 0;
 
       state.monsters = spawnTestMonsters();
 
@@ -10851,7 +10876,7 @@ let shieldBarriers = [];
         score: state.score,
         movesLeft: state.movesLeft,
         maxCombo: state.maxCombo,
-        monsters: state.monsters,
+        monsters: state.monsters.map(m => m ? { ...m, _inFlightPip: 0 } : null),
         reserveEnemies: state.reserveEnemies,
         pivotR: state.pivotR,
         pivotC: state.pivotC,
@@ -10866,6 +10891,8 @@ let shieldBarriers = [];
       const snap = JSON.parse(state.undoStack.pop());
       Object.assign(state, snap);
       state.currentCombo = 0;
+      state.targetSlot = null;
+      missileLastImpactAt = 0;
       hideBoardComboOverlay();
       state.stageEnded = false;
       sfxGlassPick();
@@ -11016,7 +11043,7 @@ let shieldBarriers = [];
     function showBoardComboOverlay(comboNum = 0) {
       const el = document.getElementById('boardComboBanner');
       if (!el) return;
-      if (state.mode !== 'test' || state.testAttackMode !== 'missile') {
+      if (getActiveAttackMode() !== 'missile') {
         hideBoardComboOverlay();
         return;
       }
@@ -11157,7 +11184,7 @@ let shieldBarriers = [];
 
       if (targets.length === 0) {
         const projElement = isOmniWave ? 'omni' : elementKey;
-        const isTestMissile = state.mode === 'test' && state.testAttackMode === 'missile';
+        const isTestMissile = getActiveAttackMode() === 'missile';
         if (isTestMissile) {
           const isSpecB = !!(attackMeta && attackMeta.isSpecialBlast);
           const gCnt = (attackMeta && typeof attackMeta.gemCount === 'number') ? attackMeta.gemCount : 3;
@@ -11174,7 +11201,7 @@ let shieldBarriers = [];
             for (let s = 0; s < shotCount; s++) {
               const chosen = blockedPool[s % blockedPool.length];
               const delayMs = s * staggerMs;
-              testMissileLastImpactAt = Math.max(testMissileLastImpactAt, performance.now() + delayMs + 430);
+              missileLastImpactAt = Math.max(missileLastImpactAt, performance.now() + delayMs + 430);
               const launchBlocked = () => {
                 if (session !== battleSessionId || !state.monsters[chosen.idx]) return;
                 const targetCoords = getMonsterCoords(chosen.idx);
@@ -11212,7 +11239,7 @@ let shieldBarriers = [];
       const fireHitToTarget = (m, idx, dmg, hitTier, delayMs = 0, trackInFlight = false) => {
         if (trackInFlight && m) {
           m._inFlightPip = roundHpPip((m._inFlightPip || 0) + dmg);
-          testMissileLastImpactAt = Math.max(testMissileLastImpactAt, performance.now() + delayMs + 430);
+          missileLastImpactAt = Math.max(missileLastImpactAt, performance.now() + delayMs + 430);
         }
         const releaseInFlight = (targetMon) => {
           if (trackInFlight && targetMon) {
@@ -11278,9 +11305,9 @@ let shieldBarriers = [];
         else launch();
       };
 
-      // STRICT MAIN-GAME GUARD: main puzzle mode always uses original all-target AoE!
-      const useTestRule = state.mode === 'test' && state.testAttackMode && state.testAttackMode !== 'all';
-      if (!useTestRule) {
+      const activeAttackMode = getActiveAttackMode();
+      const useTargetRule = activeAttackMode && activeAttackMode !== 'all';
+      if (!useTargetRule) {
         targets.forEach(({ m, idx }) => fireHitToTarget(m, idx, pipDamage, tier, 0));
         return true;
       }
@@ -11301,7 +11328,7 @@ let shieldBarriers = [];
       const aliveOrdered = orderedTargets.filter(t => t.m.pips > 0);
       const activePool = aliveOrdered.length > 0 ? aliveOrdered : orderedTargets;
 
-      if (state.testAttackMode === 'splash') {
+      if (activeAttackMode === 'splash') {
         if (isMassAttack || activePool.length <= 1) {
           orderedTargets.forEach(({ m, idx }) => fireHitToTarget(m, idx, pipDamage, tier, 0));
         } else {
@@ -11309,7 +11336,7 @@ let shieldBarriers = [];
           const splashDmg = Math.max(0.5, roundHalf(pipDamage * 0.5));
           activePool.slice(1).forEach(({ m, idx }) => fireHitToTarget(m, idx, splashDmg, 'weak', 0));
         }
-      } else if (state.testAttackMode === 'single_aoe') {
+      } else if (activeAttackMode === 'single_aoe') {
         if (isSpecialBlast || gemCount >= 5) {
           orderedTargets.forEach(({ m, idx }) => fireHitToTarget(m, idx, pipDamage, tier, 0));
         } else if (gemCount === 4) {
@@ -11317,7 +11344,7 @@ let shieldBarriers = [];
         } else {
           fireHitToTarget(activePool[0].m, activePool[0].idx, pipDamage, tier, 0);
         }
-      } else if (state.testAttackMode === 'missile') {
+      } else if (activeAttackMode === 'missile') {
         // 1) 발사체 수량: 일반 매치 = 환산개수 - 2 (3->1, 4/강화3->2, 5->3, 6->4...), 특수아이템 색별 = ceil(개수 / 2)
         const shotCount = isSpecialBlast
           ? Math.max(1, Math.ceil(gemCount / 2))
@@ -11793,7 +11820,7 @@ let shieldBarriers = [];
           const groups = findMatches(state.board);
           if (groups.length === 0) break;
 
-          const isGroupComboMode = (state.mode === 'test' && state.testAttackMode === 'missile');
+          const isGroupComboMode = (getActiveAttackMode() === 'missile');
           state.currentCombo += isGroupComboMode ? groups.length : 1;
           if (state.currentCombo > state.maxCombo) state.maxCombo = state.currentCombo;
           showBoardComboOverlay(state.currentCombo);
@@ -11938,22 +11965,27 @@ let shieldBarriers = [];
       }
 
       if (comboHideTimer) clearTimeout(comboHideTimer);
-      const comboHoldMs = (state.mode === 'test' && state.testAttackMode === 'missile') ? 1100 : 750;
+      const comboHoldMs = (getActiveAttackMode() === 'missile') ? 1100 : 750;
       comboHideTimer = setTimeout(() => {
         if (!cascadeRunning) hideBoardComboOverlay();
       }, comboHoldMs);
 
       if (state.mode === 'puzzle') {
-        // 사후콤보(오버킬) 투사체 착탄까지 잠시 대기 후 격파 몬스터 정리!
-        await waitMs(220);
-        if (session !== battleSessionId) return;
-        await finishPlayerTurnTick(session);
-      } else if (state.mode === 'test') {
-        const missileWait = (state.testAttackMode === 'missile' && testMissileLastImpactAt > 0)
-          ? Math.max(240, Math.min(950, Math.ceil(testMissileLastImpactAt - performance.now() + 80)))
+        // 모든 발사체 착탄까지 대기 후 격파 몬스터 정리!
+        const missileWait = (getActiveAttackMode() === 'missile' && missileLastImpactAt > 0)
+          ? Math.max(240, Math.min(950, Math.ceil(missileLastImpactAt - performance.now() + 80)))
           : 220;
         await waitMs(missileWait);
-        testMissileLastImpactAt = 0;
+        missileLastImpactAt = 0;
+        if (session !== battleSessionId) return;
+        state.monsters.forEach((m) => { if (m) m._inFlightPip = 0; });
+        await finishPlayerTurnTick(session);
+      } else if (state.mode === 'test') {
+        const missileWait = (getActiveAttackMode() === 'missile' && missileLastImpactAt > 0)
+          ? Math.max(240, Math.min(950, Math.ceil(missileLastImpactAt - performance.now() + 80)))
+          : 220;
+        await waitMs(missileWait);
+        missileLastImpactAt = 0;
         if (session !== battleSessionId) return;
         state.monsters.forEach((m) => { if (m) m._inFlightPip = 0; });
         const testDefeatedList = [];
@@ -11992,14 +12024,14 @@ let shieldBarriers = [];
             state.monsters[slot] = null;
           });
         }
-        if (state.testTargetSlot !== null && (!state.monsters[state.testTargetSlot] || state.monsters[state.testTargetSlot].pips <= 0)) {
-          state.testTargetSlot = null;
+        if (state.targetSlot !== null && (!state.monsters[state.targetSlot] || state.monsters[state.targetSlot].pips <= 0)) {
+          state.targetSlot = null;
         }
         if (!state.monsters.some(m => m && m.pips > 0)) {
           await waitMs(220);
           if (session !== battleSessionId) return;
           state.monsters = spawnTestMonsters();
-          state.testTargetSlot = null;
+          state.targetSlot = null;
         }
       }
       if (session === battleSessionId) {
@@ -12142,6 +12174,9 @@ let shieldBarriers = [];
           state.monsters[s] = mon;
           state.reserveEnemies -= 1;
         }
+      }
+      if (state.targetSlot !== null && (!state.monsters[state.targetSlot] || state.monsters[state.targetSlot].pips <= 0)) {
+        state.targetSlot = null;
       }
       renderAll();
 
@@ -12692,13 +12727,52 @@ let shieldBarriers = [];
       return html;
     }
 
+    function buildGroundLockOnSvg(isBoss, isLocked) {
+      const main = isLocked ? '#fb7185' : '#fde047';
+      const sub = isLocked ? '#fde047' : '#d9b86c';
+      const bg = '#141026';
+      if (isBoss) {
+        return `<svg viewBox="0 0 104 24" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="4" y="2" width="16" height="2" fill="${bg}"/><rect x="2" y="4" width="4" height="6" fill="${bg}"/>
+          <rect x="84" y="2" width="16" height="2" fill="${bg}"/><rect x="98" y="4" width="4" height="6" fill="${bg}"/>
+          <rect x="4" y="20" width="16" height="2" fill="${bg}"/><rect x="2" y="14" width="4" height="6" fill="${bg}"/>
+          <rect x="84" y="20" width="16" height="2" fill="${bg}"/><rect x="98" y="14" width="4" height="6" fill="${bg}"/>
+          <rect x="6" y="3" width="12" height="2" fill="${main}"/><rect x="3" y="5" width="3" height="4" fill="${main}"/>
+          <rect x="86" y="3" width="12" height="2" fill="${main}"/><rect x="98" y="5" width="3" height="4" fill="${main}"/>
+          <rect x="6" y="19" width="12" height="2" fill="${main}"/><rect x="3" y="15" width="3" height="4" fill="${main}"/>
+          <rect x="86" y="19" width="12" height="2" fill="${main}"/><rect x="98" y="15" width="3" height="4" fill="${main}"/>
+          <rect x="24" y="4" width="8" height="1" fill="${sub}" opacity="0.85"/><rect x="72" y="4" width="8" height="1" fill="${sub}" opacity="0.85"/>
+          <rect x="24" y="19" width="8" height="1" fill="${sub}" opacity="0.85"/><rect x="72" y="19" width="8" height="1" fill="${sub}" opacity="0.85"/>
+          <rect x="49" y="1" width="6" height="2" fill="${sub}"/><rect x="49" y="21" width="6" height="2" fill="${sub}"/>
+          <rect x="0" y="11" width="5" height="2" fill="${sub}"/><rect x="99" y="11" width="5" height="2" fill="${sub}"/>
+          ${isLocked ? `<rect x="10" y="6" width="2" height="2" fill="${sub}"/><rect x="92" y="6" width="2" height="2" fill="${sub}"/><rect x="10" y="16" width="2" height="2" fill="${sub}"/><rect x="92" y="16" width="2" height="2" fill="${sub}"/>` : ''}
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 68 20" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="3" y="1" width="12" height="2" fill="${bg}"/><rect x="1" y="3" width="3" height="5" fill="${bg}"/>
+        <rect x="53" y="1" width="12" height="2" fill="${bg}"/><rect x="64" y="3" width="3" height="5" fill="${bg}"/>
+        <rect x="3" y="17" width="12" height="2" fill="${bg}"/><rect x="1" y="12" width="3" height="5" fill="${bg}"/>
+        <rect x="53" y="17" width="12" height="2" fill="${bg}"/><rect x="64" y="12" width="3" height="5" fill="${bg}"/>
+        <rect x="5" y="2" width="9" height="2" fill="${main}"/><rect x="2" y="4" width="3" height="4" fill="${main}"/>
+        <rect x="54" y="2" width="9" height="2" fill="${main}"/><rect x="63" y="4" width="3" height="4" fill="${main}"/>
+        <rect x="5" y="16" width="9" height="2" fill="${main}"/><rect x="2" y="12" width="3" height="4" fill="${main}"/>
+        <rect x="54" y="16" width="9" height="2" fill="${main}"/><rect x="63" y="12" width="3" height="4" fill="${main}"/>
+        <rect x="18" y="3" width="5" height="1" fill="${sub}" opacity="0.85"/><rect x="45" y="3" width="5" height="1" fill="${sub}" opacity="0.85"/>
+        <rect x="18" y="16" width="5" height="1" fill="${sub}" opacity="0.85"/><rect x="45" y="16" width="5" height="1" fill="${sub}" opacity="0.85"/>
+        <rect x="31" y="0" width="6" height="2" fill="${sub}"/><rect x="31" y="18" width="6" height="2" fill="${sub}"/>
+        <rect x="0" y="9" width="4" height="2" fill="${sub}"/><rect x="64" y="9" width="4" height="2" fill="${sub}"/>
+        ${isLocked ? `<rect x="7" y="5" width="2" height="2" fill="${sub}"/><rect x="59" y="5" width="2" height="2" fill="${sub}"/><rect x="7" y="13" width="2" height="2" fill="${sub}"/><rect x="59" y="13" width="2" height="2" fill="${sub}"/>` : ''}
+      </svg>`;
+    }
+
     function renderMonsters() {
       const mGrid = document.getElementById('monsterLanesGrid');
       mGrid.innerHTML = '';
 
       const hasSoloBoss = state.monsters.filter(Boolean).length === 1 && state.monsters.some(m => m && m.isBoss);
-      const isTestTargetUI = state.mode === 'test' && state.testAttackMode && state.testAttackMode !== 'all';
-      const activeTargetSlot = isTestTargetUI ? getTestPrimaryTargetSlot() : null;
+      const activeAttackMode = getActiveAttackMode();
+      const isTargetUI = activeAttackMode && activeAttackMode !== 'all';
+      const activeTargetSlot = isTargetUI ? getTestPrimaryTargetSlot() : null;
 
       state.monsters.forEach((m, idx) => {
         if (!m) {
@@ -12714,10 +12788,12 @@ let shieldBarriers = [];
         }
         const animCls = m.phaseShiftFlag ? 'boss-phase-shift' : (m.hitFlag ? 'monster-hit' : 'monster-idle');
         const isBoss = !!m.isBoss;
-        const isTargeted = isTestTargetUI && m.pips > 0 && idx === activeTargetSlot;
-        const isManualLocked = isTargeted && state.testTargetSlot === idx;
-        const targetCls = isTestTargetUI && m.pips > 0 ? (isTargeted ? ' test-targetable test-targeted' : ' test-targetable') : '';
-        const pinHtml = isTargeted ? `<div class="monster-target-pin">${isManualLocked ? '▼ 고정' : '▼ 타깃'}</div>` : '';
+        const isTargeted = isTargetUI && m.pips > 0 && idx === activeTargetSlot;
+        const isManualLocked = isTargeted && state.targetSlot === idx;
+        const targetCls = isTargetUI && m.pips > 0 ? ' targetable' : '';
+        const lockOnHtml = isTargeted
+          ? `<div class="monster-lockon-ring${isManualLocked ? ' is-locked' : ''}" aria-hidden="true">${buildGroundLockOnSvg(isBoss, isManualLocked)}</div>`
+          : '';
 
         const card = document.createElement('div');
         card.setAttribute('data-monster-slot', String(idx));
@@ -12726,17 +12802,19 @@ let shieldBarriers = [];
           : `monster-plate flex-1 max-w-[126px] px-1.5 py-1 flex flex-col justify-center items-center${targetCls}`;
 
         card.innerHTML = `
-          ${pinHtml}
           <div class="monster-body-anchor my-0.5 flex items-center justify-center">
             <div class="${animCls} flex items-center justify-center">${m.svg}</div>
           </div>
-          <div class="monster-ground-shadow ${isBoss ? 'is-boss' : ''}" aria-hidden="true"></div>
+          <div class="monster-ground-wrap ${isBoss ? 'is-boss' : ''}" aria-hidden="true">
+            <div class="monster-ground-shadow ${isBoss ? 'is-boss' : ''}"></div>
+            ${lockOnHtml}
+          </div>
           ${buildPipIconsHtml(m)}
         `;
-        if (isTestTargetUI && m.pips > 0) {
+        if (isTargetUI && m.pips > 0) {
           card.addEventListener('click', () => {
             ensureAudio();
-            state.testTargetSlot = (state.testTargetSlot === idx) ? null : idx;
+            state.targetSlot = (state.targetSlot === idx) ? null : idx;
             sfxGlassPick();
             renderMonsters();
           });
@@ -13440,7 +13518,7 @@ let shieldBarriers = [];
     function spawnWeaknessBlockedPopup(slotIdx = null, elementKey = null) {
       if (state.mode !== 'puzzle' && state.mode !== 'test') return;
       const now = performance.now();
-      const label = state.mode === 'test' ? '속성면역' : t('battle.weakness_blocked');
+      const label = t('battle.weakness_blocked') || '면역';
       const iconHtml = (elementKey && elementKey !== 'neutral' && elementKey !== 'omni')
         ? `<span class="dmg-num-icon">${getPipIconSvg(elementKey)}</span>`
         : '';
@@ -13976,7 +14054,7 @@ let shieldBarriers = [];
             ensureAudio();
             if (cascadeRunning || twistAnimLock) return;
             state.testEnemyPreset = val;
-            state.testTargetSlot = null;
+            state.targetSlot = null;
             state.monsters = spawnTestMonsters();
             hideBoardComboOverlay();
             sfxGlassPick();
