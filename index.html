@@ -12,8 +12,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
-  <link rel="preload" as="image" href="./assets/prologue-1.png?v=63" />
-  <link rel="preload" as="image" href="./assets/prologue-2.png?v=63" />
+  <link rel="preload" as="image" href="./assets/prologue-1.png?v=64" />
+  <link rel="preload" as="image" href="./assets/prologue-2.png?v=64" />
   <link rel="preload" as="image" href="./assets/tileset-overworld.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1861,6 +1861,22 @@
       height: 960px;
       background: #1d321c;
     }
+    #advWorld.map-ruins {
+      width: 768px;
+      height: 960px;
+      background: #141c18;
+    }
+    #advSpriteRuinsBoss svg {
+      width: 64px;
+      height: 64px;
+    }
+    #advSpriteRuinsRuby svg,
+    #advSpriteRuinsSapphire svg,
+    #advSpriteRuinsEmerald svg,
+    #advSpriteRuinsTopaz svg {
+      width: 40px;
+      height: 40px;
+    }
     /* 구역 진입 포켓몬식 플로팅 배너 */
     #advZoneToast {
       position: absolute;
@@ -2334,8 +2350,8 @@
     }
     .adv-glint-visual {
       position: relative;
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -2345,63 +2361,64 @@
     .adv-glint-visual::before {
       content: '';
       position: absolute;
-      inset: -4px;
+      inset: -6px;
       border-radius: 50%;
       pointer-events: none;
-      opacity: 0.72;
-      background: radial-gradient(circle, rgba(254, 240, 138, 0.55) 0%, rgba(250, 204, 21, 0) 70%);
+      opacity: 0.92;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.85) 0%, rgba(250, 204, 21, 0) 70%);
     }
     .adv-glint-visual[data-glint-theme="violet"]::before {
-      background: radial-gradient(circle, rgba(216, 180, 254, 0.62) 0%, rgba(168, 85, 247, 0) 70%);
+      background: radial-gradient(circle, rgba(216, 180, 254, 0.85) 0%, rgba(168, 85, 247, 0) 70%);
     }
     .adv-glint-visual[data-glint-theme="gold"]::before {
-      background: radial-gradient(circle, rgba(254, 240, 138, 0.64) 0%, rgba(234, 179, 8, 0) 70%);
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.92) 0%, rgba(234, 179, 8, 0) 70%);
     }
     .adv-glint-visual[data-glint-theme="amber"]::before {
-      background: radial-gradient(circle, rgba(253, 186, 116, 0.62) 0%, rgba(249, 115, 22, 0) 70%);
+      background: radial-gradient(circle, rgba(253, 186, 116, 0.85) 0%, rgba(249, 115, 22, 0) 70%);
     }
     .adv-glint-visual[data-glint-theme="emerald"]::before {
-      background: radial-gradient(circle, rgba(134, 239, 172, 0.62) 0%, rgba(34, 197, 94, 0) 70%);
+      background: radial-gradient(circle, rgba(134, 239, 172, 0.85) 0%, rgba(34, 197, 94, 0) 70%);
     }
     .adv-glint-visual img,
     .adv-glint-visual svg {
-      width: 24px;
-      height: 24px;
+      width: 32px;
+      height: 32px;
       image-rendering: pixelated;
       position: relative;
       z-index: 1;
+      filter: drop-shadow(0 2px 0 rgba(16, 10, 28, 0.92));
     }
     .adv-glint-obj.glint-story .adv-glint-visual {
-      animation: advGlintTwinkle 2.1s ease-in-out infinite;
+      animation: advGlintTwinkle 1.6s ease-in-out infinite;
     }
     .adv-glint-obj.glint-hidden .adv-glint-visual {
-      opacity: 0.42;
-      transform: scale(0.84);
-      animation: advGlintSubtle 2.8s ease-in-out infinite;
+      opacity: 0.95;
+      transform: scale(1);
+      animation: advGlintSubtle 1.5s ease-in-out infinite;
     }
     .adv-glint-obj.glint-near .adv-glint-visual {
       opacity: 1 !important;
-      transform: scale(1.18) !important;
-      filter: drop-shadow(0 0 6px rgba(254, 240, 138, 0.85));
+      transform: scale(1.22) !important;
+      filter: drop-shadow(0 0 8px rgba(254, 240, 138, 0.98)) drop-shadow(0 2px 0 rgba(16, 10, 28, 0.92));
     }
     .adv-glint-obj.sniff-revealed .adv-glint-visual {
       opacity: 1 !important;
-      filter: drop-shadow(0 0 8px rgba(254, 240, 138, 0.96));
+      filter: drop-shadow(0 0 10px rgba(254, 240, 138, 1));
       animation: advGlintSniffPop 0.52s ease-in-out infinite alternate !important;
     }
     .adv-glint-obj.glint-done .adv-glint-visual {
-      opacity: 0.18;
-      transform: scale(0.72);
+      opacity: 0.14;
+      transform: scale(0.68);
       animation: none;
       filter: none;
     }
     @keyframes advGlintTwinkle {
-      0%, 100% { opacity: 0.72; transform: scale(0.92); }
-      50% { opacity: 1; transform: scale(1.12); }
+      0%, 100% { opacity: 0.88; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.16); }
     }
     @keyframes advGlintSubtle {
-      0%, 100% { opacity: 0.30; transform: scale(0.78); }
-      50% { opacity: 0.58; transform: scale(0.92); }
+      0%, 100% { opacity: 0.85; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.12); }
     }
     #battleTutDialogueOverlay {
       position: absolute;
@@ -3974,7 +3991,7 @@
           <div id="battleTutPortraitBox" class="adv-portrait-frame"></div>
           <div class="flex-1 min-w-0">
             <div class="flex items-center justify-between gap-2 mb-1">
-              <span id="battleTutSpeakerName" class="text-[11px] font-black text-[#fde047]">마법사냥이</span>
+              <span id="battleTutSpeakerName" class="text-[11px] font-black text-[#fde047]">레온</span>
               <span id="battleTutProgress" class="text-[10px] text-[#94a3b8]">1 / 2</span>
             </div>
             <p id="battleTutDialogueText" class="text-[12.5px] leading-[1.6] text-[#f5f3ff] min-h-[44px]"></p>
@@ -3996,9 +4013,9 @@
 
     <!-- HD-2D Dot-RPG Adventure / Story Hub Screen -->
     <section id="adventureView" class="flex flex-col">
-      <!-- 상단 바: 단서 별(★) + 현재 구역 이름 + 설정 드롭다운 -->
+      <!-- 상단 바: 보유 골드 + 현재 구역 이름 + 설정 드롭다운 -->
       <div class="adv-header">
-        <div class="w-8 h-8 shrink-0" aria-hidden="true"></div>
+        <div id="advGoldPill" class="px-2 py-1 rpg-socket-box text-[11px] text-[#fde047] inline-flex items-center gap-1 shrink-0" title="보유 골드"><span id="advGoldIcon" class="w-4 h-4 inline-flex items-center justify-center"></span><span id="advGoldVal">0G</span></div>
         <h2 id="advMapTitle" class="flex-1 text-center font-rpg text-[14px] font-black text-[#fff8dc] truncate">마나숲 야영지</h2>
         <div class="relative shrink-0">
           <button id="btnAdvSettings" type="button" class="w-8 h-8 rpg-metal-btn flex items-center justify-center" aria-label="모험 설정">
@@ -4018,7 +4035,7 @@
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges" class="w-6 h-6"><rect x="2" y="2" width="4" height="2" fill="#181020"/><rect x="18" y="2" width="4" height="2" fill="#181020"/><rect x="2" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="4" width="2" height="2" fill="#f8fafc"/><rect x="6" y="4" width="2" height="2" fill="#181020"/><rect x="16" y="4" width="2" height="2" fill="#181020"/><rect x="18" y="4" width="2" height="2" fill="#f8fafc"/><rect x="20" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="6" width="2" height="2" fill="#181020"/><rect x="6" y="6" width="2" height="2" fill="#f8fafc"/><rect x="8" y="6" width="2" height="2" fill="#181020"/><rect x="14" y="6" width="2" height="2" fill="#181020"/><rect x="16" y="6" width="2" height="2" fill="#f8fafc"/><rect x="18" y="6" width="2" height="2" fill="#181020"/><rect x="6" y="8" width="2" height="2" fill="#181020"/><rect x="8" y="8" width="2" height="2" fill="#e2e8f0"/><rect x="10" y="8" width="4" height="2" fill="#181020"/><rect x="14" y="8" width="2" height="2" fill="#e2e8f0"/><rect x="16" y="8" width="2" height="2" fill="#181020"/><rect x="8" y="10" width="2" height="2" fill="#181020"/><rect x="10" y="10" width="4" height="2" fill="#f8fafc"/><rect x="14" y="10" width="2" height="2" fill="#181020"/><rect x="4" y="12" width="4" height="2" fill="#181020"/><rect x="8" y="12" width="2" height="2" fill="#facc15"/><rect x="10" y="12" width="4" height="2" fill="#181020"/><rect x="14" y="12" width="2" height="2" fill="#facc15"/><rect x="16" y="12" width="4" height="2" fill="#181020"/><rect x="2" y="14" width="2" height="2" fill="#181020"/><rect x="4" y="14" width="4" height="2" fill="#facc15"/><rect x="8" y="14" width="2" height="2" fill="#181020"/><rect x="14" y="14" width="2" height="2" fill="#181020"/><rect x="16" y="14" width="4" height="2" fill="#facc15"/><rect x="20" y="14" width="2" height="2" fill="#181020"/><rect x="2" y="16" width="2" height="2" fill="#181020"/><rect x="4" y="16" width="2" height="2" fill="#92400e"/><rect x="6" y="16" width="2" height="2" fill="#181020"/><rect x="16" y="16" width="2" height="2" fill="#181020"/><rect x="18" y="16" width="2" height="2" fill="#92400e"/><rect x="20" y="16" width="2" height="2" fill="#181020"/><rect x="2" y="18" width="2" height="2" fill="#181020"/><rect x="4" y="18" width="2" height="2" fill="#facc15"/><rect x="6" y="18" width="2" height="2" fill="#181020"/><rect x="16" y="18" width="2" height="2" fill="#181020"/><rect x="18" y="18" width="2" height="2" fill="#facc15"/><rect x="20" y="18" width="2" height="2" fill="#181020"/><rect x="2" y="20" width="4" height="2" fill="#181020"/><rect x="18" y="20" width="4" height="2" fill="#181020"/></svg>
             </button>
             <button id="btnAdvAddTestStar" type="button" class="mt-1 px-2.5 py-1.5 rpg-metal-btn text-[10px] font-bold flex items-center justify-between gap-2 text-[#bae6fd] whitespace-nowrap">
-              <span data-i18n="dev.add_star">스토리 테스트 (+별 1)</span>
+              <span>테스트: +100G · 원소구슬 +1</span>
               <span id="advTestStarIcon" class="inline-flex items-center"></span>
             </button>
             <button id="btnAdvJumpVillage" type="button" class="px-2.5 py-1.5 rpg-metal-btn text-[10px] font-bold flex items-center justify-between gap-2 text-[#86efac] whitespace-nowrap">
@@ -4075,7 +4092,7 @@
             <div class="adv-obj-shadow" style="width:26px;"></div>
           </div>
 
-          <div class="adv-obj" data-adv-map="forest" data-adv-obj="wizard" role="button" aria-label="죽은 마법사" style="left:640px;top:2144px;">
+          <div class="adv-obj" data-adv-map="forest" data-adv-obj="wizard" role="button" aria-label="쓰러진 루시안" style="left:640px;top:2144px;">
             <span class="adv-obj-marker bubble-icon hidden" id="advMarkerWizard"></span>
             <div id="advWizardSprite"></div>
             <div class="adv-obj-shadow" style="width:54px;"></div>
@@ -4156,21 +4173,24 @@
 
           <!-- ===== [마을 맵] 초승달 마을 (단일 하단 도트 표지판 배지 · 중복 텍스트 제거) ===== -->
           <div class="adv-obj hidden" data-adv-map="village" data-adv-obj="village_hunting" style="left:320px;top:256px;">
+            <span class="adv-obj-marker bubble-icon hidden" id="advMarkerVillageHunting"></span>
             <div class="adv-sprite-slot" id="advSpriteVillageHunting"></div>
             <div class="adv-obj-shadow" style="width:26px;"></div>
-            <span class="adv-obj-badge battle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="0" y="0" width="4" height="2" fill="#181020"/><rect x="12" y="0" width="4" height="2" fill="#181020"/><rect x="0" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="2" width="2" height="2" fill="#e2e8f0"/><rect x="4" y="2" width="2" height="2" fill="#181020"/><rect x="10" y="2" width="2" height="2" fill="#181020"/><rect x="12" y="2" width="2" height="2" fill="#e2e8f0"/><rect x="14" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="4" width="2" height="2" fill="#e2e8f0"/><rect x="6" y="4" width="4" height="2" fill="#181020"/><rect x="10" y="4" width="2" height="2" fill="#e2e8f0"/><rect x="12" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="6" width="2" height="2" fill="#181020"/><rect x="6" y="6" width="4" height="2" fill="#e2e8f0"/><rect x="10" y="6" width="2" height="2" fill="#181020"/><rect x="2" y="8" width="2" height="2" fill="#181020"/><rect x="4" y="8" width="2" height="2" fill="#facc15"/><rect x="6" y="8" width="4" height="2" fill="#181020"/><rect x="10" y="8" width="2" height="2" fill="#facc15"/><rect x="12" y="8" width="2" height="2" fill="#181020"/><rect x="0" y="10" width="2" height="2" fill="#181020"/><rect x="2" y="10" width="2" height="2" fill="#facc15"/><rect x="4" y="10" width="2" height="2" fill="#181020"/><rect x="10" y="10" width="2" height="2" fill="#181020"/><rect x="12" y="10" width="2" height="2" fill="#facc15"/><rect x="14" y="10" width="2" height="2" fill="#181020"/><rect x="0" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="12" width="2" height="2" fill="#92400e"/><rect x="4" y="12" width="2" height="2" fill="#181020"/><rect x="10" y="12" width="2" height="2" fill="#181020"/><rect x="12" y="12" width="2" height="2" fill="#92400e"/><rect x="14" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="14" width="2" height="2" fill="#181020"/><rect x="12" y="14" width="2" height="2" fill="#181020"/></svg> <span data-i18n="label.village_hunting">사냥터</span></span>
+            <span class="adv-obj-badge battle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="0" y="0" width="4" height="2" fill="#181020"/><rect x="12" y="0" width="4" height="2" fill="#181020"/><rect x="0" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="2" width="2" height="2" fill="#e2e8f0"/><rect x="4" y="2" width="2" height="2" fill="#181020"/><rect x="10" y="2" width="2" height="2" fill="#181020"/><rect x="12" y="2" width="2" height="2" fill="#e2e8f0"/><rect x="14" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="4" width="2" height="2" fill="#e2e8f0"/><rect x="6" y="4" width="4" height="2" fill="#181020"/><rect x="10" y="4" width="2" height="2" fill="#e2e8f0"/><rect x="12" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="6" width="2" height="2" fill="#181020"/><rect x="6" y="6" width="4" height="2" fill="#e2e8f0"/><rect x="10" y="6" width="2" height="2" fill="#181020"/><rect x="2" y="8" width="2" height="2" fill="#181020"/><rect x="4" y="8" width="2" height="2" fill="#facc15"/><rect x="6" y="8" width="4" height="2" fill="#181020"/><rect x="10" y="8" width="2" height="2" fill="#facc15"/><rect x="12" y="8" width="2" height="2" fill="#181020"/><rect x="0" y="10" width="2" height="2" fill="#181020"/><rect x="2" y="10" width="2" height="2" fill="#facc15"/><rect x="4" y="10" width="2" height="2" fill="#181020"/><rect x="10" y="10" width="2" height="2" fill="#181020"/><rect x="12" y="10" width="2" height="2" fill="#facc15"/><rect x="14" y="10" width="2" height="2" fill="#181020"/><rect x="0" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="12" width="2" height="2" fill="#92400e"/><rect x="4" y="12" width="2" height="2" fill="#181020"/><rect x="10" y="12" width="2" height="2" fill="#181020"/><rect x="12" y="12" width="2" height="2" fill="#92400e"/><rect x="14" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="14" width="2" height="2" fill="#181020"/><rect x="12" y="14" width="2" height="2" fill="#181020"/></svg> <span data-i18n="label.village_hunting">옛 유적터</span></span>
           </div>
 
           <div class="adv-obj hidden" data-adv-map="village" data-adv-obj="village_shop" style="left:208px;top:384px;">
+            <span class="adv-obj-marker bubble-icon hidden" id="advMarkerVillageShop"></span>
             <div class="adv-sprite-slot" id="advSpriteVillageShop"></div>
             <div class="adv-obj-shadow" style="width:26px;"></div>
             <span class="adv-obj-badge village"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="4" y="0" width="8" height="2" fill="#23140c"/><rect x="4" y="2" width="2" height="2" fill="#23140c"/><rect x="6" y="2" width="4" height="2" fill="#eab308"/><rect x="10" y="2" width="2" height="2" fill="#23140c"/><rect x="2" y="4" width="4" height="2" fill="#23140c"/><rect x="6" y="4" width="4" height="2" fill="#eab308"/><rect x="10" y="4" width="4" height="2" fill="#23140c"/><rect x="0" y="6" width="2" height="2" fill="#23140c"/><rect x="2" y="6" width="4" height="2" fill="#ef4444"/><rect x="6" y="6" width="4" height="2" fill="#fca5a5"/><rect x="10" y="6" width="4" height="2" fill="#ef4444"/><rect x="14" y="6" width="2" height="2" fill="#23140c"/><rect x="0" y="8" width="2" height="2" fill="#23140c"/><rect x="2" y="8" width="12" height="2" fill="#ef4444"/><rect x="14" y="8" width="2" height="2" fill="#23140c"/><rect x="0" y="10" width="2" height="2" fill="#23140c"/><rect x="2" y="10" width="4" height="2" fill="#ef4444"/><rect x="6" y="10" width="4" height="2" fill="#b91c1c"/><rect x="10" y="10" width="4" height="2" fill="#ef4444"/><rect x="14" y="10" width="2" height="2" fill="#23140c"/><rect x="2" y="12" width="2" height="2" fill="#23140c"/><rect x="4" y="12" width="8" height="2" fill="#ef4444"/><rect x="12" y="12" width="2" height="2" fill="#23140c"/><rect x="4" y="14" width="8" height="2" fill="#23140c"/></svg> <span data-i18n="label.village_shop">달빛 잡화점</span></span>
           </div>
 
-          <div class="adv-obj hidden" data-adv-map="village" data-adv-obj="village_guild" style="left:432px;top:384px;">
-            <div class="adv-sprite-slot" id="advSpriteVillageGuild"></div>
+          <div class="adv-obj hidden" data-adv-map="village" data-adv-obj="village_tavern" style="left:432px;top:384px;">
+            <span class="adv-obj-marker bubble-icon hidden" id="advMarkerVillageTavern"></span>
+            <div class="adv-sprite-slot" id="advSpriteVillageTavern"></div>
             <div class="adv-obj-shadow" style="width:26px;"></div>
-            <span class="adv-obj-badge village"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="2" y="0" width="12" height="2" fill="#140c1c"/><rect x="0" y="2" width="2" height="2" fill="#140c1c"/><rect x="2" y="2" width="12" height="2" fill="#2563eb"/><rect x="14" y="2" width="4" height="2" fill="#140c1c"/><rect x="0" y="4" width="2" height="2" fill="#140c1c"/><rect x="2" y="4" width="4" height="2" fill="#2563eb"/><rect x="6" y="4" width="4" height="2" fill="#eab308"/><rect x="10" y="4" width="4" height="2" fill="#2563eb"/><rect x="14" y="4" width="2" height="2" fill="#140c1c"/><rect x="0" y="6" width="2" height="2" fill="#140c1c"/><rect x="2" y="6" width="2" height="2" fill="#2563eb"/><rect x="4" y="6" width="2" height="2" fill="#eab308"/><rect x="6" y="6" width="4" height="2" fill="#fef08a"/><rect x="10" y="6" width="2" height="2" fill="#eab308"/><rect x="12" y="6" width="2" height="2" fill="#2563eb"/><rect x="14" y="6" width="2" height="2" fill="#140c1c"/><rect x="0" y="8" width="2" height="2" fill="#140c1c"/><rect x="2" y="8" width="4" height="2" fill="#2563eb"/><rect x="6" y="8" width="4" height="2" fill="#eab308"/><rect x="10" y="8" width="4" height="2" fill="#2563eb"/><rect x="14" y="8" width="2" height="2" fill="#140c1c"/><rect x="2" y="10" width="2" height="2" fill="#140c1c"/><rect x="4" y="10" width="8" height="2" fill="#2563eb"/><rect x="12" y="10" width="2" height="2" fill="#140c1c"/><rect x="4" y="12" width="2" height="2" fill="#140c1c"/><rect x="6" y="12" width="4" height="2" fill="#2563eb"/><rect x="10" y="12" width="2" height="2" fill="#140c1c"/><rect x="6" y="14" width="4" height="2" fill="#140c1c"/></svg> <span data-i18n="label.village_guild">모험가 길드</span></span>
+            <span class="adv-obj-badge village"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="2" y="0" width="12" height="2" fill="#23140c"/><rect x="2" y="2" width="12" height="2" fill="#fef3c7"/><rect x="2" y="4" width="10" height="8" fill="#d97706"/><rect x="12" y="6" width="2" height="4" fill="#92400e"/><rect x="4" y="6" width="2" height="4" fill="#fef08a"/><rect x="2" y="12" width="10" height="2" fill="#23140c"/></svg> <span data-i18n="label.village_tavern">초승달 선술집</span></span>
           </div>
 
           <div class="adv-obj hidden" data-adv-map="village" data-adv-obj="village_board" style="left:208px;top:608px;">
@@ -4184,6 +4204,63 @@
             <div class="adv-obj-shadow" style="width:54px;"></div>
             <span class="adv-obj-badge village"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="6" y="0" width="4" height="2" fill="#052e16"/><rect x="4" y="2" width="2" height="2" fill="#052e16"/><rect x="6" y="2" width="4" height="2" fill="#22c55e"/><rect x="10" y="2" width="2" height="2" fill="#052e16"/><rect x="2" y="4" width="2" height="2" fill="#052e16"/><rect x="4" y="4" width="8" height="2" fill="#22c55e"/><rect x="12" y="4" width="4" height="2" fill="#052e16"/><rect x="0" y="6" width="2" height="2" fill="#052e16"/><rect x="2" y="6" width="4" height="2" fill="#22c55e"/><rect x="6" y="6" width="4" height="2" fill="#15803d"/><rect x="10" y="6" width="4" height="2" fill="#22c55e"/><rect x="14" y="6" width="2" height="2" fill="#052e16"/><rect x="2" y="8" width="2" height="2" fill="#052e16"/><rect x="4" y="8" width="2" height="2" fill="#22c55e"/><rect x="6" y="8" width="4" height="2" fill="#15803d"/><rect x="10" y="8" width="2" height="2" fill="#22c55e"/><rect x="12" y="8" width="2" height="2" fill="#052e16"/><rect x="6" y="10" width="2" height="2" fill="#052e16"/><rect x="8" y="10" width="2" height="2" fill="#78350f"/><rect x="10" y="10" width="2" height="2" fill="#052e16"/><rect x="4" y="12" width="4" height="2" fill="#052e16"/><rect x="8" y="12" width="2" height="2" fill="#78350f"/><rect x="10" y="12" width="4" height="2" fill="#052e16"/><rect x="4" y="14" width="10" height="2" fill="#052e16"/></svg> <span data-i18n="label.forest_return_gate">마나숲 숲길 입구</span></span>
           </div>
+
+          <!-- ===== [챕터 2 미로 맵] 옛 유적터 (24x30 = 768x960) ===== -->
+          <div class="adv-obj hidden" data-adv-map="ruins" data-adv-obj="ruins_return_gate" role="button" aria-label="초승달 마을로" style="left:384px;top:896px;">
+            <div class="adv-sprite-slot" id="advSpriteRuinsReturn"></div>
+            <div class="adv-obj-shadow" style="width:52px;"></div>
+            <span class="adv-obj-badge village"><span data-i18n="label.ruins_return_gate">초승달 마을로</span></span>
+          </div>
+
+          <div class="adv-obj hidden" data-adv-map="ruins" data-adv-obj="ruins_mon_ruby" role="button" aria-label="덩굴 망령 (화염 구슬)" style="left:144px;top:624px;">
+            <div class="adv-roam-sprite" id="advSpriteRuinsRuby"></div>
+            <div class="adv-obj-shadow" style="width:28px;"></div>
+            <span class="adv-obj-badge battle">불 약점</span>
+          </div>
+
+          <div class="adv-obj hidden" data-adv-map="ruins" data-adv-obj="ruins_mon_sapphire" role="button" aria-label="잿불 마령 (빙결 구슬)" style="left:624px;top:624px;">
+            <div class="adv-roam-sprite" id="advSpriteRuinsSapphire"></div>
+            <div class="adv-obj-shadow" style="width:28px;"></div>
+            <span class="adv-obj-badge battle">물 약점</span>
+          </div>
+
+          <div class="adv-obj hidden" data-adv-map="ruins" data-adv-obj="ruins_mon_emerald" role="button" aria-label="황혼 집행자 (자연 구슬)" style="left:144px;top:336px;">
+            <div class="adv-roam-sprite" id="advSpriteRuinsEmerald"></div>
+            <div class="adv-obj-shadow" style="width:28px;"></div>
+            <span class="adv-obj-badge battle">자연 약점</span>
+          </div>
+
+          <div class="adv-obj hidden" data-adv-map="ruins" data-adv-obj="ruins_mon_topaz" role="button" aria-label="심연 빙골렘 (번개 구슬)" style="left:624px;top:336px;">
+            <div class="adv-roam-sprite" id="advSpriteRuinsTopaz"></div>
+            <div class="adv-obj-shadow" style="width:28px;"></div>
+            <span class="adv-obj-badge battle">번개 약점</span>
+          </div>
+
+          <div class="adv-obj hidden" data-adv-map="ruins" data-adv-obj="ruins_boss" role="button" aria-label="유적 수호 보스" style="left:384px;top:224px;">
+            <span class="adv-obj-marker bubble-icon hidden" id="advMarkerRuinsBoss"></span>
+            <div class="adv-roam-sprite" id="advSpriteRuinsBoss"></div>
+            <div class="adv-obj-shadow" style="width:52px;"></div>
+            <span class="adv-obj-badge battle">유적 수호자</span>
+          </div>
+
+          <div class="adv-obj hidden" data-adv-map="ruins" data-adv-obj="ruins_dead_camp" role="button" aria-label="불 꺼진 야영 흔적" style="left:368px;top:128px;">
+            <span class="adv-obj-marker bubble-icon hidden" id="advMarkerRuinsCamp"></span>
+            <div class="adv-sprite-slot" id="advSpriteRuinsCamp"></div>
+            <div class="adv-obj-shadow" style="width:44px;"></div>
+            <span class="adv-obj-badge quest"><span data-i18n="label.ruins_dead_camp">불 꺼진 야영 흔적</span></span>
+          </div>
+
+          <div class="adv-obj hidden" data-adv-map="ruins" data-adv-obj="ruins_next_gate" role="button" aria-label="다음 마을로 가는 길" style="left:496px;top:128px;">
+            <span class="adv-obj-marker bubble-icon hidden" id="advMarkerRuinsNextGate"></span>
+            <div class="adv-sprite-slot" id="advSpriteRuinsNextGate"></div>
+            <div class="adv-obj-shadow" style="width:50px;"></div>
+            <span class="adv-obj-badge village"><span data-i18n="label.ruins_next_gate">다음 마을로 가는 길</span></span>
+          </div>
+
+          <div class="adv-obj hidden adv-glint-obj glint-hidden" data-adv-map="ruins" data-adv-obj="ruins_gold_1" role="button" aria-label="빛나는 물체" style="left:112px;top:848px;"><div class="adv-glint-visual" data-glint-theme="gold"></div></div>
+          <div class="adv-obj hidden adv-glint-obj glint-hidden" data-adv-map="ruins" data-adv-obj="ruins_gold_2" role="button" aria-label="빛나는 물체" style="left:656px;top:848px;"><div class="adv-glint-visual" data-glint-theme="gold"></div></div>
+          <div class="adv-obj hidden adv-glint-obj glint-hidden" data-adv-map="ruins" data-adv-obj="ruins_gold_3" role="button" aria-label="빛나는 물체" style="left:272px;top:336px;"><div class="adv-glint-visual" data-glint-theme="gold"></div></div>
+          <div class="adv-obj hidden adv-glint-obj glint-hidden" data-adv-map="ruins" data-adv-obj="ruins_gold_4" role="button" aria-label="빛나는 물체" style="left:496px;top:336px;"><div class="adv-glint-visual" data-glint-theme="gold"></div></div>
 
           <!-- 동행 중인 좀비 반려인간 팔로워 (대화 후 고양이 뒤를 졸졸 따라다님!) -->
           <div id="advFollowerActor" class="hidden" data-adv-obj="follower_wizard">
@@ -4222,7 +4299,7 @@
             <div id="advPortraitBox" class="adv-portrait-frame"></div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2 mb-1">
-                <span id="advSpeakerName" class="text-[11px] font-black text-[#fde047]">마법사냥이</span>
+                <span id="advSpeakerName" class="text-[11px] font-black text-[#fde047]">레온</span>
                 <span id="advDialogueProgress" class="text-[10px] text-[#94a3b8]">1 / 6</span>
                 <button id="btnAdvCloseDialogue" type="button" class="hidden w-7 h-7 rpg-metal-btn flex items-center justify-center shrink-0" aria-label="대화 닫기" title="닫기">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="w-4 h-4"><rect x="2" y="0" width="2" height="2" fill="#181020"/><rect x="12" y="0" width="2" height="2" fill="#181020"/><rect x="0" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="2" width="2" height="2" fill="#fef08a"/><rect x="4" y="2" width="2" height="2" fill="#181020"/><rect x="10" y="2" width="2" height="2" fill="#181020"/><rect x="12" y="2" width="2" height="2" fill="#fef08a"/><rect x="14" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="4" width="2" height="2" fill="#fef08a"/><rect x="6" y="4" width="4" height="2" fill="#181020"/><rect x="10" y="4" width="2" height="2" fill="#fef08a"/><rect x="12" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="6" width="2" height="2" fill="#181020"/><rect x="6" y="6" width="4" height="2" fill="#fef08a"/><rect x="10" y="6" width="2" height="2" fill="#181020"/><rect x="4" y="8" width="2" height="2" fill="#181020"/><rect x="6" y="8" width="4" height="2" fill="#fde047"/><rect x="10" y="8" width="2" height="2" fill="#181020"/><rect x="2" y="10" width="2" height="2" fill="#181020"/><rect x="4" y="10" width="2" height="2" fill="#fde047"/><rect x="6" y="10" width="4" height="2" fill="#181020"/><rect x="10" y="10" width="2" height="2" fill="#fde047"/><rect x="12" y="10" width="2" height="2" fill="#181020"/><rect x="0" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="12" width="2" height="2" fill="#fde047"/><rect x="4" y="12" width="2" height="2" fill="#181020"/><rect x="10" y="12" width="2" height="2" fill="#181020"/><rect x="12" y="12" width="2" height="2" fill="#fde047"/><rect x="14" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="14" width="2" height="2" fill="#181020"/><rect x="12" y="14" width="2" height="2" fill="#181020"/></svg>
@@ -4242,7 +4319,7 @@
           <div class="px-4 py-3 bg-[#261f40] border-b-2 border-[#3a305e] flex items-center justify-between gap-3">
             <div class="min-w-0">
               <div class="font-rpg text-[14px] font-bold text-[#fef3c7] flex items-center gap-2 leading-tight"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="adv-px-icon"><rect x="2" y="0" width="12" height="2" fill="#24140a"/><rect x="0" y="2" width="2" height="2" fill="#24140a"/><rect x="2" y="2" width="12" height="2" fill="#b45309"/><rect x="14" y="2" width="2" height="2" fill="#24140a"/><rect x="0" y="4" width="2" height="2" fill="#24140a"/><rect x="2" y="4" width="2" height="2" fill="#b45309"/><rect x="4" y="4" width="4" height="2" fill="#fef3c7"/><rect x="8" y="4" width="2" height="2" fill="#b45309"/><rect x="10" y="4" width="4" height="2" fill="#fef3c7"/><rect x="14" y="4" width="2" height="2" fill="#24140a"/><rect x="0" y="6" width="2" height="2" fill="#24140a"/><rect x="2" y="6" width="2" height="2" fill="#b45309"/><rect x="4" y="6" width="2" height="2" fill="#fef3c7"/><rect x="6" y="6" width="2" height="2" fill="#ef4444"/><rect x="8" y="6" width="2" height="2" fill="#b45309"/><rect x="10" y="6" width="4" height="2" fill="#fef3c7"/><rect x="14" y="6" width="2" height="2" fill="#24140a"/><rect x="0" y="8" width="2" height="2" fill="#24140a"/><rect x="2" y="8" width="12" height="2" fill="#b45309"/><rect x="14" y="8" width="2" height="2" fill="#24140a"/><rect x="0" y="10" width="2" height="2" fill="#24140a"/><rect x="2" y="10" width="2" height="2" fill="#b45309"/><rect x="4" y="10" width="4" height="2" fill="#fef3c7"/><rect x="8" y="10" width="2" height="2" fill="#b45309"/><rect x="10" y="10" width="4" height="2" fill="#fef3c7"/><rect x="14" y="10" width="2" height="2" fill="#24140a"/><rect x="0" y="12" width="2" height="2" fill="#24140a"/><rect x="2" y="12" width="12" height="2" fill="#b45309"/><rect x="14" y="12" width="2" height="2" fill="#24140a"/><rect x="2" y="14" width="12" height="2" fill="#24140a"/></svg><span data-i18n="notebook.title">고양이의 사건 수첩</span></div>
-              <div class="text-[10.5px] text-[#a9a2c4] mt-0.5 leading-tight" data-i18n="notebook.subtitle">챕터 1 · 마나숲 ~ 초승달 마을</div>
+              <div class="text-[10.5px] text-[#a9a2c4] mt-0.5 leading-tight" data-i18n="notebook.subtitle">챕터 1~2 · 마나숲 ~ 초승달 마을 ~ 옛 유적터</div>
             </div>
             <button id="btnCloseNotebook" type="button" class="w-8 h-8 rpg-metal-btn flex items-center justify-center shrink-0" aria-label="사건 수첩 닫기" title="닫기">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" class="w-4 h-4"><rect x="2" y="0" width="2" height="2" fill="#181020"/><rect x="12" y="0" width="2" height="2" fill="#181020"/><rect x="0" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="2" width="2" height="2" fill="#fef08a"/><rect x="4" y="2" width="2" height="2" fill="#181020"/><rect x="10" y="2" width="2" height="2" fill="#181020"/><rect x="12" y="2" width="2" height="2" fill="#fef08a"/><rect x="14" y="2" width="2" height="2" fill="#181020"/><rect x="2" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="4" width="2" height="2" fill="#fef08a"/><rect x="6" y="4" width="4" height="2" fill="#181020"/><rect x="10" y="4" width="2" height="2" fill="#fef08a"/><rect x="12" y="4" width="2" height="2" fill="#181020"/><rect x="4" y="6" width="2" height="2" fill="#181020"/><rect x="6" y="6" width="4" height="2" fill="#fef08a"/><rect x="10" y="6" width="2" height="2" fill="#181020"/><rect x="4" y="8" width="2" height="2" fill="#181020"/><rect x="6" y="8" width="4" height="2" fill="#fde047"/><rect x="10" y="8" width="2" height="2" fill="#181020"/><rect x="2" y="10" width="2" height="2" fill="#181020"/><rect x="4" y="10" width="2" height="2" fill="#fde047"/><rect x="6" y="10" width="4" height="2" fill="#181020"/><rect x="10" y="10" width="2" height="2" fill="#fde047"/><rect x="12" y="10" width="2" height="2" fill="#181020"/><rect x="0" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="12" width="2" height="2" fill="#fde047"/><rect x="4" y="12" width="2" height="2" fill="#181020"/><rect x="10" y="12" width="2" height="2" fill="#181020"/><rect x="12" y="12" width="2" height="2" fill="#fde047"/><rect x="14" y="12" width="2" height="2" fill="#181020"/><rect x="2" y="14" width="2" height="2" fill="#181020"/><rect x="12" y="14" width="2" height="2" fill="#181020"/></svg>
@@ -4269,7 +4346,7 @@
 
         <div class="prologue-cg-stage">
           <div class="prologue-cg-frame">
-            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=63" alt="프롤로그 장면" draggable="false" />
+            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=64" alt="프롤로그 장면" draggable="false" />
           </div>
         </div>
 
@@ -4278,7 +4355,7 @@
             <div id="prologuePortraitBox" class="adv-portrait-frame"></div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2 mb-1">
-                <span id="prologueSpeakerName" class="text-[11px] text-[#fde047]">마법사냥이</span>
+                <span id="prologueSpeakerName" class="text-[11px] text-[#fde047]">레온</span>
                 <span id="prologueProgress" class="text-[10px] text-[#94a3b8]">1 / 2</span>
               </div>
               <p id="prologueDialogueText" class="text-[12.5px] leading-[1.65] text-[#f5f3ff] min-h-[54px]"></p>
@@ -4386,9 +4463,39 @@
       "story.deep_open.1": "거대한 심연 마물을 물리쳤어! 이제 서쪽 갈래의 [마력 결정]도, 북쪽 [마나숲 북쪽 길]의 [마력 샘물]도 모두 찾을 수 있어!",
       "story.north_open.1": "속성 마물까지 거뜬히 뚫었어! 바로 앞 [마력 샘물]을 챙기면 반려인간을 되살릴 촉매가 다 모여!",
       "story.village_arrival.1": "우와, 드디어 [초승달 마을]에 도착했어! 숲속만 걷다가 사람 사는 냄새를 맡으니 좀 살 것 같네.",
-      "story.village_arrival.2": "으어어... 다행히 마을 경비병이 내 안색을 보고 그냥 야근 많이 한 마법사인 줄 알고 통과시켜 줬어...",
-      "story.village_arrival.3": "광장 양옆에 [달빛 잡화점(상점)]이랑 [모험가 길드], 그리고 [서브퀘스트 표지판]이 보이고, 북쪽 계단 위로는 [사냥터]로 이어지나 봐.",
-      "story.village_arrival.4": "좋아, 좀비 집사! 마을 구석구석 돌아다니면서 정보도 모으고 다음 모험을 준비하자!",
+      "story.village_arrival.2": "으어어... 저기 [초승달 선술집]... 만나기로 한 사람이... 거기 있을 거야...",
+      "story.village_arrival.3": "만나기로 한 사람? 좋아, 일단 [초승달 선술집]부터 가보자!",
+      "story.margo.intro.1": "잠깐, 그 민트빛 얼굴... 설마 루시안이야?! 맙소사, 하루 사이에 무슨 꼴을 당한 거야!",
+      "story.margo.intro.2": "으어어... 마고... 오랜만이야... 유통기한 지난 스크롤로... 일단 살아만 났어...",
+      "story.margo.intro.3": "크흑, 우아한 대마법사님이 좀비라니! 이 소문만 팔아도 금화 서른 닢은 족히 받겠는걸?",
+      "story.margo.intro.4": "야! 너 누구길래 내 집사 꼴을 보고 웃는 거야! 그보다 우리를 습격한 세력에 대해 알고 있어?",
+      "story.margo.intro.5": "어머, 말하는 고양이? 훗, 정보는 원래 선불이지만 루시안 외상 장부에 달아두고 특별히 알려줄게.",
+      "story.margo.intro.6": "사실 네 주머니를 노리는 수상한 세력이 움직이는 걸 내가 먼저 눈치채고, 루시안을 여기로 부른 거였어.",
+      "story.margo.intro.7": "그 녀석들, 마을 북쪽 [옛 유적터] 깊은 곳에 진을 치고 있는 걸 내 눈으로 똑똑히 봤어. 단서는 거기 있을 거야.",
+      "story.margo.intro.8": "그리고 루시안을 원래 인간으로 되돌리려면 [진정한 부활서]가 필요한데... 그 행방까진 나도 몰라.",
+      "story.margo.intro.9": "좋아, 두 가지 다 접수했어! 범인들도 쫓고, 진정한 부활서도 반드시 찾아낼 거야.",
+      "story.margo.intro.10": "그 전에 본격적으로 모험을 떠나려면 준비가 필요하겠지? (그리고 내 츄르도!) 바로 옆 [달빛 잡화점]부터 들르자!",
+      "story.margo.repeat": "흥, 추가 정보는 금화로 받을 거야. 일단 마을 북쪽 [옛 유적터] 깊은 곳부터 뒤져봐!",
+      "story.margo.after_camp": "벌써 다음 마을로 떴다고? 역시 돈 냄새 잘 맡는 녀석들이네. 동쪽 길 조심해서 따라가!",
+      "story.shop.mq3_intro.1": "어서 오세요! 어머, 그 목에 멘 보라색 주머니... 대단한 마도구네요!",
+      "story.shop.mq3_intro.2": "근데 주인 본인이 아니라서 안전장치가 마력을 절반만 열어두고 있어요. (현재 6×6)",
+      "story.shop.mq3_intro.3": "[옛 유적터]의 속성 마물들이 떨어뜨리는 원소구슬(화염·빙결·자연·번개)을 각 2개씩 모아오세요!",
+      "story.shop.mq3_intro.4": "구슬의 공명으로 주머니 봉인을 풀면 마법이 훨씬 넓고 강해질 거예요! (그리고 츄르는 서비스로 챙겨둘게요!)",
+      "story.shop.mq3_progress": "원소구슬을 모으는 중이네요! (불 {ruby}/2 · 물 {sapphire}/2 · 자연 {emerald}/2 · 번개 {topaz}/2) [옛 유적터]에서 구해오세요!",
+      "story.shop.mq3_unlock.1": "원소구슬 4종이 모두 모였네요! 자, 주머니에 공명을 불어넣습니다—!",
+      "story.shop.mq3_unlock.2": "우와앗! 주머니 안이 확 넓어졌어! 이제 보석 보드가 7×7로 커졌잖아!!",
+      "story.shop.mq3_unlock.3": "이제 더 큰 연쇄 마법도 거뜬하겠는걸! 약한 녀석들은 내 앞발로 싹 쓸어버리자!",
+      "story.shop.mq3_done": "주머니 마력이 7×7로 활짝 열렸어요! 다음 마을에서도 조심히 다녀오세요!",
+      "story.ruins.boss_intro.1": "으르르... 이 깊은 유적터의 안쪽은 아무도 지나갈 수 없다!",
+      "story.ruins.boss_intro.2": "저 녀석 뒤에 범인들의 진영이 있어! 돌파하고 흔적을 확인하자!",
+      "story.ruins.boss_clear": "해치웠다! 바로 안쪽에 모닥불과 야영 흔적이 보여. 어서 확인해보자!",
+      "story.ruins.dead_camp.1": "...모닥불이 완전히 식어 있어. 이미 며칠 전에 떠나버린 것 같아.",
+      "story.ruins.dead_camp.2": "주변엔 급히 철수한 짐과 찢어진 천 조각들뿐이야...",
+      "story.ruins.dead_camp.3": "으어어... 그래도... 동쪽 길로... 수레바퀴 자국이... 선명해...",
+      "story.ruins.dead_camp.4": "좋아! 이 흔적을 따라 동쪽 길 너머 다음 마을로 쫓아가자! [다음 마을로 가는 길]이 열렸어!",
+      "story.ruins.next_gate.1": "이 길 너머에 다음 마을이 있어! 수레바퀴 자국이 저쪽으로 이어져 있네.",
+      "story.ruins.next_gate.2": "(챕터 2 클리어! 다음 마을과 8×8 · 냥펀치 젤리는 챕터 3에서 이어집니다!)",
+      "obj.ruins_gold.pickup": "반짝이는 금화 {g}G를 주웠다! 유적 구석구석에 보물이 숨어 있네!",
       "obj.ambush.1": "야영지 한복판에 떨어진 마물 녀석! 지금 바로 마법으로 물리치자!",
       "obj.ambush.choice1": "야영지 습격 마물 처치하기",
       "obj.wizard.inspect.1": "(앞발로 망토를 들춰보니) …정말 미동도 없고, 망토 끝자락에 보라색 흑마법 그을음이 묻어 있어.",
@@ -4399,7 +4506,7 @@
       "obj.wizard.zombie_boss.1": "으어어어... 마력... 내 주머니... 물어뜯어 버리겠다...!!",
       "obj.wizard.zombie_boss.2": "으악?! 유통기한 지난 스크롤 부작용인가 봐! 완전히 폭주해서 달려들잖아!",
       "obj.wizard.zombie_boss.3": "어쩔 수 없지! 정신이 번쩍 들게 내 앞발 마법으로 한 대 혼내줘야겠어!",
-      "obj.wizard.zombie_boss.choice1": "폭주한 좀비 마법사 진정시키기",
+      "obj.wizard.zombie_boss.choice1": "폭주한 좀비 루시안 진정시키기",
       "obj.campfire.1": "아직 온기가 남아 있는 모닥불이야. 어젯밤엔 여기서 둥글게 말고 자는 게 천국이었는데.",
       "obj.campfire.2": "내 평화로운 캠핑을 망친 녀석들, 절대 용서 못 해.",
       "obj.feather.1": "(킁킁) ...콜록! 아주 비싼 향수 냄새랑 썩은 흑마법 냄새가 섞인 검은 깃털이야.",
@@ -4497,7 +4604,7 @@
       "task.clear_stage_1.title": "야영지를 습격한 마물 물리치기",
       "task.clear_stage_1.desc": "주머니 마법으로 첫 전투 승리 + 별 1개!",
       "task.clear_stage_1.lock": "먼저 주머니 챙기기",
-      "task.check_wizard.title": "쓰러진 반려인간 상태 확인하기",
+      "task.check_wizard.title": "쓰러진 루시안 상태 확인하기",
       "task.check_wizard.desc": "망토에 묻은 수상한 흔적을 자세히 살펴보자",
       "task.check_wizard.lock": "첫 습격 격퇴 필요",
       "task.clear_stage_2.title": "피에 이끌린 마물 물리치고 북쪽 길 열기",
@@ -4524,7 +4631,7 @@
       "task.collect_spring.title": "[북쪽 숲길] 마력 샘물 획득하기",
       "task.collect_spring.desc": "소생 스크롤 두 번째 촉매를 병에 담자!",
       "task.collect_spring.lock": "속성 마물 처치 필요",
-      "task.clear_stage_5.title": "[야영지] 폭주한 좀비 반려인간 진정시키기",
+      "task.clear_stage_5.title": "[야영지] 폭주한 좀비 루시안 진정시키기",
       "task.clear_stage_5.desc": "보스 2페이즈에서 현자의 수정구로 정신을 차리게 하자!",
       "task.clear_stage_5.lock": "소생 스크롤 필요",
       "task.go_to_village.title": "[북쪽 끝] 반려인간과 함께 초승달 마을로 가기",
@@ -4533,7 +4640,7 @@
       "offscreen.default": "! 메인 이벤트",
       "offscreen.claim_pouch": "! 마법사의 주머니",
       "offscreen.clear_stage_1": "야영지 습격 마물",
-      "offscreen.check_wizard": "! 쓰러진 반려인간",
+      "offscreen.check_wizard": "! 쓰러진 루시안",
       "offscreen.clear_stage_2": "피에 이끌린 마물",
       "offscreen.inspect_footprints": "! 수상한 발자국",
       "offscreen.inspect_staff": "! 부러진 지팡이",
@@ -4542,15 +4649,17 @@
       "offscreen.clear_stage_4": "속성 마물",
       "offscreen.collect_spring": "! 마력 샘물",
       "offscreen.zombie_scroll": "! 야영 텐트 (소생)",
-      "offscreen.clear_stage_5": "폭주한 좀비 마법사",
+      "offscreen.clear_stage_5": "폭주한 좀비 루시안",
       "offscreen.go_to_village": "▲ 초승달 마을로",
       "map.campsite": "마나숲 야영지",
       "map.north_trail": "마나숲 남쪽 길",
       "map.forest_deep": "마나숲 깊은 곳",
       "map.forest_north": "마나숲 북쪽 길",
       "map.village": "초승달 마을",
+      "map.ruins": "옛 유적터",
+      "map.ruins_deep": "옛 유적터 깊은 곳",
       "toast.gold_gain": "+{n}G 획득!",
-      "toast.wizard_joined": "좀비 반려인간이 동행합니다!",
+      "toast.wizard_joined": "좀비가 된 루시안이 동행합니다!",
       "toast.sniff_found": "킁킁! 주변에서 수상한 흔적 {n}곳을 감지했어!",
       "toast.sniff_none": "킁킁... 주변엔 더 이상 수상한 냄새가 안 나.",
       "toast.sheet_synced": "시트 텍스트 {n}건 반영 완료!",
@@ -4558,8 +4667,8 @@
       "label.ambush": "야영지 습격 마물",
       "label.patrol": "피에 이끌린 마물",
       "label.tent": "야영 텐트",
-      "label.wizard_fallen": "쓰러진 반려인간",
-      "label.wizard_zombie": "좀비 반려인간",
+      "label.wizard_fallen": "쓰러진 루시안",
+      "label.wizard_zombie": "좀비가 된 루시안",
       "label.campfire": "모닥불",
       "label.pouch": "마법사의 주머니",
       "label.feather": "수상한 깃털",
@@ -4579,11 +4688,15 @@
       "label.north_shrine": "이끼 낀 경계석",
       "label.north_patrol": "마을 길목 파수 마물",
       "label.village_gate": "초승달 마을",
-      "label.village_hunting": "사냥터",
+      "label.village_hunting": "옛 유적터",
       "label.village_shop": "달빛 잡화점",
-      "label.village_guild": "모험가 길드",
+      "label.village_tavern": "초승달 선술집",
+      "label.village_guild": "초승달 선술집",
       "label.village_board": "의뢰 표지판",
       "label.forest_return_gate": "마나숲 숲길 입구",
+      "label.ruins_return_gate": "초승달 마을로",
+      "label.ruins_dead_camp": "불 꺼진 야영 흔적",
+      "label.ruins_next_gate": "다음 마을로 가는 길",
       "label.barrier_manual": "결계 안내서",
       "label.sleep_vial": "수면제 빈 병",
       "label.snack_box": "간식 상자",
@@ -4643,13 +4756,13 @@
       "monster.glacier": "심연 빙골렘",
       "monster.thorn": "덩굴 망령",
       "monster.volt": "황혼 집행자",
-      "monster.zombie_boss": "폭주한 좀비 마법사",
+      "monster.zombie_boss": "폭주한 좀비 루시안",
       "monster.element_lord": "심연의 원소 군주",
       "stage.monster.1": "길막 마물",
       "stage.monster.2": "깊은 숲 마물",
       "stage.monster.3": "두루마리 수호 마물",
       "stage.monster.4": "피에 이끌린 마물",
-      "stage.monster.5": "폭주한 좀비 마법사",
+      "stage.monster.5": "폭주한 좀비 루시안",
       "stage.monster.6": "속성 마물 무리",
       "stage.monster.7": "폭풍의 마력 정령",
       "stage.monster.8": "심연의 원소 군주",
@@ -4687,8 +4800,10 @@
       "stage.sub.endless_time": "⏱ 타임어택 · 속성 웨이브",
       "stage.sub.endless_moves": "속성 잠금 웨이브",
       "app.title": "마법사의 주머니 · HD-2D",
-      "speaker.cat": "마법사냥이",
-      "speaker.zombie": "좀비 반려인간",
+      "speaker.cat": "레온",
+      "speaker.zombie": "좀비가 된 루시안",
+      "speaker.margo": "마고",
+      "speaker.shopkeeper": "잡화점 주인",
       "ui.prologue_badge": "PROLOGUE",
       "ui.skip": "건너뛰기",
       "ui.tap_next": "▼ 터치하여 계속",
@@ -4853,160 +4968,190 @@
     };
 
     const GAME_TEXT_META = {
-      "prologue.scene1": { speaker: "마법사냥이", mood: "normal" },
-      "prologue.scene2": { speaker: "마법사냥이", mood: "normal" },
-      "campsite.forced.1": { speaker: "마법사냥이", mood: "normal" },
-      "campsite.forced.2": { speaker: "마법사냥이", mood: "angry" },
-      "campsite.forced.3": { speaker: "마법사냥이", mood: "shock" },
-      "pouch.barrier.1": { speaker: "마법사냥이", mood: "shock" },
-      "pouch.barrier.2": { speaker: "마법사냥이", mood: "shock" },
-      "pouch.barrier.3": { speaker: "마법사냥이", mood: "normal" },
-      "pouch.barrier.4": { speaker: "마법사냥이", mood: "smug" },
-      "pouch.ambush.drop": { speaker: "마법사냥이", mood: "shock" },
-      "story.road_open.1": { speaker: "마법사냥이", mood: "smug" },
-      "story.road_open.2": { speaker: "마법사냥이", mood: "normal" },
-      "story.zombie_join.1": { speaker: "좀비 반려인간", mood: "zombie" },
-      "story.zombie_join.2": { speaker: "마법사냥이", mood: "smug" },
-      "story.zombie_join.3": { speaker: "좀비 반려인간", mood: "zombie" },
-      "story.zombie_join.4": { speaker: "마법사냥이", mood: "smug" },
-      "story.village_open.1": { speaker: "마법사냥이", mood: "smug" },
-      "story.deep_open.1": { speaker: "마법사냥이", mood: "smug" },
-      "story.north_open.1": { speaker: "마법사냥이", mood: "smug" },
-      "story.village_arrival.1": { speaker: "마법사냥이", mood: "sparkle" },
-      "story.village_arrival.2": { speaker: "좀비 반려인간", mood: "zombie" },
-      "story.village_arrival.3": { speaker: "마법사냥이", mood: "normal" },
-      "story.village_arrival.4": { speaker: "마법사냥이", mood: "smug" },
-      "obj.ambush.1": { speaker: "마법사냥이", mood: "angry" },
-      "obj.wizard.inspect.1": { speaker: "마법사냥이", mood: "shock" },
-      "obj.wizard.inspect.2": { speaker: "마법사냥이", mood: "angry" },
-      "obj.wizard.inspect.3_has_pouch": { speaker: "마법사냥이", mood: "normal" },
-      "obj.wizard.inspect.3_no_pouch": { speaker: "마법사냥이", mood: "normal" },
-      "obj.wizard.still_down": { speaker: "마법사냥이", mood: "normal" },
-      "obj.wizard.zombie_boss.1": { speaker: "좀비 반려인간", mood: "zombie" },
-      "obj.wizard.zombie_boss.2": { speaker: "마법사냥이", mood: "shock" },
-      "obj.wizard.zombie_boss.3": { speaker: "마법사냥이", mood: "angry" },
-      "obj.campfire.1": { speaker: "마법사냥이", mood: "normal" },
-      "obj.campfire.2": { speaker: "마법사냥이", mood: "angry" },
-      "obj.feather.1": { speaker: "마법사냥이", mood: "normal" },
-      "obj.feather.2": { speaker: "마법사냥이", mood: "shock" },
-      "obj.tent.before_staff": { speaker: "마법사냥이", mood: "normal" },
-      "obj.tent.scroll.1": { speaker: "마법사냥이", mood: "smug" },
-      "obj.tent.scroll.2": { speaker: "마법사냥이", mood: "shock" },
-      "obj.tent.scroll.3": { speaker: "마법사냥이", mood: "smug" },
-      "obj.tent.scroll.4": { speaker: "좀비 반려인간", mood: "zombie" },
-      "obj.tent.scroll.5": { speaker: "마법사냥이", mood: "shock" },
-      "obj.tent.need_star": { speaker: "마법사냥이", mood: "smug" },
-      "obj.tent.used": { speaker: "마법사냥이", mood: "normal" },
-      "obj.patrol.no_pouch": { speaker: "마법사냥이", mood: "angry" },
-      "obj.patrol.need_s1": { speaker: "마법사냥이", mood: "angry" },
-      "obj.patrol.battle": { speaker: "마법사냥이", mood: "smug" },
-      "obj.footprints.1": { speaker: "마법사냥이", mood: "normal" },
-      "obj.footprints.2": { speaker: "마법사냥이", mood: "shock" },
-      "obj.staff.inspect.1": { speaker: "마법사냥이", mood: "shock" },
-      "obj.staff.inspect.2": { speaker: "마법사냥이", mood: "angry" },
-      "obj.staff.inspect.3": { speaker: "마법사냥이", mood: "smug" },
-      "obj.staff.need_star": { speaker: "마법사냥이", mood: "normal" },
-      "obj.staff.done": { speaker: "마법사냥이", mood: "normal" },
-      "obj.signpost.1": { speaker: "마법사냥이", mood: "normal" },
-      "obj.signpost.2": { speaker: "마법사냥이", mood: "shock" },
-      "obj.trail_patrol.need_wizard": { speaker: "마법사냥이", mood: "angry" },
-      "obj.trail_patrol.battle": { speaker: "마법사냥이", mood: "smug" },
-      "obj.village_gate.ask": { speaker: "마법사냥이", mood: "smug" },
-      "obj.follower.forest.1": { speaker: "좀비 반려인간", mood: "zombie" },
-      "obj.follower.forest.2": { speaker: "마법사냥이", mood: "normal" },
-      "obj.follower.village.1": { speaker: "좀비 반려인간", mood: "zombie" },
-      "obj.follower.village.2": { speaker: "마법사냥이", mood: "sparkle" },
-      "obj.village_shop.1": { speaker: "마법사냥이", mood: "sparkle" },
-      "obj.village_shop.2": { speaker: "좀비 반려인간", mood: "zombie" },
-      "obj.village_guild.1": { speaker: "마법사냥이", mood: "normal" },
-      "obj.village_guild.2": { speaker: "좀비 반려인간", mood: "zombie" },
-      "obj.village_board.1": { speaker: "마법사냥이", mood: "normal" },
-      "obj.village_board.2": { speaker: "마법사냥이", mood: "smug" },
-      "obj.village_hunting.ask": { speaker: "마법사냥이", mood: "smug" },
-      "obj.forest_return.ask": { speaker: "마법사냥이", mood: "normal" },
-      "obj.deep_forest_gate.ask": { speaker: "마법사냥이", mood: "normal" },
-      "obj.deep_to_south_gate.ask": { speaker: "마법사냥이", mood: "normal" },
-      "obj.deep_to_north_gate.ask": { speaker: "마법사냥이", mood: "smug" },
-      "obj.deep_elite.battle": { speaker: "마법사냥이", mood: "smug" },
-      "obj.deep_gold.pickup": { speaker: "마법사냥이", mood: "sparkle" },
-      "obj.deep_watcher.1": { speaker: "마법사냥이", mood: "shock" },
-      "obj.deep_watcher.2": { speaker: "마법사냥이", mood: "normal" },
-      "obj.north_to_deep_gate.ask": { speaker: "마법사냥이", mood: "normal" },
-      "obj.north_gold.pickup": { speaker: "마법사냥이", mood: "sparkle" },
-      "obj.north_note.1": { speaker: "마법사냥이", mood: "normal" },
-      "obj.north_note.2": { speaker: "마법사냥이", mood: "shock" },
-      "obj.north_shrine.1": { speaker: "마법사냥이", mood: "normal" },
-      "obj.north_patrol.battle": { speaker: "마법사냥이", mood: "smug" },
-      "obj.tent.need_catalysts": { speaker: "마법사냥이", mood: "normal" },
-      "obj.village_gate.need_wizard": { speaker: "마법사냥이", mood: "normal" },
-      "obj.barrier_manual.1": { speaker: "마법사냥이", mood: "shock" },
-      "obj.barrier_manual.2": { speaker: "마법사냥이", mood: "smug" },
-      "obj.sleep_vial.1": { speaker: "마법사냥이", mood: "normal" },
-      "obj.sleep_vial.2": { speaker: "마법사냥이", mood: "shock" },
-      "obj.snack_box.1": { speaker: "마법사냥이", mood: "sparkle" },
-      "obj.snack_box.2": { speaker: "마법사냥이", mood: "normal" },
-      "obj.thief_memo.1": { speaker: "마법사냥이", mood: "shock" },
-      "obj.thief_memo.2": { speaker: "마법사냥이", mood: "normal" },
-      "obj.herb_bush.pickup": { speaker: "마법사냥이", mood: "sparkle" },
-      "obj.herb_bush.empty": { speaker: "마법사냥이", mood: "normal" },
-      "obj.mana_crystal.pickup": { speaker: "마법사냥이", mood: "sparkle" },
-      "obj.glow_mushrooms.pickup": { speaker: "마법사냥이", mood: "sparkle" },
-      "obj.glow_mushrooms.empty": { speaker: "마법사냥이", mood: "normal" },
-      "obj.mana_spring.pickup": { speaker: "마법사냥이", mood: "sparkle" },
-      "notebook.need_star_msg": { speaker: "마법사냥이", mood: "normal" },
-      "campsite.wakeup.1": { speaker: "마법사냥이", mood: "shock" },
-      "campsite.wakeup.2": { speaker: "마법사냥이", mood: "angry" },
-      "obj.wizard.v42.down": { speaker: "마법사냥이", mood: "normal" },
-      "obj.pouch.pre": { speaker: "마법사냥이", mood: "shock" },
-      "obj.pouch.post.1": { speaker: "마법사냥이", mood: "shock" },
-      "obj.pouch.post.2": { speaker: "마법사냥이", mood: "normal" },
-      "obj.campfire.v42.1": { speaker: "마법사냥이", mood: "normal" },
-      "obj.campfire.v42.2": { speaker: "마법사냥이", mood: "angry" },
-      "obj.tent.v42.1": { speaker: "마법사냥이", mood: "sparkle" },
-      "obj.tent.v42.2": { speaker: "마법사냥이", mood: "normal" },
-      "obj.storage_box.1": { speaker: "마법사냥이", mood: "normal" },
-      "obj.storage_box.2": { speaker: "마법사냥이", mood: "shock" },
-      "obj.storage_box.empty": { speaker: "마법사냥이", mood: "normal" },
-      "obj.feather.v42.1": { speaker: "마법사냥이", mood: "normal" },
-      "obj.feather.v42.2": { speaker: "마법사냥이", mood: "shock" },
-      "camp.block.need_storage": { speaker: "마법사냥이", mood: "normal" },
-      "camp.block.need_pouch": { speaker: "마법사냥이", mood: "normal" },
-      "camp.block.need_more": { speaker: "마법사냥이", mood: "normal" },
-      "camp.unlocked": { speaker: "마법사냥이", mood: "smug" },
-      "obj.south_monster.intro.1": { speaker: "마법사냥이", mood: "shock" },
-      "obj.south_monster.intro.2": { speaker: "마법사냥이", mood: "smug" },
-      "obj.south_monster.battle": { speaker: "마법사냥이", mood: "angry" },
-      "story.after_s1.1": { speaker: "마법사냥이", mood: "smug" },
-      "story.after_s1.2": { speaker: "마법사냥이", mood: "normal" },
-      "obj.footprints.v42.1": { speaker: "마법사냥이", mood: "normal" },
-      "obj.footprints.v42.2": { speaker: "마법사냥이", mood: "shock" },
-      "obj.center_monster.forced": { speaker: "마법사냥이", mood: "shock" },
-      "obj.mud_note.1": { speaker: "마법사냥이", mood: "normal" },
-      "obj.mud_note.2": { speaker: "마법사냥이", mood: "angry" },
-      "obj.west_monster.battle": { speaker: "마법사냥이", mood: "angry" },
-      "obj.revive_scroll.blocked.1": { speaker: "마법사냥이", mood: "sparkle" },
-      "obj.revive_scroll.blocked.2": { speaker: "마법사냥이", mood: "angry" },
-      "obj.revive_scroll.pickup.1": { speaker: "마법사냥이", mood: "smug" },
-      "obj.revive_scroll.pickup.2": { speaker: "마법사냥이", mood: "sparkle" },
-      "obj.east_gaze.1": { speaker: "마법사냥이", mood: "shock" },
-      "obj.east_gaze.2": { speaker: "마법사냥이", mood: "normal" },
-      "obj.signpost.v42.1": { speaker: "마법사냥이", mood: "normal" },
-      "obj.signpost.v42.2": { speaker: "마법사냥이", mood: "normal" },
-      "obj.village_gate.need_wizard.v42": { speaker: "마법사냥이", mood: "normal" },
-      "story.blood_fiend_spot.1": { speaker: "마법사냥이", mood: "shock" },
-      "story.blood_fiend_spot.2": { speaker: "마법사냥이", mood: "angry" },
-      "obj.blood_fiend.battle": { speaker: "마법사냥이", mood: "angry" },
-      "story.after_s4": { speaker: "마법사냥이", mood: "smug" },
-      "obj.wizard.revive_after.1": { speaker: "좀비 반려인간", mood: "zombie" },
-      "obj.wizard.revive_after.2": { speaker: "마법사냥이", mood: "shock" },
-      "tut.s1.board.1": { speaker: "마법사냥이", mood: "sparkle" },
-      "tut.s1.board.2": { speaker: "마법사냥이", mood: "smug" },
-      "tut.s2.rule": { speaker: "마법사냥이", mood: "normal" },
-      "tut.done.s1": { speaker: "마법사냥이", mood: "smug" },
-      "tut.done.s2": { speaker: "마법사냥이", mood: "smug" },
-      "tut.done.s3": { speaker: "마법사냥이", mood: "sparkle" },
-      "tut.done.s4": { speaker: "마법사냥이", mood: "angry" },
-      "tut.done.s5": { speaker: "마법사냥이", mood: "angry" }
+      "prologue.scene1": { speaker: "레온", mood: "normal" },
+      "prologue.scene2": { speaker: "레온", mood: "normal" },
+      "campsite.forced.1": { speaker: "레온", mood: "normal" },
+      "campsite.forced.2": { speaker: "레온", mood: "angry" },
+      "campsite.forced.3": { speaker: "레온", mood: "shock" },
+      "pouch.barrier.1": { speaker: "레온", mood: "shock" },
+      "pouch.barrier.2": { speaker: "레온", mood: "shock" },
+      "pouch.barrier.3": { speaker: "레온", mood: "normal" },
+      "pouch.barrier.4": { speaker: "레온", mood: "smug" },
+      "pouch.ambush.drop": { speaker: "레온", mood: "shock" },
+      "story.road_open.1": { speaker: "레온", mood: "smug" },
+      "story.road_open.2": { speaker: "레온", mood: "normal" },
+      "story.zombie_join.1": { speaker: "좀비가 된 루시안", mood: "zombie" },
+      "story.zombie_join.2": { speaker: "레온", mood: "smug" },
+      "story.zombie_join.3": { speaker: "좀비가 된 루시안", mood: "zombie" },
+      "story.zombie_join.4": { speaker: "레온", mood: "smug" },
+      "story.village_open.1": { speaker: "레온", mood: "smug" },
+      "story.deep_open.1": { speaker: "레온", mood: "smug" },
+      "story.north_open.1": { speaker: "레온", mood: "smug" },
+      "story.village_arrival.1": { speaker: "레온", mood: "sparkle" },
+      "story.village_arrival.2": { speaker: "좀비가 된 루시안", mood: "zombie" },
+      "story.village_arrival.3": { speaker: "레온", mood: "normal" },
+      "story.margo.intro.1": { speaker: "마고", mood: "margo" },
+      "story.margo.intro.2": { speaker: "좀비가 된 루시안", mood: "zombie" },
+      "story.margo.intro.3": { speaker: "마고", mood: "margo" },
+      "story.margo.intro.4": { speaker: "레온", mood: "angry" },
+      "story.margo.intro.5": { speaker: "마고", mood: "margo" },
+      "story.margo.intro.6": { speaker: "마고", mood: "margo" },
+      "story.margo.intro.7": { speaker: "마고", mood: "margo" },
+      "story.margo.intro.8": { speaker: "마고", mood: "margo" },
+      "story.margo.intro.9": { speaker: "레온", mood: "smug" },
+      "story.margo.intro.10": { speaker: "레온", mood: "sparkle" },
+      "story.margo.repeat": { speaker: "마고", mood: "margo" },
+      "story.margo.after_camp": { speaker: "마고", mood: "margo" },
+      "story.shop.mq3_intro.1": { speaker: "잡화점 주인", mood: "shopkeeper" },
+      "story.shop.mq3_intro.2": { speaker: "잡화점 주인", mood: "shopkeeper" },
+      "story.shop.mq3_intro.3": { speaker: "잡화점 주인", mood: "shopkeeper" },
+      "story.shop.mq3_intro.4": { speaker: "잡화점 주인", mood: "shopkeeper" },
+      "story.shop.mq3_progress": { speaker: "잡화점 주인", mood: "shopkeeper" },
+      "story.shop.mq3_unlock.1": { speaker: "잡화점 주인", mood: "shopkeeper" },
+      "story.shop.mq3_unlock.2": { speaker: "레온", mood: "sparkle" },
+      "story.shop.mq3_unlock.3": { speaker: "레온", mood: "smug" },
+      "story.shop.mq3_done": { speaker: "잡화점 주인", mood: "shopkeeper" },
+      "story.ruins.boss_intro.1": { speaker: "레온", mood: "shock" },
+      "story.ruins.boss_intro.2": { speaker: "레온", mood: "angry" },
+      "story.ruins.boss_clear": { speaker: "레온", mood: "smug" },
+      "story.ruins.dead_camp.1": { speaker: "레온", mood: "normal" },
+      "story.ruins.dead_camp.2": { speaker: "레온", mood: "shock" },
+      "story.ruins.dead_camp.3": { speaker: "좀비가 된 루시안", mood: "zombie" },
+      "story.ruins.dead_camp.4": { speaker: "레온", mood: "smug" },
+      "story.ruins.next_gate.1": { speaker: "레온", mood: "normal" },
+      "story.ruins.next_gate.2": { speaker: "레온", mood: "sparkle" },
+      "obj.ruins_gold.pickup": { speaker: "레온", mood: "sparkle" },
+      "obj.ambush.1": { speaker: "레온", mood: "angry" },
+      "obj.wizard.inspect.1": { speaker: "레온", mood: "shock" },
+      "obj.wizard.inspect.2": { speaker: "레온", mood: "angry" },
+      "obj.wizard.inspect.3_has_pouch": { speaker: "레온", mood: "normal" },
+      "obj.wizard.inspect.3_no_pouch": { speaker: "레온", mood: "normal" },
+      "obj.wizard.still_down": { speaker: "레온", mood: "normal" },
+      "obj.wizard.zombie_boss.1": { speaker: "좀비가 된 루시안", mood: "zombie" },
+      "obj.wizard.zombie_boss.2": { speaker: "레온", mood: "shock" },
+      "obj.wizard.zombie_boss.3": { speaker: "레온", mood: "angry" },
+      "obj.campfire.1": { speaker: "레온", mood: "normal" },
+      "obj.campfire.2": { speaker: "레온", mood: "angry" },
+      "obj.feather.1": { speaker: "레온", mood: "normal" },
+      "obj.feather.2": { speaker: "레온", mood: "shock" },
+      "obj.tent.before_staff": { speaker: "레온", mood: "normal" },
+      "obj.tent.scroll.1": { speaker: "레온", mood: "smug" },
+      "obj.tent.scroll.2": { speaker: "레온", mood: "shock" },
+      "obj.tent.scroll.3": { speaker: "레온", mood: "smug" },
+      "obj.tent.scroll.4": { speaker: "좀비가 된 루시안", mood: "zombie" },
+      "obj.tent.scroll.5": { speaker: "레온", mood: "shock" },
+      "obj.tent.need_star": { speaker: "레온", mood: "smug" },
+      "obj.tent.used": { speaker: "레온", mood: "normal" },
+      "obj.patrol.no_pouch": { speaker: "레온", mood: "angry" },
+      "obj.patrol.need_s1": { speaker: "레온", mood: "angry" },
+      "obj.patrol.battle": { speaker: "레온", mood: "smug" },
+      "obj.footprints.1": { speaker: "레온", mood: "normal" },
+      "obj.footprints.2": { speaker: "레온", mood: "shock" },
+      "obj.staff.inspect.1": { speaker: "레온", mood: "shock" },
+      "obj.staff.inspect.2": { speaker: "레온", mood: "angry" },
+      "obj.staff.inspect.3": { speaker: "레온", mood: "smug" },
+      "obj.staff.need_star": { speaker: "레온", mood: "normal" },
+      "obj.staff.done": { speaker: "레온", mood: "normal" },
+      "obj.signpost.1": { speaker: "레온", mood: "normal" },
+      "obj.signpost.2": { speaker: "레온", mood: "shock" },
+      "obj.trail_patrol.need_wizard": { speaker: "레온", mood: "angry" },
+      "obj.trail_patrol.battle": { speaker: "레온", mood: "smug" },
+      "obj.village_gate.ask": { speaker: "레온", mood: "smug" },
+      "obj.follower.forest.1": { speaker: "좀비가 된 루시안", mood: "zombie" },
+      "obj.follower.forest.2": { speaker: "레온", mood: "normal" },
+      "obj.follower.village.1": { speaker: "좀비가 된 루시안", mood: "zombie" },
+      "obj.follower.village.2": { speaker: "레온", mood: "sparkle" },
+      "obj.village_shop.1": { speaker: "레온", mood: "sparkle" },
+      "obj.village_shop.2": { speaker: "좀비가 된 루시안", mood: "zombie" },
+      "obj.village_guild.1": { speaker: "레온", mood: "normal" },
+      "obj.village_guild.2": { speaker: "좀비가 된 루시안", mood: "zombie" },
+      "obj.village_board.1": { speaker: "레온", mood: "normal" },
+      "obj.village_board.2": { speaker: "레온", mood: "smug" },
+      "obj.village_hunting.ask": { speaker: "레온", mood: "smug" },
+      "obj.forest_return.ask": { speaker: "레온", mood: "normal" },
+      "obj.deep_forest_gate.ask": { speaker: "레온", mood: "normal" },
+      "obj.deep_to_south_gate.ask": { speaker: "레온", mood: "normal" },
+      "obj.deep_to_north_gate.ask": { speaker: "레온", mood: "smug" },
+      "obj.deep_elite.battle": { speaker: "레온", mood: "smug" },
+      "obj.deep_gold.pickup": { speaker: "레온", mood: "sparkle" },
+      "obj.deep_watcher.1": { speaker: "레온", mood: "shock" },
+      "obj.deep_watcher.2": { speaker: "레온", mood: "normal" },
+      "obj.north_to_deep_gate.ask": { speaker: "레온", mood: "normal" },
+      "obj.north_gold.pickup": { speaker: "레온", mood: "sparkle" },
+      "obj.north_note.1": { speaker: "레온", mood: "normal" },
+      "obj.north_note.2": { speaker: "레온", mood: "shock" },
+      "obj.north_shrine.1": { speaker: "레온", mood: "normal" },
+      "obj.north_patrol.battle": { speaker: "레온", mood: "smug" },
+      "obj.tent.need_catalysts": { speaker: "레온", mood: "normal" },
+      "obj.village_gate.need_wizard": { speaker: "레온", mood: "normal" },
+      "obj.barrier_manual.1": { speaker: "레온", mood: "shock" },
+      "obj.barrier_manual.2": { speaker: "레온", mood: "smug" },
+      "obj.sleep_vial.1": { speaker: "레온", mood: "normal" },
+      "obj.sleep_vial.2": { speaker: "레온", mood: "shock" },
+      "obj.snack_box.1": { speaker: "레온", mood: "sparkle" },
+      "obj.snack_box.2": { speaker: "레온", mood: "normal" },
+      "obj.thief_memo.1": { speaker: "레온", mood: "shock" },
+      "obj.thief_memo.2": { speaker: "레온", mood: "normal" },
+      "obj.herb_bush.pickup": { speaker: "레온", mood: "sparkle" },
+      "obj.herb_bush.empty": { speaker: "레온", mood: "normal" },
+      "obj.mana_crystal.pickup": { speaker: "레온", mood: "sparkle" },
+      "obj.glow_mushrooms.pickup": { speaker: "레온", mood: "sparkle" },
+      "obj.glow_mushrooms.empty": { speaker: "레온", mood: "normal" },
+      "obj.mana_spring.pickup": { speaker: "레온", mood: "sparkle" },
+      "notebook.need_star_msg": { speaker: "레온", mood: "normal" },
+      "campsite.wakeup.1": { speaker: "레온", mood: "shock" },
+      "campsite.wakeup.2": { speaker: "레온", mood: "angry" },
+      "obj.wizard.v42.down": { speaker: "레온", mood: "normal" },
+      "obj.pouch.pre": { speaker: "레온", mood: "shock" },
+      "obj.pouch.post.1": { speaker: "레온", mood: "shock" },
+      "obj.pouch.post.2": { speaker: "레온", mood: "normal" },
+      "obj.campfire.v42.1": { speaker: "레온", mood: "normal" },
+      "obj.campfire.v42.2": { speaker: "레온", mood: "angry" },
+      "obj.tent.v42.1": { speaker: "레온", mood: "sparkle" },
+      "obj.tent.v42.2": { speaker: "레온", mood: "normal" },
+      "obj.storage_box.1": { speaker: "레온", mood: "normal" },
+      "obj.storage_box.2": { speaker: "레온", mood: "shock" },
+      "obj.storage_box.empty": { speaker: "레온", mood: "normal" },
+      "obj.feather.v42.1": { speaker: "레온", mood: "normal" },
+      "obj.feather.v42.2": { speaker: "레온", mood: "shock" },
+      "camp.block.need_storage": { speaker: "레온", mood: "normal" },
+      "camp.block.need_pouch": { speaker: "레온", mood: "normal" },
+      "camp.block.need_more": { speaker: "레온", mood: "normal" },
+      "camp.unlocked": { speaker: "레온", mood: "smug" },
+      "obj.south_monster.intro.1": { speaker: "레온", mood: "shock" },
+      "obj.south_monster.intro.2": { speaker: "레온", mood: "smug" },
+      "obj.south_monster.battle": { speaker: "레온", mood: "angry" },
+      "story.after_s1.1": { speaker: "레온", mood: "smug" },
+      "story.after_s1.2": { speaker: "레온", mood: "normal" },
+      "obj.footprints.v42.1": { speaker: "레온", mood: "normal" },
+      "obj.footprints.v42.2": { speaker: "레온", mood: "shock" },
+      "obj.center_monster.forced": { speaker: "레온", mood: "shock" },
+      "obj.mud_note.1": { speaker: "레온", mood: "normal" },
+      "obj.mud_note.2": { speaker: "레온", mood: "angry" },
+      "obj.west_monster.battle": { speaker: "레온", mood: "angry" },
+      "obj.revive_scroll.blocked.1": { speaker: "레온", mood: "sparkle" },
+      "obj.revive_scroll.blocked.2": { speaker: "레온", mood: "angry" },
+      "obj.revive_scroll.pickup.1": { speaker: "레온", mood: "smug" },
+      "obj.revive_scroll.pickup.2": { speaker: "레온", mood: "sparkle" },
+      "obj.east_gaze.1": { speaker: "레온", mood: "shock" },
+      "obj.east_gaze.2": { speaker: "레온", mood: "normal" },
+      "obj.signpost.v42.1": { speaker: "레온", mood: "normal" },
+      "obj.signpost.v42.2": { speaker: "레온", mood: "normal" },
+      "obj.village_gate.need_wizard.v42": { speaker: "레온", mood: "normal" },
+      "story.blood_fiend_spot.1": { speaker: "레온", mood: "shock" },
+      "story.blood_fiend_spot.2": { speaker: "레온", mood: "angry" },
+      "obj.blood_fiend.battle": { speaker: "레온", mood: "angry" },
+      "story.after_s4": { speaker: "레온", mood: "smug" },
+      "obj.wizard.revive_after.1": { speaker: "좀비가 된 루시안", mood: "zombie" },
+      "obj.wizard.revive_after.2": { speaker: "레온", mood: "shock" },
+      "tut.s1.board.1": { speaker: "레온", mood: "sparkle" },
+      "tut.s1.board.2": { speaker: "레온", mood: "smug" },
+      "tut.s2.rule": { speaker: "레온", mood: "normal" },
+      "tut.done.s1": { speaker: "레온", mood: "smug" },
+      "tut.done.s2": { speaker: "레온", mood: "smug" },
+      "tut.done.s3": { speaker: "레온", mood: "sparkle" },
+      "tut.done.s4": { speaker: "레온", mood: "angry" },
+      "tut.done.s5": { speaker: "레온", mood: "angry" }
     };
 
     const DEFAULT_GAME_TEXT = Object.assign({}, GAME_TEXT);
@@ -5053,9 +5198,18 @@
       return s;
     }
 
+    function normalizeSpeakerName(raw) {
+      const s = String(raw == null ? '' : raw).trim();
+      if (!s || s === '-') return '';
+      if (s === '마법사냥이') return t('speaker.cat');
+      if (s === '좀비 반려인간') return t('speaker.zombie');
+      if (s === '폭주한 좀비 마법사') return t('monster.zombie_boss');
+      return s;
+    }
+
     function dLine(key, fallbackSpeaker = '', fallbackMood = 'normal', vars = null, extra = null) {
       const meta = GAME_TEXT_META[key] || {};
-      const speaker = (meta.speaker && meta.speaker !== '-') ? meta.speaker : (fallbackSpeaker || t('speaker.cat'));
+      const speaker = normalizeSpeakerName((meta.speaker && meta.speaker !== '-') ? meta.speaker : (fallbackSpeaker || t('speaker.cat')));
       const mood = normalizeCatMood(meta.mood) || normalizeCatMood(fallbackMood) || 'normal';
       const obj = { speaker, mood, text: t(key, vars) };
       if (extra) Object.assign(obj, extra);
@@ -5095,9 +5249,9 @@
           for (const item of matched) {
             const r = item.r;
             const meta = GAME_TEXT_META[r.key] || {};
-            const speaker = (r.speaker && r.speaker !== '-')
+            const speaker = normalizeSpeakerName((r.speaker && r.speaker !== '-')
               ? r.speaker
-              : ((meta.speaker && meta.speaker !== '-') ? meta.speaker : (fallbackSpeaker || t('speaker.cat')));
+              : ((meta.speaker && meta.speaker !== '-') ? meta.speaker : (fallbackSpeaker || t('speaker.cat'))));
             const mood = normalizeCatMood(r.mood) || normalizeCatMood(meta.mood) || normalizeCatMood(fallbackMood) || 'normal';
             lines.push({ speaker, mood, text: formatTextVars(r.ko, vars) });
           }
@@ -5234,7 +5388,7 @@
             const pBox = document.getElementById('prologuePortraitBox');
             if (pBox && typeof ADV_SPRITES !== 'undefined') {
               pBox.innerHTML = (typeof getCatPortraitHtml === 'function')
-                ? getCatPortraitHtml(scene.mood || 'normal')
+                ? getCatPortraitHtml(scene.mood || 'normal', scene.speaker || '')
                 : ((ADV_SPRITES.portraitsPlain && ADV_SPRITES.portraitsPlain[scene.mood || 'normal']) || ADV_SPRITES.portraits.zombie);
             }
           }
@@ -5899,10 +6053,10 @@
       const table = [
         { activeSlots: 2, totalEnemies: 6, rule: 'moves', moves: 26, timeSec: 0, basePips: 6, pool: 'neutral', gridSize: 6, subtitle: t('stage.sub.1') },
         { activeSlots: 2, totalEnemies: 6, rule: 'moves', moves: 28, timeSec: 0, basePips: 7, pool: 'neutral', gridSize: 6, subtitle: t('stage.sub.2') },
-        { activeSlots: 2, totalEnemies: 8, rule: 'moves', moves: 28, timeSec: 0, basePips: 7, pool: 'neutral', gridSize: 7, subtitle: t('stage.sub.3') },
-        { activeSlots: 2, totalEnemies: 8, rule: 'moves', moves: 30, timeSec: 0, basePips: 8, pool: 'neutral', gridSize: 7, subtitle: t('stage.sub.4') },
+        { activeSlots: 2, totalEnemies: 8, rule: 'moves', moves: 28, timeSec: 0, basePips: 7, pool: 'neutral', gridSize: 6, subtitle: t('stage.sub.3') },
+        { activeSlots: 2, totalEnemies: 8, rule: 'moves', moves: 30, timeSec: 0, basePips: 8, pool: 'neutral', gridSize: 6, subtitle: t('stage.sub.4') },
         {
-          activeSlots: 1, totalEnemies: 1, rule: 'moves', moves: 30, timeSec: 0, basePips: 28, pool: 'zombie_boss', gridSize: 7,
+          activeSlots: 1, totalEnemies: 1, rule: 'moves', moves: 30, timeSec: 0, basePips: 28, pool: 'zombie_boss', gridSize: 6,
           subtitle: t('stage.sub.5'),
           bossPhases: null
         },
@@ -10691,7 +10845,12 @@ let shieldBarriers = [];
       pendingRescan = false;
       state.stage = Math.max(1, stageNum);
       const cfg = getStageConfig(state.stage);
-      const targetGrid = cfg.gridSize || (state.stage <= 2 ? 6 : 7);
+      const ruinsEnc = (typeof advState !== 'undefined' && advState.battleSource === 'ruins' && advState.activeRuinsEncounter)
+        ? advState.activeRuinsEncounter
+        : null;
+      const targetGrid = ruinsEnc
+        ? (advState.pouchLevel >= 2 ? 7 : 6)
+        : ((state.stage <= 5 && (typeof advState === 'undefined' || advState.pouchLevel < 2)) ? 6 : ((typeof advState !== 'undefined' && advState.pouchLevel >= 2) ? 7 : (cfg.gridSize || 6)));
       if (GRID_SIZE !== targetGrid) setGridSize(targetGrid);
       saveProgress();
       if (resetScore) state.score = 0;
@@ -10706,43 +10865,63 @@ let shieldBarriers = [];
       state.pivotR = Math.floor(PIVOT_MAX / 2);
       state.pivotC = Math.floor(PIVOT_MAX / 2);
 
-      state.stageRule = cfg.rule;
-      state.movesLeft = cfg.moves;
-      state.maxMoves = cfg.moves;
-      state.timeLeft = cfg.timeSec;
-      state.maxTime = cfg.timeSec;
-      state.totalEnemies = cfg.totalEnemies;
-      state.spawnCounter = 0;
-      state.monsters = [];
-
-      if (cfg.pool === 'abyss_boss') {
-        state.monsters.push(createAbyssMiniBossMonster(0, cfg.basePips));
-        state.reserveEnemies = 0;
-      } else if (cfg.pool === 'zombie_boss') {
-        state.monsters.push(createZombieBossMonster(0, cfg.basePips, cfg.bossPhases || null));
-        state.reserveEnemies = 0;
-      } else if (cfg.pool === 'tutorial_elemental' && cfg.fixedKinds) {
-        cfg.fixedKinds.forEach((kind, idx) => {
-          state.monsters.push(createFixedElementalMonster(idx, kind, cfg.basePips));
-        });
-        state.spawnCounter = cfg.fixedKinds.length;
-        state.reserveEnemies = Math.max(0, cfg.totalEnemies - cfg.fixedKinds.length);
-      } else if (cfg.pool === 'boss' && cfg.bossPhases) {
-        state.monsters.push(createBossMonster(0, cfg.bossPhases));
-        state.reserveEnemies = 0;
-      } else {
-        const initialCount = Math.min(cfg.activeSlots, cfg.totalEnemies);
-        const usedWeak = [];
-        for (let s = 0; s < cfg.activeSlots; s++) {
-          if (s < initialCount) {
-            const mon = createMonster(s, cfg.basePips, usedWeak, cfg.pool, state.spawnCounter++);
-            if (mon.weakness !== 'neutral') usedWeak.push(mon.weakness);
-            state.monsters.push(mon);
-          } else {
-            state.monsters.push(null);
+      if (ruinsEnc) {
+        state.stageRule = 'moves';
+        state.movesLeft = ruinsEnc.moves || 22;
+        state.maxMoves = state.movesLeft;
+        state.timeLeft = 0;
+        state.maxTime = 0;
+        state.monsters = [];
+        if (ruinsEnc.isBoss && Array.isArray(ruinsEnc.phases)) {
+          state.monsters.push(createBossMonster(0, ruinsEnc.phases));
+        } else if (ruinsEnc.kind) {
+          const count = ruinsEnc.count || 2;
+          for (let s = 0; s < count; s++) {
+            state.monsters.push(createFixedElementalMonster(s, ruinsEnc.kind, ruinsEnc.pips || 8));
           }
         }
-        state.reserveEnemies = Math.max(0, cfg.totalEnemies - initialCount);
+        state.totalEnemies = state.monsters.filter(Boolean).length;
+        state.spawnCounter = state.totalEnemies;
+        state.reserveEnemies = 0;
+      } else {
+        state.stageRule = cfg.rule;
+        state.movesLeft = cfg.moves;
+        state.maxMoves = cfg.moves;
+        state.timeLeft = cfg.timeSec;
+        state.maxTime = cfg.timeSec;
+        state.totalEnemies = cfg.totalEnemies;
+        state.spawnCounter = 0;
+        state.monsters = [];
+
+        if (cfg.pool === 'abyss_boss') {
+          state.monsters.push(createAbyssMiniBossMonster(0, cfg.basePips));
+          state.reserveEnemies = 0;
+        } else if (cfg.pool === 'zombie_boss') {
+          state.monsters.push(createZombieBossMonster(0, cfg.basePips, cfg.bossPhases || null));
+          state.reserveEnemies = 0;
+        } else if (cfg.pool === 'tutorial_elemental' && cfg.fixedKinds) {
+          cfg.fixedKinds.forEach((kind, idx) => {
+            state.monsters.push(createFixedElementalMonster(idx, kind, cfg.basePips));
+          });
+          state.spawnCounter = cfg.fixedKinds.length;
+          state.reserveEnemies = Math.max(0, cfg.totalEnemies - cfg.fixedKinds.length);
+        } else if (cfg.pool === 'boss' && cfg.bossPhases) {
+          state.monsters.push(createBossMonster(0, cfg.bossPhases));
+          state.reserveEnemies = 0;
+        } else {
+          const initialCount = Math.min(cfg.activeSlots, cfg.totalEnemies);
+          const usedWeak = [];
+          for (let s = 0; s < cfg.activeSlots; s++) {
+            if (s < initialCount) {
+              const mon = createMonster(s, cfg.basePips, usedWeak, cfg.pool, state.spawnCounter++);
+              if (mon.weakness !== 'neutral') usedWeak.push(mon.weakness);
+              state.monsters.push(mon);
+            } else {
+              state.monsters.push(null);
+            }
+          }
+          state.reserveEnemies = Math.max(0, cfg.totalEnemies - initialCount);
+        }
       }
 
       const script = TUTORIAL_SCRIPTS[state.stage];
@@ -12940,7 +13119,7 @@ let shieldBarriers = [];
       '피에 이끌린 마물',
       '강력한 심연 마물',
       '깊은 숲 속성 마물',
-      '폭주한 좀비 마법사',
+      '폭주한 좀비 루시안',
       '안개 숲 정령 무리',
       '폭풍의 마력 정령',
       '심연의 원소 군주'
@@ -13188,36 +13367,68 @@ let shieldBarriers = [];
       const clearedNum = state.stage;
       const clearedCfg = getStageConfig(clearedNum);
       const currentMapName = getCurrentMapLabel();
-      const defeatedCount = clearedCfg.totalEnemies || 1;
       const maxChain = state.maxCombo || 0;
-      const pawReward = 1;
-      advState.stars += pawReward;
-      advState.clearedStages[clearedNum] = true;
+      const isRuins = (advState.battleSource === 'ruins' && !!advState.activeRuinsEncounter);
       const isHunting = (advState.battleSource === 'hunting');
-      if (isHunting) {
-        advState.huntingLevel = (advState.huntingLevel || 1) + 1;
-        advState.huntingStage = (advState.huntingStage || 6) + 1;
+      const ruinsEnc = isRuins ? advState.activeRuinsEncounter : null;
+      const defeatedCount = isRuins ? (state.totalEnemies || 1) : (clearedCfg.totalEnemies || 1);
+
+      const storyGoldTable = [30, 40, 55, 65, 100];
+      const goldReward = isRuins
+        ? (ruinsEnc.goldReward || 45)
+        : (storyGoldTable[clearedNum - 1] || 50);
+      advState.gold = (advState.gold || 0) + goldReward;
+
+      const orbNameMap = { ruby: '화염 원소구슬', sapphire: '빙결 원소구슬', emerald: '자연 원소구슬', topaz: '번개 원소구슬' };
+      const droppedItemsHtml = [];
+      if (isRuins) {
+        if (ruinsEnc.orbDrops) {
+          Object.keys(ruinsEnc.orbDrops).forEach((el) => {
+            const qty = ruinsEnc.orbDrops[el] || 0;
+            if (qty <= 0) return;
+            if (!advState.elementOrbs) advState.elementOrbs = { ruby: 0, sapphire: 0, emerald: 0, topaz: 0 };
+            advState.elementOrbs[el] = (advState.elementOrbs[el] || 0) + qty;
+            const progTxt = (advState.mq3Started && !advState.mq3Done) ? ` (${advState.elementOrbs[el]}/2)` : ` (보유 ${advState.elementOrbs[el]})`;
+            droppedItemsHtml.push(`<span class="inline-flex items-center gap-1 text-[#e0f2fe]"><span class="dmg-num-icon">${getPipIconSvg(el)}</span>${orbNameMap[el] || el} ×${qty}${progTxt}</span>`);
+          });
+        }
+        if (ruinsEnc.spotKey === 'ruins_boss') {
+          advState.ruinsBossDefeated = true;
+        } else if (ruinsEnc.spotKey) {
+          if (!advState.ruinsRespawnAt) advState.ruinsRespawnAt = {};
+          advState.ruinsRespawnAt[ruinsEnc.spotKey] = Date.now() + 25000;
+        }
+        advState.activeRuinsEncounter = null;
+      } else {
+        advState.clearedStages[clearedNum] = true;
+        if (isHunting) {
+          advState.huntingLevel = (advState.huntingLevel || 1) + 1;
+          advState.huntingStage = (advState.huntingStage || 6) + 1;
+        }
+        const nextStage = isHunting ? advState.huntingStage : (clearedNum + 1);
+        state.stage = isHunting ? advState.huntingStage : Math.max(state.stage, clearedNum + 1);
       }
-      const nextStage = isHunting ? advState.huntingStage : (clearedNum + 1);
-      state.stage = isHunting ? advState.huntingStage : Math.max(state.stage, clearedNum + 1);
+
+      const nextStageForHunt = isHunting ? advState.huntingStage : (clearedNum + 1);
       renderAdventureUI();
       showModal({
         badgeHtml: '',
         title: t('modal.clear.title'),
         bodyHtml: `
           <div class="font-rpg text-[13px] font-extrabold text-[#fde047] -mt-1">${escapeHtml(t('modal.clear.sub', { map: currentMapName }))}</div>
-          <div class="rpg-socket-box px-3 py-2.5 my-1 text-center border border-[#eab308]/55 bg-[#2a1f3d]">
-            <div class="text-[12px] font-black text-[#fef08a] flex items-center justify-center gap-1.5 flex-wrap">
-              <span class="inline-flex items-center gap-1">${ADV_PAW_ICON_SVG} ${escapeHtml(t('modal.clear.reward', { n: pawReward }))}</span>
-              <span class="text-[#cbd5e1] font-bold inline-flex items-center gap-1">${escapeHtml(t('modal.clear.owned', { stars: advState.stars }))}</span>
+          <div class="rpg-socket-box px-3 py-2.5 my-1 text-center border border-[#eab308]/55 bg-[#2a1f3d] flex flex-col items-center gap-1.5">
+            <div class="text-[12.5px] text-[#fef08a] flex items-center justify-center gap-1.5 flex-wrap">
+              <span class="inline-flex items-center gap-1">${ADV_GOLD_ICON_SVG} +${goldReward}G</span>
+              <span class="text-[#cbd5e1] text-[11px]">(보유 ${advState.gold}G)</span>
             </div>
+            ${droppedItemsHtml.length > 0 ? `<div class="text-[11px] flex items-center justify-center gap-2 flex-wrap">${droppedItemsHtml.join('')}</div>` : ''}
           </div>
           <div class="text-[12px] font-bold text-[#e2cca3] py-1">${escapeHtml(t('modal.clear.stats', { enemies: defeatedCount, chain: maxChain }))}</div>
         `,
         primaryText: t('modal.clear.btn_return', { map: currentMapName, ro: josaRo(currentMapName) }),
         secondaryText: isHunting ? t('modal.clear.btn_next') : null,
         onPrimary: () => { closeModal(); setBgmDucking(false); switchToAdventureScreen(); },
-        onSecondary: isHunting ? () => { closeModal(); advState.activeBattleMonster = getStageMonsterName(nextStage); startBattleWithIntro(nextStage); } : null
+        onSecondary: isHunting ? () => { closeModal(); advState.activeBattleMonster = getStageMonsterName(nextStageForHunt); startBattleWithIntro(nextStageForHunt); } : null
       });
     }
 
@@ -13405,10 +13616,10 @@ let shieldBarriers = [];
       const prog = document.getElementById('battleTutProgress');
       const dText = document.getElementById('battleTutDialogueText');
       const hint = document.getElementById('battleTutTapNextHint');
-      const spk = line.speaker || t('speaker.cat');
+      const spk = normalizeSpeakerName(line.speaker || t('speaker.cat'));
       const mood = line.mood || 'normal';
       const txt = typeof formatCatSpeech === 'function' ? formatCatSpeech(line.text, spk, mood) : line.text;
-      if (pBox) pBox.innerHTML = getCatPortraitHtml(mood);
+      if (pBox) pBox.innerHTML = getCatPortraitHtml(mood, spk);
       if (sName) sName.textContent = spk;
       if (prog) {
         prog.classList.toggle('hidden', battleTutQueue.length <= 1);
@@ -14726,11 +14937,10 @@ let shieldBarriers = [];
         map.ground[13][c] = 'PLAZA_C';
       }
 
-      // 3) 북쪽 성문 관문(사냥터 배경, x=320 정중앙 cols 8..11) + 양옆 앞면 코티지 & 길드 배너
+      // 3) 북쪽 성문 관문(옛 유적터 입구, x=320 정중앙 cols 8..11) + 양옆 앞면 코티지
       placeStamp(map, 'guildGate', 8, 2, true, reserved);
       placeStamp(map, 'cottageA', 2, 1, true, reserved);
       placeStamp(map, 'cottageA', 13, 1, true, reserved);
-      placeStamp(map, 'blueBanner', 13, 7, false, reserved);
 
       // 4) 동쪽 광장 분수대 (중앙 대로 x=320을 막지 않도록 cols 13..15 배치)
       placeStamp(map, 'fountain', 13, 14, true, reserved);
@@ -14782,18 +14992,110 @@ let shieldBarriers = [];
       return map;
     }
 
+    const ADV_RUINS_COLS = 24;
+    const ADV_RUINS_ROWS = 30;
+    const ADV_RUINS_W = ADV_RUINS_COLS * ADV_TILE_PX; // 768
+    const ADV_RUINS_H = ADV_RUINS_ROWS * ADV_TILE_PX; // 960
+    const ADV_RUINS_BOSS_BLOCK_Y = 240;
+
+    function buildRuinsTileData() {
+      const map = createEmptyTileMap(ADV_RUINS_COLS, ADV_RUINS_ROWS);
+      const rng = createAdvRng(884213);
+      const reserved = Array.from({ length: map.rows }, () => Array(map.cols).fill(0));
+      const carve = (c1, r1, c2, r2, floorKey = 'STONE_TILE') => {
+        for (let r = r1; r <= r2; r++) {
+          for (let c = c1; c <= c2; c++) {
+            if (r < 0 || r >= map.rows || c < 0 || c >= map.cols) continue;
+            map.solid[r][c] = 0;
+            map.ground[r][c] = (rng() < 0.25) ? 'PLAZA_C' : floorKey;
+            reserved[r][c] = 1;
+          }
+        }
+      };
+
+      // 1) 전체 어두운 잔디 + 벽(기본 solid = 1)
+      for (let r = 0; r < map.rows; r++) {
+        for (let c = 0; c < map.cols; c++) {
+          map.solid[r][c] = 1;
+          const v = rng();
+          map.ground[r][c] = v < 0.55 ? 'GRASS_DARK' : (v < 0.8 ? 'GRASS_TUFT1' : 'GRASS');
+        }
+      }
+
+      // 2) 구불구불한 미로 복도 (BFS 100% 도달 검증 완료)
+      carve(10, 26, 13, 28, 'PLAZA_C');  // 남쪽 입구 광장
+      carve(11, 23, 12, 26, 'COBBLE_M'); // 남쪽 진입로
+      carve(2, 23, 12, 24, 'COBBLE_M');  // 남서 회랑
+      carve(2, 25, 4, 27, 'STONE_TILE'); // 남서 보물 구석 (ruins_gold_1)
+      carve(3, 18, 5, 23, 'COBBLE_M');   // 남서 상승로 (ruins_mon_ruby)
+      carve(5, 18, 10, 19, 'COBBLE_M2'); // 남서 S-커브
+      carve(8, 15, 9, 19, 'COBBLE_M');
+      carve(11, 23, 21, 24, 'COBBLE_M'); // 남동 회랑
+      carve(19, 25, 21, 27, 'STONE_TILE');// 남동 보물 구석 (ruins_gold_2)
+      carve(18, 18, 20, 23, 'COBBLE_M'); // 남동 상승로 (ruins_mon_sapphire)
+      carve(13, 18, 18, 19, 'COBBLE_M2');// 남동 S-커브
+      carve(14, 15, 15, 19, 'COBBLE_M');
+      carve(8, 14, 15, 16, 'PLAZA_C');   // 중앙 교차로 광장
+      carve(3, 14, 8, 15, 'COBBLE_M');   // 북서 회랑
+      carve(3, 9, 5, 15, 'COBBLE_M');    // 북서 상승로 (ruins_mon_emerald)
+      carve(5, 10, 9, 11, 'STONE_TILE'); // 북서 숨은 골목 (ruins_gold_3)
+      carve(15, 14, 20, 15, 'COBBLE_M'); // 북동 회랑
+      carve(18, 9, 20, 15, 'COBBLE_M');  // 북동 상승로 (ruins_mon_topaz)
+      carve(14, 10, 18, 11, 'STONE_TILE');// 북동 숨은 골목 (ruins_gold_4)
+      carve(4, 7, 19, 8, 'COBBLE_M2');   // 보스 앞 합류 회랑
+      carve(10, 5, 13, 8, 'PLAZA_C');    // 유적 수호자 관문 (ruins_boss)
+      carve(8, 2, 16, 5, 'PLAZA_C');     // 깊은 곳 야영 흔적 (ruins_dead_camp / ruins_next_gate)
+
+      // 3) 미로 벽면에 나무·바위·수풀 장식 (solid 칸에만 배치해 길막 안전)
+      for (let r = 0; r < map.rows - 1; r += 2) {
+        for (let c = 0; c < map.cols - 1; c += 2) {
+          if (map.solid[r][c] && map.solid[r][c + 1] && map.solid[r + 1][c] && map.solid[r + 1][c + 1]) {
+            if (rng() < 0.72) {
+              map.overhead[r][c] = 'TREE_TL';
+              map.overhead[r][c + 1] = 'TREE_TR';
+              map.deco[r + 1][c] = 'TREE_BL';
+              map.deco[r + 1][c + 1] = 'TREE_BR';
+            } else if (rng() < 0.5) {
+              map.deco[r][c] = 'ROCK_L';
+              map.deco[r][c + 1] = 'ROCK_R';
+            } else {
+              map.deco[r][c] = 'BUSH_1';
+            }
+          }
+        }
+      }
+      // 남은 단일 벽면 칸에 작은 수풀/바위
+      for (let r = 0; r < map.rows; r++) {
+        for (let c = 0; c < map.cols; c++) {
+          if (!map.solid[r][c] || map.deco[r][c] || map.overhead[r][c]) continue;
+          const v = rng();
+          if (v < 0.25) map.deco[r][c] = 'BUSH_1';
+          else if (v < 0.34) map.deco[r][c] = 'STUMP_S1';
+        }
+      }
+
+      // 4) 모든 유적 오브젝트 위치 walkable 디스크 보장
+      Object.keys(ADV_OBJ_POS).forEach((k) => {
+        const p = ADV_OBJ_POS[k];
+        if (p && p.map === 'ruins') carveWalkableDisc(map, p.x, p.y, 1);
+      });
+      carveWalkableDisc(map, 384, 840, 1);
+      return map;
+    }
+
     const advTileMaps = {
       forest: null,
       village: null,
+      ruins: null,
     };
     let advTilesetImg = null;
     let advTilesetReady = false;
     let advLastRenderedMap = null;
 
     function getAdvTileMapData(mapKey) {
-      const k = mapKey === 'village' ? 'village' : 'forest';
+      const k = mapKey === 'village' ? 'village' : (mapKey === 'ruins' ? 'ruins' : 'forest');
       if (!advTileMaps[k]) {
-        advTileMaps[k] = k === 'village' ? buildVillageTileData() : buildForestTileData();
+        advTileMaps[k] = k === 'village' ? buildVillageTileData() : (k === 'ruins' ? buildRuinsTileData() : buildForestTileData());
       }
       return advTileMaps[k];
     }
@@ -14841,7 +15143,7 @@ let shieldBarriers = [];
     }
 
     function renderAdvTilemap(mapKey) {
-      const k = mapKey === 'village' ? 'village' : 'forest';
+      const k = mapKey === 'village' ? 'village' : (mapKey === 'ruins' ? 'ruins' : 'forest');
       const gCanvas = document.getElementById('advTileGroundCanvas');
       const oCanvas = document.getElementById('advTileOverheadCanvas');
       if (!gCanvas || !oCanvas) return;
@@ -15902,6 +16204,62 @@ let shieldBarriers = [];
           '__KKKKKKKKKKKKKKKKKKKK____',
           '__________________________'
         ], { _: '#1d1734', A: '#f59e0b', B: '#6d28d9', C: '#fed7aa', d: '#059669', E: '#1e1b4b', F: '#e0f2fe', g: '#34d399', G: '#ea580c', h: '#334155', H: '#1e293b', I: '#ffffff', J: '#d1fae5', j: '#86efac', K: '#1e1038', L: '#fef08a', M: '#f43f5e', N: '#4c1d95', O: '#3b1d12', P: '#fda4af', Q: '#6b21a8', q: '#271f47', R: '#fb7185', S: '#c2410c', T: '#fb923c', U: '#38bdf8', u: '#0284c7', V: '#8b5cf6', W: '#fff7ed', X: '#4338ca', x: '#312e81', Y: '#fde047', z: '#362d5d' }, { dot: 2, explicitWH: true }),
+        margo: pxGridToSvg([
+          '__________________________',
+          '________OOOOOOOOOO________',
+          '______OOHHHHHHHHDDDO______',
+          '_____OHHHHLLHHHHHHDDO_____',
+          '____OHHHLHHHHHHHDDHDDO____',
+          '___OHHHHRRHHHHHHRRHDHDO___',
+          '___OHHRRRSSSSSSSRRRHHDO___',
+          '__OHHRRRSCCCCCCCSRRRHHDO__',
+          '__OHRrrSCSCCCSCCSCCrrHDO__',
+          '__OHrRRSCKKKKKCKKSCrRHDO__',
+          '__OHRrRSCKYWKCKWYSCrRHDO__',
+          '__OrrRRSCKKKKKKKKSCrrRDO__',
+          '__OrrRRSCCCCCCCCCCSrRRDO__',
+          '__ORrRRSCSSSSSSSSCSRrRDO__',
+          '__OrrRRCSCCKCKKKCSCRrRDO__',
+          '___OrRRSCCCSSSSCCSRrrDO___',
+          '___ORrrRSSCCCCCCSSrRRDO___',
+          '____OrRRORRSSSSRRORrDO____',
+          '_____OOROOYYYYYYOOROO_____',
+          '____OOHHHOYWWWWYOHHHOO____',
+          '___OHHHHDOYYYYYYODHHHHO___',
+          '__OHHHHHDDDOYYODDDHHHHHO__',
+          '__OHHHHDDDDDDDDDDDDHHHHO__',
+          '__OHHHDDDDDDDDDDDDDDHHHO__',
+          '__OOOOOOOOOOOOOOOOOOOOOO__',
+          '__________________________'
+        ], { _: '#1d1734', O: '#140c1c', H: '#33294d', D: '#1f1833', L: '#524575', R: '#dc2626', r: '#991b1b', S: '#fde68a', C: '#fed7aa', K: '#1e1b4b', Y: '#eab308', W: '#fef08a' }, { dot: 2, explicitWH: true }),
+        shopkeeper: pxGridToSvg([
+          '__________________________',
+          '________OOOOOOOOOO________',
+          '______OOTTTTTTTTDDDO______',
+          '_____OTTLLLLLLLLTTDDO_____',
+          '____OTTLTTYYYYTTLLTDDO____',
+          '___OTTLLTTYYYYTTLLTDDDO___',
+          '___OTTTTTSSSSSSSSSTTTDO___',
+          '__OOTTTTSCCCCCCCSSTTTDOO__',
+          '__OOOOOOSCCCCCCCSOOOOOOO__',
+          '__OOWWWSSKKKKKKKSSWWWOOO__',
+          '__OWCCCSSCKFYKFKSSCCCWOO__',
+          '__OOWWWSSKKKKKKKSSWWWOOO__',
+          '__OOOOOOSCCCCCCCSOOOOOOO__',
+          '____OOSSSCCPPPCCSSSOO_____',
+          '_____OOSCCCKKKCCCSOO______',
+          '______OOSCCCCCCCSOO_______',
+          '_______OYYYYYYYYOO________',
+          '______OTTTYYYYTTTTO_______',
+          '_____OTTTTYYYYTTTTTO______',
+          '____OTTTTDYYYYDDTTTTO_____',
+          '___OTTTTTDDYYDDDTTTTTO____',
+          '__OTTTTTDDDDDDDDDTTTTTO___',
+          '__OTTTTDDDDDDDDDDDTTTTO___',
+          '__OOOOOOOOOOOOOOOOOOOOOO__',
+          '__________________________',
+          '__________________________'
+        ], { _: '#1d1734', O: '#141022', T: '#0f766e', L: '#2dd4bf', D: '#115e59', Y: '#facc15', S: '#f3d1a5', C: '#fde68a', K: '#1e293b', F: '#fef08a', W: '#e0f2fe', P: '#fb7185' }, { dot: 2, explicitWH: true }),
       },
       // Strict 1 dot = 2px overworld monsters & props (v33)
       patrolSlime: pxGridToSvg([
@@ -16405,6 +16763,60 @@ let shieldBarriers = [];
         '..OOOOOOOOOOOO..',
         '................'
       ], { B: '#92400e', C: '#fde68a', D: '#5c2d0c', E: '#b91c1c', L: '#fef08a', O: '#1f1210', Q: '#4f2320', R: '#ef4444', U: '#d9b86c', W: '#fef3c7', Y: '#facc15' }, { dot: 2, explicitWH: true }),
+      villageTavern: pxGridToSvg([
+        '..OOOOOOOOOOOO..',
+        '.OLLLLLLLLLLLLBO',
+        '.OOBBBBBBBBBBBOO',
+        '....OOBBBBOO....',
+        '.OOYYYYYYYYYYOO.',
+        'OYWWWWWWWWWWWWYO',
+        'OYYYYYYYYYYYYYAO',
+        'OYAAAAAAAAAAAAOO',
+        'OYAAWWAAAAAAAMMO',
+        'OYAAWWAAAAAAMAMO',
+        'OYAAWWAAAAAAMAMO',
+        'OYAAAAAAAAAAMMMO',
+        'OADDDDDDDDDDDDDO',
+        'OODDDDDDDDDDDDOO',
+        '.OYYYY....YYYYO.',
+        '..OOOO....OOOO..'
+      ], { O: '#1d120c', L: '#d97706', B: '#92400e', Y: '#fde047', W: '#fffbeb', A: '#f59e0b', D: '#78350f', M: '#b45309' }, { dot: 2, explicitWH: true }),
+      deadCampfire: pxGridToSvg([
+        '....................',
+        '....................',
+        '......GG....GG......',
+        '....GGGGSSSSGGGG....',
+        '...GGSSDDDDDDSSGG...',
+        '..GGSDDKAAAAKDDSSG..',
+        '..GSDAKBBBBBBKADSG..',
+        '..GSDDKAAKKAAKDDSG..',
+        '..GSSDDBKAAKBDDSGG..',
+        '...GGSDDDDDDDDSGG...',
+        '....GGSSSSSSSSGG....',
+        '.....GGGSSSSGGG.....',
+        '...OOBBGGGGGGGBBO...',
+        '..OBLLBOOOOOOBLLBO..',
+        '...OOOO......OOOO...',
+        '....................'
+      ], { O: '#14101c', G: '#475569', S: '#94a3b8', D: '#334155', K: '#0f172a', A: '#64748b', B: '#78350f', L: '#b45309' }, { dot: 2, explicitWH: true }),
+      ruinsNextGate: pxGridToSvg([
+        '........OOOOOOOOOO..........',
+        '......OOSSSSSSSSSSOO........',
+        '....OOSSGYYYYYYYYGSSOO......',
+        '...OSSLSDYYYYYYYYDSLSSO.....',
+        '..OSSLSDYGGGGGGGGYDSLSSO....',
+        '..OSSSSDGYWWWWWWYGDSSSSO....',
+        '..OSSGSDGYWYYYYWYGDGSGSO....',
+        '..OSSGSDGYWYYYYWYGDGSGSO....',
+        '..OSSGSDDGGGGGGGGDDSGSSO....',
+        '..OSSGSDDDSSSSSSDDDSGSSO....',
+        '.OOYYSSDDDSSSSSSDDDDSYYOO...',
+        '.OOSSSSSSSSSSSSSSSSSSSSOO...',
+        '..OOOOOOOOOOOOOOOOOOOOOO....',
+        '............................',
+        '............................',
+        '............................'
+      ], { O: '#14101c', S: '#94a3b8', L: '#cbd5e1', D: '#475569', G: '#4ade80', Y: '#fde047', W: '#ffffff' }, { dot: 2, explicitWH: true }),
       villageGuild: pxGridToSvg([
         '.......QQ.......',
         '......QWWQ......',
@@ -16447,32 +16859,38 @@ let shieldBarriers = [];
       ], { B: '#b45309', D: '#5c2d0c', E: '#84cc16', G: '#4d7c0f', L: '#d97706', O: '#22130e', Q: '#4f2c1b', R: '#ef4444', W: '#fef3c7', Y: '#facc15' }, { dot: 2, explicitWH: true }),
     };
 
-    // v42: 히든 빛나는 물체 전용 픽셀 광점 4테마 (14x14, 1 dot = 2px)
+    // v64: 선명한 고대비 빛나는 물체 광점 (16x16, 1 dot = 2px, 진한 외곽선!)
     const _GLINT_GRID = [
-      '..............',
-      '......OO......',
-      '......MM......',
-      '..D...LL...D..',
-      '......LL......',
-      '.....LWWL.....',
-      '.OMLLWWWWLLMO.',
-      '.OMLLWWWWLLMO.',
-      '.....LWWL.....',
-      '......LL......',
-      '..D...LL...D..',
-      '......MM......',
-      '......OO......',
-      '..............'
+      '.......OO.......',
+      '.......OO.......',
+      '..OO..OMMO..OO..',
+      '.OWWO.OLLLO.OWWO',
+      '..OO..LWWWL..OO.',
+      '.....OLWWWLO....',
+      '..OOOLWWWWWWLOO.',
+      'OMMLWWWWWWWWLLMO',
+      'OMMLWWWWWWWWLLMO',
+      '..OOOLWWWWWWLOO.',
+      '.....OLWWWLO....',
+      '..OO..LWWWL..OO.',
+      '.OWWO.OLLLO.OWWO',
+      '..OO..OMMO..OO..',
+      '.......OO.......',
+      '.......OO.......'
     ];
     const ADV_GLINT_SVGS = {
-      violet:  pxGridToSvg(_GLINT_GRID, { O: '#581c87', M: '#a855f7', L: '#e9d5ff', W: '#ffffff', D: '#d8b4fe' }, { dot: 2, explicitWH: true }),
-      gold:    pxGridToSvg(_GLINT_GRID, { O: '#78350f', M: '#eab308', L: '#fef08a', W: '#ffffff', D: '#fde047' }, { dot: 2, explicitWH: true }),
-      amber:   pxGridToSvg(_GLINT_GRID, { O: '#7c2d12', M: '#f97316', L: '#fed7aa', W: '#ffffff', D: '#fdba74' }, { dot: 2, explicitWH: true }),
-      emerald: pxGridToSvg(_GLINT_GRID, { O: '#14532d', M: '#22c55e', L: '#bbf7d0', W: '#ffffff', D: '#86efac' }, { dot: 2, explicitWH: true }),
+      violet:  pxGridToSvg(_GLINT_GRID, { O: '#1c0f2e', M: '#a855f7', L: '#f3e8ff', W: '#ffffff' }, { dot: 2, explicitWH: true }),
+      gold:    pxGridToSvg(_GLINT_GRID, { O: '#1d1208', M: '#f59e0b', L: '#fde047', W: '#ffffff' }, { dot: 2, explicitWH: true }),
+      amber:   pxGridToSvg(_GLINT_GRID, { O: '#241108', M: '#ea580c', L: '#fed7aa', W: '#ffffff' }, { dot: 2, explicitWH: true }),
+      emerald: pxGridToSvg(_GLINT_GRID, { O: '#0a2012', M: '#16a34a', L: '#bbf7d0', W: '#ffffff' }, { dot: 2, explicitWH: true }),
     };
 
     const GLINT_CONFIG = {
-      deep_gold: { theme: 'gold', story: false, isDone: () => !!advState.collectedDeepGold },
+      deep_gold:    { map: 'forest', theme: 'gold', story: false, isDone: () => !!advState.collectedDeepGold },
+      ruins_gold_1: { map: 'ruins',  theme: 'gold', story: false, amount: 40, isDone: () => !!(advState.collectedRuinsGold && advState.collectedRuinsGold.ruins_gold_1) },
+      ruins_gold_2: { map: 'ruins',  theme: 'gold', story: false, amount: 45, isDone: () => !!(advState.collectedRuinsGold && advState.collectedRuinsGold.ruins_gold_2) },
+      ruins_gold_3: { map: 'ruins',  theme: 'gold', story: false, amount: 60, isDone: () => !!(advState.collectedRuinsGold && advState.collectedRuinsGold.ruins_gold_3) },
+      ruins_gold_4: { map: 'ruins',  theme: 'gold', story: false, amount: 75, isDone: () => !!(advState.collectedRuinsGold && advState.collectedRuinsGold.ruins_gold_4) },
     };
 
     function getDiscoverySpec(objKey, badgeOverride = null) {
@@ -16484,10 +16902,10 @@ let shieldBarriers = [];
         revive_scroll: { sprite: ADV_SPRITES.reviveScroll, badge: 'catalyst', theme: 'catalyst' },
         deep_gold:     { sprite: ADV_SPRITES.goldPile,     badge: 'gold',     theme: 'gold' },
       };
-      const entry = map[objKey];
+      const entry = map[objKey] || (objKey.startsWith('ruins_gold_') ? { sprite: ADV_SPRITES.goldPile, badge: 'gold', theme: 'gold' } : null);
       if (!entry) return null;
       const badgeKey = badgeOverride || entry.badge;
-      const titleKey = objKey === 'deep_gold' ? 'label.deep_gold_v42' : ('label.' + objKey);
+      const titleKey = (objKey === 'deep_gold' || objKey.startsWith('ruins_gold_')) ? 'label.deep_gold_v42' : ('label.' + objKey);
       return {
         spriteHtml: entry.sprite,
         title: t(titleKey),
@@ -16497,11 +16915,12 @@ let shieldBarriers = [];
     }
 
     function updateAdvGlints() {
-      if (advState.currentMap !== 'forest') return;
+      if (advState.currentMap !== 'forest' && advState.currentMap !== 'ruins') return;
       Object.keys(GLINT_CONFIG).forEach((key) => {
+        const cfg = GLINT_CONFIG[key];
+        if (cfg.map && cfg.map !== advState.currentMap) return;
         const el = document.querySelector(`.adv-glint-obj[data-adv-obj="${key}"]`);
         if (!el) return;
-        const cfg = GLINT_CONFIG[key];
         const done = cfg.isDone();
         el.classList.toggle('glint-done', done);
         el.classList.toggle('glint-story', !done && cfg.story);
@@ -16512,18 +16931,20 @@ let shieldBarriers = [];
     }
 
     function updateAdvGlintProximity() {
-      if (advState.currentMap !== 'forest') return;
+      if (advState.currentMap !== 'forest' && advState.currentMap !== 'ruins') return;
       Object.keys(GLINT_CONFIG).forEach((key) => {
+        const cfg = GLINT_CONFIG[key];
+        if (cfg.map && cfg.map !== advState.currentMap) return;
         const el = document.querySelector(`.adv-glint-obj[data-adv-obj="${key}"]`);
         if (!el || el.classList.contains('hidden')) return;
-        if (GLINT_CONFIG[key].isDone()) {
+        if (cfg.isDone()) {
           el.classList.remove('glint-near');
           return;
         }
         const pos = ADV_OBJ_POS[key];
         if (!pos) return;
         const dist = Math.hypot(pos.x - advState.catX, pos.y - advState.catY);
-        el.classList.toggle('glint-near', dist <= 120);
+        el.classList.toggle('glint-near', dist <= 130);
       });
     }
 
@@ -16540,9 +16961,12 @@ let shieldBarriers = [];
       return s;
     }
 
-    function getCatPortraitHtml(mood) {
+    function getCatPortraitHtml(mood, speaker = '') {
       const m = normalizeCatMood(mood) || 'normal';
-      if (m === 'zombie') return ADV_SPRITES.portraits.zombie;
+      const spk = normalizeSpeakerName(speaker);
+      if (m === 'margo' || spk === t('speaker.margo')) return ADV_SPRITES.portraits.margo;
+      if (m === 'shopkeeper' || spk === t('speaker.shopkeeper')) return ADV_SPRITES.portraits.shopkeeper;
+      if (m === 'zombie' || spk === t('speaker.zombie')) return ADV_SPRITES.portraits.zombie;
       const hasP = typeof advState !== 'undefined' && advState.hasPouch;
       const holdS = typeof advState !== 'undefined' && advState.holdingScroll;
       const set = hasP
@@ -16600,6 +17024,19 @@ let shieldBarriers = [];
       collectedDeepGold: false,
       visitedNorthRoad: false,
       visitedVillage: false,
+      pouchLevel: 1, // 1 = 6x6, 2 = 7x7
+      metMargo: false,
+      mq1Started: false,
+      mq2Started: false,
+      mq3Started: false,
+      mq3Done: false,
+      elementOrbs: { ruby: 0, sapphire: 0, emerald: 0, topaz: 0 },
+      ruinsRespawnAt: {},
+      ruinsBossDefeated: false,
+      ruinsBossClearNotified: false,
+      ruinsCampInvestigated: false,
+      collectedRuinsGold: {},
+      activeRuinsEncounter: null,
       prologueSeen: false,
       prologueIdx: 0,
       isTransitioning: false,
@@ -16644,9 +17081,22 @@ let shieldBarriers = [];
       // 초승달 마을 (20x30=640x960 · 32px 타일 격자 스냅)
       village_hunting:    { map: 'village', x: 320, y: 256 },
       village_shop:       { map: 'village', x: 208, y: 384 },
-      village_guild:      { map: 'village', x: 432, y: 384 },
+      village_tavern:     { map: 'village', x: 432, y: 384 },
       village_board:      { map: 'village', x: 208, y: 608 },
       forest_return_gate: { map: 'village', x: 320, y: 896 },
+      // 옛 유적터 미로 (24x30=768x960 · BFS 100% 도달 검증 완료)
+      ruins_return_gate:  { map: 'ruins', x: 384, y: 896 },
+      ruins_gold_1:       { map: 'ruins', x: 112, y: 848 },
+      ruins_gold_2:       { map: 'ruins', x: 656, y: 848 },
+      ruins_mon_ruby:     { map: 'ruins', x: 144, y: 624 },
+      ruins_mon_sapphire: { map: 'ruins', x: 624, y: 624 },
+      ruins_mon_emerald:  { map: 'ruins', x: 144, y: 336 },
+      ruins_mon_topaz:    { map: 'ruins', x: 624, y: 336 },
+      ruins_gold_3:       { map: 'ruins', x: 272, y: 336 },
+      ruins_gold_4:       { map: 'ruins', x: 496, y: 336 },
+      ruins_boss:         { map: 'ruins', x: 384, y: 224 },
+      ruins_dead_camp:    { map: 'ruins', x: 368, y: 128 },
+      ruins_next_gate:    { map: 'ruins', x: 496, y: 128 },
     };
 
     function getPrologueScenes() {
@@ -16668,9 +17118,9 @@ let shieldBarriers = [];
           const meta = GAME_TEXT_META[r.key] || {};
           const noteMatch = r.note ? /(assets\/[^\s,;'"]+\.(?:png|jpg|jpeg|webp))/i.exec(r.note) : null;
           const image = noteMatch ? ('./' + noteMatch[1]) : ('./assets/prologue-' + item.sceneNum + '.png');
-          const speaker = (r.speaker && r.speaker !== '-')
+          const speaker = normalizeSpeakerName((r.speaker && r.speaker !== '-')
             ? r.speaker
-            : ((meta.speaker && meta.speaker !== '-') ? meta.speaker : t('speaker.cat'));
+            : ((meta.speaker && meta.speaker !== '-') ? meta.speaker : t('speaker.cat')));
           const mood = normalizeCatMood(r.mood) || normalizeCatMood(meta.mood) || 'normal';
           scenes.push({ image, speaker, mood, text: r.ko });
         }
@@ -17165,21 +17615,26 @@ let shieldBarriers = [];
     }
 
     function getAdvWorldW() {
-      return advState.currentMap === 'village' ? ADV_VILLAGE_W : ADV_FOREST_W;
+      if (advState.currentMap === 'village') return ADV_VILLAGE_W;
+      if (advState.currentMap === 'ruins') return ADV_RUINS_W;
+      return ADV_FOREST_W;
     }
 
     function getAdvWorldH() {
-      return advState.currentMap === 'village' ? ADV_VILLAGE_H : ADV_FOREST_H;
+      if (advState.currentMap === 'village') return ADV_VILLAGE_H;
+      if (advState.currentMap === 'ruins') return ADV_RUINS_H;
+      return ADV_FOREST_H;
     }
 
     function getAdvWorldScale() {
-      if (advState.currentMap === 'village') return 1;
+      if (advState.currentMap === 'village' || advState.currentMap === 'ruins') return 1;
       const viewW = advViewW || 436;
       return viewW / ADV_CORRIDOR_W;
     }
 
     function getCurrentMapLabel() {
       if (advState.currentMap === 'village') return t('map.village');
+      if (advState.currentMap === 'ruins') return advState.catY < ADV_RUINS_BOSS_BLOCK_Y ? t('map.ruins_deep') : t('map.ruins');
       if (advState.currentZone === 'forest_north') return t('map.forest_north');
       if (advState.currentZone === 'forest_deep') return t('map.forest_deep');
       return advState.currentZone === 'north_trail' ? t('map.north_trail') : t('map.campsite');
@@ -17281,9 +17736,9 @@ let shieldBarriers = [];
         advState.catY = spawnY;
         advState.targetX = spawnX;
         advState.targetY = spawnY;
-        // 동행 중인 좀비 반려인간 배치 (마을 진입 시 고양이 옆에 나란히 서서 모자 가림 방지)
+        // 동행 중인 좀비가 된 루시안 배치
         const maxH = getAdvWorldH();
-        if (targetMap === 'village') {
+        if (targetMap === 'village' || targetMap === 'ruins') {
           advState.followerX = Math.max(96, spawnX - 44);
           advState.followerY = spawnY;
         } else {
@@ -17294,10 +17749,13 @@ let shieldBarriers = [];
         const world = document.getElementById('advWorld');
         if (world) {
           world.classList.toggle('map-village', targetMap === 'village');
+          world.classList.toggle('map-ruins', targetMap === 'ruins');
         }
 
         if (targetMap === 'village') {
           advState.currentZone = 'village';
+        } else if (targetMap === 'ruins') {
+          advState.currentZone = 'ruins';
         } else {
           advState.currentZone = getForestZoneForY(spawnY);
           if (advState.currentZone === 'forest_deep') advState.visitedDeepForest = true;
@@ -17309,6 +17767,7 @@ let shieldBarriers = [];
         updateAdvCamera();
         setBgmTrack(getAdventureMapBgmMode());
         if (targetMap === 'village') showZoneToast(t('map.village'));
+        else if (targetMap === 'ruins') showZoneToast(t('map.ruins'));
         else showZoneToast(getForestZoneLabel(advState.currentZone));
 
         setTimeout(() => {
@@ -17435,7 +17894,7 @@ let shieldBarriers = [];
       // 통합 마나숲: 회랑 구간(북/남/야영지)은 가로 중앙 고정, 깊은 숲 교차로는 부드러운 스무스스텝 카메라 레일!
       let cx = 0;
       let cy = advState.catY - visibleH / 2;
-      if (advState.currentMap === 'village') {
+      if (advState.currentMap === 'village' || advState.currentMap === 'ruins') {
         cx = advState.catX - visibleW / 2;
         cx = Math.max(0, Math.min(Math.max(0, worldW - visibleW), cx));
       } else {
@@ -17506,6 +17965,10 @@ let shieldBarriers = [];
         revive_wizard: t('offscreen.revive_wizard'),
         clear_stage_5: t('offscreen.clear_stage_5'),
         go_to_village: t('offscreen.go_to_village'),
+        meet_margo: '! 마고 만나기',
+        mq3_pouch: '! 주머니 마력 되찾기',
+        mq1_faction: '! 옛 유적터 깊은 곳',
+        mq2_revive: '▲ 다음 마을로 가는 길',
       };
       return {
         obj: next.obj,
@@ -17700,7 +18163,47 @@ let shieldBarriers = [];
           cost: 0,
           done: !!advState.visitedVillage,
           lockedReason: advState.wizardJoined ? null : t('task.go_to_village.lock'),
-        }
+        },
+        ...(advState.visitedVillage ? [
+          {
+            id: 'meet_margo',
+            title: '[초승달 마을] 초승달 선술집에서 마고 만나기',
+            desc: '루시안이 만나기로 한 정보상 마고를 찾아가자',
+            obj: 'village_tavern',
+            cost: 0,
+            done: !!advState.metMargo,
+            lockedReason: null,
+          },
+          ...(advState.metMargo ? [
+            {
+              id: 'mq3_pouch',
+              title: `[메인] 주머니 마력 되찾기 (${advState.elementOrbs.ruby}/2·${advState.elementOrbs.sapphire}/2·${advState.elementOrbs.emerald}/2·${advState.elementOrbs.topaz}/2)`,
+              desc: '달빛 잡화점에서 봉인 해제 의뢰를 받고 옛 유적터 원소구슬 4종 각 2개 수집 → 7×7 확장!',
+              obj: (!advState.mq3Started || (advState.elementOrbs.ruby >= 2 && advState.elementOrbs.sapphire >= 2 && advState.elementOrbs.emerald >= 2 && advState.elementOrbs.topaz >= 2)) ? 'village_shop' : (advState.currentMap === 'ruins' ? 'ruins_mon_ruby' : 'village_hunting'),
+              cost: 0,
+              done: !!advState.mq3Done,
+              lockedReason: null,
+            },
+            {
+              id: 'mq1_faction',
+              title: '[메인] 루시안을 죽인 세력 쫓기 — 옛 유적터 깊은 곳',
+              desc: '옛 유적터 보스를 돌파하고 불 꺼진 야영 흔적을 조사하자',
+              obj: advState.currentMap === 'ruins' ? (advState.ruinsBossDefeated ? 'ruins_dead_camp' : 'ruins_boss') : 'village_hunting',
+              cost: 0,
+              done: !!advState.ruinsCampInvestigated,
+              lockedReason: null,
+            },
+            {
+              id: 'mq2_revive',
+              title: '[메인] 진정한 부활서 찾기 — 다음 마을로 이동',
+              desc: '유적의 수레바퀴 흔적을 따라 동쪽 길 너머 다음 마을로 향하자',
+              obj: advState.currentMap === 'ruins' ? 'ruins_next_gate' : 'village_hunting',
+              cost: 0,
+              done: false,
+              lockedReason: advState.ruinsCampInvestigated ? null : '옛 유적터 야영 흔적 조사 필요',
+            }
+          ] : [])
+        ] : [])
       ];
     }
 
@@ -17845,10 +18348,10 @@ let shieldBarriers = [];
       const cRow = document.getElementById('advChoiceRow');
       const tapHint = document.getElementById('advTapNextHint');
 
-      const lineSpeaker = line.speaker || t('speaker.cat');
+      const lineSpeaker = normalizeSpeakerName(line.speaker || t('speaker.cat'));
       const lineMood = line.mood || 'normal';
       const formattedText = formatCatSpeech(line.text, lineSpeaker, lineMood);
-      if (pBox) pBox.innerHTML = getCatPortraitHtml(lineMood);
+      if (pBox) pBox.innerHTML = getCatPortraitHtml(lineMood, lineSpeaker);
       if (typeof line.onShow === 'function') {
         try { line.onShow(); } catch (_) {}
       }
@@ -18015,7 +18518,11 @@ let shieldBarriers = [];
         ensureAdvLoopRunning();
       }
       if (typeof updateDevQuickSkipUi === 'function') updateDevQuickSkipUi();
-      if (advState.currentMap === 'forest' && advState.clearedStages[5] && !advState.wizardJoined) {
+      if (advState.currentMap === 'ruins' && advState.ruinsBossDefeated && !advState.ruinsBossClearNotified) {
+        advState.ruinsBossClearNotified = true;
+        showCatEmote('bulb');
+        openAdvDialogue(dSeq('story.ruins.boss_clear', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
+      } else if (advState.currentMap === 'forest' && advState.clearedStages[5] && !advState.wizardJoined) {
         const completeWizardJoin = (forTeleport = false) => {
           if (advState.wizardJoined) return;
           advState.wizardJoined = true;
@@ -18426,14 +18933,56 @@ let shieldBarriers = [];
       }
 
       // === 초승달 마을 거점 인터랙션 ===
-      if (objKey === 'village_shop') {
+      if (objKey === 'village_tavern') {
         showCatEmote('bulb');
-        openAdvDialogue(dSeq('obj.village_shop', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'smug' }));
+        if (!advState.metMargo) {
+          openAdvDialogue(dSeq('story.margo.intro', { fallbackSpeaker: t('speaker.margo'), fallbackMood: 'margo' }), () => {
+            advState.metMargo = true;
+            advState.mq1Started = true;
+            advState.mq2Started = true;
+            sfxStoryMagicChime();
+            showZoneToast('메인 퀘스트 2종 발생!');
+            renderAdventureUI();
+          });
+        } else if (advState.ruinsCampInvestigated) {
+          openAdvDialogue(dSeq('story.margo.after_camp', { fallbackSpeaker: t('speaker.margo'), fallbackMood: 'margo' }));
+        } else {
+          openAdvDialogue(dSeq('story.margo.repeat', { fallbackSpeaker: t('speaker.margo'), fallbackMood: 'margo' }));
+        }
         return;
       }
-      if (objKey === 'village_guild') {
+      if (objKey === 'village_shop') {
         showCatEmote('bulb');
-        openAdvDialogue(dSeq('obj.village_guild', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }));
+        const orbs = advState.elementOrbs || { ruby: 0, sapphire: 0, emerald: 0, topaz: 0 };
+        const hasAll = orbs.ruby >= 2 && orbs.sapphire >= 2 && orbs.emerald >= 2 && orbs.topaz >= 2;
+        if (advState.mq3Done) {
+          openAdvDialogue(dSeq('story.shop.mq3_done', { fallbackSpeaker: t('speaker.shopkeeper'), fallbackMood: 'shopkeeper' }));
+        } else if (!advState.mq3Started) {
+          openAdvDialogue(dSeq('story.shop.mq3_intro', { fallbackSpeaker: t('speaker.shopkeeper'), fallbackMood: 'shopkeeper' }), () => {
+            advState.mq3Started = true;
+            sfxStoryMagicChime();
+            showZoneToast('메인 퀘스트: 주머니 마력 되찾기!');
+            renderAdventureUI();
+          });
+        } else if (hasAll) {
+          openAdvDialogue(dSeq('story.shop.mq3_unlock', { fallbackSpeaker: t('speaker.shopkeeper'), fallbackMood: 'shopkeeper' }), () => {
+            orbs.ruby = Math.max(0, orbs.ruby - 2);
+            orbs.sapphire = Math.max(0, orbs.sapphire - 2);
+            orbs.emerald = Math.max(0, orbs.emerald - 2);
+            orbs.topaz = Math.max(0, orbs.topaz - 2);
+            advState.mq3Done = true;
+            advState.pouchLevel = 2;
+            sfxStoryMagicChime();
+            showZoneToast('주머니 해금! 보석 보드 7×7 확장!');
+            renderAdventureUI();
+          });
+        } else {
+          openAdvDialogue(dSeq('story.shop.mq3_progress', {
+            fallbackSpeaker: t('speaker.shopkeeper'),
+            fallbackMood: 'shopkeeper',
+            vars: { ruby: orbs.ruby, sapphire: orbs.sapphire, emerald: orbs.emerald, topaz: orbs.topaz }
+          }));
+        }
         return;
       }
       if (objKey === 'village_board') {
@@ -18443,18 +18992,83 @@ let shieldBarriers = [];
       }
       if (objKey === 'village_hunting') {
         showCatEmote('sword');
-        const huntLv = advState.huntingLevel || 1;
-        const nextSt = Math.max(6, advState.huntingStage || 6);
-        openAdvDialogue(dSeq('obj.village_hunting.ask', {
-          fallbackSpeaker: t('speaker.cat'),
-          fallbackMood: 'smug',
-          keepFallbackIfEmpty: true,
-          lastLineExtra: {
-            choices: [
-              { label: t('obj.village_hunting.choice_enter', { lv: huntLv }), primary: true, onPick: () => { closeAdvDialogue(false); switchToBattleFromAdventure(nextSt, 'hunting', getStageMonsterName(nextSt)); } }
+        advState.ruinsRespawnAt = {};
+        transitionToMap('ruins', 384, 840);
+        return;
+      }
+
+      // === 옛 유적터 미로 인터랙션 ===
+      if (objKey === 'ruins_return_gate') {
+        transitionToMap('village', 320, 320);
+        return;
+      }
+      if (objKey.startsWith('ruins_gold_')) {
+        if (!advState.collectedRuinsGold) advState.collectedRuinsGold = {};
+        if (!advState.collectedRuinsGold[objKey]) {
+          advState.collectedRuinsGold[objKey] = true;
+          const amt = (GLINT_CONFIG[objKey] && GLINT_CONFIG[objKey].amount) || 45;
+          gainAdvGold(amt, objKey);
+          showCatEmote('bulb');
+          openAdvDialogue(dSeq('obj.ruins_gold.pickup', {
+            fallbackSpeaker: t('speaker.cat'),
+            fallbackMood: 'sparkle',
+            vars: { g: amt }
+          }), null, { discovery: getDiscoverySpec(objKey) });
+          renderAdventureUI();
+        }
+        return;
+      }
+      const RUINS_MON_SPECS = {
+        ruins_mon_ruby:     { title: '덩굴 망령 무리', kind: 'thorn',   count: 2, pips: 8,  moves: 22, goldReward: 45, orbDrops: { ruby: 1 } },
+        ruins_mon_sapphire: { title: '잿불 마령 무리', kind: 'cinder',  count: 2, pips: 8,  moves: 22, goldReward: 45, orbDrops: { sapphire: 1 } },
+        ruins_mon_emerald:  { title: '황혼 집행자 무리', kind: 'storm', count: 2, pips: 9,  moves: 24, goldReward: 50, orbDrops: { emerald: 1 } },
+        ruins_mon_topaz:    { title: '심연 빙골렘 무리', kind: 'glacier', count: 2, pips: 9, moves: 24, goldReward: 50, orbDrops: { topaz: 1 } },
+      };
+      if (RUINS_MON_SPECS[objKey]) {
+        if (isRuinsSpotCoolingDown(objKey)) return;
+        const spec = RUINS_MON_SPECS[objKey];
+        showCatEmote('sword');
+        advState.activeRuinsEncounter = { spotKey: objKey, ...spec, isBoss: false };
+        switchToBattleFromAdventure(6, 'ruins', spec.title);
+        return;
+      }
+      if (objKey === 'ruins_boss') {
+        if (advState.ruinsBossDefeated) return;
+        showCatEmote('sword');
+        openAdvDialogue(dSeq('story.ruins.boss_intro', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'shock' }), () => {
+          advState.activeRuinsEncounter = {
+            spotKey: 'ruins_boss',
+            title: '유적 수호자',
+            isBoss: true,
+            moves: 28,
+            goldReward: 150,
+            orbDrops: { ruby: 1, sapphire: 1, emerald: 1, topaz: 1 },
+            phases: [
+              { label: t('boss.phase.1p_ruby'), weakness: 'ruby', pips: 10 },
+              { label: t('boss.phase.2p_sapphire'), weakness: 'sapphire', pips: 10 }
             ]
+          };
+          switchToBattleFromAdventure(8, 'ruins', '유적 수호자');
+        });
+        return;
+      }
+      if (objKey === 'ruins_dead_camp') {
+        if (!advState.ruinsBossDefeated) return;
+        showCatEmote('dots');
+        openAdvDialogue(dSeq('story.ruins.dead_camp', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'normal' }), () => {
+          if (!advState.ruinsCampInvestigated) {
+            advState.ruinsCampInvestigated = true;
+            sfxStoryMagicChime();
+            showZoneToast('다음 마을로 가는 길 개방!');
           }
-        }), null, { hideSkip: true, hideProgress: true, showCloseBtn: true });
+          renderAdventureUI();
+        });
+        return;
+      }
+      if (objKey === 'ruins_next_gate') {
+        showCatEmote('bulb');
+        openAdvDialogue(dSeq('story.ruins.next_gate', { fallbackSpeaker: t('speaker.cat'), fallbackMood: 'sparkle' }));
+        return;
       }
     }
 
@@ -18465,6 +19079,17 @@ let shieldBarriers = [];
         let cy = Math.max(195, Math.min(worldH - 55, wy));
         const nudged = nudgeOutOfSolidTile('village', cx, cy);
         return { x: nudged.x, y: nudged.y, hitBlocker: null };
+      }
+      if (advState.currentMap === 'ruins') {
+        let cx = Math.max(48, Math.min(ADV_RUINS_W - 48, wx));
+        let cy = Math.max(64, Math.min(worldH - 48, wy));
+        let hitBlocker = null;
+        if (!advState.ruinsBossDefeated && cy < ADV_RUINS_BOSS_BLOCK_Y) {
+          cy = ADV_RUINS_BOSS_BLOCK_Y;
+          hitBlocker = 'ruins_boss';
+        }
+        const nudged = nudgeOutOfSolidTile('ruins', cx, cy);
+        return { x: nudged.x, y: nudged.y, hitBlocker };
       }
 
       // 통합 마나숲 v42 보행 박스 합집합 (buildForestTileData walkMask와 1:1 정렬!)
@@ -18509,16 +19134,27 @@ let shieldBarriers = [];
       return { x: cx, y: cy, hitBlocker };
     }
 
+    function isRuinsSpotCoolingDown(key) {
+      const ts = advState.ruinsRespawnAt && advState.ruinsRespawnAt[key];
+      return !!(ts && Date.now() < ts);
+    }
+
     const ADV_MONSTER_ROAM = {
-      center_monster: { map: 'forest', homeX: 560, homeY: 1120, x: 560, y: 1120, tx: 560, ty: 1120, rx: 42, ry: 24, speed: 30, pauseUntil: 0, facingLeft: false },
+      center_monster:     { map: 'forest', homeX: 560, homeY: 1120, x: 560, y: 1120, tx: 560, ty: 1120, rx: 42, ry: 24, speed: 30, pauseUntil: 0, facingLeft: false },
+      ruins_mon_ruby:     { map: 'ruins',  homeX: 144, homeY: 624,  x: 144, y: 624,  tx: 144, ty: 624,  rx: 20, ry: 12, speed: 20, pauseUntil: 0, facingLeft: false },
+      ruins_mon_sapphire: { map: 'ruins',  homeX: 624, homeY: 624,  x: 624, y: 624,  tx: 624, ty: 624,  rx: 20, ry: 12, speed: 20, pauseUntil: 0, facingLeft: true },
+      ruins_mon_emerald:  { map: 'ruins',  homeX: 144, homeY: 336,  x: 144, y: 336,  tx: 144, ty: 336,  rx: 20, ry: 12, speed: 20, pauseUntil: 0, facingLeft: false },
+      ruins_mon_topaz:    { map: 'ruins',  homeX: 624, homeY: 336,  x: 624, y: 336,  tx: 624, ty: 336,  rx: 20, ry: 12, speed: 20, pauseUntil: 0, facingLeft: true },
     };
 
     function isRoamingMonsterAlive(key) {
       if (key === 'center_monster') return !advState.clearedStages[2];
+      if (key.startsWith('ruins_mon_')) return !isRuinsSpotCoolingDown(key);
       return false;
     }
 
     function hasActiveRoamingMonstersOnCurrentMap() {
+      if (advState.currentMap === 'ruins') return true;
       for (const key of Object.keys(ADV_MONSTER_ROAM)) {
         const m = ADV_MONSTER_ROAM[key];
         if (m.map === advState.currentMap && isRoamingMonsterAlive(key)) return true;
@@ -18539,9 +19175,9 @@ let shieldBarriers = [];
       const pos = ADV_OBJ_POS[objKey] || { x: advState.catX, y: advState.catY };
       let pad = 28;
       if (['campfire', 'tent', 'west_monster'].includes(objKey)) pad = 44;
-      else if (['wizard', 'storage_box', 'village_shop', 'village_guild', 'village_board', 'village_hunting'].includes(objKey)) pad = 34;
-      else if (['south_monster', 'center_monster', 'blood_fiend'].includes(objKey)) pad = 36;
-      else if (['village_gate', 'forest_return_gate'].includes(objKey)) pad = 24;
+      else if (['wizard', 'storage_box', 'village_shop', 'village_tavern', 'village_board', 'village_hunting', 'ruins_dead_camp', 'ruins_boss'].includes(objKey)) pad = 34;
+      else if (['south_monster', 'center_monster', 'blood_fiend', 'ruins_mon_ruby', 'ruins_mon_sapphire', 'ruins_mon_emerald', 'ruins_mon_topaz'].includes(objKey)) pad = 36;
+      else if (['village_gate', 'forest_return_gate', 'ruins_return_gate', 'ruins_next_gate'].includes(objKey)) pad = 24;
 
       const dx = advState.catX - pos.x;
       const dy = advState.catY - pos.y;
@@ -18742,6 +19378,20 @@ let shieldBarriers = [];
       const actor = advDom.actor || document.getElementById('advCatActor');
       let keepRunning = false;
 
+      if (advState.currentMap === 'ruins' && advState.ruinsRespawnAt) {
+        let respawnedAny = false;
+        Object.keys(advState.ruinsRespawnAt).forEach((rk) => {
+          if (Date.now() >= advState.ruinsRespawnAt[rk]) {
+            delete advState.ruinsRespawnAt[rk];
+            respawnedAny = true;
+          }
+        });
+        if (respawnedAny) {
+          sfxStoryMagicChime();
+          renderAdventureUI();
+        }
+      }
+
       if (hasActiveRoamingMonstersOnCurrentMap()) {
         updateRoamingMonsters(dt, ts);
         keepRunning = true;
@@ -18775,6 +19425,7 @@ let shieldBarriers = [];
           if (clamped.hitBlocker === 'camp_gate') triggerCampGateBlock();
           else if (clamped.hitBlocker === 'south_block') triggerAdvObjectEvent('south_monster');
           else if (clamped.hitBlocker === 'west_block') triggerAdvObjectEvent('west_monster');
+          else if (clamped.hitBlocker === 'ruins_boss') triggerAdvObjectEvent('ruins_boss');
         }
       } else if (advState.walking) {
         const dx = advState.targetX - advState.catX;
@@ -18792,6 +19443,7 @@ let shieldBarriers = [];
           if (obj === 'camp_gate') triggerCampGateBlock();
           else if (obj === 'south_block') triggerAdvObjectEvent('south_monster');
           else if (obj === 'west_block') triggerAdvObjectEvent('west_monster');
+          else if (obj === 'ruins_boss') triggerAdvObjectEvent('ruins_boss');
           else if (obj) triggerAdvObjectEvent(obj);
         } else {
           keepRunning = true;
@@ -18864,7 +19516,12 @@ let shieldBarriers = [];
       const world = document.getElementById('advWorld');
       if (world) {
         world.classList.toggle('map-village', advState.currentMap === 'village');
+        world.classList.toggle('map-ruins', advState.currentMap === 'ruins');
       }
+      const gIcon = document.getElementById('advGoldIcon');
+      if (gIcon && !gIcon.innerHTML) gIcon.innerHTML = ADV_GOLD_ICON_SVG;
+      const gVal = document.getElementById('advGoldVal');
+      if (gVal) gVal.textContent = `${advState.gold || 0}G`;
 
       // 현재 맵에 속한 오브젝트만 기본 표시, 다른 맵 오브젝트는 숨김
       document.querySelectorAll('[data-adv-map]').forEach((el) => {
@@ -18917,6 +19574,42 @@ let shieldBarriers = [];
         setBubbleMarker('advMarkerFeather', !advState.inspectedFeather, 'excl');
         setBubbleMarker('advMarkerReviveScroll', !(advState.holdingScroll || advState.scrollUsed || advState.wizardResurrected), 'excl');
         setBubbleMarker('advMarkerWizard', !!(advState.holdingScroll && advState.clearedStages[4] && !advState.wizardResurrected), 'excl');
+      }
+      if (advState.currentMap === 'village') {
+        const setVilMarker = (id, show) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (!show) el.className = 'adv-obj-marker bubble-icon hidden';
+          else {
+            el.innerHTML = getAdvBubbleIcon('quest', 'excl', 'bottom');
+            el.className = 'adv-obj-marker bubble-icon';
+          }
+        };
+        const orbs = advState.elementOrbs || { ruby: 0, sapphire: 0, emerald: 0, topaz: 0 };
+        const canUnlock = advState.mq3Started && !advState.mq3Done && orbs.ruby >= 2 && orbs.sapphire >= 2 && orbs.emerald >= 2 && orbs.topaz >= 2;
+        setVilMarker('advMarkerVillageTavern', !advState.metMargo);
+        setVilMarker('advMarkerVillageShop', advState.metMargo && (!advState.mq3Started || canUnlock));
+        setVilMarker('advMarkerVillageHunting', advState.metMargo && !advState.ruinsCampInvestigated);
+      }
+      if (advState.currentMap === 'ruins') {
+        ['ruins_mon_ruby', 'ruins_mon_sapphire', 'ruins_mon_emerald', 'ruins_mon_topaz'].forEach((rk) => {
+          const el = document.querySelector(`[data-adv-obj="${rk}"]`);
+          if (el) el.classList.toggle('hidden', isRuinsSpotCoolingDown(rk));
+        });
+        const bossEl = document.querySelector('[data-adv-obj="ruins_boss"]');
+        if (bossEl) bossEl.classList.toggle('hidden', !!advState.ruinsBossDefeated);
+        const nextGateEl = document.querySelector('[data-adv-obj="ruins_next_gate"]');
+        if (nextGateEl) nextGateEl.classList.toggle('hidden', !advState.ruinsCampInvestigated);
+        ['ruins_gold_1', 'ruins_gold_2', 'ruins_gold_3', 'ruins_gold_4'].forEach((gk) => {
+          const el = document.querySelector(`[data-adv-obj="${gk}"]`);
+          if (el) el.classList.toggle('hidden', !!(advState.collectedRuinsGold && advState.collectedRuinsGold[gk]));
+        });
+        const campM = document.getElementById('advMarkerRuinsCamp');
+        if (campM) {
+          const showCampM = !!(advState.ruinsBossDefeated && !advState.ruinsCampInvestigated);
+          campM.className = showCampM ? 'adv-obj-marker bubble-icon' : 'adv-obj-marker bubble-icon hidden';
+          if (showCampM) campM.innerHTML = getAdvBubbleIcon('quest', 'excl', 'bottom');
+        }
       }
       updateAdvGlints();
 
@@ -19540,10 +20233,11 @@ let shieldBarriers = [];
       const testStarBtn = document.getElementById('btnAdvAddTestStar');
       if (testStarBtn) testStarBtn.addEventListener('click', () => {
         ensureAudio();
-        advState.stars += 1;
-        advState.clearedStages[1] = true;
-        advState.clearedStages[2] = true;
+        advState.gold = (advState.gold || 0) + 100;
+        if (!advState.elementOrbs) advState.elementOrbs = { ruby: 0, sapphire: 0, emerald: 0, topaz: 0 };
+        ['ruby', 'sapphire', 'emerald', 'topaz'].forEach(k => { advState.elementOrbs[k] = (advState.elementOrbs[k] || 0) + 1; });
         sfxStoryMagicChime();
+        showZoneToast('+100G · 원소구슬 4종 +1!');
         renderAdventureUI();
       });
 
@@ -19583,6 +20277,7 @@ let shieldBarriers = [];
         advState.wizardJoined = true;
         advState.visitedDeepForest = true;
         advState.visitedNorthRoad = true;
+        advState.visitedVillage = false;
         transitionToMap('village', 320, 815, () => triggerVillageArrivalIfNeeded());
       });
 
@@ -19605,8 +20300,16 @@ let shieldBarriers = [];
         advSpriteReturnGate:    ADV_SPRITES.gateArch,
         advSpriteVillageHunting:ADV_SPRITES.villageHunting,
         advSpriteVillageShop:   ADV_SPRITES.villageShop,
-        advSpriteVillageGuild:  ADV_SPRITES.villageGuild,
+        advSpriteVillageTavern: ADV_SPRITES.villageTavern,
         advSpriteVillageBoard:  ADV_SPRITES.villageBoard,
+        advSpriteRuinsReturn:   ADV_SPRITES.gateArch,
+        advSpriteRuinsRuby:     (MONSTER_ARCHETYPES.find(a => a.kind === 'thorn') || MONSTER_ARCHETYPES[0]).svg,
+        advSpriteRuinsSapphire: (MONSTER_ARCHETYPES.find(a => a.kind === 'cinder') || MONSTER_ARCHETYPES[0]).svg,
+        advSpriteRuinsEmerald:  (MONSTER_ARCHETYPES.find(a => a.kind === 'storm') || MONSTER_ARCHETYPES[0]).svg,
+        advSpriteRuinsTopaz:    (MONSTER_ARCHETYPES.find(a => a.kind === 'glacier') || MONSTER_ARCHETYPES[0]).svg,
+        advSpriteRuinsBoss:     BOSS_SVG,
+        advSpriteRuinsCamp:     ADV_SPRITES.deadCampfire,
+        advSpriteRuinsNextGate: ADV_SPRITES.ruinsNextGate,
       };
       Object.keys(spriteInjectMap).forEach((elId) => {
         const el = document.getElementById(elId);
