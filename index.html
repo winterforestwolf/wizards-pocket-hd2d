@@ -12,8 +12,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
-  <link rel="preload" as="image" href="./assets/prologue-1.png?v=55" />
-  <link rel="preload" as="image" href="./assets/prologue-2.png?v=55" />
+  <link rel="preload" as="image" href="./assets/prologue-1.png?v=56" />
+  <link rel="preload" as="image" href="./assets/prologue-2.png?v=56" />
   <link rel="preload" as="image" href="./assets/tileset-overworld.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -3747,8 +3747,8 @@
         <span class="text-[10px] font-bold text-[#a69272] shrink-0">공격</span>
         <div class="flex items-center gap-1 flex-1 justify-end">
           <button id="btnTestAtkAll" type="button" class="px-1.5 py-0.5 rpg-metal-btn font-bold text-[10px]">기본</button>
-          <button id="btnTestAtkSplash" type="button" class="px-1.5 py-0.5 rpg-gold-btn font-extrabold text-[10px]">A 스플래시</button>
-          <button id="btnTestAtkSingle" type="button" class="px-1.5 py-0.5 rpg-metal-btn font-bold text-[10px]">B 단일→광역</button>
+          <button id="btnTestAtkSplash" type="button" class="px-1.5 py-0.5 rpg-metal-btn font-bold text-[10px]">A 스플래시</button>
+          <button id="btnTestAtkSingle" type="button" class="px-1.5 py-0.5 rpg-gold-btn font-extrabold text-[10px]">B 1/2/전체</button>
           <button id="btnTestAtkMissile" type="button" class="px-1.5 py-0.5 rpg-metal-btn font-bold text-[10px]">D 분산탄</button>
         </div>
       </div>
@@ -4191,7 +4191,7 @@
 
         <div class="prologue-cg-stage">
           <div class="prologue-cg-frame">
-            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=55" alt="프롤로그 장면" draggable="false" />
+            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=56" alt="프롤로그 장면" draggable="false" />
           </div>
         </div>
 
@@ -10320,7 +10320,7 @@ let shieldBarriers = [];
       undoStack: [],
       testTool: 'rotate', // 'rotate' | 'paint'
       testSelectedGem: 'ruby',
-      testAttackMode: 'splash', // 'all' | 'splash' | 'single_aoe' | 'missile'
+      testAttackMode: 'single_aoe', // 'all' | 'splash' | 'single_aoe' | 'missile'
       testEnemyPreset: 'neutral3', // 'neutral3' | 'neutral2' | 'mixed'
       testTargetSlot: null // null | 0 | 1 | 2
     };
@@ -11113,6 +11113,8 @@ let shieldBarriers = [];
       }
 
       const isMassAttack = !!(attackMeta && attackMeta.isMassAttack);
+      const isSpecialBlast = !!(attackMeta && attackMeta.isSpecialBlast);
+      const gemCount = (attackMeta && typeof attackMeta.gemCount === 'number') ? attackMeta.gemCount : 3;
       const eligibleIndices = targets.map(t => t.idx);
       const primaryIdx = getTestPrimaryTargetSlot(eligibleIndices);
       const priorityOrder = getTestTargetPriorityOrder(state.monsters.length);
@@ -11127,30 +11129,34 @@ let shieldBarriers = [];
       targets.forEach(t => {
         if (!orderedTargets.some(o => o.idx === t.idx)) orderedTargets.push(t);
       });
+      const aliveOrdered = orderedTargets.filter(t => t.m.pips > 0);
+      const activePool = aliveOrdered.length > 0 ? aliveOrdered : orderedTargets;
 
       if (state.testAttackMode === 'splash') {
-        if (isMassAttack || orderedTargets.length <= 1) {
+        if (isMassAttack || activePool.length <= 1) {
           orderedTargets.forEach(({ m, idx }) => fireHitToTarget(m, idx, pipDamage, tier, 0));
         } else {
-          fireHitToTarget(orderedTargets[0].m, orderedTargets[0].idx, pipDamage, tier, 0);
+          fireHitToTarget(activePool[0].m, activePool[0].idx, pipDamage, tier, 0);
           const splashDmg = Math.max(0.5, roundHalf(pipDamage * 0.5));
-          orderedTargets.slice(1).forEach(({ m, idx }) => fireHitToTarget(m, idx, splashDmg, 'weak', 0));
+          activePool.slice(1).forEach(({ m, idx }) => fireHitToTarget(m, idx, splashDmg, 'weak', 0));
         }
       } else if (state.testAttackMode === 'single_aoe') {
-        if (isMassAttack || orderedTargets.length <= 1) {
+        if (isSpecialBlast || gemCount >= 5) {
           orderedTargets.forEach(({ m, idx }) => fireHitToTarget(m, idx, pipDamage, tier, 0));
+        } else if (gemCount === 4) {
+          activePool.slice(0, 2).forEach(({ m, idx }) => fireHitToTarget(m, idx, pipDamage, tier, 0));
         } else {
-          fireHitToTarget(orderedTargets[0].m, orderedTargets[0].idx, pipDamage, tier, 0);
+          fireHitToTarget(activePool[0].m, activePool[0].idx, pipDamage, tier, 0);
         }
       } else if (state.testAttackMode === 'missile') {
         if (!isMassAttack) {
-          if (orderedTargets.length === 1) {
-            fireHitToTarget(orderedTargets[0].m, orderedTargets[0].idx, 0.5, 'weak', 0);
-            fireHitToTarget(orderedTargets[0].m, orderedTargets[0].idx, 0.5, 'weak', 80);
+          if (activePool.length === 1) {
+            fireHitToTarget(activePool[0].m, activePool[0].idx, 0.5, 'weak', 0);
+            fireHitToTarget(activePool[0].m, activePool[0].idx, 0.5, 'weak', 80);
           } else {
-            fireHitToTarget(orderedTargets[0].m, orderedTargets[0].idx, 0.5, 'weak', 0);
-            fireHitToTarget(orderedTargets[1].m, orderedTargets[1].idx, 0.5, 'weak', 75);
-            fireHitToTarget(orderedTargets[0].m, orderedTargets[0].idx, 0.5, 'weak', 150);
+            fireHitToTarget(activePool[0].m, activePool[0].idx, 0.5, 'weak', 0);
+            fireHitToTarget(activePool[1].m, activePool[1].idx, 0.5, 'weak', 75);
+            fireHitToTarget(activePool[0].m, activePool[0].idx, 0.5, 'weak', 150);
           }
         } else if (pipDamage <= 0.5) {
           orderedTargets.forEach(({ m, idx }, i) => fireHitToTarget(m, idx, 0.5, 'weak', i * 55));
@@ -11559,7 +11565,7 @@ let shieldBarriers = [];
                 const tier = pipDmg >= 2.0 ? 'grand' : (pipDmg >= 1.5 ? 'strong' : 'weak');
                 sfxGemCrystalShatter(state.currentCombo);
                 sfxElementGemPop(color, state.currentCombo);
-                const didHit = hitWeakMonstersTargeted(attrOrigins[color], pipDmg, color, tier, false, { isMassAttack: true, gemCount: cnt });
+                const didHit = hitWeakMonstersTargeted(attrOrigins[color], pipDmg, color, tier, false, { isMassAttack: true, isSpecialBlast: true, gemCount: cnt });
                 if (!didHit) {
                   state.score += cnt * 35;
                 }
@@ -11664,7 +11670,7 @@ let shieldBarriers = [];
             sfxGemCrystalShatter(state.currentCombo);
             sfxElementGemPop(g.color, state.currentCombo);
 
-            const didHit = hitWeakMonstersTargeted(origin, pipDmg, g.color, tier, false, { isMassAttack: (g.cells.length >= 4 || (g.enhancedCount || 0) > 0 || state.currentCombo >= 2), gemCount: effectiveGemCount });
+            const didHit = hitWeakMonstersTargeted(origin, pipDmg, g.color, tier, false, { isMassAttack: (g.cells.length >= 4 || (g.enhancedCount || 0) > 0 || state.currentCombo >= 2), isSpecialBlast: false, gemCount: effectiveGemCount });
             if (!didHit) {
               state.score += g.cells.length * 30;
             }
