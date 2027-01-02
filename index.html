@@ -12,8 +12,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
-  <link rel="preload" as="image" href="./assets/prologue-1.png?v=66" />
-  <link rel="preload" as="image" href="./assets/prologue-2.png?v=66" />
+  <link rel="preload" as="image" href="./assets/prologue-1.png?v=67" />
+  <link rel="preload" as="image" href="./assets/prologue-2.png?v=67" />
   <link rel="preload" as="image" href="./assets/tileset-overworld.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1131,6 +1131,14 @@
          1px  1px 0 #1c1008,
          0px  2px 0 #1c1008 !important;
     }
+    #settingsDropdown {
+      background: rgba(20, 15, 36, 0.96) !important;
+      border: 2px solid #b89a56 !important;
+      box-shadow: 0 0 0 2px #0d0a1a, 0 8px 20px rgba(0, 0, 0, 0.72) !important;
+      padding: 7px !important;
+      top: 38px !important;
+      right: 0 !important;
+    }
     .settings-dropdown-panel {
       background: transparent !important;
       border: none !important;
@@ -2159,10 +2167,10 @@
       background: #fef08a;
       color: #140a24;
     }
-    /* 건물·관문 실제 입구 직접 입장 포털 (광장 중복 아이콘 제거) */
+    /* 건물·관문 실제 입구 직접 입장 포털 (광장 중복 아이콘 제거 · 문 영역 정밀 정렬) */
     .adv-obj.adv-door-portal {
-      width: 116px;
-      height: 118px;
+      width: 108px;
+      height: 64px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2174,7 +2182,7 @@
       top: calc(100% + 4px);
     }
     .adv-obj.adv-door-portal .adv-obj-marker.bubble-icon {
-      bottom: calc(100% - 34px);
+      bottom: calc(100% - 4px);
     }
     .adv-door-chevron {
       width: 16px;
@@ -4423,7 +4431,7 @@
 
         <div class="prologue-cg-stage">
           <div class="prologue-cg-frame">
-            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=66" alt="프롤로그 장면" draggable="false" />
+            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=67" alt="프롤로그 장면" draggable="false" />
           </div>
         </div>
 
@@ -4894,6 +4902,7 @@
       "speaker.zombie": "좀비가 된 루시안",
       "speaker.margo": "마고",
       "speaker.shopkeeper": "잡화점 주인",
+      "speaker.ruins_boss": "유적 수호자",
       "ui.prologue_badge": "PROLOGUE",
       "ui.skip": "건너뛰기",
       "ui.tap_next": "▼ 터치하여 계속",
@@ -5101,7 +5110,7 @@
       "story.shop.mq3_unlock.2": { speaker: "레온", mood: "sparkle" },
       "story.shop.mq3_unlock.3": { speaker: "레온", mood: "smug" },
       "story.shop.mq3_done": { speaker: "잡화점 주인", mood: "shopkeeper" },
-      "story.ruins.boss_intro.1": { speaker: "레온", mood: "shock" },
+      "story.ruins.boss_intro.1": { speaker: "유적 수호자", mood: "ruins_boss" },
       "story.ruins.boss_intro.2": { speaker: "레온", mood: "shock" },
       "story.ruins.boss_intro.3": { speaker: "레온", mood: "angry" },
       "story.bartender.pre": { speaker: "선술집 주인", mood: "bartender" },
@@ -17472,6 +17481,9 @@ let shieldBarriers = [];
     function getCatPortraitHtml(mood, speaker = '') {
       const m = normalizeCatMood(mood) || 'normal';
       const spk = normalizeSpeakerName(speaker);
+      if (m === 'ruins_boss' || spk === t('speaker.ruins_boss')) {
+        return `<div class="w-[62px] h-[62px] flex items-center justify-center overflow-hidden">${BOSS_SVG}</div>`;
+      }
       if (m === 'margo' || spk === t('speaker.margo')) return ADV_SPRITES.portraits.margo;
       if (m === 'shopkeeper' || spk === t('speaker.shopkeeper')) return ADV_SPRITES.portraits.shopkeeper;
       if (m === 'bartender' || spk === t('speaker.bartender')) return ADV_SPRITES.portraits.bartender;
@@ -19447,7 +19459,7 @@ let shieldBarriers = [];
                 primary: true,
                 onPick: () => {
                   closeAdvDialogue(false);
-                  transitionToMap('village', 320, 815, () => triggerVillageArrivalIfNeeded());
+                  transitionToMap('village', 320, 760, () => triggerVillageArrivalIfNeeded());
                 }
               },
               { label: t('obj.village_gate.choice_stay'), onPick: () => { closeAdvDialogue(false); } }
@@ -19499,11 +19511,11 @@ let shieldBarriers = [];
         return;
       }
       if (objKey === 'tavern_exit_gate') {
-        transitionToMap('village', 496, 240);
+        transitionToMap('village', 496, 268);
         return;
       }
       if (objKey === 'shop_exit_gate') {
-        transitionToMap('village', 144, 240);
+        transitionToMap('village', 144, 268);
         return;
       }
       if (objKey === 'npc_margo') {
@@ -19629,7 +19641,7 @@ let shieldBarriers = [];
         return;
       }
       if (objKey === 'ruins_return_gate') {
-        transitionToMap('village', 320, 240);
+        transitionToMap('village', 320, 268);
         return;
       }
       if (objKey.startsWith('ruins_gold_')) {
@@ -20417,6 +20429,8 @@ let shieldBarriers = [];
         });
         const bossEl = document.querySelector('[data-adv-obj="ruins_boss"]');
         if (bossEl) bossEl.classList.toggle('hidden', !!advState.ruinsBossDefeated);
+        const deadCampEl = document.querySelector('[data-adv-obj="ruins_dead_camp"]');
+        if (deadCampEl) deadCampEl.classList.toggle('hidden', !advState.ruinsBossDefeated);
         const nextGateEl = document.querySelector('[data-adv-obj="ruins_next_gate"]');
         if (nextGateEl) nextGateEl.classList.toggle('hidden', !advState.ruinsCampInvestigated);
         ['ruins_gold_1', 'ruins_gold_2', 'ruins_gold_3', 'ruins_gold_4'].forEach((gk) => {
@@ -21102,7 +21116,7 @@ let shieldBarriers = [];
         advState.visitedDeepForest = true;
         advState.visitedNorthRoad = true;
         advState.visitedVillage = false;
-        transitionToMap('village', 320, 815, () => triggerVillageArrivalIfNeeded());
+        transitionToMap('village', 320, 520, () => triggerVillageArrivalIfNeeded());
       });
 
       bgmTrackMode = 'adventure';
