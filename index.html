@@ -12,8 +12,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
-  <link rel="preload" as="image" href="./assets/prologue-1.png?v=58" />
-  <link rel="preload" as="image" href="./assets/prologue-2.png?v=58" />
+  <link rel="preload" as="image" href="./assets/prologue-1.png?v=59" />
+  <link rel="preload" as="image" href="./assets/prologue-2.png?v=59" />
   <link rel="preload" as="image" href="./assets/tileset-overworld.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1224,8 +1224,12 @@
       0%   { opacity: 0; transform: translate(-50%, 6px) scale(0.72); }
       14%  { opacity: 1; transform: translate(-50%, -2px) scale(1.12); }
       28%  { opacity: 1; transform: translate(-50%, -4px) scale(1.0); }
-      78%  { opacity: 1; transform: translate(-50%, -10px) scale(1.0); }
-      100% { opacity: 0; transform: translate(-50%, -18px) scale(0.92); }
+      78%  { opacity: 1; transform: translate(-50%, -7px) scale(1.0); }
+      100% { opacity: 0; transform: translate(-50%, -11px) scale(0.92); }
+    }
+    .popup-early-fade {
+      opacity: 0 !important;
+      transition: opacity 0.12s ease-out !important;
     }
     .pip-loss-popup {
       gap: 2px !important;
@@ -3797,8 +3801,9 @@
         </div>
         <div class="flex items-center gap-1">
           <span class="text-[10px] font-bold text-[#a69272]">적</span>
-          <button id="btnTestPresetNeutral3" type="button" class="px-1.5 py-0.5 rpg-gold-btn font-extrabold text-[10px]">무3</button>
+          <button id="btnTestPresetNeutral3" type="button" class="px-1.5 py-0.5 rpg-metal-btn font-bold text-[10px]">무3</button>
           <button id="btnTestPresetNeutral2" type="button" class="px-1.5 py-0.5 rpg-metal-btn font-bold text-[10px]">무2</button>
+          <button id="btnTestPresetElem3" type="button" class="px-1.5 py-0.5 rpg-gold-btn font-extrabold text-[10px]">속3</button>
           <button id="btnTestPresetMixed" type="button" class="px-1.5 py-0.5 rpg-metal-btn font-bold text-[10px]">혼합</button>
         </div>
       </div>
@@ -4250,7 +4255,7 @@
 
         <div class="prologue-cg-stage">
           <div class="prologue-cg-frame">
-            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=58" alt="프롤로그 장면" draggable="false" />
+            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=59" alt="프롤로그 장면" draggable="false" />
           </div>
         </div>
 
@@ -10380,7 +10385,7 @@ let shieldBarriers = [];
       testTool: 'rotate', // 'rotate' | 'paint'
       testSelectedGem: 'ruby',
       testAttackMode: 'missile', // 'all' | 'splash' | 'single_aoe' | 'missile'
-      testEnemyPreset: 'neutral3', // 'neutral3' | 'neutral2' | 'mixed'
+      testEnemyPreset: 'elem3', // 'elem3' | 'neutral3' | 'neutral2' | 'mixed'
       testTargetSlot: null // null | 0 | 1 | 2
     };
 
@@ -10748,6 +10753,14 @@ let shieldBarriers = [];
     }
 
     function spawnTestMonsters() {
+      if (state.testEnemyPreset === 'elem3') {
+        // 좌: 불약점(thorn), 중(기본 주타깃): 물약점(cinder), 우: 번개약점(glacier) — 풀은 전원 면역
+        return [
+          createFixedElementalMonster(0, 'thorn', 10),
+          createFixedElementalMonster(1, 'cinder', 10),
+          createFixedElementalMonster(2, 'glacier', 10)
+        ];
+      }
       if (state.testEnemyPreset === 'neutral2') {
         return [
           createMonster(0, 10, [], 'neutral', 0),
@@ -10764,7 +10777,7 @@ let shieldBarriers = [];
           ])
         ];
       }
-      // Default: neutral3 (slot 1 is center, 100 HP each!)
+      // neutral3 (slot 1 is center, 100 HP each!)
       return [
         createMonster(0, 10, [], 'neutral', 0),
         createMonster(1, 10, [], 'neutral', 1),
@@ -10783,6 +10796,17 @@ let shieldBarriers = [];
       }
       const order = [];
       for (let i = len - 1; i >= 0; i--) order.push(i);
+      return order;
+    }
+
+    function getTestSearchOrderFrom(primaryIdx, len) {
+      if (len <= 0) return [];
+      const p = (typeof primaryIdx === 'number' && primaryIdx >= 0 && primaryIdx < len)
+        ? primaryIdx
+        : getTestTargetPriorityOrder(len)[0];
+      const order = [p];
+      for (let i = p + 1; i < len; i++) order.push(i);
+      for (let i = p - 1; i >= 0; i--) order.push(i);
       return order;
     }
 
@@ -11062,6 +11086,43 @@ let shieldBarriers = [];
     }
 
     const monsterHitPopupStacks = {};
+    function pushMonsterPopupToStack(slotIdx, popupEl, rect, stepPx = 12, maxStack = 5, ttlMs = 980) {
+      if (!monsterHitPopupStacks[slotIdx]) monsterHitPopupStacks[slotIdx] = [];
+      const stack = monsterHitPopupStacks[slotIdx];
+      const arena = getArenaRect();
+      const minTop = Math.max(arena.top + 6, 54);
+
+      for (let i = stack.length - 1; i >= 0; i--) {
+        if (!stack[i].el.isConnected) stack.splice(i, 1);
+      }
+      while (stack.length >= maxStack) {
+        const old = stack.shift();
+        if (old && old.el && old.el.isConnected) {
+          old.el.classList.add('popup-early-fade');
+          const elToDrop = old.el;
+          setTimeout(() => { if (elToDrop.isConnected) elToDrop.remove(); }, 130);
+        }
+      }
+      for (let i = 0; i < stack.length; i++) {
+        stack[i].top = Math.max(minTop, stack[i].top - stepPx);
+        stack[i].el.style.top = `${stack[i].top}px`;
+      }
+
+      const xStagger = stack.length === 0 ? 0 : (stack.length % 2 === 1 ? 5 : -5);
+      const startTop = Math.max(minTop, rect.top - 8);
+      popupEl.style.left = `${Math.round(rect.left + rect.width / 2 + xStagger)}px`;
+      popupEl.style.top = `${startTop}px`;
+      document.body.appendChild(popupEl);
+
+      const entry = { el: popupEl, top: startTop };
+      stack.push(entry);
+      setTimeout(() => {
+        if (popupEl.isConnected) popupEl.remove();
+        const idx = stack.indexOf(entry);
+        if (idx >= 0) stack.splice(idx, 1);
+      }, ttlMs);
+    }
+
     function spawnMonsterPipLossPopup(slotIdx, pipDamage, weaknessKey, isOverkill = false) {
       const amt = roundHpPip(pipDamage);
       const hpDmg = Math.round(amt * HP_PER_PIP);
@@ -11070,39 +11131,16 @@ let shieldBarriers = [];
       if (!el) return;
       const rect = el.getBoundingClientRect();
 
-      if (!monsterHitPopupStacks[slotIdx]) monsterHitPopupStacks[slotIdx] = [];
-      const stack = monsterHitPopupStacks[slotIdx];
-      // Prune detached popups & push all prior hit numbers cleanly UP!
-      for (let i = stack.length - 1; i >= 0; i--) {
-        if (!stack[i].el.isConnected) {
-          stack.splice(i, 1);
-        } else {
-          stack[i].top -= 18;
-          stack[i].el.style.top = `${stack[i].top}px`;
-        }
-      }
-
       const iconHtml = (weaknessKey && weaknessKey !== 'neutral')
         ? `<span class="dmg-num-icon">${getPipIconSvg(weaknessKey)}</span>`
         : '';
       const cls = isOverkill ? 'dmg-num-val dmg-num-overkill' : (hpDmg >= 20 ? 'dmg-num-val dmg-num-big' : 'dmg-num-val');
       const label = `-${hpDmg}${hpDmg >= 20 || isOverkill ? '!' : ''}`;
 
-      const startTop = rect.top - 10;
       const popup = document.createElement('div');
       popup.className = `pip-loss-popup${isOverkill ? ' pip-loss-overkill' : ''}`;
-      popup.style.left = `${rect.left + rect.width / 2}px`;
-      popup.style.top = `${startTop}px`;
       popup.innerHTML = `${iconHtml}<span class="${cls}">${label}</span>`;
-      document.body.appendChild(popup);
-
-      const entry = { el: popup, top: startTop };
-      stack.push(entry);
-      setTimeout(() => {
-        popup.remove();
-        const idx = stack.indexOf(entry);
-        if (idx >= 0) stack.splice(idx, 1);
-      }, 1050);
+      pushMonsterPopupToStack(slotIdx, popup, rect, 12, 5, 980);
     }
 
     function getComboMultiplier() {
@@ -11129,6 +11167,39 @@ let shieldBarriers = [];
 
       if (targets.length === 0) {
         const projElement = isOmniWave ? 'omni' : elementKey;
+        const isTestMissile = state.mode === 'test' && state.testAttackMode === 'missile';
+        if (isTestMissile) {
+          const isSpecB = !!(attackMeta && attackMeta.isSpecialBlast);
+          const gCnt = (attackMeta && typeof attackMeta.gemCount === 'number') ? attackMeta.gemCount : 3;
+          const shotCount = isSpecB ? Math.max(1, Math.ceil(gCnt / 2)) : Math.max(1, gCnt - 2);
+          const staggerMs = shotCount >= 5 ? 65 : 85;
+          const fieldP = getTestPrimaryTargetSlot(null);
+          const sOrder = getTestSearchOrderFrom(fieldP, state.monsters.length);
+          const blockedPool = [];
+          sOrder.forEach(idx => {
+            const bm = state.monsters[idx];
+            if (bm && bm.pips > 0 && bm.weakness !== 'neutral') blockedPool.push({ m: bm, idx });
+          });
+          if (blockedPool.length > 0) {
+            for (let s = 0; s < shotCount; s++) {
+              const chosen = blockedPool[s % blockedPool.length];
+              const delayMs = s * staggerMs;
+              testMissileLastImpactAt = Math.max(testMissileLastImpactAt, performance.now() + delayMs + 430);
+              const launchBlocked = () => {
+                if (session !== battleSessionId || !state.monsters[chosen.idx]) return;
+                const targetCoords = getMonsterCoords(chosen.idx);
+                launchTargetedElementalProjectile(originCoords, targetCoords, projElement, tier, () => {
+                  if (session !== battleSessionId || !state.monsters[chosen.idx]) return;
+                  sfxElementShieldBlock();
+                  spawnWeaknessBlockedPopup(chosen.idx);
+                }, { blocked: true, isBoss: !!chosen.m.isBoss });
+              };
+              if (delayMs > 0) setTimeout(launchBlocked, delayMs);
+              else launchBlocked();
+            }
+          }
+          return false;
+        }
         const blockedTargets = [];
         state.monsters.forEach((m, idx) => {
           if (m && m.pips > 0 && m.weakness !== 'neutral') {
@@ -11227,14 +11298,10 @@ let shieldBarriers = [];
       const isMassAttack = !!(attackMeta && attackMeta.isMassAttack);
       const isSpecialBlast = !!(attackMeta && attackMeta.isSpecialBlast);
       const gemCount = (attackMeta && typeof attackMeta.gemCount === 'number') ? attackMeta.gemCount : 3;
-      const eligibleIndices = targets.map(t => t.idx);
-      const primaryIdx = getTestPrimaryTargetSlot(eligibleIndices);
-      const priorityOrder = getTestTargetPriorityOrder(state.monsters.length);
+      const fieldPrimaryIdx = getTestPrimaryTargetSlot(null);
+      const searchOrder = getTestSearchOrderFrom(fieldPrimaryIdx, state.monsters.length);
       const orderedTargets = [];
-      const primaryObj = targets.find(t => t.idx === primaryIdx);
-      if (primaryObj) orderedTargets.push(primaryObj);
-      priorityOrder.forEach(pIdx => {
-        if (pIdx === primaryIdx) return;
+      searchOrder.forEach(pIdx => {
         const found = targets.find(t => t.idx === pIdx);
         if (found) orderedTargets.push(found);
       });
@@ -12955,6 +13022,7 @@ let shieldBarriers = [];
         [
           { id: 'btnTestPresetNeutral3', val: 'neutral3' },
           { id: 'btnTestPresetNeutral2', val: 'neutral2' },
+          { id: 'btnTestPresetElem3', val: 'elem3' },
           { id: 'btnTestPresetMixed', val: 'mixed' }
         ].forEach(({ id, val }) => {
           const b = document.getElementById(id);
@@ -13380,38 +13448,19 @@ let shieldBarriers = [];
 
     const lastWeaknessPopupBySlot = {};
     function spawnWeaknessBlockedPopup(slotIdx = null) {
-      if (state.mode !== 'puzzle') return;
+      if (state.mode !== 'puzzle' && state.mode !== 'test') return;
       const now = performance.now();
+      const label = state.mode === 'test' ? '속성 면역' : t('battle.weakness_blocked');
       if (typeof slotIdx === 'number') {
-        if (lastWeaknessPopupBySlot[slotIdx] && now - lastWeaknessPopupBySlot[slotIdx] < 260) return;
+        if (lastWeaknessPopupBySlot[slotIdx] && now - lastWeaknessPopupBySlot[slotIdx] < 420) return;
         const el = document.querySelector(`[data-monster-slot="${slotIdx}"]`);
         if (!el) return;
         lastWeaknessPopupBySlot[slotIdx] = now;
         const rect = el.getBoundingClientRect();
-        if (!monsterHitPopupStacks[slotIdx]) monsterHitPopupStacks[slotIdx] = [];
-        const stack = monsterHitPopupStacks[slotIdx];
-        for (let i = stack.length - 1; i >= 0; i--) {
-          if (!stack[i].el.isConnected) {
-            stack.splice(i, 1);
-          } else {
-            stack[i].top -= 20;
-            stack[i].el.style.top = `${stack[i].top}px`;
-          }
-        }
-        const startTop = rect.top - 12;
         const pop = document.createElement('div');
         pop.className = 'immune-badge-popup';
-        pop.style.left = `${Math.round(rect.left + rect.width / 2)}px`;
-        pop.style.top = `${startTop}px`;
-        pop.textContent = t('battle.weakness_blocked');
-        document.body.appendChild(pop);
-        const entry = { el: pop, top: startTop };
-        stack.push(entry);
-        setTimeout(() => {
-          pop.remove();
-          const idx = stack.indexOf(entry);
-          if (idx >= 0) stack.splice(idx, 1);
-        }, 960);
+        pop.textContent = label;
+        pushMonsterPopupToStack(slotIdx, pop, rect, 13, 5, 920);
         return;
       }
       if (now - lastWeaknessPopupTs < 700) return;
@@ -13422,8 +13471,8 @@ let shieldBarriers = [];
       const pop = document.createElement('div');
       pop.className = 'immune-badge-popup';
       pop.style.left = `${Math.round(arena.left + arena.width / 2)}px`;
-      pop.style.top = `${Math.round(arena.top + Math.max(8, arena.height * 0.28))}px`;
-      pop.textContent = t('battle.weakness_blocked');
+      pop.style.top = `${Math.max(arena.top + 8, 56)}px`;
+      pop.textContent = label;
       document.body.appendChild(pop);
       setTimeout(() => pop.remove(), 960);
     }
@@ -13924,6 +13973,7 @@ let shieldBarriers = [];
       [
         { id: 'btnTestPresetNeutral3', val: 'neutral3' },
         { id: 'btnTestPresetNeutral2', val: 'neutral2' },
+        { id: 'btnTestPresetElem3', val: 'elem3' },
         { id: 'btnTestPresetMixed', val: 'mixed' }
       ].forEach(({ id, val }) => {
         const b = document.getElementById(id);
