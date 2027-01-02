@@ -12,8 +12,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
-  <link rel="preload" as="image" href="./assets/prologue-1.png?v=59" />
-  <link rel="preload" as="image" href="./assets/prologue-2.png?v=59" />
+  <link rel="preload" as="image" href="./assets/prologue-1.png?v=60" />
+  <link rel="preload" as="image" href="./assets/prologue-2.png?v=60" />
   <link rel="preload" as="image" href="./assets/tileset-overworld.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1438,25 +1438,32 @@
     }
     .immune-badge-popup {
       position: fixed;
-      z-index: 965;
+      z-index: 66;
       pointer-events: none;
-      transform: translate(-50%, 0);
-      padding: 2px 7px;
-      background: #10182b;
-      border: 2px solid #38bdf8;
-      color: #e0f2fe;
-      font-family: 'NeoDunggeunmo', monospace !important;
-      font-size: 10px;
-      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
       white-space: nowrap;
-      box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.25), 0 2px 0 #070b14;
-      animation: immunePopAnim 0.95s ease-out forwards;
+      transition: top 0.11s cubic-bezier(0.2, 0.9, 0.3, 1) !important;
+      animation: pipLossStackPop 0.96s cubic-bezier(0.2, 0.9, 0.3, 1) forwards !important;
+      filter: drop-shadow(0 2px 0 rgba(12, 10, 22, 0.85));
+      will-change: transform, opacity;
     }
-    @keyframes immunePopAnim {
-      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.92); }
-      18% { opacity: 1; transform: translate(-50%, -4px) scale(1.03); }
-      72% { opacity: 1; transform: translate(-50%, -14px) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -26px) scale(0.96); }
+    .immune-text-val {
+      font-family: 'NeoDunggeunmo', monospace;
+      font-weight: 400 !important;
+      font-size: 11.5px;
+      line-height: 1;
+      color: #bae6fd;
+      white-space: nowrap;
+      text-shadow:
+        2px 0 0 #120918, -2px 0 0 #120918,
+        0 2px 0 #120918, 0 -2px 0 #120918,
+        0 3px 0 rgba(0, 0, 0, 0.78);
     }
     .adv-obj.ambush-dropping {
       transition: top 0.62s cubic-bezier(0.22, 1, 0.36, 1);
@@ -3258,63 +3265,46 @@
         inset 0 1px 0 rgba(255, 248, 220, 0.14),
         0 2px 0 rgba(8, 6, 18, 0.72) !important;
     }
-    .arena-combo-badge {
+    @keyframes boardComboPop {
+      0%   { opacity: 0; transform: translateX(-50%) scale(0.68); }
+      35%  { opacity: 1; transform: translateX(-50%) scale(1.16); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1.0); }
+    }
+    .board-combo-banner {
       position: absolute;
-      top: 4px;
-      left: 4px;
-      z-index: 22;
-      display: inline-flex;
-      align-items: baseline;
-      gap: 5px;
-      padding: 4px 9px;
-      background: rgba(21, 16, 38, 0.92);
-      border: 2px solid #d9b86c;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 248, 220, 0.16),
-        0 2px 0 rgba(8, 6, 18, 0.78);
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 42;
       pointer-events: none;
-      font-weight: 400 !important;
       white-space: nowrap;
-    }
-    .arena-combo-badge.hidden {
-      display: none !important;
-    }
-    .arena-combo-badge * {
+      font-family: 'Press Start 2P', 'NeoDunggeunmo', monospace;
       font-weight: 400 !important;
+      font-size: 15px;
       line-height: 1;
-    }
-    .arena-combo-badge.combo-tier-high {
-      border-color: #facc15;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 248, 220, 0.24),
-        0 0 10px rgba(250, 204, 21, 0.32),
-        0 2px 0 rgba(8, 6, 18, 0.8);
-    }
-    .arena-combo-badge.combo-tier-max {
-      border-color: #fef08a;
-      background: rgba(34, 24, 54, 0.96);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.32),
-        0 0 14px rgba(253, 224, 71, 0.55),
-        0 2px 0 rgba(8, 6, 18, 0.85);
-    }
-    .arena-combo-num {
-      font-size: 13px;
-      color: #fde047;
-    }
-    .arena-combo-word {
-      font-size: 10px;
-      color: #fff8dc;
       letter-spacing: 0.04em;
+      color: #fde047;
+      text-shadow:
+        2px 0 0 #120918, -2px 0 0 #120918,
+        0 2px 0 #120918, 0 -2px 0 #120918,
+        2px 2px 0 #120918, -2px 2px 0 #120918,
+        0 3px 0 rgba(0, 0, 0, 0.82);
+      background: transparent;
+      border: none;
     }
-    .arena-combo-mult {
-      font-size: 10px;
-      color: #6ee7b7;
-      padding-left: 5px;
-      border-left: 1px solid rgba(217, 184, 108, 0.38);
+    .board-combo-banner.hidden { display: none !important; }
+    .board-combo-banner.combo-pop-anim {
+      animation: boardComboPop 0.24s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
     }
-    .arena-combo-badge.combo-tier-max .arena-combo-mult {
+    .board-combo-banner.combo-tier-high {
+      font-size: 17px;
       color: #fef08a;
+      filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.65));
+    }
+    .board-combo-banner.combo-tier-max {
+      font-size: 18px;
+      color: #ffffff;
+      filter: drop-shadow(0 0 10px rgba(253, 224, 71, 0.92));
     }
     .monster-ground-shadow {
       width: 48px;
@@ -3756,7 +3746,6 @@
          1층 (가장 위): 몬스터 전장
          ===================================================================== -->
     <section id="enemyArenaBox" class="monster-stage-frame px-3 pt-6 pb-5 flex-1 min-h-[188px] flex items-end justify-center relative z-10">
-      <div id="arenaComboBadge" class="arena-combo-badge hidden" aria-live="polite"></div>
       <div class="arena-enemies-pill absolute top-1 right-1 z-20"><span id="hudEnemies" class="inline-flex items-center gap-1.5 text-[11px] text-[#fff8dc] tabular-nums whitespace-nowrap"></span></div>
       <div id="monsterLanesGrid" class="flex items-stretch justify-center gap-2.5 w-full relative z-10"></div>
     </section>
@@ -3823,6 +3812,9 @@
          2층 (메인): 콤보 배수 바 + 6x6 보석 보드 & 2x2 마법진 회전판
          ===================================================================== -->
     <main class="twist-board-wrap px-3.5 pt-2.5 pb-3 flex flex-col gap-2 relative">
+
+      <!-- Frameless n COMBO! overlay at top rim of puzzle area (zero gem occlusion) -->
+      <div id="boardComboBanner" class="board-combo-banner hidden" aria-live="polite"></div>
 
       <!-- 6x6 Gem Tablet with Ornate 2x2 Magic Circle Dial -->
       <div id="twistTablet" class="twist-tablet">
@@ -4255,7 +4247,7 @@
 
         <div class="prologue-cg-stage">
           <div class="prologue-cg-frame">
-            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=59" alt="프롤로그 장면" draggable="false" />
+            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=60" alt="프롤로그 장면" draggable="false" />
           </div>
         </div>
 
@@ -11022,7 +11014,7 @@ let shieldBarriers = [];
     // 7. COMBAT & MAGIC RESOLUTION
     // =========================================================================
     function showBoardComboOverlay(comboNum = 0) {
-      const el = document.getElementById('arenaComboBadge');
+      const el = document.getElementById('boardComboBanner');
       if (!el) return;
       if (state.mode !== 'test' || state.testAttackMode !== 'missile') {
         hideBoardComboOverlay();
@@ -11036,20 +11028,18 @@ let shieldBarriers = [];
         hideBoardComboOverlay();
         return;
       }
-      const mult = Math.min(4.0, 1.0 + (comboNum - 1) * 0.5);
-      const multLabel = mult >= 4.0 ? 'MAX ×4.0' : ('×' + mult.toFixed(1));
-      el.innerHTML = `<span class="arena-combo-num">${comboNum}</span><span class="arena-combo-word">COMBO</span><span class="arena-combo-mult">${multLabel}</span>`;
-      el.classList.remove('hidden', 'combo-slam-pop', 'combo-tier-high', 'combo-tier-max');
+      el.textContent = `${comboNum} COMBO!`;
+      el.classList.remove('hidden', 'combo-pop-anim', 'combo-tier-high', 'combo-tier-max');
       if (comboNum >= 7) el.classList.add('combo-tier-max');
       else if (comboNum >= 4) el.classList.add('combo-tier-high');
       void el.offsetWidth;
-      el.classList.add('combo-slam-pop');
+      el.classList.add('combo-pop-anim');
     }
     function hideBoardComboOverlay() {
-      const el = document.getElementById('arenaComboBadge');
+      const el = document.getElementById('boardComboBanner');
       if (!el) return;
       el.classList.add('hidden');
-      el.classList.remove('combo-slam-pop', 'combo-tier-high', 'combo-tier-max');
+      el.classList.remove('combo-pop-anim', 'combo-tier-high', 'combo-tier-max');
     }
 
     function getCellScreenCoords(r, c) {
@@ -11191,7 +11181,7 @@ let shieldBarriers = [];
                 launchTargetedElementalProjectile(originCoords, targetCoords, projElement, tier, () => {
                   if (session !== battleSessionId || !state.monsters[chosen.idx]) return;
                   sfxElementShieldBlock();
-                  spawnWeaknessBlockedPopup(chosen.idx);
+                  spawnWeaknessBlockedPopup(chosen.idx, projElement);
                 }, { blocked: true, isBoss: !!chosen.m.isBoss });
               };
               if (delayMs > 0) setTimeout(launchBlocked, delayMs);
@@ -11211,7 +11201,7 @@ let shieldBarriers = [];
           launchTargetedElementalProjectile(originCoords, targetCoords, projElement, tier, () => {
             if (session !== battleSessionId || !state.monsters[idx]) return;
             sfxElementShieldBlock();
-            spawnWeaknessBlockedPopup(idx);
+            spawnWeaknessBlockedPopup(idx, projElement);
           }, { blocked: true, isBoss: !!m.isBoss });
         });
         return false;
@@ -13447,20 +13437,24 @@ let shieldBarriers = [];
     let lastWeaknessPopupTs = 0;
 
     const lastWeaknessPopupBySlot = {};
-    function spawnWeaknessBlockedPopup(slotIdx = null) {
+    function spawnWeaknessBlockedPopup(slotIdx = null, elementKey = null) {
       if (state.mode !== 'puzzle' && state.mode !== 'test') return;
       const now = performance.now();
-      const label = state.mode === 'test' ? '속성 면역' : t('battle.weakness_blocked');
+      const label = state.mode === 'test' ? '속성면역' : t('battle.weakness_blocked');
+      const iconHtml = (elementKey && elementKey !== 'neutral' && elementKey !== 'omni')
+        ? `<span class="dmg-num-icon">${getPipIconSvg(elementKey)}</span>`
+        : '';
       if (typeof slotIdx === 'number') {
-        if (lastWeaknessPopupBySlot[slotIdx] && now - lastWeaknessPopupBySlot[slotIdx] < 420) return;
+        const cdKey = `${slotIdx}:${elementKey || 'any'}`;
+        if (lastWeaknessPopupBySlot[cdKey] && now - lastWeaknessPopupBySlot[cdKey] < 380) return;
         const el = document.querySelector(`[data-monster-slot="${slotIdx}"]`);
         if (!el) return;
-        lastWeaknessPopupBySlot[slotIdx] = now;
+        lastWeaknessPopupBySlot[cdKey] = now;
         const rect = el.getBoundingClientRect();
         const pop = document.createElement('div');
         pop.className = 'immune-badge-popup';
-        pop.textContent = label;
-        pushMonsterPopupToStack(slotIdx, pop, rect, 13, 5, 920);
+        pop.innerHTML = `${iconHtml}<span class="immune-text-val">${label}</span>`;
+        pushMonsterPopupToStack(slotIdx, pop, rect, 12, 5, 940);
         return;
       }
       if (now - lastWeaknessPopupTs < 700) return;
@@ -13472,7 +13466,7 @@ let shieldBarriers = [];
       pop.className = 'immune-badge-popup';
       pop.style.left = `${Math.round(arena.left + arena.width / 2)}px`;
       pop.style.top = `${Math.max(arena.top + 8, 56)}px`;
-      pop.textContent = label;
+      pop.innerHTML = `${iconHtml}<span class="immune-text-val">${label}</span>`;
       document.body.appendChild(pop);
       setTimeout(() => pop.remove(), 960);
     }
