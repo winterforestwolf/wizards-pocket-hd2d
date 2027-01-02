@@ -12,8 +12,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
-  <link rel="preload" as="image" href="./assets/prologue-1.png?v=57" />
-  <link rel="preload" as="image" href="./assets/prologue-2.png?v=57" />
+  <link rel="preload" as="image" href="./assets/prologue-1.png?v=58" />
+  <link rel="preload" as="image" href="./assets/prologue-2.png?v=58" />
   <link rel="preload" as="image" href="./assets/tileset-overworld.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -3254,6 +3254,64 @@
         inset 0 1px 0 rgba(255, 248, 220, 0.14),
         0 2px 0 rgba(8, 6, 18, 0.72) !important;
     }
+    .arena-combo-badge {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      z-index: 22;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      padding: 4px 9px;
+      background: rgba(21, 16, 38, 0.92);
+      border: 2px solid #d9b86c;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 248, 220, 0.16),
+        0 2px 0 rgba(8, 6, 18, 0.78);
+      pointer-events: none;
+      font-weight: 400 !important;
+      white-space: nowrap;
+    }
+    .arena-combo-badge.hidden {
+      display: none !important;
+    }
+    .arena-combo-badge * {
+      font-weight: 400 !important;
+      line-height: 1;
+    }
+    .arena-combo-badge.combo-tier-high {
+      border-color: #facc15;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 248, 220, 0.24),
+        0 0 10px rgba(250, 204, 21, 0.32),
+        0 2px 0 rgba(8, 6, 18, 0.8);
+    }
+    .arena-combo-badge.combo-tier-max {
+      border-color: #fef08a;
+      background: rgba(34, 24, 54, 0.96);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        0 0 14px rgba(253, 224, 71, 0.55),
+        0 2px 0 rgba(8, 6, 18, 0.85);
+    }
+    .arena-combo-num {
+      font-size: 13px;
+      color: #fde047;
+    }
+    .arena-combo-word {
+      font-size: 10px;
+      color: #fff8dc;
+      letter-spacing: 0.04em;
+    }
+    .arena-combo-mult {
+      font-size: 10px;
+      color: #6ee7b7;
+      padding-left: 5px;
+      border-left: 1px solid rgba(217, 184, 108, 0.38);
+    }
+    .arena-combo-badge.combo-tier-max .arena-combo-mult {
+      color: #fef08a;
+    }
     .monster-ground-shadow {
       width: 48px;
       height: 10px;
@@ -3694,6 +3752,7 @@
          1층 (가장 위): 몬스터 전장
          ===================================================================== -->
     <section id="enemyArenaBox" class="monster-stage-frame px-3 pt-6 pb-5 flex-1 min-h-[188px] flex items-end justify-center relative z-10">
+      <div id="arenaComboBadge" class="arena-combo-badge hidden" aria-live="polite"></div>
       <div class="arena-enemies-pill absolute top-1 right-1 z-20"><span id="hudEnemies" class="inline-flex items-center gap-1.5 text-[11px] text-[#fff8dc] tabular-nums whitespace-nowrap"></span></div>
       <div id="monsterLanesGrid" class="flex items-stretch justify-center gap-2.5 w-full relative z-10"></div>
     </section>
@@ -4191,7 +4250,7 @@
 
         <div class="prologue-cg-stage">
           <div class="prologue-cg-frame">
-            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=57" alt="프롤로그 장면" draggable="false" />
+            <img id="prologueCgImg" class="prologue-cg-img" src="./assets/prologue-1.png?v=58" alt="프롤로그 장면" draggable="false" />
           </div>
         </div>
 
@@ -10938,8 +10997,36 @@ let shieldBarriers = [];
     // =========================================================================
     // 7. COMBAT & MAGIC RESOLUTION
     // =========================================================================
-    function showBoardComboOverlay() {}
-    function hideBoardComboOverlay() {}
+    function showBoardComboOverlay(comboNum = 0) {
+      const el = document.getElementById('arenaComboBadge');
+      if (!el) return;
+      if (state.mode !== 'test' || state.testAttackMode !== 'missile') {
+        hideBoardComboOverlay();
+        return;
+      }
+      if (comboHideTimer) {
+        clearTimeout(comboHideTimer);
+        comboHideTimer = null;
+      }
+      if (comboNum < 2) {
+        hideBoardComboOverlay();
+        return;
+      }
+      const mult = Math.min(4.0, 1.0 + (comboNum - 1) * 0.5);
+      const multLabel = mult >= 4.0 ? 'MAX ×4.0' : ('×' + mult.toFixed(1));
+      el.innerHTML = `<span class="arena-combo-num">${comboNum}</span><span class="arena-combo-word">COMBO</span><span class="arena-combo-mult">${multLabel}</span>`;
+      el.classList.remove('hidden', 'combo-slam-pop', 'combo-tier-high', 'combo-tier-max');
+      if (comboNum >= 7) el.classList.add('combo-tier-max');
+      else if (comboNum >= 4) el.classList.add('combo-tier-high');
+      void el.offsetWidth;
+      el.classList.add('combo-slam-pop');
+    }
+    function hideBoardComboOverlay() {
+      const el = document.getElementById('arenaComboBadge');
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('combo-slam-pop', 'combo-tier-high', 'combo-tier-max');
+    }
 
     function getCellScreenCoords(r, c) {
       const tablet = document.getElementById('gemsLayer') || document.getElementById('twistTablet');
@@ -11178,11 +11265,11 @@ let shieldBarriers = [];
         const shotCount = isSpecialBlast
           ? Math.max(1, Math.ceil(gemCount / 2))
           : Math.max(1, gemCount - 2);
-        // 2) 발사체 1발당 위력: 기본 10(1.0 pip) × 콤보당 +20% (최대 3.0x = 30)
+        // 2) 발사체 1발당 위력: 기본 10(1.0 pip) × 콤보당 단리 +50% (최대 4.0x = 40)
         const comboNum = Math.max(1, state.currentCombo || 1);
-        const comboMult = Math.min(3.0, 1.0 + (comboNum - 1) * 0.2);
+        const comboMult = Math.min(4.0, 1.0 + (comboNum - 1) * 0.5);
         const perShotPip = roundHpPip(1.0 * comboMult);
-        const shotTier = perShotPip >= 2.0 ? 'grand' : (perShotPip >= 1.4 ? 'strong' : 'weak');
+        const shotTier = perShotPip >= 2.5 ? 'grand' : (perShotPip >= 1.5 ? 'strong' : 'weak');
         const staggerMs = shotCount >= 5 ? 65 : 85;
 
         // 3) 스마트 리타깃 라운드로빈 분배 (주타깃 -> 부타깃 -> 3번째 -> 다시 주타깃...)
@@ -11401,6 +11488,7 @@ let shieldBarriers = [];
           pendingRescan = true;
         } else {
           state.currentCombo = 0;
+          hideBoardComboOverlay();
           pumpCascades(session, rotatedSpecials);
         }
       } else if (!cascadeRunning && state.mode === 'puzzle') {
@@ -11648,7 +11736,8 @@ let shieldBarriers = [];
           const groups = findMatches(state.board);
           if (groups.length === 0) break;
 
-          state.currentCombo += 1;
+          const isGroupComboMode = (state.mode === 'test' && state.testAttackMode === 'missile');
+          state.currentCombo += isGroupComboMode ? groups.length : 1;
           if (state.currentCombo > state.maxCombo) state.maxCombo = state.currentCombo;
           showBoardComboOverlay(state.currentCombo);
 
@@ -11792,9 +11881,10 @@ let shieldBarriers = [];
       }
 
       if (comboHideTimer) clearTimeout(comboHideTimer);
+      const comboHoldMs = (state.mode === 'test' && state.testAttackMode === 'missile') ? 1100 : 750;
       comboHideTimer = setTimeout(() => {
         if (!cascadeRunning) hideBoardComboOverlay();
-      }, 750);
+      }, comboHoldMs);
 
       if (state.mode === 'puzzle') {
         // 사후콤보(오버킬) 투사체 착탄까지 잠시 대기 후 격파 몬스터 정리!
@@ -13844,6 +13934,7 @@ let shieldBarriers = [];
             state.testEnemyPreset = val;
             state.testTargetSlot = null;
             state.monsters = spawnTestMonsters();
+            hideBoardComboOverlay();
             sfxGlassPick();
             renderAll();
           });
@@ -13861,6 +13952,7 @@ let shieldBarriers = [];
           b.addEventListener('click', () => {
             ensureAudio();
             state.testAttackMode = val;
+            hideBoardComboOverlay();
             sfxGlassPick();
             renderAll();
           });
